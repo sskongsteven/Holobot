@@ -1,0 +1,5172 @@
+{
+  "start_seed": 4000,
+  "seeds": 100,
+  "audit_seeds": 5,
+  "summary": {
+    "by_coordinated_deck": {
+      "Sora": {
+        "loss": 84,
+        "win": 16
+      },
+      "AZKi": {
+        "win": 80,
+        "loss": 20
+      }
+    },
+    "metrics": {
+      "coordinated": {
+        "cheer_turns": 1792,
+        "predicted": 1723,
+        "audited_decisions": 94,
+        "missed_payable_arts": 11,
+        "turns_missing_payable_arts": 10,
+        "missed_arts": 10,
+        "turns_missing_arts": 9,
+        "missed_knockouts": 5,
+        "turns_missing_knockouts": 5,
+        "comparable": 1723,
+        "member_mismatch": 443,
+        "zone_mismatch": 158,
+        "executed_arts": 2120,
+        "knockouts": 740
+      },
+      "collab": {
+        "cheer_turns": 1794,
+        "predicted": 1726,
+        "audited_decisions": 94,
+        "missed_payable_arts": 13,
+        "turns_missing_payable_arts": 12,
+        "missed_arts": 12,
+        "turns_missing_arts": 11,
+        "missed_knockouts": 6,
+        "turns_missing_knockouts": 6,
+        "comparable": 1726,
+        "member_mismatch": 518,
+        "zone_mismatch": 232,
+        "executed_arts": 2118,
+        "knockouts": 748
+      }
+    }
+  },
+  "matches": [
+    {
+      "seed": 4000,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 25,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "audited_decisions": 11,
+        "missed_payable_arts": 2,
+        "turns_missing_payable_arts": 2,
+        "missed_arts": 2,
+        "turns_missing_arts": 2,
+        "missed_knockouts": 1,
+        "turns_missing_knockouts": 1,
+        "comparable": 11,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 11,
+        "audited_decisions": 12,
+        "missed_payable_arts": 2,
+        "turns_missing_payable_arts": 1,
+        "missed_arts": 2,
+        "turns_missing_arts": 1,
+        "missed_knockouts": 1,
+        "turns_missing_knockouts": 1,
+        "comparable": 11,
+        "member_mismatch": 5,
+        "zone_mismatch": 3,
+        "executed_arts": 15,
+        "knockouts": 3
+      },
+      "trace_sha256": "5bbfd2873fbf6a9c6371ce3de0fbcac2fcf6d5a41df680707dbd145e79f1788a"
+    },
+    {
+      "seed": 4000,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 25,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 11,
+        "audited_decisions": 12,
+        "missed_payable_arts": 2,
+        "turns_missing_payable_arts": 1,
+        "missed_arts": 2,
+        "turns_missing_arts": 1,
+        "missed_knockouts": 1,
+        "turns_missing_knockouts": 1,
+        "comparable": 11,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 15,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "audited_decisions": 11,
+        "missed_payable_arts": 2,
+        "turns_missing_payable_arts": 2,
+        "missed_arts": 2,
+        "turns_missing_arts": 2,
+        "missed_knockouts": 1,
+        "turns_missing_knockouts": 1,
+        "comparable": 11,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "trace_sha256": "61357f2fe6f05fa15960b85ec7e4deae3c85421856f20c9fa1e8f62bdae3fd14"
+    },
+    {
+      "seed": 4001,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "audited_decisions": 10,
+        "missed_payable_arts": 0,
+        "turns_missing_payable_arts": 0,
+        "missed_arts": 0,
+        "turns_missing_arts": 0,
+        "missed_knockouts": 0,
+        "turns_missing_knockouts": 0,
+        "executed_arts": 12,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "audited_decisions": 11,
+        "missed_payable_arts": 1,
+        "turns_missing_payable_arts": 1,
+        "missed_arts": 1,
+        "turns_missing_arts": 1,
+        "missed_knockouts": 0,
+        "turns_missing_knockouts": 0,
+        "comparable": 11,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 18,
+        "knockouts": 5
+      },
+      "trace_sha256": "3583fbad5d72d4b4e7005c5eb5e82b31a959cb24cfe4a927506903001efbe875"
+    },
+    {
+      "seed": 4001,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "audited_decisions": 11,
+        "missed_payable_arts": 1,
+        "turns_missing_payable_arts": 1,
+        "missed_arts": 1,
+        "turns_missing_arts": 1,
+        "missed_knockouts": 0,
+        "turns_missing_knockouts": 0,
+        "comparable": 11,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 18,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "audited_decisions": 10,
+        "missed_payable_arts": 1,
+        "turns_missing_payable_arts": 1,
+        "missed_arts": 1,
+        "turns_missing_arts": 1,
+        "missed_knockouts": 1,
+        "turns_missing_knockouts": 1,
+        "executed_arts": 11,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "knockouts": 4
+      },
+      "trace_sha256": "49831942fb3f670eae87573c9579f3c727a8bb01af35a87ea27e54c273cdf125"
+    },
+    {
+      "seed": 4002,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 17,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "audited_decisions": 9,
+        "missed_payable_arts": 0,
+        "turns_missing_payable_arts": 0,
+        "missed_arts": 0,
+        "turns_missing_arts": 0,
+        "missed_knockouts": 0,
+        "turns_missing_knockouts": 0,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 9,
+        "knockouts": 6
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "audited_decisions": 8,
+        "missed_payable_arts": 1,
+        "turns_missing_payable_arts": 1,
+        "missed_arts": 1,
+        "turns_missing_arts": 1,
+        "missed_knockouts": 1,
+        "turns_missing_knockouts": 1,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 12,
+        "knockouts": 4
+      },
+      "trace_sha256": "fc65b7f0034fd25db24c13ed189f28e80117683dde01042238d09572cecec1bb"
+    },
+    {
+      "seed": 4002,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 17,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "audited_decisions": 8,
+        "missed_payable_arts": 1,
+        "turns_missing_payable_arts": 1,
+        "missed_arts": 1,
+        "turns_missing_arts": 1,
+        "missed_knockouts": 1,
+        "turns_missing_knockouts": 1,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 12,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "audited_decisions": 9,
+        "missed_payable_arts": 0,
+        "turns_missing_payable_arts": 0,
+        "missed_arts": 0,
+        "turns_missing_arts": 0,
+        "missed_knockouts": 0,
+        "turns_missing_knockouts": 0,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 9,
+        "knockouts": 6
+      },
+      "trace_sha256": "fc65b7f0034fd25db24c13ed189f28e80117683dde01042238d09572cecec1bb"
+    },
+    {
+      "seed": 4003,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "audited_decisions": 9,
+        "missed_payable_arts": 1,
+        "turns_missing_payable_arts": 1,
+        "missed_arts": 1,
+        "turns_missing_arts": 1,
+        "missed_knockouts": 1,
+        "turns_missing_knockouts": 1,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 10,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "audited_decisions": 9,
+        "missed_payable_arts": 1,
+        "turns_missing_payable_arts": 1,
+        "missed_arts": 1,
+        "turns_missing_arts": 1,
+        "missed_knockouts": 0,
+        "turns_missing_knockouts": 0,
+        "comparable": 9,
+        "member_mismatch": 5,
+        "zone_mismatch": 4,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "trace_sha256": "12024d36e83cebd297a8cd9cf5bdd5283c85a3df3f8203ad504aed44250b794d"
+    },
+    {
+      "seed": 4003,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 12,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "audited_decisions": 6,
+        "missed_payable_arts": 1,
+        "turns_missing_payable_arts": 1,
+        "missed_arts": 1,
+        "turns_missing_arts": 1,
+        "missed_knockouts": 0,
+        "turns_missing_knockouts": 0,
+        "comparable": 6,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "audited_decisions": 6,
+        "missed_payable_arts": 2,
+        "turns_missing_payable_arts": 2,
+        "missed_arts": 2,
+        "turns_missing_arts": 2,
+        "missed_knockouts": 1,
+        "turns_missing_knockouts": 1,
+        "comparable": 6,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 5,
+        "knockouts": 1
+      },
+      "trace_sha256": "d44e1999b9b310ce16d79200e8c046b1f804762d214ff15cbb941ff06bb9e435"
+    },
+    {
+      "seed": 4004,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "audited_decisions": 9,
+        "missed_payable_arts": 3,
+        "turns_missing_payable_arts": 3,
+        "missed_arts": 2,
+        "turns_missing_arts": 2,
+        "missed_knockouts": 1,
+        "turns_missing_knockouts": 1,
+        "comparable": 9,
+        "member_mismatch": 6,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "executed_arts": 16,
+        "predicted": 8,
+        "audited_decisions": 8,
+        "missed_payable_arts": 0,
+        "turns_missing_payable_arts": 0,
+        "missed_arts": 0,
+        "turns_missing_arts": 0,
+        "missed_knockouts": 0,
+        "turns_missing_knockouts": 0,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "knockouts": 4
+      },
+      "trace_sha256": "acad1f54477c47690ad2fec7b775caf26e8983a2fe426dd9bd44e236fad68991"
+    },
+    {
+      "seed": 4004,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "executed_arts": 17,
+        "predicted": 9,
+        "audited_decisions": 9,
+        "missed_payable_arts": 0,
+        "turns_missing_payable_arts": 0,
+        "missed_arts": 0,
+        "turns_missing_arts": 0,
+        "missed_knockouts": 0,
+        "turns_missing_knockouts": 0,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 1,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "audited_decisions": 10,
+        "missed_payable_arts": 3,
+        "turns_missing_payable_arts": 3,
+        "missed_arts": 2,
+        "turns_missing_arts": 2,
+        "missed_knockouts": 1,
+        "turns_missing_knockouts": 1,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 7,
+        "knockouts": 2
+      },
+      "trace_sha256": "372f60db1a1b8b6e34c5613bdb1b24183bc8a23ee9a2db486e106e30707bf517"
+    },
+    {
+      "seed": 4005,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 13,
+        "knockouts": 4
+      },
+      "trace_sha256": "adb1cf8b971d32fec06fbc0e4a85750beda2581c9b3976d3d74c49dcb4910e81"
+    },
+    {
+      "seed": 4005,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 13,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "trace_sha256": "28425c5417096efbe55a1d5be8e048f0a76ca957ed79b3aa7db1567c4fd69ed5"
+    },
+    {
+      "seed": 4006,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 5,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "trace_sha256": "8bad354172142156dcb897bde302cfe09a9bd001888499dba50ea1b046a193ca"
+    },
+    {
+      "seed": 4006,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 5,
+        "knockouts": 2
+      },
+      "trace_sha256": "ab1ab4fa3e8b50f824c2c9de0b3e18251ba9865f9aab6fedf17a7406900096de"
+    },
+    {
+      "seed": 4007,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 19,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 6
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 6,
+        "zone_mismatch": 6,
+        "executed_arts": 13,
+        "knockouts": 3
+      },
+      "trace_sha256": "3247c34bd3ded05fc90e9723a3fba729f62c29286e5a678ce19dc52e13275e9f"
+    },
+    {
+      "seed": 4007,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 19,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 4,
+        "executed_arts": 13,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 6
+      },
+      "trace_sha256": "3247c34bd3ded05fc90e9723a3fba729f62c29286e5a678ce19dc52e13275e9f"
+    },
+    {
+      "seed": 4008,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 3,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "trace_sha256": "e26a4e71d0ecbd26847c0404f700ceef82d44d77f5b3876284709cccbb6d5bbc"
+    },
+    {
+      "seed": 4008,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 12,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 10,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 4,
+        "knockouts": 1
+      },
+      "trace_sha256": "07e410b6df42931c9e59a252fec940ce62e2af0223a0bb5000267cd0153cbbd0"
+    },
+    {
+      "seed": 4009,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 8,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "executed_arts": 18,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "knockouts": 5
+      },
+      "trace_sha256": "c7c55ae5a82271538b1c93d465a385729c23f33a3974b06f410a4d590716a56e"
+    },
+    {
+      "seed": 4009,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "executed_arts": 15,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 7,
+        "knockouts": 3
+      },
+      "trace_sha256": "e78b1c7c82effedb8041ec9857c6f2ee1ea1a385c3b0873a4d7956ffb3eefa36"
+    },
+    {
+      "seed": 4010,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 5,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 3,
+        "executed_arts": 12,
+        "knockouts": 4
+      },
+      "trace_sha256": "3eb7afd3bf47f50168481d3074d32046154d1fb1eee83b6db06f286db0cabc46"
+    },
+    {
+      "seed": 4010,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 2
+      },
+      "trace_sha256": "6864703a4e8225ad6431036f33eb9a43744f5d301b25ed3247962d194e10f458"
+    },
+    {
+      "seed": 4011,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 15,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 7,
+        "knockouts": 6
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 3,
+        "zone_mismatch": 3,
+        "executed_arts": 12,
+        "knockouts": 2
+      },
+      "trace_sha256": "4e0c3435340630d6faa74947d735095f5b4e4de54721782c9e218f365f65ba97"
+    },
+    {
+      "seed": 4011,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 17,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 14,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 6
+      },
+      "trace_sha256": "ff8ada84e5b3fd3ccd7af3503b1c8c3f838d001d53de6e459a11ef5f206a869e"
+    },
+    {
+      "seed": 4012,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 21,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 11,
+        "knockouts": 6
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 14,
+        "knockouts": 4
+      },
+      "trace_sha256": "47281b01bd996fb2eeddaec6dcd83f31c7da9e13b2caa61e70f2ba828de4ae98"
+    },
+    {
+      "seed": 4012,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 11,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 8,
+        "knockouts": 4
+      },
+      "trace_sha256": "7f22957858f51f417d13df285d7d86b1e2f04407871419e0fee38dd4cc096ab5"
+    },
+    {
+      "seed": 4013,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 5,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "trace_sha256": "ed4c6add3e984c4c9e390d36e7d83301f465b30adb32105169d0f9508ec2b403"
+    },
+    {
+      "seed": 4013,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 4,
+        "zone_mismatch": 3,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 5,
+        "knockouts": 2
+      },
+      "trace_sha256": "fc430acb878bc6d69bdaea44614b2f8a5f2c28c80274c5c0d638fbef230e86c8"
+    },
+    {
+      "seed": 4014,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 5
+      },
+      "trace_sha256": "5903ea8be2e487228c5637f1f7cba9644a71eda6f289cd0b2f43a7eaf26b86e8"
+    },
+    {
+      "seed": 4014,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 11,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 1
+      },
+      "trace_sha256": "4c8d288dba4d60ed9a12c53efe56f57275917d9d25d719d8003471d9978e38b3"
+    },
+    {
+      "seed": 4015,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "trace_sha256": "a5eaac7de5007c5f52c95b2f3f41bca6d3772057ba7a9a8dd15ffd6a252574c9"
+    },
+    {
+      "seed": 4015,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 4
+      },
+      "trace_sha256": "a5eaac7de5007c5f52c95b2f3f41bca6d3772057ba7a9a8dd15ffd6a252574c9"
+    },
+    {
+      "seed": 4016,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 10,
+        "knockouts": 5
+      },
+      "trace_sha256": "e87a2fc67c4332d573711c78add7b36232c52ba2fb8bf5673cb104186f1ea837"
+    },
+    {
+      "seed": 4016,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 1
+      },
+      "trace_sha256": "a028baddb5c37f15b53bc4bbbdb99bbf97b47c3200e6452c12a6450d04cbe6dc"
+    },
+    {
+      "seed": 4017,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 20,
+        "knockouts": 5
+      },
+      "trace_sha256": "c048b7ae294970926a913ea1977b195cf21a6bad714bee10b190740ad055eeaa"
+    },
+    {
+      "seed": 4017,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 17,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 4
+      },
+      "trace_sha256": "098448e071288df728ac9674686cb16513865927a2fe7fd61d9b12e4e8142954"
+    },
+    {
+      "seed": 4018,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 11,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 3,
+        "zone_mismatch": 3,
+        "executed_arts": 17,
+        "knockouts": 5
+      },
+      "trace_sha256": "b8795f2c69e017006ab3d3c14584f9c42197d0a1a731f6d7baf51f7c331061a6"
+    },
+    {
+      "seed": 4018,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 28,
+      "coordinated": {
+        "cheer_turns": 13,
+        "predicted": 13,
+        "comparable": 13,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 21,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 13,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 5
+      },
+      "trace_sha256": "c0b5b06f7558e05d8820edd62bf2a6b77f73357c9a08c4ce0f2e5ddae28a2a02"
+    },
+    {
+      "seed": 4019,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 16,
+        "knockouts": 5
+      },
+      "trace_sha256": "a6de533e0a627bb3f4fbfbdcb0193b98b35f581b2f65dbd2a2387ba78cf32922"
+    },
+    {
+      "seed": 4019,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 16,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 4
+      },
+      "trace_sha256": "783cb46d1a971c5668aa8605eae7c612d5e5dcde902f61e2196031263fdbb636"
+    },
+    {
+      "seed": 4020,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 5,
+        "zone_mismatch": 4,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 4,
+        "zone_mismatch": 1,
+        "executed_arts": 19,
+        "knockouts": 5
+      },
+      "trace_sha256": "4cdc1005526fa0508553fa99ccac1d6a08802c24df732992a0b4111a2ecb57a1"
+    },
+    {
+      "seed": 4020,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 22,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 13,
+        "knockouts": 3
+      },
+      "trace_sha256": "c22b32e87b1f29dabe16d968ac520f8065b69594d3a50e47c1a5b943d202e0b3"
+    },
+    {
+      "seed": 4021,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 6,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 5,
+        "zone_mismatch": 3,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "trace_sha256": "e4b180a5095c76d94ec641d2715ac20d410639a1adbf425aba2aad168c1aef5d"
+    },
+    {
+      "seed": 4021,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 12,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 4,
+        "comparable": 4,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 2
+      },
+      "trace_sha256": "e21b2c5b072165e4566f70a0623fdcf3289ff18201b177481541e997c1984c02"
+    },
+    {
+      "seed": 4022,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 4
+      },
+      "trace_sha256": "9d240fa3a83d65cfd5161bd785b97064446696d99e276697513ffe68847b5342"
+    },
+    {
+      "seed": 4022,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 0,
+        "executed_arts": 15,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 5,
+        "zone_mismatch": 2,
+        "executed_arts": 8,
+        "knockouts": 4
+      },
+      "trace_sha256": "b2f9ca6ac061d6194e11d98ceea5ef4fe60256b6181bb534c265db3a57564674"
+    },
+    {
+      "seed": 4023,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 4,
+        "zone_mismatch": 0,
+        "executed_arts": 9,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 5,
+        "zone_mismatch": 5,
+        "executed_arts": 16,
+        "knockouts": 4
+      },
+      "trace_sha256": "2cc0566b7d36579d2c9982ed21de4c85f2800fbf549df7c95b84859ce142c904"
+    },
+    {
+      "seed": 4023,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 16,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 4,
+        "zone_mismatch": 0,
+        "executed_arts": 9,
+        "knockouts": 3
+      },
+      "trace_sha256": "d1b04b5a981747b3d7c5779b8460bc13b7f9df2489dd4d2ddbe4498eab3141f3"
+    },
+    {
+      "seed": 4024,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 20,
+        "knockouts": 4
+      },
+      "trace_sha256": "9644e389f68d3fbe3ff383c7f715af1d26c11188680396c6d1c84be3c74c9def"
+    },
+    {
+      "seed": 4024,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 20,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "trace_sha256": "9644e389f68d3fbe3ff383c7f715af1d26c11188680396c6d1c84be3c74c9def"
+    },
+    {
+      "seed": 4025,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 19,
+      "coordinated": {
+        "cheer_turns": 10,
+        "executed_arts": 7,
+        "knockouts": 6,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 15,
+        "knockouts": 2
+      },
+      "trace_sha256": "e2c538e563441e3cdd088fbd15c6b9f7e533dd3081f2d2df7c41ebb4a0194d65"
+    },
+    {
+      "seed": 4025,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 19,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 15,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "executed_arts": 7,
+        "knockouts": 6,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0
+      },
+      "trace_sha256": "e2c538e563441e3cdd088fbd15c6b9f7e533dd3081f2d2df7c41ebb4a0194d65"
+    },
+    {
+      "seed": 4026,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 3
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "trace_sha256": "e839bd95ef96d1454a97bfb67ab794bc47eb527c461aed67f7d59ae6de9ac961"
+    },
+    {
+      "seed": 4026,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 3,
+        "knockouts": 2
+      },
+      "trace_sha256": "f8402daba3fc4be15b99487dd17804e2340f4b86f0854e9d15affab4f728c90e"
+    },
+    {
+      "seed": 4027,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 25,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 6,
+        "zone_mismatch": 2,
+        "executed_arts": 11,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "executed_arts": 18,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "knockouts": 4
+      },
+      "trace_sha256": "a27f8fc8146095acf0221769b9214a872e24d69576f4db3fb0a6ce875b0805e3"
+    },
+    {
+      "seed": 4027,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 25,
+      "coordinated": {
+        "cheer_turns": 12,
+        "executed_arts": 18,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 6,
+        "zone_mismatch": 3,
+        "executed_arts": 11,
+        "knockouts": 3
+      },
+      "trace_sha256": "a27f8fc8146095acf0221769b9214a872e24d69576f4db3fb0a6ce875b0805e3"
+    },
+    {
+      "seed": 4028,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "trace_sha256": "3e994c299d444f0440788db18b50a73e20b4b7bd76ee13b994ab1545dfc1b0ac"
+    },
+    {
+      "seed": 4028,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 15,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 3
+      },
+      "trace_sha256": "e46ac9c122ed2661e10679e0fd5771454232e5727ba269fbd7d27779b43d8beb"
+    },
+    {
+      "seed": 4029,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 6,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "trace_sha256": "bf675759c5a047d6f14d3f3d44661b2874d3a21627c4a25407b5619818a33bdd"
+    },
+    {
+      "seed": 4029,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 17,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 5,
+        "zone_mismatch": 3,
+        "executed_arts": 11,
+        "knockouts": 5
+      },
+      "trace_sha256": "5f1b279d0c9c4e83248a18286a30163fc58ea3215c2baa5b14dd8b3e2df2d2ea"
+    },
+    {
+      "seed": 4030,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 10,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 7,
+        "zone_mismatch": 3,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "trace_sha256": "91a096644c7db459ae94e5ec817dee4fc0ea4a3434c045bb8e4dbc73f897b0a7"
+    },
+    {
+      "seed": 4030,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 5,
+        "zone_mismatch": 1,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 10,
+        "knockouts": 4
+      },
+      "trace_sha256": "91a096644c7db459ae94e5ec817dee4fc0ea4a3434c045bb8e4dbc73f897b0a7"
+    },
+    {
+      "seed": 4031,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 12,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 4
+      },
+      "trace_sha256": "8b39a0150341c04b932eae7b1c8dbd33f6ccad6c2c39da3933574e14e0d94dc4"
+    },
+    {
+      "seed": 4031,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 15,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 12,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 4,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 6
+      },
+      "trace_sha256": "4f5653e2894d2652c4adc07c4dd096c5e9c15a3f98c4f4038a1d740a1d9c1469"
+    },
+    {
+      "seed": 4032,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 3,
+      "coordinated": {
+        "cheer_turns": 2,
+        "predicted": 2,
+        "comparable": 2,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 1,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 1
+      },
+      "trace_sha256": "51c8a07ff9fcb9a7e9829a2dab6dc934bb1af5983c5582532770b56807a44cb4"
+    },
+    {
+      "seed": 4032,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 3,
+      "coordinated": {
+        "cheer_turns": 1
+      },
+      "collab": {
+        "cheer_turns": 2,
+        "predicted": 2,
+        "comparable": 2,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 1,
+        "knockouts": 1
+      },
+      "trace_sha256": "51c8a07ff9fcb9a7e9829a2dab6dc934bb1af5983c5582532770b56807a44cb4"
+    },
+    {
+      "seed": 4033,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "executed_arts": 9,
+        "predicted": 3,
+        "comparable": 3,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "knockouts": 5
+      },
+      "trace_sha256": "d045468772b9f43f32dace552097f6ad3cd468068251ce7279062f87e3075252"
+    },
+    {
+      "seed": 4033,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "executed_arts": 9,
+        "predicted": 3,
+        "comparable": 3,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "trace_sha256": "d045468772b9f43f32dace552097f6ad3cd468068251ce7279062f87e3075252"
+    },
+    {
+      "seed": 4034,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 21,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 6
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 14,
+        "knockouts": 2
+      },
+      "trace_sha256": "b2321dd01418f2a3cca2ce576f32b26549579b01686e03ba490836f1f320629d"
+    },
+    {
+      "seed": 4034,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 21,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 14,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 6
+      },
+      "trace_sha256": "b2321dd01418f2a3cca2ce576f32b26549579b01686e03ba490836f1f320629d"
+    },
+    {
+      "seed": 4035,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 9,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 4,
+        "executed_arts": 17,
+        "knockouts": 5
+      },
+      "trace_sha256": "e7eff0b1a6ebba5f3ad5aa32612367dccffed37599695fa75434b64cc0bf02bf"
+    },
+    {
+      "seed": 4035,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 4,
+        "zone_mismatch": 3,
+        "executed_arts": 20,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "trace_sha256": "4394b87a74f7a454cc8b0a0f632b167903ef575c34c9d3160241e03b30e23547"
+    },
+    {
+      "seed": 4036,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 12,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 5,
+        "comparable": 5,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 3,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 10,
+        "knockouts": 5
+      },
+      "trace_sha256": "d4f995378b55e9856aa752130b04deafea3b7ac18a529c2a5ae5d52f12478078"
+    },
+    {
+      "seed": 4036,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 12,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 10,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 5,
+        "comparable": 5,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 3,
+        "knockouts": 1
+      },
+      "trace_sha256": "d4f995378b55e9856aa752130b04deafea3b7ac18a529c2a5ae5d52f12478078"
+    },
+    {
+      "seed": 4037,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 19,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 9,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 9,
+        "knockouts": 1
+      },
+      "trace_sha256": "75a2a80c1680d57e792d4688dfe0886b85639ee2d5c5a71eeeedbad2123aa5e0"
+    },
+    {
+      "seed": 4037,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 21,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 11,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 10,
+        "knockouts": 6
+      },
+      "trace_sha256": "7ec6da24bc32775568b92339cc7fb8a0f745f615b55bc0811e50f9220f73752e"
+    },
+    {
+      "seed": 4038,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 11,
+        "knockouts": 5
+      },
+      "trace_sha256": "1c1209b177a525848924a79e594380863f027c5fd6e5bdf90ce9e784094a6cbc"
+    },
+    {
+      "seed": 4038,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 3
+      },
+      "trace_sha256": "a0c4336b84757211ed7f59b5f81e0982d41e083e9e44228f81f9b9a7c339b73e"
+    },
+    {
+      "seed": 4039,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 16,
+        "knockouts": 4
+      },
+      "trace_sha256": "fcce9d99d4fbb1e818386e05c0f444dbedf847115d76338ee2e7ed201a6890b9"
+    },
+    {
+      "seed": 4039,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 16,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "trace_sha256": "fcce9d99d4fbb1e818386e05c0f444dbedf847115d76338ee2e7ed201a6890b9"
+    },
+    {
+      "seed": 4040,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "trace_sha256": "71aecd40e0ad2314f992fe398ac879342b90f27ebd0a7309710a37bfc2bb1671"
+    },
+    {
+      "seed": 4040,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "trace_sha256": "71aecd40e0ad2314f992fe398ac879342b90f27ebd0a7309710a37bfc2bb1671"
+    },
+    {
+      "seed": 4041,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 5,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "trace_sha256": "2430f444a634ebf3cfa459293f8c2b0cbdf57a6a6cf3f3f1080a6c8c3c100098"
+    },
+    {
+      "seed": 4041,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 5,
+        "knockouts": 2
+      },
+      "trace_sha256": "2430f444a634ebf3cfa459293f8c2b0cbdf57a6a6cf3f3f1080a6c8c3c100098"
+    },
+    {
+      "seed": 4042,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "trace_sha256": "9ed623e467fcf70dd5ab3152f769e78bfd17c9d8f194b6bf99cc7d34c24e6c89"
+    },
+    {
+      "seed": 4042,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 7,
+        "knockouts": 4
+      },
+      "trace_sha256": "038085ceab68165e1aac5935c7beefd132d66e8fdf6835d12ced8511bf288e93"
+    },
+    {
+      "seed": 4043,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 15,
+        "knockouts": 5
+      },
+      "trace_sha256": "cf73cdc3955b4a3cca6f44401384a49492dc4a88d6e80c2398475e6e964d3fb7"
+    },
+    {
+      "seed": 4043,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 15,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 2
+      },
+      "trace_sha256": "cf73cdc3955b4a3cca6f44401384a49492dc4a88d6e80c2398475e6e964d3fb7"
+    },
+    {
+      "seed": 4044,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 12,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 5
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 5
+      },
+      "trace_sha256": "5059bb1f11355094564dea8f41bbe0a7edbb695f7980c02db109b34861ae25bf"
+    },
+    {
+      "seed": 4044,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 12,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 5
+      },
+      "trace_sha256": "5059bb1f11355094564dea8f41bbe0a7edbb695f7980c02db109b34861ae25bf"
+    },
+    {
+      "seed": 4045,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 5,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "trace_sha256": "1aca02e9967a71eb0caee6457914386fb0226acdcc13954f0e5086f9acb4c8e9"
+    },
+    {
+      "seed": 4045,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 5,
+        "knockouts": 3
+      },
+      "trace_sha256": "1aca02e9967a71eb0caee6457914386fb0226acdcc13954f0e5086f9acb4c8e9"
+    },
+    {
+      "seed": 4046,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 21,
+        "knockouts": 5
+      },
+      "trace_sha256": "778f0104070e5bc7507212b42f9efb667b80cd4265f60bec2ae94d43e7ba7473"
+    },
+    {
+      "seed": 4046,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 21,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 3
+      },
+      "trace_sha256": "778f0104070e5bc7507212b42f9efb667b80cd4265f60bec2ae94d43e7ba7473"
+    },
+    {
+      "seed": 4047,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "executed_arts": 7,
+        "knockouts": 3,
+        "predicted": 5,
+        "comparable": 5,
+        "member_mismatch": 1,
+        "zone_mismatch": 1
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 1,
+        "executed_arts": 11,
+        "knockouts": 5
+      },
+      "trace_sha256": "6131d031b01cc879caccaf7a7726132e223e29ddcdceee6b991819d8aed34c86"
+    },
+    {
+      "seed": 4047,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "executed_arts": 8,
+        "knockouts": 3,
+        "predicted": 5,
+        "comparable": 5,
+        "member_mismatch": 1,
+        "zone_mismatch": 1
+      },
+      "trace_sha256": "fe54591ac5756408881f44120b88b1846979d321f90bbfaea42dfb964ae97f80"
+    },
+    {
+      "seed": 4048,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 5,
+        "zone_mismatch": 3,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "trace_sha256": "babea6c7c0b7f4fc74a9c9814bf109177b0a4c349b6db51e9ce1c089ffdcc659"
+    },
+    {
+      "seed": 4048,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 5,
+        "zone_mismatch": 3,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 3
+      },
+      "trace_sha256": "62bd131ec9798c0205cba00bb4413e278e5d38f0194643b9924d2346b0109895"
+    },
+    {
+      "seed": 4049,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 11,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 15,
+        "knockouts": 5
+      },
+      "trace_sha256": "25942cba9496afe0710c276273dffaaeecdb051b19882b96dec107ca6b51a65e"
+    },
+    {
+      "seed": 4049,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 15,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 11,
+        "knockouts": 5
+      },
+      "trace_sha256": "25942cba9496afe0710c276273dffaaeecdb051b19882b96dec107ca6b51a65e"
+    },
+    {
+      "seed": 4050,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "executed_arts": 15,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "knockouts": 5
+      },
+      "trace_sha256": "116f47f8389285455ef060292b4bf8235b1e1040c774644dba59905ccbaec1b4"
+    },
+    {
+      "seed": 4050,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 12,
+        "executed_arts": 20,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 3
+      },
+      "trace_sha256": "0230dafe41ce58f20a060ebbded2a2bf035d9f519ee68cad5b47f51b43eb34c2"
+    },
+    {
+      "seed": 4051,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 5,
+        "zone_mismatch": 2,
+        "executed_arts": 10,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 19,
+        "knockouts": 4
+      },
+      "trace_sha256": "41a2bac401e7888b3970308b23fd33d2f88c5c62e234e67204f220e6d84e6f8e"
+    },
+    {
+      "seed": 4051,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 19,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 5,
+        "zone_mismatch": 2,
+        "executed_arts": 10,
+        "knockouts": 4
+      },
+      "trace_sha256": "41a2bac401e7888b3970308b23fd33d2f88c5c62e234e67204f220e6d84e6f8e"
+    },
+    {
+      "seed": 4052,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "executed_arts": 8,
+        "knockouts": 5,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 15,
+        "knockouts": 4
+      },
+      "trace_sha256": "dea372fbc4fabe4c95d075a7d01af2a1ed246ce52656d2b0061ac7b15ae67899"
+    },
+    {
+      "seed": 4052,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 19,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 12,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "executed_arts": 9,
+        "knockouts": 5,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0
+      },
+      "trace_sha256": "0b4c1bbbffb7a22febcf7495a6d691cb229ae763ae59f473a5db5ed1839baeee"
+    },
+    {
+      "seed": 4053,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 10,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 15,
+        "knockouts": 4
+      },
+      "trace_sha256": "7b3e29b39d17181265b328ee92d1508e926f590770ecde962ee44ccc3f32dca6"
+    },
+    {
+      "seed": 4053,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 4
+      },
+      "trace_sha256": "2a603b974a1b4142a7573296bd3080e90d38aa25660e8a2d993e6d9a819af95e"
+    },
+    {
+      "seed": 4054,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 12,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 4,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 4,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 5
+      },
+      "trace_sha256": "4d67be18a3dd384942d5024500843082fe170a5c222508d6ddc494ae9eefbbf5"
+    },
+    {
+      "seed": 4054,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 12,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 4,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 4,
+        "knockouts": 1
+      },
+      "trace_sha256": "e706c75b9e14e775a359a8a966aeda5358a2217b193633f7128f11c67216fd91"
+    },
+    {
+      "seed": 4055,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 18,
+        "knockouts": 5
+      },
+      "trace_sha256": "f2b349998f9bede8df45c885466a2393b001b934e29c7895483d2c05da544a75"
+    },
+    {
+      "seed": 4055,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 18,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 3
+      },
+      "trace_sha256": "a7dad37d11d75f84d1afde35b3965be641c0f503ad22b87cf753ca5488f4e12d"
+    },
+    {
+      "seed": 4056,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 6,
+        "zone_mismatch": 5,
+        "executed_arts": 14,
+        "knockouts": 4
+      },
+      "trace_sha256": "7c5c25796b2a7a9c0a5c5081878f4dfbd7437933733fdd2231267a70167fa86e"
+    },
+    {
+      "seed": 4056,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 4,
+        "zone_mismatch": 3,
+        "executed_arts": 14,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 4
+      },
+      "trace_sha256": "12e0122c6c922b8a8fcc16fb4b47bc9fe51af99e31bc17d02534c79abb1f95f2"
+    },
+    {
+      "seed": 4057,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "executed_arts": 11,
+        "knockouts": 5,
+        "predicted": 5,
+        "comparable": 5,
+        "member_mismatch": 3,
+        "zone_mismatch": 2
+      },
+      "trace_sha256": "7e405a30fc73ffb1fe2b2b512dd11c4f5a978c3d954a56acce42562aaaea52cf"
+    },
+    {
+      "seed": 4057,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "executed_arts": 11,
+        "knockouts": 5,
+        "predicted": 5,
+        "comparable": 5,
+        "member_mismatch": 2,
+        "zone_mismatch": 1
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 2
+      },
+      "trace_sha256": "e014123432876715337aea7acc5f07c2110a9e85908ed1a1388b6b6ef759b412"
+    },
+    {
+      "seed": 4058,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 11,
+        "knockouts": 4
+      },
+      "trace_sha256": "f0e0667ab035c254878c32e81c5ecd8f8505eb999a8f55e44048b09ee75dea01"
+    },
+    {
+      "seed": 4058,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 11,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 2
+      },
+      "trace_sha256": "f0e0667ab035c254878c32e81c5ecd8f8505eb999a8f55e44048b09ee75dea01"
+    },
+    {
+      "seed": 4059,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 4
+      },
+      "trace_sha256": "5e3aad0b723d348a25e0bfee0a9efc2deab4a8aad01813638982891d54005b9e"
+    },
+    {
+      "seed": 4059,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 1
+      },
+      "trace_sha256": "5e3aad0b723d348a25e0bfee0a9efc2deab4a8aad01813638982891d54005b9e"
+    },
+    {
+      "seed": 4060,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 9,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 3,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "trace_sha256": "680bbd7ab3691b6666273530b8229cf9215485f42710f5fde49bb2ad02c7d0c1"
+    },
+    {
+      "seed": 4060,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 26,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 19,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 13,
+        "predicted": 13,
+        "comparable": 13,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 11,
+        "knockouts": 3
+      },
+      "trace_sha256": "fabee20c97c9ae44879b7ef762e984243f6b81a4ae4e33cca57c6a3c46c65af6"
+    },
+    {
+      "seed": 4061,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 7,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "trace_sha256": "c5f5a3e0ba9b845aadc2676894c59ceee62338111fa0161344dbaeee07fde952"
+    },
+    {
+      "seed": 4061,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 3,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 7,
+        "knockouts": 4
+      },
+      "trace_sha256": "0434b17d9e015cae84916f06f0f086486fae716b59505c9e2f1b72cff0bd8bf8"
+    },
+    {
+      "seed": 4062,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 20,
+        "knockouts": 5
+      },
+      "trace_sha256": "7a829b3a32e5a441679ce63ec15a9b212a74f7c4ebb6d9635442244c7ff6d2cf"
+    },
+    {
+      "seed": 4062,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 20,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 9,
+        "knockouts": 4
+      },
+      "trace_sha256": "7a829b3a32e5a441679ce63ec15a9b212a74f7c4ebb6d9635442244c7ff6d2cf"
+    },
+    {
+      "seed": 4063,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 6,
+        "zone_mismatch": 2,
+        "executed_arts": 9,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 20,
+        "knockouts": 5
+      },
+      "trace_sha256": "de2d431901a49c06643478fe1baff9b9de5b5415759f281447961b2f53b29ac0"
+    },
+    {
+      "seed": 4063,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 20,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 6,
+        "zone_mismatch": 2,
+        "executed_arts": 9,
+        "knockouts": 3
+      },
+      "trace_sha256": "de2d431901a49c06643478fe1baff9b9de5b5415759f281447961b2f53b29ac0"
+    },
+    {
+      "seed": 4064,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 18,
+        "knockouts": 5
+      },
+      "trace_sha256": "4501a405ce62f113348c47d0ffecdfb5487a2a3c6e56f786ab741a26b9a92614"
+    },
+    {
+      "seed": 4064,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 18,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 2
+      },
+      "trace_sha256": "4501a405ce62f113348c47d0ffecdfb5487a2a3c6e56f786ab741a26b9a92614"
+    },
+    {
+      "seed": 4065,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "executed_arts": 7,
+        "predicted": 3,
+        "comparable": 3,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "trace_sha256": "ab7bcea4362f21bf3631cb1119bfbfd61ab17590e82ca69f23606e4b51557556"
+    },
+    {
+      "seed": 4065,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "executed_arts": 7,
+        "predicted": 3,
+        "comparable": 3,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "knockouts": 1
+      },
+      "trace_sha256": "ab7bcea4362f21bf3631cb1119bfbfd61ab17590e82ca69f23606e4b51557556"
+    },
+    {
+      "seed": 4066,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 15,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 6
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 9
+      },
+      "trace_sha256": "7c45424b39efb913c7b0ac2b16993c890c8d10ae1da716cab2f5bac7a9c6e366"
+    },
+    {
+      "seed": 4066,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 17,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 13,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 6
+      },
+      "trace_sha256": "577f3b9a98b76dfb565c1bb64296841c61ac47058ad9d48690f4b58c01ff9bba"
+    },
+    {
+      "seed": 4067,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "trace_sha256": "6fbae855aaa92caabb7f8fac93947994e6ef9f5100f6e88c963fe7855b94dcf9"
+    },
+    {
+      "seed": 4067,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 8,
+        "knockouts": 2
+      },
+      "trace_sha256": "9fb6efa674e4d6f0d10fbcbde273350a58911fd58392d2d390c2c6ed4ee7cd45"
+    },
+    {
+      "seed": 4068,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 12,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 5,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 5
+      },
+      "trace_sha256": "a47905a1d72e7dff78ff1beeab928fa35445f4fd962b8aaa7efd2bbca3d93d62"
+    },
+    {
+      "seed": 4068,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 12,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 3,
+        "zone_mismatch": 3,
+        "executed_arts": 5,
+        "knockouts": 3
+      },
+      "trace_sha256": "220192908f12e7a122b00b32bf253460a24810719fbc5d20537f9a694659728b"
+    },
+    {
+      "seed": 4069,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 23,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 11,
+        "knockouts": 6
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "executed_arts": 18,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "knockouts": 4
+      },
+      "trace_sha256": "38acbab1ab63c087625fa9b11575b5a1273c2c80f9810d51ba68d864c2c7be03"
+    },
+    {
+      "seed": 4069,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 23,
+      "coordinated": {
+        "cheer_turns": 11,
+        "executed_arts": 17,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 11,
+        "knockouts": 6
+      },
+      "trace_sha256": "0206a4806b9b10a267ef9cc4766ca76fd5f9b7abcb0bb599764632c6c26482e3"
+    },
+    {
+      "seed": 4070,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 4,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "trace_sha256": "cbb6d1612749c61aaf7cc7456dc6d10bc8a28c2b9ccc16e098af766b51c6ae73"
+    },
+    {
+      "seed": 4070,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 4,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 3
+      },
+      "trace_sha256": "cbb6d1612749c61aaf7cc7456dc6d10bc8a28c2b9ccc16e098af766b51c6ae73"
+    },
+    {
+      "seed": 4071,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 21,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 3,
+        "executed_arts": 10,
+        "knockouts": 6
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 18,
+        "knockouts": 4
+      },
+      "trace_sha256": "422a2dd9c8d8dbcb071bfa4cba662da452de8c1d26bfb1dd66123d5b74d4b1b0"
+    },
+    {
+      "seed": 4071,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 21,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 18,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 3,
+        "executed_arts": 10,
+        "knockouts": 6
+      },
+      "trace_sha256": "422a2dd9c8d8dbcb071bfa4cba662da452de8c1d26bfb1dd66123d5b74d4b1b0"
+    },
+    {
+      "seed": 4072,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 4,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 16,
+        "knockouts": 4
+      },
+      "trace_sha256": "b89534c3b6c41f46b55a40a8ed40dddcb5371e3f3b87bb4ae07efe68ea7a9de6"
+    },
+    {
+      "seed": 4072,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 1
+      },
+      "trace_sha256": "d23aa85fa8c5d782bf989791cd2d639ca3fe82d2ede9ed5c1da563c69551e862"
+    },
+    {
+      "seed": 4073,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 5,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "executed_arts": 14,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "knockouts": 5
+      },
+      "trace_sha256": "324ad449c231db301244f1365cffda20484f04cd2112307cd14af1c310dd37d7"
+    },
+    {
+      "seed": 4073,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "executed_arts": 13,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 5,
+        "knockouts": 1
+      },
+      "trace_sha256": "cb0d9996eeddfdd2affb2f502a2de4cb9f7d35e043c15663333e0d838876a1af"
+    },
+    {
+      "seed": 4074,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 4,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 11,
+        "knockouts": 5
+      },
+      "trace_sha256": "234dcc479cce1fa88f2d747e42ec0d4d7b161ea65653540248b2687ff1d0ae8a"
+    },
+    {
+      "seed": 4074,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 11,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 4,
+        "knockouts": 1
+      },
+      "trace_sha256": "234dcc479cce1fa88f2d747e42ec0d4d7b161ea65653540248b2687ff1d0ae8a"
+    },
+    {
+      "seed": 4075,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 10,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 16,
+        "knockouts": 5
+      },
+      "trace_sha256": "1bd761125c315abf8b71ce4cd1b10f09fc006f6711b115f73a486fba8d0b2883"
+    },
+    {
+      "seed": 4075,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 4
+      },
+      "trace_sha256": "86babd19a7f892aa17e58be1b44d289f6a0d49f3581be2f0e303120c860ee8bf"
+    },
+    {
+      "seed": 4076,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 6,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 3,
+        "executed_arts": 16,
+        "knockouts": 5
+      },
+      "trace_sha256": "21e4279f319ce11ce84bb41bd2b442988d444db39af6c34d131af4698e7b546b"
+    },
+    {
+      "seed": 4076,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 16,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 6,
+        "knockouts": 2
+      },
+      "trace_sha256": "21e4279f319ce11ce84bb41bd2b442988d444db39af6c34d131af4698e7b546b"
+    },
+    {
+      "seed": 4077,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 4,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 4,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 5
+      },
+      "trace_sha256": "436e204760859cde4f34939613fc349b8a67c28808c9b1543ed93035863f5e40"
+    },
+    {
+      "seed": 4077,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 5,
+        "knockouts": 2
+      },
+      "trace_sha256": "e3afc1080d9b33f30ddac045052f20eadb6b6d3aa056f9fd7920d398a788fcff"
+    },
+    {
+      "seed": 4078,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 16,
+        "knockouts": 5
+      },
+      "trace_sha256": "cdc9bbe851e2de9d25b68a2feacce3a9f32a24796d96f5caa2a3dca5157714ca"
+    },
+    {
+      "seed": 4078,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 16,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 3
+      },
+      "trace_sha256": "cdc9bbe851e2de9d25b68a2feacce3a9f32a24796d96f5caa2a3dca5157714ca"
+    },
+    {
+      "seed": 4079,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 17,
+        "knockouts": 3
+      },
+      "trace_sha256": "121b67e65d4bb6b394ea875e218e434d399f47a085e870fd1ec6f78e637d5420"
+    },
+    {
+      "seed": 4079,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 17,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 10,
+        "knockouts": 3
+      },
+      "trace_sha256": "121b67e65d4bb6b394ea875e218e434d399f47a085e870fd1ec6f78e637d5420"
+    },
+    {
+      "seed": 4080,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 7,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "trace_sha256": "c3a3bf4b2dc7bfe4d72fb4e3910f0f9d950a6d99dedf0c8482f18ccdbf30d75b"
+    },
+    {
+      "seed": 4080,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 7,
+        "knockouts": 2
+      },
+      "trace_sha256": "c3a3bf4b2dc7bfe4d72fb4e3910f0f9d950a6d99dedf0c8482f18ccdbf30d75b"
+    },
+    {
+      "seed": 4081,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 5,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "trace_sha256": "fafe5651a57d36c520251f844575cb45d00803b148053884b6fb6cbd2b91a65d"
+    },
+    {
+      "seed": 4081,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 5,
+        "knockouts": 1
+      },
+      "trace_sha256": "fafe5651a57d36c520251f844575cb45d00803b148053884b6fb6cbd2b91a65d"
+    },
+    {
+      "seed": 4082,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "executed_arts": 6,
+        "knockouts": 2,
+        "predicted": 5,
+        "comparable": 5,
+        "member_mismatch": 2,
+        "zone_mismatch": 0
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "trace_sha256": "f272d277146f733df7aa351ba64f70256d32af73eb7e7910dcc9556eea17bcec"
+    },
+    {
+      "seed": 4082,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "executed_arts": 6,
+        "knockouts": 3,
+        "predicted": 5,
+        "comparable": 5,
+        "member_mismatch": 2,
+        "zone_mismatch": 0
+      },
+      "trace_sha256": "7787b854a389f9e3a65b63963088d778a802bab698d8dec7cbc274e3dcc1bac5"
+    },
+    {
+      "seed": 4083,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 6,
+        "zone_mismatch": 3,
+        "executed_arts": 15,
+        "knockouts": 4
+      },
+      "trace_sha256": "e87eee8c4e8497fc20ee5cf33667d5c475aa19063bef5ab2faf7d3815e5b778e"
+    },
+    {
+      "seed": 4083,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 1,
+        "executed_arts": 15,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 3
+      },
+      "trace_sha256": "e87eee8c4e8497fc20ee5cf33667d5c475aa19063bef5ab2faf7d3815e5b778e"
+    },
+    {
+      "seed": 4084,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 5,
+        "zone_mismatch": 3,
+        "executed_arts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "trace_sha256": "02c43145f8e05330d0d0821bf964c504958c0c787dbe4b94285a7bbc6a32bda8"
+    },
+    {
+      "seed": 4084,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 5,
+        "zone_mismatch": 3,
+        "executed_arts": 5,
+        "knockouts": 1
+      },
+      "trace_sha256": "c66c39cc5431486c1fa5e2e8b40c49c43c39f8bbb2c25de0fbc126745df8af7d"
+    },
+    {
+      "seed": 4085,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 7,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "trace_sha256": "44bd0ca8cf976b0aae4b1f353d3acd1bbc745b55f4be4c8da29ad027ad18c6d3"
+    },
+    {
+      "seed": 4085,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 14,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 5,
+        "zone_mismatch": 3,
+        "executed_arts": 7,
+        "knockouts": 2
+      },
+      "trace_sha256": "44bd0ca8cf976b0aae4b1f353d3acd1bbc745b55f4be4c8da29ad027ad18c6d3"
+    },
+    {
+      "seed": 4086,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 6,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "trace_sha256": "6f6dfcd4a3639b688e2ca5fedf1a252b65e16a6d8f6e925c05f8d5e381ce4bed"
+    },
+    {
+      "seed": 4086,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 13,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 4
+      },
+      "trace_sha256": "64f37c459b56e1e241720d04f637671a3150100686f2daa454c43fb4cdeaaeca"
+    },
+    {
+      "seed": 4087,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 3
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 15,
+        "knockouts": 5
+      },
+      "trace_sha256": "14588a649c92e38244090fa0f30b2daa558c5c3174d638e0ea94e4a057848a25"
+    },
+    {
+      "seed": 4087,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 16,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 3
+      },
+      "trace_sha256": "95b5f106829caf35cbe4c4140b792b79c1e3570921960420043bb3856561b00f"
+    },
+    {
+      "seed": 4088,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 5,
+        "zone_mismatch": 2,
+        "executed_arts": 9,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 20,
+        "knockouts": 5
+      },
+      "trace_sha256": "e2a16801df3818f98c74ceb59bf3e1d253f2b748b5bda7b1389789db4ceaa3f6"
+    },
+    {
+      "seed": 4088,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 20,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 5,
+        "zone_mismatch": 2,
+        "executed_arts": 9,
+        "knockouts": 2
+      },
+      "trace_sha256": "e2a16801df3818f98c74ceb59bf3e1d253f2b748b5bda7b1389789db4ceaa3f6"
+    },
+    {
+      "seed": 4089,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 19,
+        "knockouts": 4
+      },
+      "trace_sha256": "a77a33d8d675b5bb697353e46c2c47eb92eb5e5040a0c360a079333fcc637082"
+    },
+    {
+      "seed": 4089,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 24,
+      "coordinated": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 19,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 12,
+        "predicted": 12,
+        "comparable": 12,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 4
+      },
+      "trace_sha256": "a77a33d8d675b5bb697353e46c2c47eb92eb5e5040a0c360a079333fcc637082"
+    },
+    {
+      "seed": 4090,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 8,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 18,
+        "knockouts": 5
+      },
+      "trace_sha256": "0fbcb26734ef39464ff3e6f157ec6454aa946539d510fecaf9525a9f2f7f3bb5"
+    },
+    {
+      "seed": 4090,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 18,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 5,
+        "zone_mismatch": 4,
+        "executed_arts": 8,
+        "knockouts": 2
+      },
+      "trace_sha256": "0fbcb26734ef39464ff3e6f157ec6454aa946539d510fecaf9525a9f2f7f3bb5"
+    },
+    {
+      "seed": 4091,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "coordinated": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 4,
+        "zone_mismatch": 1,
+        "executed_arts": 11,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 5,
+        "zone_mismatch": 2,
+        "executed_arts": 15,
+        "knockouts": 5
+      },
+      "trace_sha256": "dc59a2dc051fed82e31a11b073236e8b4b4790da81a2f744bfb21c978237e1e5"
+    },
+    {
+      "seed": 4091,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 21,
+      "coordinated": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 13,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 11,
+        "predicted": 11,
+        "comparable": 11,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 11,
+        "knockouts": 6
+      },
+      "trace_sha256": "0402b0264602b6781d3b4aae5d5d3eddb797904fa3115ee0d7357d3040ee23b0"
+    },
+    {
+      "seed": 4092,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 1,
+        "executed_arts": 6,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 15,
+        "knockouts": 5
+      },
+      "trace_sha256": "552e74f4d126f7183cd792d2255270bf595482c7ec747b5382f87d02efafb753"
+    },
+    {
+      "seed": 4092,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 17,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 10,
+        "predicted": 10,
+        "comparable": 10,
+        "member_mismatch": 4,
+        "zone_mismatch": 1,
+        "executed_arts": 3,
+        "knockouts": 1
+      },
+      "trace_sha256": "c78329228b2f26b728c5a06ff433124e472dc0430780e83935a45f81a0b1e29a"
+    },
+    {
+      "seed": 4093,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 17,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 6
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 2,
+        "executed_arts": 12,
+        "knockouts": 2
+      },
+      "trace_sha256": "b96f16fb477f90e2d4a066833d61e74608618b8c106e97cee78f75f1cac0c78b"
+    },
+    {
+      "seed": 4093,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 17,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 12,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 1,
+        "zone_mismatch": 1,
+        "executed_arts": 8,
+        "knockouts": 6
+      },
+      "trace_sha256": "0c7ca2ab11f7d3a3188829edc256ce7f4ba68d1bd3f9bb5d2dc1cae7c3c827d8"
+    },
+    {
+      "seed": 4094,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 5,
+        "knockouts": 1
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 12,
+        "knockouts": 5
+      },
+      "trace_sha256": "451e16142a550882cef8ab77d26c0131b074d770d9e097013fd03dd2d24ce33c"
+    },
+    {
+      "seed": 4094,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 11,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 1
+      },
+      "trace_sha256": "8a63dd89315b0041978d7030cda60a89910bd10c53e202e31d5054a236c62a1c"
+    },
+    {
+      "seed": 4095,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 13,
+      "coordinated": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 6
+      },
+      "collab": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 3,
+        "zone_mismatch": 3,
+        "executed_arts": 7,
+        "knockouts": 2
+      },
+      "trace_sha256": "261c4ae2823d76cf83a4caf5d59dac0bc261d64625786f29dee1f1c10b1f50a3"
+    },
+    {
+      "seed": 4095,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 13,
+      "coordinated": {
+        "cheer_turns": 6,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 3,
+        "zone_mismatch": 2,
+        "executed_arts": 7,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 7,
+        "knockouts": 6
+      },
+      "trace_sha256": "89eb0827f97f5e3abf91790a3681f3306181c2c1791586beb5d883e4c41194b4"
+    },
+    {
+      "seed": 4096,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 14,
+      "coordinated": {
+        "cheer_turns": 7,
+        "executed_arts": 6,
+        "knockouts": 2,
+        "predicted": 5,
+        "comparable": 5,
+        "member_mismatch": 1,
+        "zone_mismatch": 0
+      },
+      "collab": {
+        "cheer_turns": 7,
+        "predicted": 7,
+        "comparable": 7,
+        "member_mismatch": 4,
+        "zone_mismatch": 2,
+        "executed_arts": 11,
+        "knockouts": 5
+      },
+      "trace_sha256": "d00600f18bb52b3d5a36291f901d997603c1422dc4d54d06b81b32806e9fb776"
+    },
+    {
+      "seed": 4096,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "coordinated": {
+        "cheer_turns": 8,
+        "predicted": 8,
+        "comparable": 8,
+        "member_mismatch": 2,
+        "zone_mismatch": 0,
+        "executed_arts": 10,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 8,
+        "executed_arts": 9,
+        "knockouts": 2,
+        "predicted": 6,
+        "comparable": 6,
+        "member_mismatch": 1,
+        "zone_mismatch": 0
+      },
+      "trace_sha256": "c3e52c5953e56d97c8e3e489e8e368612a123642731b626b7e6bdcbcfebc6dff"
+    },
+    {
+      "seed": 4097,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 6,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 13,
+        "knockouts": 4
+      },
+      "trace_sha256": "e3fdafb2b31f9aa59f4f9a0a429ab6004407b27f4f6ac7330611655e00670f96"
+    },
+    {
+      "seed": 4097,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 13,
+        "knockouts": 4
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 6,
+        "knockouts": 2
+      },
+      "trace_sha256": "af50d7382f92e88f9327ec79c624ded0b0a32e163dd0a3b3a50f0c0185f5d25d"
+    },
+    {
+      "seed": 4098,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 5,
+      "coordinated": {
+        "cheer_turns": 3,
+        "predicted": 3,
+        "comparable": 3,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 2,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 2,
+        "predicted": 1,
+        "comparable": 1,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 1
+      },
+      "trace_sha256": "40f054b3856d7131a7e1e46349fa45e730cacdf3c532b498f4eddc29fa728b24"
+    },
+    {
+      "seed": 4098,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 5,
+      "coordinated": {
+        "cheer_turns": 2,
+        "predicted": 1,
+        "comparable": 1,
+        "member_mismatch": 0,
+        "zone_mismatch": 0,
+        "executed_arts": 1
+      },
+      "collab": {
+        "cheer_turns": 3,
+        "predicted": 3,
+        "comparable": 3,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 2,
+        "knockouts": 2
+      },
+      "trace_sha256": "40f054b3856d7131a7e1e46349fa45e730cacdf3c532b498f4eddc29fa728b24"
+    },
+    {
+      "seed": 4099,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 2,
+        "zone_mismatch": 1,
+        "executed_arts": 9,
+        "knockouts": 2
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 5
+      },
+      "trace_sha256": "9a0dbfdf6cf9cae7c1bd570e651a284410e4c7bdbea0c4d99ca32896b9934a2c"
+    },
+    {
+      "seed": 4099,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "coordinated": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 3,
+        "zone_mismatch": 0,
+        "executed_arts": 8,
+        "knockouts": 5
+      },
+      "collab": {
+        "cheer_turns": 9,
+        "predicted": 9,
+        "comparable": 9,
+        "member_mismatch": 1,
+        "zone_mismatch": 0,
+        "executed_arts": 10,
+        "knockouts": 2
+      },
+      "trace_sha256": "40e03a82bd206435a93e5e84b210c1c9d1715673de2040ea49485f8d309658f0"
+    }
+  ]
+}

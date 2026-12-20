@@ -1,0 +1,37 @@
+M3b Start01 effect match verification
+Python 3.12.14 · python -m unittest discover -s tests -v
+185 tests passed. Log in evidence/effects/unit_tests.txt.
+
+The presentation script ran from outside the project directory with seed 42.
+AZKi won on turn 20. The match accepted 286 actions and passed 14,095 state checks.
+The public event trace and console output are in evidence/effects/.
+A 42, 46, 42 replay test compared full summaries and events.
+
+The seed 0–19 sweep completed 20 matches, 5,766 actions and 282,377 invariant checks.
+It activated 18 different skills, Arts, Supports or Collabs. A controlled action
+test covers the remaining skill, Sora's SP, including its no-swap outcome.
+Exact parsed JSON comparison matched both older saved seed-42 results
+(M2 default_match.json and M3a start01/seed42_preview.json).
+
+Earlier M3a results follow.
+
+M3a Start01 integration verification
+
+python -m unittest discover -s tests -v
+Result: 163 tests passed (141 retained, 22 new).
+
+python examples/demo_start01_setup.py --json-out docs/evidence/start01/seed42_preview.json
+Result: exact decks loaded; setup complete, 14 decisions, 360 invariant checks.
+Sora Life 5, AZKi Life 6. No full match/winner claimed.
+
+python examples/demo_basic_match.py --quiet --json-out docs/evidence/start01/m2_regression.json
+Result: seed 42 A wins on turn 23, 274 actions, original replay hash retained.
+
+Direct presentation_tests/test_18_H02_start01_setup.py --seed 46 from /tmp
+Result: passed; 13 decisions, 330 invariant checks. Data paths independent of cwd.
+
+Unit tests also verify 20 setup seeds and identical 42 -> 46 -> 42 replay.
+Current evidence: docs/evidence/start01/.
+Older files under docs/evidence and the M2 PDF are historical M2 evidence.
+
+Interpreter: 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]

@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "holobot_start01",
+  "execution_ready": false,
+  "description": "Complete inventory of nonempty effect/rule text fields in the selected source card records. Entries are specifications, not executable actions. Missing imported references do not mean a card has no effect.",
+  "effects": {
+    "hSD01-001.oshi": {
+      "effect_id": "hSD01-001.oshi",
+      "card_id": "hSD01-001",
+      "kind": "oshi_skill",
+      "name_ja": "リプレイスメント",
+      "text_ja": "[ターンに１回]自分のステージのエール１枚を、自分のホロメンに付け替える。",
+      "holo_power_cost": 1,
+      "usage_limit": "once_per_turn",
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "OshiSkill",
+      "imported_reference_keys": [
+        "hSD01-001|UseOshiEffect"
+      ]
+    },
+    "hSD01-001.sp_oshi": {
+      "effect_id": "hSD01-001.sp_oshi",
+      "card_id": "hSD01-001",
+      "kind": "sp_oshi_skill",
+      "name_ja": "じゃあ敵だね？",
+      "text_ja": "[ゲームに１回]相手のセンターホロメンとバックホロメン１人を交代させる。その後、このターンの間、自分の白センターホロメンのアーツ+50。",
+      "holo_power_cost": 2,
+      "usage_limit": "once_per_game",
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "SPOshiSkill",
+      "imported_reference_keys": [
+        "hSD01-001|UseOshiSPEffect"
+      ]
+    },
+    "hSD01-002.oshi": {
+      "effect_id": "hSD01-002.oshi",
+      "card_id": "hSD01-002",
+      "kind": "oshi_skill",
+      "name_ja": "左手に地図",
+      "text_ja": "[ターンに１回]自分のホロメンの能力でサイコロを振る時に使える：サイコロの目の数１つを宣言し、次に出る目の数を宣言した目として扱う。",
+      "holo_power_cost": 3,
+      "usage_limit": "once_per_turn",
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "OshiSkill",
+      "imported_reference_keys": [
+        "hSD01-002|UseOshiEffect"
+      ]
+    },
+    "hSD01-002.sp_oshi": {
+      "effect_id": "hSD01-002.sp_oshi",
+      "card_id": "hSD01-002",
+      "kind": "sp_oshi_skill",
+      "name_ja": "右手にマイク",
+      "text_ja": "[ゲームに１回]自分のアーカイブのエールを自分の緑ホロメン１人に好きな枚数送る。",
+      "holo_power_cost": 3,
+      "usage_limit": "once_per_game",
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "SPOshiSkill",
+      "imported_reference_keys": []
+    },
+    "hSD01-004.collab": {
+      "effect_id": "hSD01-004.collab",
+      "card_id": "hSD01-004",
+      "kind": "collab",
+      "name_ja": "レッツダンス！",
+      "text_ja": "このターンの間、自分のセンターホロメンのアーツ+20。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Gift",
+      "imported_reference_keys": [
+        "hSD01-004|OnCollabEffect"
+      ]
+    },
+    "hSD01-006.art.2": {
+      "effect_id": "hSD01-006.art.2",
+      "card_id": "hSD01-006",
+      "kind": "art",
+      "name_ja": "SorAZ シンパシー",
+      "text_ja": "自分のステージにホロメンの〈AZKi〉がいる時、このアーツ+50。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Arts[1].Effect",
+      "imported_reference_keys": []
+    },
+    "hSD01-006.extra.1": {
+      "effect_id": "hSD01-006.extra.1",
+      "card_id": "hSD01-006",
+      "kind": "extra_rule",
+      "name_ja": null,
+      "text_ja": "このホロメンがダウンした時、自分のライフ-２",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Extra[0]",
+      "imported_reference_keys": []
+    },
+    "hSD01-007.collab": {
+      "effect_id": "hSD01-007.collab",
+      "card_id": "hSD01-007",
+      "kind": "collab",
+      "name_ja": "HOPE",
+      "text_ja": "自分のホロパワーを見る。その中から１枚を公開し、手札に加える。そして自分の手札１枚をホロパワーにする。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Gift",
+      "imported_reference_keys": [
+        "hSD01-007|OnCollabEffect"
+      ]
+    },
+    "hSD01-009.collab": {
+      "effect_id": "hSD01-009.collab",
+      "card_id": "hSD01-009",
+      "kind": "collab",
+      "name_ja": "広がる地図",
+      "text_ja": "サイコロを１回振れる：４以下の時、自分のエールデッキの上から１枚を、自分のバックホロメンに送る。１の時、さらに、このホロメンをバックポジションに移動できる。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Gift",
+      "imported_reference_keys": []
+    },
+    "hSD01-011.art.1": {
+      "effect_id": "hSD01-011.art.1",
+      "card_id": "hSD01-011",
+      "kind": "art",
+      "name_ja": "SorAZ グラビティ",
+      "text_ja": "自分のステージにホロメンの〈ときのそら〉がいる時、自分のエールデッキの上から１枚を、自分のホロメンに送る。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Arts[0].Effect",
+      "imported_reference_keys": []
+    },
+    "hSD01-011.art.2": {
+      "effect_id": "hSD01-011.art.2",
+      "card_id": "hSD01-011",
+      "kind": "art",
+      "name_ja": "デスティニーソング",
+      "text_ja": "サイコロを１回振れる：奇数の時、このアーツ+50。１の時、さらに、このアーツ+50。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Arts[1].Effect",
+      "imported_reference_keys": []
+    },
+    "hSD01-012.collab": {
+      "effect_id": "hSD01-012.collab",
+      "card_id": "hSD01-012",
+      "kind": "collab",
+      "name_ja": "一緒にお絵かき！",
+      "text_ja": "自分のアーカイブの[白エールか緑エール]１枚を自分のセンターホロメンに送れる。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Gift",
+      "imported_reference_keys": [
+        "hSD01-012|OnCollabEffect"
+      ]
+    },
+    "hSD01-013.art.1": {
+      "effect_id": "hSD01-013.art.1",
+      "card_id": "hSD01-013",
+      "kind": "art",
+      "name_ja": "越えたい未来",
+      "text_ja": "サイコロを１回振れる：奇数の時、自分のエールデッキの上から１枚を、このホロメンに送る。偶数の時、自分のデッキを１枚引く。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Arts[0].Effect",
+      "imported_reference_keys": []
+    },
+    "hSD01-013.extra.1": {
+      "effect_id": "hSD01-013.extra.1",
+      "card_id": "hSD01-013",
+      "kind": "extra_rule",
+      "name_ja": null,
+      "text_ja": "このホロメンは〈ときのそら〉〈AZKi〉としても扱う",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Extra[0]",
+      "imported_reference_keys": []
+    },
+    "hSD01-014.extra.1": {
+      "effect_id": "hSD01-014.extra.1",
+      "card_id": "hSD01-014",
+      "kind": "extra_rule",
+      "name_ja": null,
+      "text_ja": "このホロメンはBloomできない",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Extra[0]",
+      "imported_reference_keys": []
+    },
+    "hSD01-015.collab": {
+      "effect_id": "hSD01-015.collab",
+      "card_id": "hSD01-015",
+      "kind": "collab",
+      "name_ja": "SoAzKo",
+      "text_ja": "■〈ときのそら〉とコラボした時、自分のデッキを１枚引く。■〈AZKi〉とコラボした時、自分のエールデッキの上から１枚を、自分のセンターホロメンに送る。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Gift",
+      "imported_reference_keys": [
+        "hSD01-015|OnCollabEffect"
+      ]
+    },
+    "hSD01-015.extra.1": {
+      "effect_id": "hSD01-015.extra.1",
+      "card_id": "hSD01-015",
+      "kind": "extra_rule",
+      "name_ja": null,
+      "text_ja": "このホロメンはBloomできない",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "Extra[0]",
+      "imported_reference_keys": []
+    },
+    "hSD01-016.ability.1": {
+      "effect_id": "hSD01-016.ability.1",
+      "card_id": "hSD01-016",
+      "kind": "support",
+      "name_ja": null,
+      "text_ja": "自分のデッキを３枚引く。\n\nLIMITED：ターンに１枚しか使えない。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "AbilityText[0]",
+      "imported_reference_keys": [
+        "hSD01-016|UseSupportCard"
+      ]
+    },
+    "hSD01-017.ability.1": {
+      "effect_id": "hSD01-017.ability.1",
+      "card_id": "hSD01-017",
+      "kind": "support",
+      "name_ja": null,
+      "text_ja": "このカードは、自分の手札がこのカードを含まずに１枚以上なければ使えない。\n\n自分の手札すべてをデッキに戻してシャッフルする。そして自分のデッキを５枚引く。\n\nLIMITED：ターンに１枚しか使えない。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "AbilityText[0]",
+      "imported_reference_keys": [
+        "hSD01-017|UseSupportCard"
+      ]
+    },
+    "hSD01-018.ability.1": {
+      "effect_id": "hSD01-018.ability.1",
+      "card_id": "hSD01-018",
+      "kind": "support",
+      "name_ja": null,
+      "text_ja": "自分のデッキの上から５枚を見る。その中から、LIMITEDのサポートカード１枚を公開し、手札に加える。そして残ったカードを好きな順でデッキの下に戻す。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "AbilityText[0]",
+      "imported_reference_keys": [
+        "hSD01-018|UseSupportCard"
+      ]
+    },
+    "hSD01-019.ability.1": {
+      "effect_id": "hSD01-019.ability.1",
+      "card_id": "hSD01-019",
+      "kind": "support",
+      "name_ja": null,
+      "text_ja": "このカードは、自分のステージのエール1枚をアーカイブしなければ使えない。\n\n自分のデッキから、Buzz以外の[1stホロメンか2ndホロメン]１枚を公開し、手札に加える。そしてデッキをシャッフルする。\n\nLIMITED：ターンに1枚しか使えない。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "AbilityText[0]",
+      "imported_reference_keys": [
+        "hSD01-019|UseSupportCard"
+      ]
+    },
+    "hSD01-020.ability.1": {
+      "effect_id": "hSD01-020.ability.1",
+      "card_id": "hSD01-020",
+      "kind": "support",
+      "name_ja": null,
+      "text_ja": "サイコロを１回振る：３以上の時、自分のアーカイブのエール１枚を自分のホロメンに送る。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "AbilityText[0]",
+      "imported_reference_keys": [
+        "hSD01-020|UseSupportCard"
+      ]
+    },
+    "hSD01-021.ability.1": {
+      "effect_id": "hSD01-021.ability.1",
+      "card_id": "hSD01-021",
+      "kind": "support",
+      "name_ja": null,
+      "text_ja": "このカードは、自分の手札がこのカードを含まずに６枚以下でなければ使えない。\n\n自分のデッキの上から４枚を見る。その中から、〈ときのそら〉と〈AZKi〉を好きな枚数公開し、公開したホロメンを手札に加える。そして残ったカードを好きな順でデッキの下に戻す。\n\nLIMITED：ターンに１枚しか使えない。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "AbilityText[0]",
+      "imported_reference_keys": [
+        "hSD01-021|UseSupportCard"
+      ]
+    },
+    "hY01-001.ability.1": {
+      "effect_id": "hY01-001.ability.1",
+      "card_id": "hY01-001",
+      "kind": "rule_text",
+      "name_ja": null,
+      "text_ja": "■ホロメンがステージから離れる時、そのホロメンのエールすべてをアーカイブする。\n■ホロメンがバトンタッチする時、そのホロメンのエールを指定された枚数アーカイブする。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "AbilityText[0]",
+      "imported_reference_keys": []
+    },
+    "hY02-001.ability.1": {
+      "effect_id": "hY02-001.ability.1",
+      "card_id": "hY02-001",
+      "kind": "rule_text",
+      "name_ja": null,
+      "text_ja": "■ホロメンがステージから離れる時、そのホロメンのエールすべてをアーカイブする。\n■ホロメンがバトンタッチする時、そのホロメンのエールを指定された枚数アーカイブする。",
+      "holo_power_cost": null,
+      "usage_limit": null,
+      "implementation_status": "not_implemented",
+      "handler_id": null,
+      "source_field": "AbilityText[0]",
+      "imported_reference_keys": []
+    }
+  }
+}

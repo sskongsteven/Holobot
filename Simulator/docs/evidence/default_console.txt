@@ -1,0 +1,313 @@
+HOLOBOT | REPRODUCIBLE BASIC MATCH | seed 42
+Two fixed 50-character decks + 20 resources + one leader each.
+Card text, Support and leader skills are DISABLED. Printed attack stats apply.
+Center = main attacker; Collab = second attacker; Bloom = upgrade.
+Life = remaining defeat allowance; Archive = discard. Hidden cards stay hidden.
+
+  Decks shuffled. B chooses who starts.
+  A goes first. Both players draw seven private starting cards.
+  A chooses to keep the opening hand.
+  B chooses to keep the opening hand.
+  A places a face-down Center.
+  A places a face-down reserve.
+  A places a face-down reserve.
+  A places a face-down reserve.
+  B places a face-down Center.
+  B places a face-down reserve.
+  B places a face-down reserve.
+  B places a face-down reserve.
+  B places a face-down reserve.
+  B places a face-down reserve.
+  Setup reveal: A Center = IRyS [Debut].
+  Setup reveal: A Back1 = Vestia Zeta [Debut].
+  Setup reveal: A Back2 = Amane Kanata [Debut].
+  Setup reveal: A Back3 = Nanashi Mumei [Debut].
+  Setup reveal: B Center = Amane Kanata [Debut].
+  Setup reveal: B Back1 = Tokino Sora [Debut].
+  Setup reveal: B Back2 = Vestia Zeta [Debut].
+  Setup reveal: B Back3 = Nanashi Mumei [Debut].
+  Setup reveal: B Back4 = Amane Kanata [Debut].
+  Setup reveal: B Back5 = Nanashi Mumei [Debut].
+
+TURN 1 | Player A | DRAW
+A: Life 5, hand 3, deck 43, Center IRyS [Debut] (100 HP left) | B: Life 5, hand 1, deck 43, Center Amane Kanata [Debut] (90 HP left)
+  A draws one card (identity private).
+  A attaches a resource to Center.
+  A places Nanashi Mumei [Debut] in Back4.
+  A moves Back1 to Collab (second attacker); hidden power +1.
+  A skips attacks: starting player's first turn.
+
+TURN 2 | Player B | DRAW
+A: Life 5, hand 3, deck 41, Center IRyS [Debut] (100 HP left) | B: Life 5, hand 1, deck 43, Center Amane Kanata [Debut] (90 HP left)
+  B draws one card (identity private).
+  B attaches a resource to Center.
+  B moves Back1 to Collab (second attacker); hidden power +1.
+  B Center attacks A Center: 40 damage; target damage 40/100 HP.
+
+TURN 3 | Player A | RESET
+A: Life 5, hand 3, deck 41, Center IRyS [Debut] (60 HP left) | B: Life 5, hand 2, deck 41, Center Amane Kanata [Debut] (90 HP left)
+  A's previous Collab returns to Back1 resting.
+  A completes Reset: other stage characters become ready.
+  A draws one card (identity private).
+  A attaches a resource to Back1.
+  A places Vestia Zeta [Debut] in Back5.
+  A upgrades Back2: Amane Kanata [Debut] -> Amane Kanata [1st]; damage carried over = 0.
+  A moves Back2 to Collab (second attacker); hidden power +1.
+  A Center attacks B Center: 30 damage; target damage 30/90 HP.
+
+TURN 4 | Player B | RESET
+A: Life 5, hand 2, deck 39, Center IRyS [Debut] (60 HP left) | B: Life 5, hand 2, deck 41, Center Amane Kanata [Debut] (60 HP left)
+  B's previous Collab returns to Back1 resting.
+  B completes Reset: other stage characters become ready.
+  B draws one card (identity private).
+  B attaches a resource to Back1.
+  B upgrades Back2: Vestia Zeta [Debut] -> Vestia Zeta [1st]; damage carried over = 0.
+  B upgrades Center: Amane Kanata [Debut] -> Amane Kanata [1st]; damage carried over = 30.
+  B moves Back2 to Collab (second attacker); hidden power +1.
+  B Center attacks A Center: 20 damage; target damage 60/100 HP.
+
+TURN 5 | Player A | RESET
+A: Life 5, hand 2, deck 39, Center IRyS [Debut] (40 HP left) | B: Life 5, hand 1, deck 39, Center Amane Kanata [1st] (120 HP left)
+  A's previous Collab returns to Back2 resting.
+  A completes Reset: other stage characters become ready.
+  A draws one card (identity private).
+  A attaches a resource to Back2.
+  A upgrades Back2: Amane Kanata [1st] -> Amane Kanata [2nd]; damage carried over = 0.
+  A moves Back1 to Collab (second attacker); hidden power +1.
+  A Center attacks B Center: 30 damage; target damage 60/150 HP.
+  A Collab attacks B Center: 30 damage; target damage 90/150 HP.
+
+TURN 6 | Player B | RESET
+A: Life 5, hand 2, deck 37, Center IRyS [Debut] (40 HP left) | B: Life 5, hand 1, deck 39, Center Amane Kanata [1st] (60 HP left)
+  B's previous Collab returns to Back2 resting.
+  B completes Reset: other stage characters become ready.
+  B draws one card (identity private).
+  B attaches a resource to Back2.
+  B moves Back1 to Collab (second attacker); hidden power +1.
+  B Collab attacks A Center: 30 damage; target damage 90/100 HP.
+  B Center attacks A Center: 20 damage; target damage 110/100 HP.
+  A Center is defeated; character, upgrades and attachments go to Archive.
+  A reveals one Life resource; A chooses its destination.
+  A sends Life resource to Back5; Life remaining: 4.
+
+TURN 7 | Player A | RESET
+A: Life 4, hand 2, deck 37, Center empty | B: Life 5, hand 2, deck 37, Center Amane Kanata [1st] (60 HP left)
+  A's previous Collab returns to Back1 resting.
+  A completes Reset: other stage characters become ready.
+  A moves Back2 to Center; rested=False.
+  A draws one card (identity private).
+  A attaches a resource to Center.
+  A places Amane Kanata [Debut] in Back2.
+  A moves Back5 to Collab (second attacker); hidden power +1.
+  A Collab attacks B Center: 30 damage; target damage 120/150 HP.
+
+TURN 8 | Player B | RESET
+A: Life 4, hand 2, deck 35, Center Amane Kanata [2nd] (200 HP left) | B: Life 5, hand 2, deck 37, Center Amane Kanata [1st] (30 HP left)
+  B's previous Collab returns to Back1 resting.
+  B completes Reset: other stage characters become ready.
+  B draws one card (identity private).
+  B attaches a resource to Back3.
+  B upgrades Back1: Tokino Sora [Debut] -> Tokino Sora [1st]; damage carried over = 0.
+  B moves Back2 to Collab (second attacker); hidden power +1.
+  B Collab attacks A Center: 40 damage; target damage 40/200 HP.
+  B Center attacks A Center: 20 damage; target damage 60/200 HP.
+
+TURN 9 | Player A | RESET
+A: Life 4, hand 2, deck 35, Center Amane Kanata [2nd] (140 HP left) | B: Life 5, hand 2, deck 35, Center Amane Kanata [1st] (30 HP left)
+  A's previous Collab returns to Back5 resting.
+  A completes Reset: other stage characters become ready.
+  A draws one card (identity private).
+  A attaches a resource to Center.
+  A upgrades Back1: Vestia Zeta [Debut] -> Vestia Zeta [1st]; damage carried over = 0.
+  A upgrades Back2: Amane Kanata [Debut] -> Amane Kanata [1st]; damage carried over = 0.
+  A moves Back1 to Collab (second attacker); hidden power +1.
+  A Center attacks B Center: 100 damage; target damage 220/150 HP.
+  B Center is defeated; character, upgrades and attachments go to Archive.
+  B reveals one Life resource; B chooses its destination.
+  B sends Life resource to Back4; Life remaining: 4.
+  A Collab attacks B Collab: 40 damage; target damage 40/160 HP.
+
+TURN 10 | Player B | RESET
+A: Life 4, hand 1, deck 33, Center Amane Kanata [2nd] (140 HP left) | B: Life 4, hand 2, deck 35, Center empty
+  B's previous Collab returns to Back2 resting.
+  B completes Reset: other stage characters become ready.
+  B moves Back1 to Center; rested=False.
+  B draws one card (identity private).
+  B attaches a resource to Back5.
+  B places Vestia Zeta [Debut] in Back1.
+  B upgrades Back3: Nanashi Mumei [Debut] -> Nanashi Mumei [1st]; damage carried over = 0.
+  B moves Back3 to Collab (second attacker); hidden power +1.
+  B Center attacks A Center: 40 damage; target damage 100/200 HP.
+  B Collab attacks A Center: 20 damage; target damage 120/200 HP.
+
+TURN 11 | Player A | RESET
+A: Life 4, hand 1, deck 33, Center Amane Kanata [2nd] (80 HP left) | B: Life 4, hand 1, deck 33, Center Tokino Sora [1st] (110 HP left)
+  A's previous Collab returns to Back1 resting.
+  A completes Reset: other stage characters become ready.
+  A draws one card (identity private).
+  A attaches a resource to Back2.
+  A upgrades Back2: Amane Kanata [1st] -> Amane Kanata [1st]; damage carried over = 0.
+  A moves Back2 to Collab (second attacker); hidden power +1.
+  A Center attacks B Center: 100 damage; target damage 100/110 HP.
+  A Collab attacks B Center: 20 damage; target damage 120/110 HP.
+  B Center is defeated; character, upgrades and attachments go to Archive.
+  B reveals one Life resource; B chooses its destination.
+  B sends Life resource to Back1; Life remaining: 3.
+
+TURN 12 | Player B | RESET
+A: Life 4, hand 1, deck 31, Center Amane Kanata [2nd] (80 HP left) | B: Life 3, hand 1, deck 33, Center empty
+  B's previous Collab returns to Back3 resting.
+  B completes Reset: other stage characters become ready.
+  B moves Back2 to Center; rested=False.
+  B draws one card (identity private).
+  B attaches a resource to Center.
+  B places Amane Kanata [Debut] in Back2.
+  B moves Back1 to Collab (second attacker); hidden power +1.
+  B Center attacks A Center: 60 damage; target damage 180/200 HP.
+  B Collab attacks A Center: 30 damage; target damage 210/200 HP.
+  A Center is defeated; character, upgrades and attachments go to Archive.
+  A reveals one Life resource; A chooses its destination.
+  A sends Life resource to Back4; Life remaining: 3.
+
+TURN 13 | Player A | RESET
+A: Life 3, hand 1, deck 31, Center empty | B: Life 3, hand 1, deck 31, Center Vestia Zeta [1st] (120 HP left)
+  A's previous Collab returns to Back2 resting.
+  A completes Reset: other stage characters become ready.
+  A moves Back1 to Center; rested=False.
+  A draws one card (identity private).
+  A attaches a resource to Center.
+  A places Amane Kanata [Debut] in Back1.
+  A moves Back5 to Collab (second attacker); hidden power +1.
+  A Center attacks B Center: 60 damage; target damage 100/160 HP.
+  A Collab attacks B Center: 30 damage; target damage 130/160 HP.
+
+TURN 14 | Player B | RESET
+A: Life 3, hand 1, deck 29, Center Vestia Zeta [1st] (160 HP left) | B: Life 3, hand 1, deck 31, Center Vestia Zeta [1st] (30 HP left)
+  B's previous Collab returns to Back1 resting.
+  B completes Reset: other stage characters become ready.
+  B draws one card (identity private).
+  B attaches a resource to Back2.
+  B moves Back3 to Collab (second attacker); hidden power +1.
+  B Center attacks A Center: 60 damage; target damage 60/160 HP.
+  B Collab attacks A Center: 20 damage; target damage 80/160 HP.
+
+TURN 15 | Player A | RESET
+A: Life 3, hand 1, deck 29, Center Vestia Zeta [1st] (80 HP left) | B: Life 3, hand 2, deck 29, Center Vestia Zeta [1st] (30 HP left)
+  A's previous Collab returns to Back5 resting.
+  A completes Reset: other stage characters become ready.
+  A draws one card (identity private).
+  A attaches a resource to Back1.
+  A moves Back2 to Collab (second attacker); hidden power +1.
+  A Center attacks B Center: 60 damage; target damage 190/160 HP.
+  B Center is defeated; character, upgrades and attachments go to Archive.
+  B reveals one Life resource; B chooses its destination.
+  B sends Life resource to Collab; Life remaining: 2.
+  A Collab attacks B Collab: 20 damage; target damage 20/130 HP.
+
+TURN 16 | Player B | RESET
+A: Life 3, hand 2, deck 27, Center Vestia Zeta [1st] (80 HP left) | B: Life 2, hand 2, deck 29, Center empty
+  B's previous Collab returns to Back3 resting.
+  B completes Reset: other stage characters become ready.
+  B moves Back2 to Center; rested=False.
+  B draws one card (identity private).
+  B attaches a resource to Center.
+  B places Vestia Zeta [Debut] in Back2.
+  B moves Back1 to Collab (second attacker); hidden power +1.
+  B Center attacks A Center: 40 damage; target damage 120/160 HP.
+  B Collab attacks A Center: 30 damage; target damage 150/160 HP.
+
+TURN 17 | Player A | RESET
+A: Life 3, hand 2, deck 27, Center Vestia Zeta [1st] (10 HP left) | B: Life 2, hand 2, deck 27, Center Amane Kanata [Debut] (90 HP left)
+  A's previous Collab returns to Back2 resting.
+  A completes Reset: other stage characters become ready.
+  A draws one card (identity private).
+  A attaches a resource to Back3.
+  A moves Back1 to Collab (second attacker); hidden power +1.
+  A Center attacks B Center: 60 damage; target damage 60/90 HP.
+  A Collab attacks B Center: 40 damage; target damage 100/90 HP.
+  B Center is defeated; character, upgrades and attachments go to Archive.
+  B reveals one Life resource; B chooses its destination.
+  B sends Life resource to Back2; Life remaining: 1.
+
+TURN 18 | Player B | RESET
+A: Life 3, hand 3, deck 25, Center Vestia Zeta [1st] (10 HP left) | B: Life 1, hand 2, deck 27, Center empty
+  B's previous Collab returns to Back1 resting.
+  B completes Reset: other stage characters become ready.
+  B moves Back3 to Center; rested=False.
+  B draws one card (identity private).
+  B attaches a resource to Back1.
+  B places Amane Kanata [Debut] in Back3.
+  B moves Back2 to Collab (second attacker); hidden power +1.
+  B Center attacks A Center: 60 damage; target damage 210/160 HP.
+  A Center is defeated; character, upgrades and attachments go to Archive.
+  A reveals one Life resource; A chooses its destination.
+  A sends Life resource to Back2; Life remaining: 2.
+  B Collab attacks A Collab: 30 damage; target damage 30/90 HP.
+
+TURN 19 | Player A | RESET
+A: Life 2, hand 3, deck 25, Center empty | B: Life 1, hand 2, deck 25, Center Nanashi Mumei [1st] (110 HP left)
+  A's previous Collab returns to Back1 resting.
+  A completes Reset: other stage characters become ready.
+  A moves Back2 to Center; rested=False.
+  A draws one card (identity private).
+  A attaches a resource to Back1.
+  A places IRyS [Debut] in Back2.
+  A upgrades Back3: Nanashi Mumei [Debut] -> Nanashi Mumei [1st]; damage carried over = 0.
+  A moves Back3 to Collab (second attacker); hidden power +1.
+  A Center attacks B Center: 20 damage; target damage 40/130 HP.
+  A Collab attacks B Center: 20 damage; target damage 60/130 HP.
+
+TURN 20 | Player B | RESET
+A: Life 2, hand 2, deck 23, Center Amane Kanata [1st] (150 HP left) | B: Life 1, hand 2, deck 25, Center Nanashi Mumei [1st] (70 HP left)
+  B's previous Collab returns to Back2 resting.
+  B completes Reset: other stage characters become ready.
+  B draws one card (identity private).
+  B attaches a resource to Back3.
+  B moves Back1 to Collab (second attacker); hidden power +1.
+  B Center attacks A Center: 60 damage; target damage 60/150 HP.
+  B Collab attacks A Center: 30 damage; target damage 90/150 HP.
+
+TURN 21 | Player A | RESET
+A: Life 2, hand 2, deck 23, Center Amane Kanata [1st] (60 HP left) | B: Life 1, hand 3, deck 23, Center Nanashi Mumei [1st] (70 HP left)
+  A's previous Collab returns to Back3 resting.
+  A completes Reset: other stage characters become ready.
+  A draws one card (identity private).
+  A attaches a resource to Back2.
+  A moves Back1 to Collab (second attacker); hidden power +1.
+  A Collab attacks B Center: 40 damage; target damage 100/130 HP.
+  A Center attacks B Center: 20 damage; target damage 120/130 HP.
+
+TURN 22 | Player B | RESET
+A: Life 2, hand 3, deck 21, Center Amane Kanata [1st] (60 HP left) | B: Life 1, hand 3, deck 23, Center Nanashi Mumei [1st] (10 HP left)
+  B's previous Collab returns to Back1 resting.
+  B completes Reset: other stage characters become ready.
+  B draws one card (identity private).
+  B attaches a resource to Back3.
+  B upgrades Center: Nanashi Mumei [1st] -> Nanashi Mumei [1st]; damage carried over = 120.
+  B moves Back3 to Collab (second attacker); hidden power +1.
+  B Center attacks A Center: 60 damage; target damage 150/150 HP.
+  A Center is defeated; character, upgrades and attachments go to Archive.
+  A reveals one Life resource; A chooses its destination.
+  A sends Life resource to Back3; Life remaining: 1.
+  B Collab attacks A Collab: 40 damage; target damage 70/90 HP.
+
+TURN 23 | Player A | RESET
+A: Life 1, hand 3, deck 21, Center empty | B: Life 1, hand 3, deck 21, Center Nanashi Mumei [1st] (10 HP left)
+  A's previous Collab returns to Back1 resting.
+  A completes Reset: other stage characters become ready.
+  A moves Back3 to Center; rested=False.
+  A draws one card (identity private).
+  A attaches a resource to Back2.
+  A places Vestia Zeta [Debut] in Back3.
+  A upgrades Back2: IRyS [Debut] -> IRyS [1st]; damage carried over = 0.
+  A moves Back2 to Collab (second attacker); hidden power +1.
+  A Center attacks B Center: 60 damage; target damage 180/130 HP.
+  B Center is defeated; character, upgrades and attachments go to Archive.
+  B reveals one Life resource; B chooses its destination.
+  B sends Life resource to Back2; Life remaining: 0.
+  MATCH COMPLETE: winner A. Reason: Life depleted (No cards remaining in Life Area).
+
+FINAL BOARD | A: Life 1, hand 2, deck 19, Center Nanashi Mumei [1st] (130 HP left) | B: Life 0, hand 3, deck 21, Center empty
+PASS: 14162 invariant checks across 274 actions; no cards lost or duplicated.
+PASS: hidden-zone views checked after every action.
+Replay action SHA-256: 5e11c7011dbce93870a8436c870fa0c44b8a1754b6bca4e274f807e1876fe72c

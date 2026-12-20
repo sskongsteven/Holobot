@@ -1,0 +1,671 @@
+{
+  "language_of_images": "ja",
+  "english_text": "Holobot gameplay summaries and display labels",
+  "source": "https://holocardapp-ver2.horokachokkura.workers.dev/search",
+  "cards": [
+    {
+      "card_id": "hSD01-001",
+      "name_ja": "ときのそら",
+      "display_name_en": "Tokino Sora",
+      "summary_en": "Once per turn, spend 1 Holo Power to reattach a Cheer on your stage to one of your holomem. Once per game, spend 2 Holo Power to swap the opposing Center with a Back holomem. Your white Center then gets +50 Arts this turn.",
+      "limited": false,
+      "card_type": "oshi",
+      "hp": 0,
+      "life": 5,
+      "bloom_level": null,
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hSD01-001.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552776281_nengs0.jpg",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hSD01-002",
+      "name_ja": "AZKi",
+      "display_name_en": "AZKi",
+      "summary_en": "Once per turn, when one of your holomem abilities would roll a die, spend 3 Holo Power and declare its result. Once per game, spend 3 Holo Power to attach any number of archived Cheer to one green holomem.",
+      "limited": false,
+      "card_type": "oshi",
+      "hp": 0,
+      "life": 6,
+      "bloom_level": null,
+      "colors": [
+        "green"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hSD01-002.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552809002_63589g.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hSD01-003",
+      "name_ja": "ときのそら",
+      "display_name_en": "Tokino Sora",
+      "summary_en": "Debut holomem with a single 30-damage Art.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 60,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "(๑╹ᆺ╹)ぬんぬん",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "30",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD01-003.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552820167_9mf62i.jpg",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hSD01-004",
+      "name_ja": "ときのそら",
+      "display_name_en": "Tokino Sora",
+      "summary_en": "On Collab, your Center gets +20 Arts this turn.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 50,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "オンステージ！",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "20",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD01-004.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552826682_xoqmvi.jpg",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hSD01-005",
+      "name_ja": "ときのそら",
+      "display_name_en": "Tokino Sora",
+      "summary_en": "1st Bloom holomem with two Arts, dealing 30 and 50 base damage.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 150,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "ぬんぬんしよう",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "30",
+          "color_bonus": null
+        },
+        {
+          "name_ja": "あなたの心は…くもりのち晴れ！",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "50",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD01-005.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552836597_6sjq1i.jpg",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hSD01-006",
+      "name_ja": "ときのそら",
+      "display_name_en": "Tokino Sora",
+      "summary_en": "The second Art gains 50 damage if AZKi is on your stage. When this Buzz holomem is Downed, you lose two Life.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 240,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 2,
+      "arts": [
+        {
+          "name_ja": "ドリームライブ",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "50",
+          "color_bonus": null
+        },
+        {
+          "name_ja": "SorAZ シンパシー",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            },
+            {
+              "color": "green",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "60+",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD01-006.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552847713_85suuf.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hSD01-007",
+      "name_ja": "IRyS",
+      "display_name_en": "IRyS",
+      "summary_en": "On Collab, privately look at your Holo Power. Reveal one card and take it into your hand, then put one card from your hand into Holo Power.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 50,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "希望の化身",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "20",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD01-007.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552855004_xrxwt1.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hSD01-008",
+      "name_ja": "AZKi",
+      "display_name_en": "AZKi",
+      "summary_en": "Debut holomem with a single 20-damage Art.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 70,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "green"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "がんばれてえらい！",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "20",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD01-008.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552869988_ngat8x.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hSD01-009",
+      "name_ja": "AZKi",
+      "display_name_en": "AZKi",
+      "summary_en": "On Collab, you may roll a die. On 1–4, attach the top Cheer to one of your Back holomem. On 1, you may also move this holomem to the Back.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 60,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "green"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "ほいでほいで",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "10",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD01-009.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552883669_2vlda6.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hSD01-010",
+      "name_ja": "AZKi",
+      "display_name_en": "AZKi",
+      "summary_en": "1st Bloom holomem with a single 50-damage Art.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 160,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "green"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "きみとあてのない旅",
+          "cost": [
+            {
+              "color": "green",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "50",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD01-010.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552892284_uspsf6.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hSD01-011",
+      "name_ja": "AZKi",
+      "display_name_en": "AZKi",
+      "summary_en": "First Art: if Tokino Sora is on your stage, attach the top Cheer to one of your holomem. Second Art: you may roll a die. An odd result adds 50 damage, and a 1 adds 100 in total.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 190,
+      "life": 0,
+      "bloom_level": "2nd",
+      "colors": [
+        "green"
+      ],
+      "baton_pass_cost": 2,
+      "arts": [
+        {
+          "name_ja": "SorAZ グラビティ",
+          "cost": [
+            {
+              "color": "green",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "60",
+          "color_bonus": {
+            "target_color": "blue",
+            "damage": 50
+          }
+        },
+        {
+          "name_ja": "デスティニーソング",
+          "cost": [
+            {
+              "color": "green",
+              "amount": 2
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "100+",
+          "color_bonus": {
+            "target_color": "blue",
+            "damage": 50
+          }
+        }
+      ],
+      "image": "Images/ja/hSD01-011.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552906903_xpoad4.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hSD01-012",
+      "name_ja": "アイラニ・イオフィフティーン",
+      "display_name_en": "Airani Iofifteen",
+      "summary_en": "On Collab, you may attach one white or green Cheer from your Archive to your Center.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 70,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "green"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "お絵かきたのしー！",
+          "cost": [
+            {
+              "color": "green",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "20",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD01-012.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552920790_894wr2.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hSD01-013",
+      "name_ja": "SorAZ",
+      "display_name_en": "SorAZ",
+      "summary_en": "Also counts as Tokino Sora and AZKi. When using its Art, you may roll a die. On an odd result, attach the top Cheer to this holomem. On an even result, draw a card.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 130,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "white",
+        "green"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "越えたい未来",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "50",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD01-013.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552940021_sv7wna.jpg",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hSD01-014",
+      "name_ja": "天音かなた",
+      "display_name_en": "Amane Kanata",
+      "summary_en": "Spot holomem. It cannot Bloom.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 150,
+      "life": 0,
+      "bloom_level": "spot",
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "へい",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "30",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD01-014.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553013793_czej6b.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hSD01-015",
+      "name_ja": "博衣こより",
+      "display_name_en": "Hakui Koyori",
+      "summary_en": "Spot holomem. It cannot Bloom. On Collab with Tokino Sora, draw a card. On Collab with AZKi, attach the top Cheer to your Center. Both apply with SorAZ.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 50,
+      "life": 0,
+      "bloom_level": "spot",
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "ピュアピュアピュア～",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "10",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD01-015.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553033179_ksjw88.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hSD01-016",
+      "name_ja": "春先のどか",
+      "display_name_en": "Harusaki Nodoka",
+      "summary_en": "Draw three cards.",
+      "limited": true,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hSD01-016.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01/新規/16.jpg",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hSD01-017",
+      "name_ja": "マネちゃん",
+      "display_name_en": "Manager",
+      "summary_en": "You need at least one other card in hand. Shuffle the rest of your hand into your deck, then draw five cards.",
+      "limited": true,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hSD01-017.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01/新規/17.jpg",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hSD01-018",
+      "name_ja": "サブパソコン",
+      "display_name_en": "Sub PC",
+      "summary_en": "Look at the top five cards of your deck. You may reveal one LIMITED Support and take it into your hand. Put the remaining cards on the bottom in the order you choose.",
+      "limited": false,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hSD01-018.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01/新規/18.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hSD01-019",
+      "name_ja": "スゴイパソコン",
+      "display_name_en": "Great PC",
+      "summary_en": "Archive one Cheer from your stage to play this. Search your deck for one non-Buzz 1st or 2nd holomem, reveal it and take it into your hand, then shuffle.",
+      "limited": true,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hSD01-019.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01/新規/19.jpg",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hSD01-020",
+      "name_ja": "ホロリスの輪",
+      "display_name_en": "Circle of hololive Listeners",
+      "summary_en": "Roll a die. On 3 or higher, attach one Cheer from your Archive to one of your holomem.",
+      "limited": false,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hSD01-020.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553082099_4t16qc.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hSD01-021",
+      "name_ja": "First Gravity",
+      "display_name_en": "First Gravity",
+      "summary_en": "Play with at most six other cards in hand. Look at the top four cards of your deck. Reveal any number of Tokino Sora or AZKi holomem and take them into your hand. Put the others on the bottom in your chosen order.",
+      "limited": true,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hSD01-021.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553125021_sw0h7w.jpg",
+      "width": 400,
+      "height": 558
+    },
+    {
+      "card_id": "hY01-001",
+      "name_ja": "白エール",
+      "display_name_en": "White Cheer",
+      "summary_en": "Attached Cheer is archived when its holomem leaves the stage. For a Baton Pass, archive the required number of Cheer from that holomem.",
+      "limited": false,
+      "card_type": "cheer",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hY01-001.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553273673_zvguph.jpg",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hY02-001",
+      "name_ja": "緑エール",
+      "display_name_en": "Green Cheer",
+      "summary_en": "Attached Cheer is archived when its holomem leaves the stage. For a Baton Pass, archive the required number of Cheer from that holomem.",
+      "limited": false,
+      "card_type": "cheer",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "green"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hY02-001.png",
+      "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553286680_gka0nt.jpg",
+      "width": 400,
+      "height": 559
+    }
+  ]
+}

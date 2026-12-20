@@ -1,0 +1,30 @@
+ -> hololive OCG Database successfully loaded. Total cards: 1322
+M1a structural demo: card effects disabled; stops at Main.
+{
+  "seed": 42,
+  "decisions": 12,
+  "phase": "playing",
+  "turn_phase": "MAIN",
+  "current_turn": 1,
+  "first_player_id": "A",
+  "at_implementation_boundary": false,
+  "opponent_hand_visible": false,
+  "recent_public_events": [
+    {
+      "type": "hand_step_draw",
+      "player_id": "A",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "A",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "A",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    }
+  ]
+}

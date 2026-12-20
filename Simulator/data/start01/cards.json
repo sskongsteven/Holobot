@@ -1,0 +1,975 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "holobot_start01",
+  "description": "Shared card definitions for the supplied Sora and AZKi decks. Effect execution requires future Holobot integration.",
+  "cards": {
+    "hSD01-001": {
+      "card_id": "hSD01-001",
+      "name_ja": "ときのそら",
+      "card_type": "oshi",
+      "source_card_type_ja": "推しホロメン",
+      "colors": [
+        "white"
+      ],
+      "hp": null,
+      "life": 5,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hSD01-001.oshi",
+        "hSD01-001.sp_oshi"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 1,
+        "available_record_ids": [
+          1
+        ]
+      }
+    },
+    "hSD01-002": {
+      "card_id": "hSD01-002",
+      "name_ja": "AZKi",
+      "card_type": "oshi",
+      "source_card_type_ja": "推しホロメン",
+      "colors": [
+        "green"
+      ],
+      "hp": null,
+      "life": 6,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hSD01-002.oshi",
+        "hSD01-002.sp_oshi"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 2,
+        "available_record_ids": [
+          2
+        ]
+      }
+    },
+    "hSD01-003": {
+      "card_id": "hSD01-003",
+      "name_ja": "ときのそら",
+      "card_type": "holomem",
+      "source_card_type_ja": "ホロメン",
+      "colors": [
+        "white"
+      ],
+      "hp": 60,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-003.art.1",
+          "name_ja": "(๑╹ᆺ╹)ぬんぬん",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "base_damage": 30,
+          "printed_damage": "30",
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 3,
+        "available_record_ids": [
+          3
+        ]
+      }
+    },
+    "hSD01-004": {
+      "card_id": "hSD01-004",
+      "name_ja": "ときのそら",
+      "card_type": "holomem",
+      "source_card_type_ja": "ホロメン",
+      "colors": [
+        "white"
+      ],
+      "hp": 50,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-004.art.1",
+          "name_ja": "オンステージ！",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "base_damage": 20,
+          "printed_damage": "20",
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hSD01-004.collab"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 4,
+        "available_record_ids": [
+          4,
+          186
+        ]
+      }
+    },
+    "hSD01-005": {
+      "card_id": "hSD01-005",
+      "name_ja": "ときのそら",
+      "card_type": "holomem",
+      "source_card_type_ja": "ホロメン",
+      "colors": [
+        "white"
+      ],
+      "hp": 150,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-005.art.1",
+          "name_ja": "ぬんぬんしよう",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            }
+          ],
+          "base_damage": 30,
+          "printed_damage": "30",
+          "color_bonus": null,
+          "effect_ids": []
+        },
+        {
+          "art_id": "hSD01-005.art.2",
+          "name_ja": "あなたの心は…くもりのち晴れ！",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "base_damage": 50,
+          "printed_damage": "50",
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 5,
+        "available_record_ids": [
+          5
+        ]
+      }
+    },
+    "hSD01-006": {
+      "card_id": "hSD01-006",
+      "name_ja": "ときのそら",
+      "card_type": "holomem",
+      "source_card_type_ja": "Buzzホロメン",
+      "colors": [
+        "white"
+      ],
+      "hp": 240,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": true,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-006.art.1",
+          "name_ja": "ドリームライブ",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "base_damage": 50,
+          "printed_damage": "50",
+          "color_bonus": null,
+          "effect_ids": []
+        },
+        {
+          "art_id": "hSD01-006.art.2",
+          "name_ja": "SorAZ シンパシー",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            },
+            {
+              "color": "green",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "base_damage": 60,
+          "printed_damage": "60+",
+          "color_bonus": null,
+          "effect_ids": [
+            "hSD01-006.art.2"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hSD01-006.art.2",
+        "hSD01-006.extra.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 6,
+        "available_record_ids": [
+          6,
+          495
+        ]
+      }
+    },
+    "hSD01-007": {
+      "card_id": "hSD01-007",
+      "name_ja": "IRyS",
+      "card_type": "holomem",
+      "source_card_type_ja": "ホロメン",
+      "colors": [
+        "white"
+      ],
+      "hp": 50,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-007.art.1",
+          "name_ja": "希望の化身",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            }
+          ],
+          "base_damage": 20,
+          "printed_damage": "20",
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hSD01-007.collab"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 7,
+        "available_record_ids": [
+          7,
+          223
+        ]
+      }
+    },
+    "hSD01-008": {
+      "card_id": "hSD01-008",
+      "name_ja": "AZKi",
+      "card_type": "holomem",
+      "source_card_type_ja": "ホロメン",
+      "colors": [
+        "green"
+      ],
+      "hp": 70,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-008.art.1",
+          "name_ja": "がんばれてえらい！",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "base_damage": 20,
+          "printed_damage": "20",
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 8,
+        "available_record_ids": [
+          8
+        ]
+      }
+    },
+    "hSD01-009": {
+      "card_id": "hSD01-009",
+      "name_ja": "AZKi",
+      "card_type": "holomem",
+      "source_card_type_ja": "ホロメン",
+      "colors": [
+        "green"
+      ],
+      "hp": 60,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-009.art.1",
+          "name_ja": "ほいでほいで",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "base_damage": 10,
+          "printed_damage": "10",
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hSD01-009.collab"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 9,
+        "available_record_ids": [
+          9,
+          187
+        ]
+      }
+    },
+    "hSD01-010": {
+      "card_id": "hSD01-010",
+      "name_ja": "AZKi",
+      "card_type": "holomem",
+      "source_card_type_ja": "ホロメン",
+      "colors": [
+        "green"
+      ],
+      "hp": 160,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-010.art.1",
+          "name_ja": "きみとあてのない旅",
+          "cost": [
+            {
+              "color": "green",
+              "amount": 1
+            }
+          ],
+          "base_damage": 50,
+          "printed_damage": "50",
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 10,
+        "available_record_ids": [
+          10
+        ]
+      }
+    },
+    "hSD01-011": {
+      "card_id": "hSD01-011",
+      "name_ja": "AZKi",
+      "card_type": "holomem",
+      "source_card_type_ja": "ホロメン",
+      "colors": [
+        "green"
+      ],
+      "hp": 190,
+      "life": null,
+      "bloom_level": "2nd",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-011.art.1",
+          "name_ja": "SorAZ グラビティ",
+          "cost": [
+            {
+              "color": "green",
+              "amount": 1
+            }
+          ],
+          "base_damage": 60,
+          "printed_damage": "60",
+          "color_bonus": {
+            "target_color": "blue",
+            "damage": 50
+          },
+          "effect_ids": [
+            "hSD01-011.art.1"
+          ]
+        },
+        {
+          "art_id": "hSD01-011.art.2",
+          "name_ja": "デスティニーソング",
+          "cost": [
+            {
+              "color": "green",
+              "amount": 2
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "base_damage": 100,
+          "printed_damage": "100+",
+          "color_bonus": {
+            "target_color": "blue",
+            "damage": 50
+          },
+          "effect_ids": [
+            "hSD01-011.art.2"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hSD01-011.art.1",
+        "hSD01-011.art.2"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 11,
+        "available_record_ids": [
+          11,
+          496
+        ]
+      }
+    },
+    "hSD01-012": {
+      "card_id": "hSD01-012",
+      "name_ja": "アイラニ・イオフィフティーン",
+      "card_type": "holomem",
+      "source_card_type_ja": "ホロメン",
+      "colors": [
+        "green"
+      ],
+      "hp": 70,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "tags_ja": [
+        "#ID",
+        "#ID1期生",
+        "#絵"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-012.art.1",
+          "name_ja": "お絵かきたのしー！",
+          "cost": [
+            {
+              "color": "green",
+              "amount": 1
+            }
+          ],
+          "base_damage": 20,
+          "printed_damage": "20",
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hSD01-012.collab"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 12,
+        "available_record_ids": [
+          12,
+          224
+        ]
+      }
+    },
+    "hSD01-013": {
+      "card_id": "hSD01-013",
+      "name_ja": "SorAZ",
+      "card_type": "holomem",
+      "source_card_type_ja": "ホロメン",
+      "colors": [
+        "white",
+        "green"
+      ],
+      "hp": 130,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-013.art.1",
+          "name_ja": "越えたい未来",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "base_damage": 50,
+          "printed_damage": "50",
+          "color_bonus": null,
+          "effect_ids": [
+            "hSD01-013.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hSD01-013.art.1",
+        "hSD01-013.extra.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 13,
+        "available_record_ids": [
+          13,
+          833
+        ]
+      }
+    },
+    "hSD01-014": {
+      "card_id": "hSD01-014",
+      "name_ja": "天音かなた",
+      "card_type": "holomem",
+      "source_card_type_ja": "ホロメン",
+      "colors": [
+        "colorless"
+      ],
+      "hp": 150,
+      "life": null,
+      "bloom_level": "spot",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "tags_ja": [
+        "#JP",
+        "#4期生",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-014.art.1",
+          "name_ja": "へい",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            }
+          ],
+          "base_damage": 30,
+          "printed_damage": "30",
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hSD01-014.extra.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 14,
+        "available_record_ids": [
+          14
+        ]
+      }
+    },
+    "hSD01-015": {
+      "card_id": "hSD01-015",
+      "name_ja": "博衣こより",
+      "card_type": "holomem",
+      "source_card_type_ja": "ホロメン",
+      "colors": [
+        "colorless"
+      ],
+      "hp": 50,
+      "life": null,
+      "bloom_level": "spot",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "tags_ja": [
+        "#JP",
+        "#秘密結社holoX",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD01-015.art.1",
+          "name_ja": "ピュアピュアピュア～",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "base_damage": 10,
+          "printed_damage": "10",
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hSD01-015.collab",
+        "hSD01-015.extra.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 15,
+        "available_record_ids": [
+          15
+        ]
+      }
+    },
+    "hSD01-016": {
+      "card_id": "hSD01-016",
+      "name_ja": "春先のどか",
+      "card_type": "support",
+      "source_card_type_ja": "サポート・スタッフ・LIMITED",
+      "colors": [],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "staff",
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hSD01-016.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 16,
+        "available_record_ids": [
+          16,
+          185,
+          829
+        ]
+      }
+    },
+    "hSD01-017": {
+      "card_id": "hSD01-017",
+      "name_ja": "マネちゃん",
+      "card_type": "support",
+      "source_card_type_ja": "サポート・スタッフ・LIMITED",
+      "colors": [],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "staff",
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hSD01-017.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 17,
+        "available_record_ids": [
+          17,
+          505,
+          951
+        ]
+      }
+    },
+    "hSD01-018": {
+      "card_id": "hSD01-018",
+      "name_ja": "サブパソコン",
+      "card_type": "support",
+      "source_card_type_ja": "サポート・アイテム",
+      "colors": [],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "item",
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hSD01-018.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 18,
+        "available_record_ids": [
+          18,
+          506,
+          842
+        ]
+      }
+    },
+    "hSD01-019": {
+      "card_id": "hSD01-019",
+      "name_ja": "スゴイパソコン",
+      "card_type": "support",
+      "source_card_type_ja": "サポート・アイテム・LIMITED",
+      "colors": [],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "item",
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hSD01-019.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 19,
+        "available_record_ids": [
+          19,
+          843
+        ]
+      }
+    },
+    "hSD01-020": {
+      "card_id": "hSD01-020",
+      "name_ja": "ホロリスの輪",
+      "card_type": "support",
+      "source_card_type_ja": "サポート・イベント",
+      "colors": [],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hSD01-020.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 20,
+        "available_record_ids": [
+          20
+        ]
+      }
+    },
+    "hSD01-021": {
+      "card_id": "hSD01-021",
+      "name_ja": "First Gravity",
+      "card_type": "support",
+      "source_card_type_ja": "サポート・イベント・LIMITED",
+      "colors": [],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hSD01-021.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 21,
+        "available_record_ids": [
+          21
+        ]
+      }
+    },
+    "hY01-001": {
+      "card_id": "hY01-001",
+      "name_ja": "白エール",
+      "card_type": "cheer",
+      "source_card_type_ja": "エール",
+      "colors": [
+        "white"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hY01-001.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 168,
+        "available_record_ids": [
+          168
+        ]
+      }
+    },
+    "hY02-001": {
+      "card_id": "hY02-001",
+      "name_ja": "緑エール",
+      "card_type": "cheer",
+      "source_card_type_ja": "エール",
+      "colors": [
+        "green"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hY02-001.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 169,
+        "available_record_ids": [
+          169
+        ]
+      }
+    }
+  }
+}

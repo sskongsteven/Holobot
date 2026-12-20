@@ -1,0 +1,333 @@
+test_01_A05_real_card.py: PASS
+A05 | Readable real-card example
+Show the information loaded for one real character card.
+Source: supplied card database.
+No game-start sequence is run.
+
+Loaded card attributes
+  Card number: hBP01-009
+  Name: Amane Kanata
+  Type: Holomem (character)
+  Colour: White
+  Level: 0 (Debut / basic character)
+  HP: 90
+  Switching cost: 1
+  Tags: JP, Gen4, Song
+  Attack 0: cost W (White); damage 40
+
+Expected: Amane Kanata, White, Debut, HP 90; attack W / 40.
+
+[PASS] A05: all checks in this demonstration passed.
+
+test_02_C01_damage.py: PASS
+C01 | Add and clear damage
+Damage is stored on a character and can be cleared.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Damage before and after each operation
+  Before: 0
+  After adding 20: 20
+  After adding another 30: 50
+  After clearing damage: 0
+
+Expected: 0 -> 20 -> 50 -> 0.
+
+[PASS] C01: all checks in this demonstration passed.
+
+test_03_C07_attach_resource.py: PASS
+C07 | Attach a resource card
+A Cheer is a resource attached to a character.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Before attachment
+  Character: Demo character (copy #10)
+  Attached resources: 0
+  Resource: White resource (copy #11)
+  Resource rested: Yes
+
+After attachment
+  Attached resources: 1
+  Resource attached to copy: 10
+  Resource rested: No
+
+Expected: one resource attached to character #10, ready for use.
+
+[PASS] C07: all checks in this demonstration passed.
+
+test_04_C08_bloom_normal.py: PASS
+C08 | Bloom eligibility: normal upgrade
+Bloom means upgrading a character with another card of the same name.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Prepared upgrade
+  Current name / level: Demo character / 0 (Debut)
+  Upgrade name / level: Demo character / 1 (first level)
+  Current damage: 30
+  Upgrade HP: 120
+  Eligibility result: OK
+
+Expected: OK. This checks the card helper, not full turn restrictions.
+
+[PASS] C08: all checks in this demonstration passed.
+
+test_05_C09_bloom_rejected.py: PASS
+C09 | Bloom eligibility: rejection cases
+Three incompatible upgrades should be refused.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Each case expects No (rejected)
+  Different character name: No
+  Spot character (special non-upgrading level): No
+  Damage 100 equals upgrade HP 100: No
+
+A rejection is the correct result for each of these cases.
+
+[PASS] C09: all checks in this demonstration passed.
+
+test_06_C11_bloom_transfer.py: PASS
+C11 | Bloom state transfer
+An upgrade should carry forward the character state and attached resources.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Before: original character #1
+  Damage / bonus HP: 20 / 30
+  Rested: Yes
+  Attached resource IDs: [3]
+
+After: upgraded character #2
+  Damage / bonus HP: 20 / 30
+  Rested: Yes
+  Attached resource IDs: [3]
+  Underlying card IDs: [1]
+  Resource attached to copy: 2
+
+Expected: damage 20, bonus HP 30 and the resource stay with the upgrade.
+
+[PASS] C11: all checks in this demonstration passed.
+
+test_07_D01_shuffle_decks.py: PASS
+D01 | Shuffle each deck
+Shuffling changes order while keeping every physical card.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Main deck (seed 42; showing the first 8 copy IDs)
+  Before: [2, 3, 4, 5, 6, 7, 8, 9]
+  After: [27, 25, 21, 13, 6, 47, 28, 11]
+  Card count: 50
+  All original cards preserved: True
+  Same seed repeats the order: True
+
+Resource deck (seed 42; showing the first 8 copy IDs)
+  Before: [52, 53, 54, 55, 56, 57, 58, 59]
+  After: [58, 56, 66, 59, 68, 60, 63, 52]
+  Card count: 20
+  All original cards preserved: True
+  Same seed repeats the order: True
+
+Expected: changed order, 50 main cards and 20 resource cards preserved.
+
+[PASS] D01: all checks in this demonstration passed.
+
+test_08_D06_life_transfer.py: PASS
+D06 | Life card transferred to a character
+Life is a separate player reserve; its top card can become an attached resource.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Before
+  Life cards: 5
+  Resources on Center: 0
+  Top Life card face down: Yes
+
+After transferring one Life card
+  Life cards: 4
+  Attached resource IDs: [52]
+  Transferred resource face up: Yes
+
+Expected: Life 5 -> 4; the former top Life card is revealed and attached.
+
+[PASS] D06: all checks in this demonstration passed.
+
+test_09_D09_defeat_conditions.py: PASS
+D09 | Defeat predicates
+Check whether prepared player states satisfy a loss condition.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Healthy player
+  Result: NO LOSS
+  Reason: No defeat condition applies.
+
+No Life cards
+  Result: LOSS
+  Reason: Life depleted (No cards remaining in Life Area)
+
+No characters on stage
+  Result: LOSS
+  Reason: Stage collapse (No Holomem present in any Stage position)
+
+Mandatory-draw failure recorded
+  Result: LOSS
+  Reason: Deck out (Failed to draw from empty main deck)
+
+Expected: healthy player survives; all three loss conditions are detected.
+
+[PASS] D09: all checks in this demonstration passed.
+
+test_10_E04_center_placement.py: PASS
+E04 | Place a basic character at Center
+Move a Debut character from a prepared hand to the central position.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Before
+  Cards in hand: 7
+  Center: None
+
+After placement
+  Cards in hand: 6
+  Center: Demo character (copy #2)
+  Face down: Yes
+  Second card accepted into occupied Center: False
+
+Expected: hand 7 -> 6, Center occupied face down; second placement rejected.
+
+[PASS] E04: all checks in this demonstration passed.
+
+test_11_E08_reserve_placement.py: PASS
+E08 | Place a reserve character
+Reserve positions accept basic or Spot characters in this prepared placement phase.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Before
+  Hand copy IDs: [200, 201, 202]
+  Back1 / Back2: None / None
+
+After allowed placements
+  Back1: copy #200 (Debut)
+  Back2: copy #201 (Spot)
+  Hand copy IDs: [202]
+
+Rejected requests
+  First-level card directly to reserve: REJECTED
+  Placement into occupied Back1: REJECTED
+
+[PASS] E08: all checks in this demonstration passed.
+
+test_12_F01_mandatory_draw.py: PASS
+F01 | Mandatory draw command
+The active player draws one card in a prepared draw step.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Before
+  Step: DRAW
+  Deck / hand count: 49 / 0
+
+After mandatory draw
+  Deck / hand count: 48 / 1
+  Drawn copy ID (owner view): 3
+  Next step: CHEER
+  Public draw event: {'type': 'hand_step_draw', 'player_id': 'A', 'count': 1}
+
+Expected: one card drawn; next step Cheer; card identity absent from public event.
+
+[PASS] F01: all checks in this demonstration passed.
+
+test_13_F02_empty_vs_last_card.py: PASS
+F02 | Mandatory draw: empty versus last card
+Having no card to draw is different from successfully drawing the last card.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Case 1: deck is already empty
+  Deck before draw: 0
+  Game over: Yes
+  Winner: B
+  Reason: Deck out during Hand Step
+
+Case 2: one card remains
+  Deck before draw: 1
+  Deck after draw: 0
+  Cards in hand: 1
+  Game over: No
+  Winner: None
+
+Expected: empty-deck attempt loses; successful last-card draw does not.
+
+[PASS] F02: all checks in this demonstration passed.
+
+test_14_F04_attach_revealed_resource.py: PASS
+F04 | Attach the revealed resource
+A revealed Cheer moves from the resource deck to a chosen character.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Before target choice: resource has been revealed
+  Public resource: {'card_number': 'demo-57'}
+  Resource deck count: 15
+  Attachments on Center: 0
+
+After choosing Center
+  Resource deck count: 14
+  Attached copy IDs: [57]
+  Pending resource: None
+  Next step: MAIN
+
+Expected: same resource moves once to Center; demo stops at the Main boundary.
+
+[PASS] F04: all checks in this demonstration passed.
+
+test_15_G01_private_information.py: PASS
+G01 | Hand and hidden-zone privacy
+Compare the information available to each player.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Player A view
+  Own hand: ['demo-3', 'demo-4']
+  Opponent hand: HIDDEN
+  Player A deck: count 47; contents HIDDEN
+  Player A cheer_deck: count 15; contents HIDDEN
+  Player A life: count 5; contents HIDDEN
+  Player B deck: count 47; contents HIDDEN
+  Player B cheer_deck: count 15; contents HIDDEN
+  Player B life: count 5; contents HIDDEN
+
+Player B view
+  Own hand: ['demo-50', 'demo-51']
+  Opponent hand: HIDDEN
+  Player A deck: count 47; contents HIDDEN
+  Player A cheer_deck: count 15; contents HIDDEN
+  Player A life: count 5; contents HIDDEN
+  Player B deck: count 47; contents HIDDEN
+  Player B cheer_deck: count 15; contents HIDDEN
+  Player B life: count 5; contents HIDDEN
+
+Expected: each player sees only their own hand; deck and Life contents stay hidden.
+
+[PASS] G01: all checks in this demonstration passed.
+
+test_16_G03_public_information.py: PASS
+G03 | Public attributes and attachments
+Public stage information should be visible to the opposing player.
+Source: prepared example cards; actual M1a engine operations.
+No game-start sequence is run.
+
+Player B views Player A's Center character
+  Card number: demo-2
+  Face down: No
+  Damage: 20
+  Rested: Yes
+  Public attachments: [{'card_number': 'demo-57', 'card_type': 'Cheer'}]
+
+Expected: opponent can see the face-up character, damage, rest state and resource.
+
+[PASS] G03: all checks in this demonstration passed.

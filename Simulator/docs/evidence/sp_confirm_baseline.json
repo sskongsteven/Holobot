@@ -1,0 +1,3612 @@
+{
+  "summary": {
+    "wins": {
+      "A": 102,
+      "B": 88
+    },
+    "sp": 379,
+    "forks": 0
+  },
+  "matches": [
+    {
+      "seed": 10500,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "d35a70c1b1662d1e32c633b940ef66aad3bfa87e107d32f0123200b95c7092b7",
+      "trace": "0fc660ef2010d630855acbb0e9b53c7f96bebd836933e4cc1c882b3bc218e083",
+      "audit": null
+    },
+    {
+      "seed": 10500,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "d35a70c1b1662d1e32c633b940ef66aad3bfa87e107d32f0123200b95c7092b7",
+      "trace": "d6927c3c2158b2456c562f48c12d933f6deaa632cf5ad2eb0581b09821929bd7",
+      "audit": null
+    },
+    {
+      "seed": 10501,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "f2c010d932b1a0f3216816de511084413975cff88ed129305cbcc2c154d89594",
+      "trace": "cc228113a60cad1084a1b6790c58e26e755b79bf0c8c7d3b503d34cab5cd00f2",
+      "audit": null
+    },
+    {
+      "seed": 10501,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "f2c010d932b1a0f3216816de511084413975cff88ed129305cbcc2c154d89594",
+      "trace": "324133c464990e4c3ed7731b4a20892ffbf83d6f2ed2271b5573ae21c748794f",
+      "audit": null
+    },
+    {
+      "seed": 10502,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "152c3e8ea065da4d7af4d533f799177b473ea9c4ba194abb4a3e8e9484883692",
+      "trace": "675f65b4136f4a95d9030d9aa9731dcc5e47bbb328905146f202202111f95449",
+      "audit": null
+    },
+    {
+      "seed": 10502,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "152c3e8ea065da4d7af4d533f799177b473ea9c4ba194abb4a3e8e9484883692",
+      "trace": "ddf363c73f7fe1ea73f103b15e276fa473f925edae280aea5101c312fbe8bdd1",
+      "audit": null
+    },
+    {
+      "seed": 10503,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "2614587a7c45107b701dfd97d9747854f30f19d3be5cdbe2115d358ed874d7bc",
+      "trace": "e9e74fd109976055b42bee336234238bbde21620f8365cdd0c9294b2c53db8bd",
+      "audit": null
+    },
+    {
+      "seed": 10503,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "2614587a7c45107b701dfd97d9747854f30f19d3be5cdbe2115d358ed874d7bc",
+      "trace": "dd400fdcc7e66f304a09c607e5505b3657341ad43ad818292513b0c07e6ac691",
+      "audit": null
+    },
+    {
+      "seed": 10504,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "14432445cbc4fc6efe3b20e90799bb15166f118137573e72d7abfa1af806690a",
+      "trace": "8bc5bf99206c117d7dd2554ee191f850e6639e63fcba4d2a7ceb0c429ceaa284",
+      "audit": null
+    },
+    {
+      "seed": 10504,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "14432445cbc4fc6efe3b20e90799bb15166f118137573e72d7abfa1af806690a",
+      "trace": "b3c2c35d4cb2eb0330449a6a43a4817fab4ea4538bf91e07aae09a4b44557fb3",
+      "audit": null
+    },
+    {
+      "seed": 10505,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "de9767ba158256a9207e078501df686b9540117807a4b4aae186edf7652a087e",
+      "trace": "f7684e956d645997a53db8d96bf965a5a796d1fc7b19cf0f0b9df647a427b506",
+      "audit": null
+    },
+    {
+      "seed": 10505,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "de9767ba158256a9207e078501df686b9540117807a4b4aae186edf7652a087e",
+      "trace": "4a0cb8064c6c7010e0afc9582f260f1635610073747951dfbb3c0353dd0f31bb",
+      "audit": null
+    },
+    {
+      "seed": 10506,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "6146a665802b79e169d8147e11e81a8bc3e2f5ea77d0a30c7d7952d9b2f66ee0",
+      "trace": "0658945ca4c9fa009f8baffb09f3ce3aa57f8485c715e1127abb7faee6d8773a",
+      "audit": null
+    },
+    {
+      "seed": 10506,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "6146a665802b79e169d8147e11e81a8bc3e2f5ea77d0a30c7d7952d9b2f66ee0",
+      "trace": "cb1d49272e60c3dd1e8f3be9b43e6f1d801749f62166d4dbefb250c68637481e",
+      "audit": null
+    },
+    {
+      "seed": 10507,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "11c1eb23b511a32e2f9191aba9a00d48676f1aca631e5381cc5ad79f369d9e8f",
+      "trace": "0aa9ee0060c2034227ded8b376b0f4549797472e6c4f785fafa3858af598a554",
+      "audit": null
+    },
+    {
+      "seed": 10507,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "11c1eb23b511a32e2f9191aba9a00d48676f1aca631e5381cc5ad79f369d9e8f",
+      "trace": "c5899d21021263b937f3e20e7d0d475393669afe5c6f15382cdea35f476878cb",
+      "audit": null
+    },
+    {
+      "seed": 10508,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "bab2befb8c632a984a174c26f65f7f240b485805effce53dd04661282a5b0860",
+      "trace": "5f27c6d22ae4760586280008f5addb7b62e99872901f26310707a82d16cf8ef1",
+      "audit": null
+    },
+    {
+      "seed": 10508,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "bab2befb8c632a984a174c26f65f7f240b485805effce53dd04661282a5b0860",
+      "trace": "f9caed1ffc7cf4aa2559c81920b79f8a9aebf15214200289ac7f810b9c47f3e5",
+      "audit": null
+    },
+    {
+      "seed": 10509,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "826fe0ca1f819f6b7aa543f41a94b7277b8746feaead99d3778b4d8615c9d7f9",
+      "trace": "8bd171d494c55aa8b45a14d58013e8d73fca7a681bf055181ca49cd94e0c96a7",
+      "audit": null
+    },
+    {
+      "seed": 10509,
+      "first": "B",
+      "winner": "A",
+      "sp": false,
+      "setup": "826fe0ca1f819f6b7aa543f41a94b7277b8746feaead99d3778b4d8615c9d7f9",
+      "trace": "0a6968ffb2b21ba27ec0458045cb0a931c592af809af0682c78b494179132a91",
+      "audit": null
+    },
+    {
+      "seed": 10510,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "a8455e244b90a3aecef2461181436c6bb5cd361db3a4775bd143fd25eccec24c",
+      "trace": "20da557f483fa58723e6ee73e6d958e927dc593652695959f312ef7e2e46d3f7",
+      "audit": null
+    },
+    {
+      "seed": 10510,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "a8455e244b90a3aecef2461181436c6bb5cd361db3a4775bd143fd25eccec24c",
+      "trace": "dfdebb69caea09f46a1e8f05f54f3c2ebdd188660eb0276cae443742946b8a94",
+      "audit": null
+    },
+    {
+      "seed": 10511,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "cfb2aafb2e1ec2dbdf238648cfe951a584846f2f4c7e1919e7df3e441d66b7b4",
+      "trace": "33170c51ee6c6d9666931d0cff9920a9571806adf831243d7e2a3fd65e4fff43",
+      "audit": null
+    },
+    {
+      "seed": 10511,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "cfb2aafb2e1ec2dbdf238648cfe951a584846f2f4c7e1919e7df3e441d66b7b4",
+      "trace": "75b43947a9693a1ecb5a62741e2e44759beceec22810a8286a60205f2ce72cb5",
+      "audit": null
+    },
+    {
+      "seed": 10512,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "9f77b21551ec84f30d1adc8704cc21784eb6fd9b4e885d8b9b01d52b1ab0aab0",
+      "trace": "397d2f19d3acbba08d17f9f6071dbcb4387d24a89d9912613574a2f8cd02b84e",
+      "audit": null
+    },
+    {
+      "seed": 10512,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "9f77b21551ec84f30d1adc8704cc21784eb6fd9b4e885d8b9b01d52b1ab0aab0",
+      "trace": "35b6aeef2b10426f0e30e60f0f047548a88daae34af96a01d48e75c520dc07c9",
+      "audit": null
+    },
+    {
+      "seed": 10513,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "d2c57855b3e94a48f43152ad19ee2807719a969229b84aa493814e2a79b4a601",
+      "trace": "b0eb8fa0fe86a835df668ec79f9cd156c34628ae1b6cc9666a0bb478195e8ec9",
+      "audit": null
+    },
+    {
+      "seed": 10513,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "d2c57855b3e94a48f43152ad19ee2807719a969229b84aa493814e2a79b4a601",
+      "trace": "640a56c0707d651139e329aae143dcd159e601bc49f5ebe8d370f944d70fb9c5",
+      "audit": null
+    },
+    {
+      "seed": 10514,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "fc4f69ba863ad6e0f9bbd58328641ad29b6e72e15b10079070843b386d907265",
+      "trace": "5938ae1a219f9db5022dc38ba1835baf8909fed00006f6bbddd2f06d7eee1e91",
+      "audit": null
+    },
+    {
+      "seed": 10514,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "fc4f69ba863ad6e0f9bbd58328641ad29b6e72e15b10079070843b386d907265",
+      "trace": "63df337891de2137958750c60aca991ad36f1fcf98549119180dbe3c69065e34",
+      "audit": null
+    },
+    {
+      "seed": 10515,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "a2453a61234e74127f571484bad33b2de7419a7ad206cd7946c743989ab580b6",
+      "trace": "70f3623b887dca826816873b1efd48418be29221827568827de929f867c296c4",
+      "audit": null
+    },
+    {
+      "seed": 10515,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "a2453a61234e74127f571484bad33b2de7419a7ad206cd7946c743989ab580b6",
+      "trace": "b2114a0c7dbcd182bd0d66bea738995f9d362b1664b089f42a2f885484688e87",
+      "audit": null
+    },
+    {
+      "seed": 10516,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "d8deecee7c14bc99f05390bc3b3d67ebe6c9e63819a6e63d2ec8d728a009ccd7",
+      "trace": "d84612601fd6f0666aa70213ad24eaf06c00a65cb9a180520929cb498ea8587e",
+      "audit": null
+    },
+    {
+      "seed": 10516,
+      "first": "B",
+      "winner": "B",
+      "sp": false,
+      "setup": "d8deecee7c14bc99f05390bc3b3d67ebe6c9e63819a6e63d2ec8d728a009ccd7",
+      "trace": "fe215fa52be055dbcc583e3dcfa754d9c06a4a4e1844ba597c0da03c47ab7355",
+      "audit": null
+    },
+    {
+      "seed": 10517,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "113d7cebb2d5cf39523b06b6a3998eb346a9ee748e6c9d0526ae255c724fff35",
+      "trace": "1cf31bdcd63ab325bf4c3ccde9c26286c68f117697b9e99b5512579dc0e6e93b",
+      "audit": null
+    },
+    {
+      "seed": 10517,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "113d7cebb2d5cf39523b06b6a3998eb346a9ee748e6c9d0526ae255c724fff35",
+      "trace": "278a1a63fdfe7ea98138f38e60000ee3b9f20a9dedd2cbed81e45556d98931b8",
+      "audit": null
+    },
+    {
+      "seed": 10518,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "5301244623ebf7af584735e84e6c954f6ef72f7fc523b69d63fb4a75bb46a8b8",
+      "trace": "e70e21c8eef090d1df6f2eed44f940bc1884d27fd84fa889d5b68c222d351877",
+      "audit": null
+    },
+    {
+      "seed": 10518,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "5301244623ebf7af584735e84e6c954f6ef72f7fc523b69d63fb4a75bb46a8b8",
+      "trace": "01bbf5cdc7d3f3f63a17f43a199f8816ebb4505f154255416bdcbab27c907625",
+      "audit": null
+    },
+    {
+      "seed": 10519,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "c0549c5960399f8d2d5c3e90f3bebe3b2cdc0302c38afd1c83064e953f9e2a4d",
+      "trace": "0975cd0aa8ab540a93bfacec658fcf269246770e63f333b21c3b72c6d7d040a5",
+      "audit": null
+    },
+    {
+      "seed": 10519,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "c0549c5960399f8d2d5c3e90f3bebe3b2cdc0302c38afd1c83064e953f9e2a4d",
+      "trace": "dc2bb88d6fe1ce750b53c970fde39b743f4be59e7cafd9e364ed0e1d98b05699",
+      "audit": null
+    },
+    {
+      "seed": 10520,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "db70e99e2a179de3c75a5d395dc91a3751e8503a4e6c68751c89a4a31656651b",
+      "trace": "23b8710c12d8053d826fba021118056aacc199bb591f567b89ad7a52455893ca",
+      "audit": null
+    },
+    {
+      "seed": 10520,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "db70e99e2a179de3c75a5d395dc91a3751e8503a4e6c68751c89a4a31656651b",
+      "trace": "a58653e82e3183655181ad4c87736ebe365ac1f1b80d8ac1a227cf0e9948e274",
+      "audit": null
+    },
+    {
+      "seed": 10521,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "0187620718b2f65539a289278ec5c3b1475880d9c448d169c1edc061b5d6b014",
+      "trace": "6b9963ebbfbe9c7c72aecb5b6cb2f9e4efa5e5833a62b35b1970855bfd4f7690",
+      "audit": null
+    },
+    {
+      "seed": 10521,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "0187620718b2f65539a289278ec5c3b1475880d9c448d169c1edc061b5d6b014",
+      "trace": "bf75d9d98f5d6b9bd26710ee94cb7c1c63ccb5acfe45dfa36ee334aa86540584",
+      "audit": null
+    },
+    {
+      "seed": 10522,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "38171c39bff89a4ea9de7b5775feabbbddc1d204213d451215e2b6b514f4b206",
+      "trace": "7317775da365b12d978a4b0ae9a887ad8ad0e7d3033e1d6c7ce702c719c171bd",
+      "audit": null
+    },
+    {
+      "seed": 10522,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "38171c39bff89a4ea9de7b5775feabbbddc1d204213d451215e2b6b514f4b206",
+      "trace": "7892a3b55c6dc08f15968e493e7100b691d41eb8febc8156eaf1f04cda225b51",
+      "audit": null
+    },
+    {
+      "seed": 10523,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "fb4bf0177c44aba7247133c4f97d036c2f9e5e163d1c1d637f455f63608f3cb7",
+      "trace": "4c4708a96b94320060619c089646cf567dbae3fbd611797338920ba50591121a",
+      "audit": null
+    },
+    {
+      "seed": 10523,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "fb4bf0177c44aba7247133c4f97d036c2f9e5e163d1c1d637f455f63608f3cb7",
+      "trace": "fa3b54536d54a8226c2db729eeec7211642e549e1f6da107d183807495aa2ad3",
+      "audit": null
+    },
+    {
+      "seed": 10524,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "f0a757c5ae40e8d6f516f7ed548a4b0ac01239347edb944638de30f5adbd0d8b",
+      "trace": "66488633c264bc06aa6642c84012de50fe87ca2292a15e43de6a17a7e5087574",
+      "audit": null
+    },
+    {
+      "seed": 10524,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "f0a757c5ae40e8d6f516f7ed548a4b0ac01239347edb944638de30f5adbd0d8b",
+      "trace": "ea65eca09c79fdc2cd91375876a56185267af6ef8d14e9ea1050d7d11d9fbd0d",
+      "audit": null
+    },
+    {
+      "seed": 10525,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "98d9459092dbf31cb5af90036d6458cd37ccc140a4cb3ab0d70671b45d26bbe9",
+      "trace": "7cffba3e722b58e10681342e73a761a35a9b01ccb3677db7a3ac37c2377062f6",
+      "audit": null
+    },
+    {
+      "seed": 10525,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "98d9459092dbf31cb5af90036d6458cd37ccc140a4cb3ab0d70671b45d26bbe9",
+      "trace": "0f4c0e19e5b0c9eb778211ed56f6a7c000e10f560dadf648f703fce228fa5cac",
+      "audit": null
+    },
+    {
+      "seed": 10526,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "673363a3ec08151e84350c1331ef609a2a97e576bfe5e01b61e15ad3efd2b4c2",
+      "trace": "b42e1cd0a0eea6e9d738612c40b12cc331bcec33b861fd62bab47e9978961370",
+      "audit": null
+    },
+    {
+      "seed": 10526,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "673363a3ec08151e84350c1331ef609a2a97e576bfe5e01b61e15ad3efd2b4c2",
+      "trace": "d7277217a7739414e13bceb7e892dd905cdaf90e7a655dff06b6993370ab9a8c",
+      "audit": null
+    },
+    {
+      "seed": 10527,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "c06924479ab5d6476e1bc9092fd0ea361d182fcb4f34761938c86887efa2a587",
+      "trace": "0914e310f8d769b1c509b3150f74734187a799bbbb44556fb1fc8963acd97f65",
+      "audit": null
+    },
+    {
+      "seed": 10527,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "c06924479ab5d6476e1bc9092fd0ea361d182fcb4f34761938c86887efa2a587",
+      "trace": "fba6c0e05b0a302ff6c5bb4c010b0e7280808b8d02f4cc44394baca019695125",
+      "audit": null
+    },
+    {
+      "seed": 10528,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "89ac8a91687e66d408186adcc10b8c8a142aad2cec1d661f3f390610054f4f57",
+      "trace": "6e6f6a23bcd7fd8144703c64c0ba8ba05cce7c1e93e6236bd26d23431e2b8401",
+      "audit": null
+    },
+    {
+      "seed": 10528,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "89ac8a91687e66d408186adcc10b8c8a142aad2cec1d661f3f390610054f4f57",
+      "trace": "5d2bc4f240feb7852deda4d1f917389c99878a384eaaf46cd41bb9c7c54706f8",
+      "audit": null
+    },
+    {
+      "seed": 10529,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "be7c8d1769a314e03cdbc050c525a514437922d25bb4c4c5afbee8fa1ce7c027",
+      "trace": "2ba1537be68ad33ed1a127c825b24d9887fe7f9ef9173999b06e835601936d0f",
+      "audit": null
+    },
+    {
+      "seed": 10529,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "be7c8d1769a314e03cdbc050c525a514437922d25bb4c4c5afbee8fa1ce7c027",
+      "trace": "2cea78314c96a24182c9f3893309eb88bdd982ad80caee79c94839f598c54c84",
+      "audit": null
+    },
+    {
+      "seed": 10530,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "84ebfa1ee611fe1c044f6f015140958bfa109dd06089fcbed4667800f46208c6",
+      "trace": "fbb4215b8a09c94b3616c0a1121c4740408d351f37c64bc8a9c034679529a76e",
+      "audit": null
+    },
+    {
+      "seed": 10530,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "84ebfa1ee611fe1c044f6f015140958bfa109dd06089fcbed4667800f46208c6",
+      "trace": "c464191e5da34e1e3920ffc9deb0c0466129de1f719ef128dc3bae6f0a6c51ac",
+      "audit": null
+    },
+    {
+      "seed": 10531,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "67cea858f689f13ce26ece52b2cba4d2648e3dc1e8d35230c4f6987d17e3dd6b",
+      "trace": "42ce77d8dcf64bc60f1ad6aa65f3161250b6ba95a9135bd2f08ae75168461a44",
+      "audit": null
+    },
+    {
+      "seed": 10531,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "67cea858f689f13ce26ece52b2cba4d2648e3dc1e8d35230c4f6987d17e3dd6b",
+      "trace": "2df85c02b3694ad3b6c1c4b0e3d06e1e7412e4bd4044de0a06c6525170f72c3e",
+      "audit": null
+    },
+    {
+      "seed": 10532,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "a452a00cff6317e85ca8b388471c527ce750c6e24bf35371db758c28e22c9e8a",
+      "trace": "d63b4980693cc3525c4e7c348bc2bc2f296873b007a2d53d3ed989c648c2a198",
+      "audit": null
+    },
+    {
+      "seed": 10532,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "a452a00cff6317e85ca8b388471c527ce750c6e24bf35371db758c28e22c9e8a",
+      "trace": "a5f6db090a5ce1992183fe00d7f20756e09be7718865e75de1812ae99b04cfb9",
+      "audit": null
+    },
+    {
+      "seed": 10533,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "c7c9054fe5957068b0c0eb632d923978489a9bc774b91a4d154a27d6b2d14529",
+      "trace": "140d1332fc0d96434ee729210516783296aecf6ee839f7fea34f01efc6a497d6",
+      "audit": null
+    },
+    {
+      "seed": 10533,
+      "first": "B",
+      "winner": "B",
+      "sp": false,
+      "setup": "c7c9054fe5957068b0c0eb632d923978489a9bc774b91a4d154a27d6b2d14529",
+      "trace": "4ed32fd3793e9df9e6c1bb0f76772b1de012b4ab302a1d9f7e7858fdfc8ac3b9",
+      "audit": null
+    },
+    {
+      "seed": 10534,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "6c433ddb42fd3784ecc35efbac939a9cd682574e1181d87ad8ee0e3aa2555f58",
+      "trace": "fec1dd9c8d4c63155f50309fdf8c7cc37723a23e688efaafd75d9dab087fc8eb",
+      "audit": null
+    },
+    {
+      "seed": 10534,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "6c433ddb42fd3784ecc35efbac939a9cd682574e1181d87ad8ee0e3aa2555f58",
+      "trace": "3fd9b5bd6f8074f9bd6f58dccd99a64f79f4a4b087314111d5d2091ae9984421",
+      "audit": null
+    },
+    {
+      "seed": 10535,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "57fd04c97c4f27c10328122ccb93bb10f8eddfed674224fb7d4337b22908ff3f",
+      "trace": "0c7ede34989f426ba346a2e4365fc7ae759a4a82923cdf03ddc7fd1249548ba4",
+      "audit": null
+    },
+    {
+      "seed": 10535,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "57fd04c97c4f27c10328122ccb93bb10f8eddfed674224fb7d4337b22908ff3f",
+      "trace": "21e514efd4b7f630fbdd0d65ad6e298da1b7ff9dc19b07fa224a9aa6f1ac75d9",
+      "audit": null
+    },
+    {
+      "seed": 10536,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "416b6558d7d99e6cf6c47a749b68f4d4c0483a3fcbd96f9b52c4afb76dbbfdef",
+      "trace": "d9e879f8ba8bc5b97b43514fd6f22abcaecdaa8c37a2248001aae71b1b21a970",
+      "audit": null
+    },
+    {
+      "seed": 10536,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "416b6558d7d99e6cf6c47a749b68f4d4c0483a3fcbd96f9b52c4afb76dbbfdef",
+      "trace": "014366bc35b8a5010fee0b07347f942026bec46b2f9e0478b4d9397b91257514",
+      "audit": null
+    },
+    {
+      "seed": 10537,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "52004118715dbb4d7523f25193c67e4c68aa6a8b49d06cdc31d2ddba59dfd9b3",
+      "trace": "878468db9d36edb12f12ab01d470ff7c59776cf2773a7f665be978b0c411a1fc",
+      "audit": null
+    },
+    {
+      "seed": 10537,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "52004118715dbb4d7523f25193c67e4c68aa6a8b49d06cdc31d2ddba59dfd9b3",
+      "trace": "93f0b70cb60073071a739888168bdea5cce0d2cedfcf30bc0bc3914232f1446f",
+      "audit": null
+    },
+    {
+      "seed": 10538,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "967919aa922680aca440b5b03f9ccb38e80833fda0ca2065ecadf05ceeee07d8",
+      "trace": "b58820d30ea88d5f5590d50bce36b37565cd80dfe17c8bc8e3adf976c02ad867",
+      "audit": null
+    },
+    {
+      "seed": 10538,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "967919aa922680aca440b5b03f9ccb38e80833fda0ca2065ecadf05ceeee07d8",
+      "trace": "2e33058508eb0fc44bcd70246871204f28dbe15115227ab95ce61fcd6ec058a0",
+      "audit": null
+    },
+    {
+      "seed": 10539,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "7f38733bd8dbb9bf4f932ad99099529b2187b52d045190bbb7a4cf3d5a92bb3d",
+      "trace": "71314c2eeb6c31600a53352d0ed78b263ebc44ddd69890f2298d5655ce47eb5e",
+      "audit": null
+    },
+    {
+      "seed": 10539,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "7f38733bd8dbb9bf4f932ad99099529b2187b52d045190bbb7a4cf3d5a92bb3d",
+      "trace": "0bbd0dba53eb0c540ef194e5d11237975c9cacc807c160c938c915aed0763640",
+      "audit": null
+    },
+    {
+      "seed": 10540,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "900b70bd8865c9b7ee8d4c28905a791d835590530bf8d0742c9b6adc4abb2615",
+      "trace": "a85fb5f39e5f8a7646b4c47dcad07b445f596e6eefc0b41668997c54e4d32161",
+      "audit": null
+    },
+    {
+      "seed": 10540,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "900b70bd8865c9b7ee8d4c28905a791d835590530bf8d0742c9b6adc4abb2615",
+      "trace": "6e33a5ddb53d7486d26cb0698c9ea990027848a7b5a182bdd034853b3517d0b4",
+      "audit": null
+    },
+    {
+      "seed": 10541,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "cbdc65e7483147b7d86b5df01221f00f1a13f3ab2868f72dc7377ef8b93227f9",
+      "trace": "5d3b179dac45f2d27ffb1ef05ee74a7ed30263dcacb3a31afcab835bef3927cc",
+      "audit": null
+    },
+    {
+      "seed": 10541,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "cbdc65e7483147b7d86b5df01221f00f1a13f3ab2868f72dc7377ef8b93227f9",
+      "trace": "4e720fabc2d77a8b69ac42a1d0694b7d9af347b496f70f09e70d6413a2ccca3e",
+      "audit": null
+    },
+    {
+      "seed": 10542,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "9113563589788e412c4c81c84aa4df7c1bba4f8a493636a6866b9c9724c33176",
+      "trace": "2731097fdb9e84bccc5ef714e0d2464505992844948dada3a70b31193167071e",
+      "audit": null
+    },
+    {
+      "seed": 10542,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "9113563589788e412c4c81c84aa4df7c1bba4f8a493636a6866b9c9724c33176",
+      "trace": "c4724676173b87481ef8cb8a6320b899953e50684c6b5cb11b1b5b9ffb7dca1c",
+      "audit": null
+    },
+    {
+      "seed": 10543,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "04b9a12199ecc5212be5d0b64c8a7d9c0d97a393a070c9ed21e6d98be431517f",
+      "trace": "9bde7f437deeab1067f3c3d553efa45931cf70c756bb3ced717b075db28dece6",
+      "audit": null
+    },
+    {
+      "seed": 10543,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "04b9a12199ecc5212be5d0b64c8a7d9c0d97a393a070c9ed21e6d98be431517f",
+      "trace": "ed53f9b052def215fef98f74d281108fec82296f8bc62aec920b5f01a7771c38",
+      "audit": null
+    },
+    {
+      "seed": 10544,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "72cf5dbac2bf5daa47cf4ce2d3183899bcd7b436f8ac815dba3368f1c1100fb2",
+      "trace": "1e076215ea98c72fdd79cc681270f5da144f79de66875628d2e0e5464993d4e2",
+      "audit": null
+    },
+    {
+      "seed": 10544,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "72cf5dbac2bf5daa47cf4ce2d3183899bcd7b436f8ac815dba3368f1c1100fb2",
+      "trace": "1ab94575a438a85b497d5add15f569a3d47e0ae8f8e6721d351d4fcfafa568c8",
+      "audit": null
+    },
+    {
+      "seed": 10545,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "d6828c62ebd5aa4ac0ef0dfd368bc64bea29487361718ff677b848201fd58cc4",
+      "trace": "581e09db0494da015095bc1589623a287c1a13fac04e95f07579460f3a201052",
+      "audit": null
+    },
+    {
+      "seed": 10545,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "d6828c62ebd5aa4ac0ef0dfd368bc64bea29487361718ff677b848201fd58cc4",
+      "trace": "9ce5692ce2e88dc453ccd04174529fe6b94cadc0ec36abb56c533072db2b9422",
+      "audit": null
+    },
+    {
+      "seed": 10546,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "d2208f383e2d5abb4921dd3852042e4db7f027a976ebdfacaf7c983956eefd6d",
+      "trace": "3cc5774e8b5b71bf893364902e114b3ff698a67511059b46ecf799234609795a",
+      "audit": null
+    },
+    {
+      "seed": 10546,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "d2208f383e2d5abb4921dd3852042e4db7f027a976ebdfacaf7c983956eefd6d",
+      "trace": "0a74431c275a9cf22a9bad53167f48b8de1869e715f769801ee93ed54cfb0df8",
+      "audit": null
+    },
+    {
+      "seed": 10547,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "34b295f4806c66ec7bc5b8dc2381d71771371e6d825cb9f8efed952ba0993056",
+      "trace": "d7737b91715612b8ad34fe5e3f2b3c3000c2a984b8fb36653598e87640d10c79",
+      "audit": null
+    },
+    {
+      "seed": 10547,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "34b295f4806c66ec7bc5b8dc2381d71771371e6d825cb9f8efed952ba0993056",
+      "trace": "fe39ef455494d144de9c03c966211529bebce9118b2c6977121cd19b9bb791d6",
+      "audit": null
+    },
+    {
+      "seed": 10548,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "3aa82f97b8167d410084928cacb5af6a8a06233779e70be609d2a0c86bd2dbe0",
+      "trace": "78719d5f5716386323fa4f7686f84c71368ae91597d55b57478b9e1008ef2941",
+      "audit": null
+    },
+    {
+      "seed": 10548,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "3aa82f97b8167d410084928cacb5af6a8a06233779e70be609d2a0c86bd2dbe0",
+      "trace": "410c2d96008f3e44001f0e8ecd3f8f2c752ffc4cd615632d291da9f0ea4e9cf5",
+      "audit": null
+    },
+    {
+      "seed": 10549,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "cf2c7faf67cee84a367b4728f7ca8cd190cc1d34297c7b6ea792d635a90ebec0",
+      "trace": "af00c667ab80a8507e3460a86d97da55b3e8cd8b03ee973093e2d4722141ea6d",
+      "audit": null
+    },
+    {
+      "seed": 10549,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "cf2c7faf67cee84a367b4728f7ca8cd190cc1d34297c7b6ea792d635a90ebec0",
+      "trace": "cd6461d628633993da0ccd1146268945d6b6e81ae75876ca24a7665429d8fcf5",
+      "audit": null
+    },
+    {
+      "seed": 10550,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "0f6ede2f4261687c9afa5f0d70807fc196b03e2542133399bd4d0e8e33c61384",
+      "trace": "e0fc2b4c18dcd1fc4aaaf7544c0482c3742a9733a383cf2c76a6b68dcc16a2b6",
+      "audit": null
+    },
+    {
+      "seed": 10550,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "0f6ede2f4261687c9afa5f0d70807fc196b03e2542133399bd4d0e8e33c61384",
+      "trace": "138c989fb71afe27f515de1b3a722ef3007977e0320511a357da67063d7ca8a6",
+      "audit": null
+    },
+    {
+      "seed": 10551,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "ed71399bbbacc15d66c9f3c4c2edeedbb1dc4eabbc0bf9325c4f21bec59cedd1",
+      "trace": "aca9ae75115b5656c671f0fd1c9c3e91d6de8c318e62488cd1968876fa2e810d",
+      "audit": null
+    },
+    {
+      "seed": 10551,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "ed71399bbbacc15d66c9f3c4c2edeedbb1dc4eabbc0bf9325c4f21bec59cedd1",
+      "trace": "c06a8f1fc5bd0378d25b4ad0449872846696d4c8b6d9c8469b9bd2607576ef8f",
+      "audit": null
+    },
+    {
+      "seed": 10552,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "a342b406577a23daacbfd55c6b13ce13a8f7eafd188110a3d4734a6a5f76ea8d",
+      "trace": "c0fc88005bd1a5a4fde35cef8be2c51fc53496e1dfecd58cb6bae2fdd56ea8a9",
+      "audit": null
+    },
+    {
+      "seed": 10552,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "a342b406577a23daacbfd55c6b13ce13a8f7eafd188110a3d4734a6a5f76ea8d",
+      "trace": "77915760f981083a358a3916c18ade21e6cb602aabfa0e21246672f698f3e091",
+      "audit": null
+    },
+    {
+      "seed": 10553,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "a2cf2664b5150873687f14d838ab9c410619514e483734c3f96827968ad7ab0a",
+      "trace": "62c1059f5bc93f837489ccf2be75bd70714c1c324e7ccb8dc5af6de9710c776d",
+      "audit": null
+    },
+    {
+      "seed": 10553,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "a2cf2664b5150873687f14d838ab9c410619514e483734c3f96827968ad7ab0a",
+      "trace": "b6f2d6aeb7b67d668e543b7ebec8f27ce0804deaff14f42dd9149f7a0f8ace79",
+      "audit": null
+    },
+    {
+      "seed": 10554,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "eb8f08e8e5b666880bd028f02f0d6374af0bef25a181dc6b9e8e3aace725547b",
+      "trace": "7d7798b0e3dee2b3930c72d89eddd9a06bfaadd9df919f6755c41b9918dfe54a",
+      "audit": null
+    },
+    {
+      "seed": 10554,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "eb8f08e8e5b666880bd028f02f0d6374af0bef25a181dc6b9e8e3aace725547b",
+      "trace": "de1a36d1771b809c648ec4cfc61d55733032dffcbab73df4993b97dc4f0b2379",
+      "audit": null
+    },
+    {
+      "seed": 10555,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "b49a63fb17ecb6aa695d3f04b80696faa18dc0af1d160f5a1c577a8fa2cba9e8",
+      "trace": "b02036f314e809e8de633b61786c159c2eb0ea98374ee80c564e8ac4a0f8264b",
+      "audit": null
+    },
+    {
+      "seed": 10555,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "b49a63fb17ecb6aa695d3f04b80696faa18dc0af1d160f5a1c577a8fa2cba9e8",
+      "trace": "3a905e20bf1b29dfa20f375557c20eecf456f47a0c6224bbcbf50bda1774ddad",
+      "audit": null
+    },
+    {
+      "seed": 10556,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "4f6189c68de35909575ac43e1bc515681acca0f61f90eeb92624954c03787ae1",
+      "trace": "f2c841fee80d0fefdc06d9aa92a19a01e5825119cbd034011160b287354031f6",
+      "audit": null
+    },
+    {
+      "seed": 10556,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "4f6189c68de35909575ac43e1bc515681acca0f61f90eeb92624954c03787ae1",
+      "trace": "d62db3f03bc8caf1a3d15395048c177e2e10ae427bff23eec4b0effdf147c0c3",
+      "audit": null
+    },
+    {
+      "seed": 10557,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "0e617216fd39fd09659a6320b8bd5473d41e0acdb66b6355812cc8bb0081abe5",
+      "trace": "591d8b881c484ca079080d800baed7f535f0d82c188fbb7f409e1b1a5e4463ff",
+      "audit": null
+    },
+    {
+      "seed": 10557,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "0e617216fd39fd09659a6320b8bd5473d41e0acdb66b6355812cc8bb0081abe5",
+      "trace": "0787715be3a4ba3d5cb2b6c46620e16f02827ecf9ab2cb69cc6d90e7b132d48e",
+      "audit": null
+    },
+    {
+      "seed": 10558,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "74a9491a78f3631ac363bfb2d323355aac7d58608bb1940d6c3e3f280b929593",
+      "trace": "4b216bee0827f93ce3c1b3d910643143a0a24602a56e53b1826af52030c985a2",
+      "audit": null
+    },
+    {
+      "seed": 10558,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "74a9491a78f3631ac363bfb2d323355aac7d58608bb1940d6c3e3f280b929593",
+      "trace": "a06b01af162ce079adda302f40dff0c9d33fd989bd48f9e00a5ef69b8f164c99",
+      "audit": null
+    },
+    {
+      "seed": 10559,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "cf1cb21cd7e9b7651b46cab72a4ce7ea9ff882e96d36f638f1336bc5f609c14c",
+      "trace": "b3e12a1d3d26dad9824d3d6ccc46ca7d5e9ef4e10ba91345128e3770bdacb3f1",
+      "audit": null
+    },
+    {
+      "seed": 10559,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "cf1cb21cd7e9b7651b46cab72a4ce7ea9ff882e96d36f638f1336bc5f609c14c",
+      "trace": "5f845109e879d3b9b45e0e4d2f273fd6c37d404945cba45d1059ca22b4d70ffd",
+      "audit": null
+    },
+    {
+      "seed": 10560,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "ae4904aa4b01c827491da622c9c1f6a55a3ec67ef5034d2ac55c0ef4894db2b2",
+      "trace": "27450a7194312b5db694e70370035d42c8e84a9aee30d532b57fc6111d83667c",
+      "audit": null
+    },
+    {
+      "seed": 10560,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "ae4904aa4b01c827491da622c9c1f6a55a3ec67ef5034d2ac55c0ef4894db2b2",
+      "trace": "2aa5aae5ecf8a553d10b4a71286381a953b678a11f5303bb063e31e65fd4a14e",
+      "audit": null
+    },
+    {
+      "seed": 10561,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "7abf8e4d38b0a8f20c3c0368d70a833efe17948083ffdf77fc0a1cd70bf8bf95",
+      "trace": "88e04dfa2cde73c39926aa469de677891c827fe12bffccf8fd937a6f8390da0d",
+      "audit": null
+    },
+    {
+      "seed": 10561,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "7abf8e4d38b0a8f20c3c0368d70a833efe17948083ffdf77fc0a1cd70bf8bf95",
+      "trace": "96ad4f4c40b08ada5dd938ec8d5c7e4489ab579749400d2cc029c9d4b712f591",
+      "audit": null
+    },
+    {
+      "seed": 10562,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "8509879b61932c143f93380700e202bc311a83106c7b03d78668021d64703f67",
+      "trace": "86e1bcb5f5b7ad422575b028d5ee1ac3f94beda369f1da2e47c368a9af34d012",
+      "audit": null
+    },
+    {
+      "seed": 10562,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "8509879b61932c143f93380700e202bc311a83106c7b03d78668021d64703f67",
+      "trace": "df1a8265a2099c3c947269a49229e2c63715a590f4850c243d58f040984aacce",
+      "audit": null
+    },
+    {
+      "seed": 10563,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "2b132620f9dcb530a999cb5c93795f9e526fa2deeba27badf3b534fe69a7157a",
+      "trace": "6dd78b569a7feaf2abe4768a73a53b76bafc94804d0cfdd0ede0a122a020ab95",
+      "audit": null
+    },
+    {
+      "seed": 10563,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "2b132620f9dcb530a999cb5c93795f9e526fa2deeba27badf3b534fe69a7157a",
+      "trace": "54b4a7975e70b92688c995eb784ff5b2da9a0539513ad270f77c957d2ce810cc",
+      "audit": null
+    },
+    {
+      "seed": 10564,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "4ac7b9eee2e8cc5fd2d31d1894aadb542031f123b50c0cd19d7729ec01cea451",
+      "trace": "2e4dad8ad011e3dfec92ace83f49e5cc390da463b6f9f634550da5ba40cc7d25",
+      "audit": null
+    },
+    {
+      "seed": 10564,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "4ac7b9eee2e8cc5fd2d31d1894aadb542031f123b50c0cd19d7729ec01cea451",
+      "trace": "85e7945e3d82bdf036a2c64c4f8401ae8efd4bc393816bf955796f186e58cbfb",
+      "audit": null
+    },
+    {
+      "seed": 10565,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "04ea4cbd17021dbe35e68ca158e35c28505945638a1de828f67d99c8cd552847",
+      "trace": "7d1baa54170ac4b3c19141e6ffcd3872206616cd4ef8567d4803575dc0f43608",
+      "audit": null
+    },
+    {
+      "seed": 10565,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "04ea4cbd17021dbe35e68ca158e35c28505945638a1de828f67d99c8cd552847",
+      "trace": "427a34e691a8cc3a7a2f26278f054a6c1e23eaabeddd332cf731c4dc2d0c97d5",
+      "audit": null
+    },
+    {
+      "seed": 10566,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "f8d6d5d5595724f1eb38385203ae1e942a714898be6f62e5c54ec6acd845120d",
+      "trace": "6e05aff73db91de7473090724ab7e6971f3ebe7e8b7f2757f86b5c06021098d4",
+      "audit": null
+    },
+    {
+      "seed": 10566,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "f8d6d5d5595724f1eb38385203ae1e942a714898be6f62e5c54ec6acd845120d",
+      "trace": "0ce7a3163e597ff0a51d7033861c1fbc57d329609aaefa1bf55d234f4ff5846b",
+      "audit": null
+    },
+    {
+      "seed": 10567,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "67ef95f0e5edfb85eb9fb9a4127537dc44f000a71795d04eb6aa848cb351808d",
+      "trace": "75d08b4192572c9b7cfc2700e6e54aeaf33591e5bd671723f830dcedadec2ced",
+      "audit": null
+    },
+    {
+      "seed": 10567,
+      "first": "B",
+      "winner": "B",
+      "sp": false,
+      "setup": "67ef95f0e5edfb85eb9fb9a4127537dc44f000a71795d04eb6aa848cb351808d",
+      "trace": "b150420b21cbfb78135958b7650111a1506df2455defb01282d98c3af79b6496",
+      "audit": null
+    },
+    {
+      "seed": 10568,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "e55aee04bb6b219cbf39703487df549f70724b85766d66e067f405646ffa46b8",
+      "trace": "0afbc2e23968d21890caa7abe20157b014fc69c3601bb65214e97fdc317039a7",
+      "audit": null
+    },
+    {
+      "seed": 10568,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "e55aee04bb6b219cbf39703487df549f70724b85766d66e067f405646ffa46b8",
+      "trace": "81100a47c9fce3273e876dc065371dc312249f1168ec2a62b065b017cd91ac6b",
+      "audit": null
+    },
+    {
+      "seed": 10569,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "155ca95165c3dbcf1778e8c558fb222b06d3e2b37a4f510b0c2b7dc82f65f4ff",
+      "trace": "249ec71484b782da4f6f3bb4905291b42f80566359133614aa2bb4792b659080",
+      "audit": null
+    },
+    {
+      "seed": 10569,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "155ca95165c3dbcf1778e8c558fb222b06d3e2b37a4f510b0c2b7dc82f65f4ff",
+      "trace": "8f22dd928abf615d72e58065c6ae9823e4f13dea463e59471c09756b536332ca",
+      "audit": null
+    },
+    {
+      "seed": 10570,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "c5421201d80cf9a2a38c7f4879e2c2fea3ed177477052f5cdead02b488076dfc",
+      "trace": "85ccb067e831cd15735781c13995896e854f0ade24c261d760c67d72fbd32c86",
+      "audit": null
+    },
+    {
+      "seed": 10570,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "c5421201d80cf9a2a38c7f4879e2c2fea3ed177477052f5cdead02b488076dfc",
+      "trace": "a8669e0ce12cff232205a3e6259728041eca1beb2e7bcaf8a00f6521941736a6",
+      "audit": null
+    },
+    {
+      "seed": 10571,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "566a4468985813ead514bd708838150c9e1a97b4eaf6e8d37883122b3fc3d6cd",
+      "trace": "44cbf6a92124e406d7808eb8ee5aa52e4dde7c1c72e7ef44ce4e566fb5383b19",
+      "audit": null
+    },
+    {
+      "seed": 10571,
+      "first": "B",
+      "winner": "A",
+      "sp": false,
+      "setup": "566a4468985813ead514bd708838150c9e1a97b4eaf6e8d37883122b3fc3d6cd",
+      "trace": "6ad967df47ec137623bf2170cf21ff081a0d787e42c0805241f71eb31e0814b1",
+      "audit": null
+    },
+    {
+      "seed": 10572,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "5d3717a866e0ce972cb7325a0cd22f61383d8d0d0c60d6295ec1c46481df2826",
+      "trace": "599ad404845a41588fed64136267e130ff7ff4d63b228fddb25c3eee5747b5ee",
+      "audit": null
+    },
+    {
+      "seed": 10572,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "5d3717a866e0ce972cb7325a0cd22f61383d8d0d0c60d6295ec1c46481df2826",
+      "trace": "b788acfa52e672c1a253da565417aee20e89873e7cb7f25cc6567c388a525c23",
+      "audit": null
+    },
+    {
+      "seed": 10573,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "a70ee20be5a043cebb79808f0f80ecb7955e1f480a5d9fcbe0933a7a07f7f2aa",
+      "trace": "8c0267783bd5b6087c11072ad3275f06d0cf8b9ff7fd28b4ceaea1c0d6340e81",
+      "audit": null
+    },
+    {
+      "seed": 10573,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "a70ee20be5a043cebb79808f0f80ecb7955e1f480a5d9fcbe0933a7a07f7f2aa",
+      "trace": "f6547e2bbae723b3e5d4918533319d2903c95ec728d21f18b5d8d2ff321f03de",
+      "audit": null
+    },
+    {
+      "seed": 10574,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "92c03475e01c55f54b174332211a4c13272d0a3ec530dd103f5204ca1224f6bd",
+      "trace": "09674936bc205a7c20301227b5d977d6f1b4e3566f414ef561c4a156f0f5013f",
+      "audit": null
+    },
+    {
+      "seed": 10574,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "92c03475e01c55f54b174332211a4c13272d0a3ec530dd103f5204ca1224f6bd",
+      "trace": "30388de1dced27ddab2e3f860cfe4450cfd9eef77ec27b921d1f7e3ed60fbd8d",
+      "audit": null
+    },
+    {
+      "seed": 10575,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "d50af4f391f2da188c98bca36e3bf17944e17c31c5560f6009c9fe5d8a7322b0",
+      "trace": "963a4ffea1280ec1f6263d104a22042e1ad57e9742ed218345daa7c28e88a865",
+      "audit": null
+    },
+    {
+      "seed": 10575,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "d50af4f391f2da188c98bca36e3bf17944e17c31c5560f6009c9fe5d8a7322b0",
+      "trace": "3672d949c4ae761888e0fff5688b35121a2273717a4967c03db557b66e94c264",
+      "audit": null
+    },
+    {
+      "seed": 10576,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "64e6874580a7214755eca9f067ae63a81f1720583888be32be9794859dac9665",
+      "trace": "73d50c06495e73b91d77d314484b6e2db6da0b4d5f99ddd68679ff42eb7bb21f",
+      "audit": null
+    },
+    {
+      "seed": 10576,
+      "first": "B",
+      "winner": "A",
+      "sp": false,
+      "setup": "64e6874580a7214755eca9f067ae63a81f1720583888be32be9794859dac9665",
+      "trace": "826c6c4d894f4fd36bd8a71b69ee07f1978f067cbb333fee57c2be1aa853a758",
+      "audit": null
+    },
+    {
+      "seed": 10577,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "83b6c3c52230ac8c02e1d37e6a43ff3fcdc509090ec998f0d2232ba3b722b931",
+      "trace": "3b02a274c15a55633b3e267c3f59bc133c798720a5f288f9bd52aa35474cf2fa",
+      "audit": null
+    },
+    {
+      "seed": 10577,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "83b6c3c52230ac8c02e1d37e6a43ff3fcdc509090ec998f0d2232ba3b722b931",
+      "trace": "515b6aeee87b8b8c2f90f9b9545755d841638d3764fb222ca2dd4c7500607d5a",
+      "audit": null
+    },
+    {
+      "seed": 10578,
+      "first": "A",
+      "winner": "A",
+      "sp": false,
+      "setup": "6368d31d2748c99fed37c3d461ab1eab5756dec8beae8a12e0666c1f3795f4f9",
+      "trace": "a71a8190d874ef01d0ff8b513ce0e5e0b5fef88dbbe234e91ab8b3effacf05b4",
+      "audit": null
+    },
+    {
+      "seed": 10578,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "6368d31d2748c99fed37c3d461ab1eab5756dec8beae8a12e0666c1f3795f4f9",
+      "trace": "3d64b5eca515323c3de8a6e9903acb484939ba428ce146bcf3eac97dae05b593",
+      "audit": null
+    },
+    {
+      "seed": 10579,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "0c8e5eb6157137aadb98d038035ec91950789a3452fbaf3b044ab8f1a3b138cd",
+      "trace": "f0579db1d83f0b0810103fff5469b2fbd51236bfc7b75ca565cf045541c139f8",
+      "audit": null
+    },
+    {
+      "seed": 10579,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "0c8e5eb6157137aadb98d038035ec91950789a3452fbaf3b044ab8f1a3b138cd",
+      "trace": "5910c41ea0911dab0494dc368527a0ebe874cede736e497fe032ded7401b373a",
+      "audit": null
+    },
+    {
+      "seed": 10580,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "b4f39bcbbd9ea566465a5ce462c41e3c0d041b6b2617f16ec7e5ff9891db53f7",
+      "trace": "a43ab30a771dcbd75f742c02b054f5d4e0d7a2c805b18ef3fe770d1086f52da6",
+      "audit": null
+    },
+    {
+      "seed": 10580,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "b4f39bcbbd9ea566465a5ce462c41e3c0d041b6b2617f16ec7e5ff9891db53f7",
+      "trace": "25a439823b57f68dcd670584645730ea4912f3af8a6e6396554cf4393df4b902",
+      "audit": null
+    },
+    {
+      "seed": 10581,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "2006f2cae098ab7f9e6b22669e3bca838c1adc9af7250cdeba5d069eceba90e9",
+      "trace": "465148ec02c3e9b0e4f337eb143e33dee05ecc9b955b4f098ef241be38fe4a0e",
+      "audit": null
+    },
+    {
+      "seed": 10581,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "2006f2cae098ab7f9e6b22669e3bca838c1adc9af7250cdeba5d069eceba90e9",
+      "trace": "a4386d1a6b8cef3a934fad3fb7c1c70d24a8aa8c70eba63018a6ffb9d6c34e33",
+      "audit": null
+    },
+    {
+      "seed": 10582,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "233d70670bfde797a1c3b9a59ad3bd55506e3dda8560b40ae47e03ae7a4e4738",
+      "trace": "a438b6affe559aa79afcf8a834b1510a4d47d3ed6427c46d526005c74541ce7d",
+      "audit": null
+    },
+    {
+      "seed": 10582,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "233d70670bfde797a1c3b9a59ad3bd55506e3dda8560b40ae47e03ae7a4e4738",
+      "trace": "a0f4fe66d71c953539f374b66db968db7c1a13c73702f509b298a8c73c84f9f5",
+      "audit": null
+    },
+    {
+      "seed": 10583,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "2a329d798b6e432a77d313743abeca1925d127b42a7e79db629b2adb21b6c9d9",
+      "trace": "40d5a448bfc3d239234610751da3aae9db684e9043a134106dfcf46b187348ab",
+      "audit": null
+    },
+    {
+      "seed": 10583,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "2a329d798b6e432a77d313743abeca1925d127b42a7e79db629b2adb21b6c9d9",
+      "trace": "2b5cf68ac22e2349bc447ff165bfbecb753008cf7be2bdccaa22dd407d6d6948",
+      "audit": null
+    },
+    {
+      "seed": 10584,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "b5f7f9a50af0763920f08b79bbf3a45cd795c77270ce6037f9eaa379315b51ef",
+      "trace": "130f45cc837fa999920437d2dfdd82f1b213ab9df6b64d7923d747920b203212",
+      "audit": null
+    },
+    {
+      "seed": 10584,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "b5f7f9a50af0763920f08b79bbf3a45cd795c77270ce6037f9eaa379315b51ef",
+      "trace": "023e03d05533a6d4ed71e7631226501afb89f07573cbd4315151b768499e548a",
+      "audit": null
+    },
+    {
+      "seed": 10585,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "c64f78c2b1464238ef43f30ab4b4a6202ad7f2391bb18d9d9b3379bbb25271ad",
+      "trace": "230fbf1f324aabb6c5558a4e217abfb65315a7072b8be207b03c3ed407c53011",
+      "audit": null
+    },
+    {
+      "seed": 10585,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "c64f78c2b1464238ef43f30ab4b4a6202ad7f2391bb18d9d9b3379bbb25271ad",
+      "trace": "b72053db6367c588d9daacc3d60500e519bc9b8d8b03733e09f83e3cd6a94459",
+      "audit": null
+    },
+    {
+      "seed": 10586,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "dbf54430ad2befcce82098a91b1a666aa57cc5f8883ca81f56d8ae912e7586f5",
+      "trace": "41d53dc58d55a3dae2d3aacc58b0b85a0c17c4e115c2e1852dfb0e8c867ef822",
+      "audit": null
+    },
+    {
+      "seed": 10586,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "dbf54430ad2befcce82098a91b1a666aa57cc5f8883ca81f56d8ae912e7586f5",
+      "trace": "a24984b533b95bf79573f60153762a06ecdabd39f0f9dadc4be93c2321f90084",
+      "audit": null
+    },
+    {
+      "seed": 10587,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "e999f92d885c7f1eadb00b497ab68360390bf273ae1399b46c65b532e7f8c0e8",
+      "trace": "b2b4229d1e175948fb18373c453d7b1001930aac045a8576cb5bb2684ddff75e",
+      "audit": null
+    },
+    {
+      "seed": 10587,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "e999f92d885c7f1eadb00b497ab68360390bf273ae1399b46c65b532e7f8c0e8",
+      "trace": "9812791e645a992a406cf88761ba3528ec2e4a871807a7b6c8034d9ad70dee9f",
+      "audit": null
+    },
+    {
+      "seed": 10588,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "3f9f6a6965b5ae74a7caaf90bbf3c21341d05948582339001c1f21041fd375e0",
+      "trace": "24c8c2e5ffea9c98a1622c3c2652b20f007da8149c0ee2fe50a9b7c262118067",
+      "audit": null
+    },
+    {
+      "seed": 10588,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "3f9f6a6965b5ae74a7caaf90bbf3c21341d05948582339001c1f21041fd375e0",
+      "trace": "718e7a04510243ead94dc2bf11524c2cb9ac7a7b243eee41d3d49c32565600c6",
+      "audit": null
+    },
+    {
+      "seed": 10589,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "ac330ae656b4ad0f4936277fdcece71b696a647ea480e6a349d95f2533d1757c",
+      "trace": "0af21bf655bf90b29da95e5378d9c4ddf401bf48ed09fcf98a54b5d4a7849c7c",
+      "audit": null
+    },
+    {
+      "seed": 10589,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "ac330ae656b4ad0f4936277fdcece71b696a647ea480e6a349d95f2533d1757c",
+      "trace": "7f66b687f101cf753cca11569d5b7fb279c15b93a268b6115b5f15c44794af03",
+      "audit": null
+    },
+    {
+      "seed": 10590,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "d74ff3f0c3194901c5dded2429f06175adb19219c8d200f6e37bc05d1b7da7ea",
+      "trace": "2257759bb4d80d2577920a4bd84fac2c2b18afb5aa4cccf181d79c9ba1fbcc98",
+      "audit": null
+    },
+    {
+      "seed": 10590,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "d74ff3f0c3194901c5dded2429f06175adb19219c8d200f6e37bc05d1b7da7ea",
+      "trace": "04e1bfaad11e6ff99c2d2d87d90ea2ef45c23d050eaedc9215c639774d29e27f",
+      "audit": null
+    },
+    {
+      "seed": 10591,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "b6257ee33075ad0dfa5318844821ae258f2645b0a44bc97707ec4066e9ff9a33",
+      "trace": "137d20923d6903c8384edf26245af2849ad90de6fd04b26e93856ba77b76cd99",
+      "audit": null
+    },
+    {
+      "seed": 10591,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "b6257ee33075ad0dfa5318844821ae258f2645b0a44bc97707ec4066e9ff9a33",
+      "trace": "86e8bab11949318e3b1eb93973859d102b6ed87f62f4c960b6aa789504cec3ae",
+      "audit": null
+    },
+    {
+      "seed": 10592,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "f8df420f23fe12e7b41c82df759e5274daebce2228908fc5bab3f1f44df665df",
+      "trace": "aa33c8b088c61467803b9ed27136cca214b8eec238a86ea1201bd24d70b7255c",
+      "audit": null
+    },
+    {
+      "seed": 10592,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "f8df420f23fe12e7b41c82df759e5274daebce2228908fc5bab3f1f44df665df",
+      "trace": "3f08263398ddffe83facce169eaf9f008c8ae426e14aa9fe46ef23e41c3b60de",
+      "audit": null
+    },
+    {
+      "seed": 10593,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "6c45cfa535e7eea8d737d5db8f792514a4beee1816773ec27f6e3d98c968f520",
+      "trace": "88c854ea7c90c58a1edb5e623528564f734c56a46655bc318e4d104eba2908cb",
+      "audit": null
+    },
+    {
+      "seed": 10593,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "6c45cfa535e7eea8d737d5db8f792514a4beee1816773ec27f6e3d98c968f520",
+      "trace": "6e4f593d551eb18468d1d6919df50d80aab71845775de016b52c38e83a525424",
+      "audit": null
+    },
+    {
+      "seed": 10594,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "26d46fe969e9818429f1539f7e02fd50d92821d80a5f2227616056452ea07714",
+      "trace": "0cc844af3a1b3a21b2205c2c612c3817afba09080e821bc81fec270325f2a2f2",
+      "audit": null
+    },
+    {
+      "seed": 10594,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "26d46fe969e9818429f1539f7e02fd50d92821d80a5f2227616056452ea07714",
+      "trace": "ff5864768e8d026e6dba39a345fc12280581b7e9777fd92fdd9330dda567b5f7",
+      "audit": null
+    },
+    {
+      "seed": 10595,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "bd6938c2966ac368d2e5b864975c950e0981977dd116c72b3bf245a129dfda65",
+      "trace": "a2482ae088e50f8ca1c131f3bc051d1b164b187621efc1146ef052f29b8ca4cd",
+      "audit": null
+    },
+    {
+      "seed": 10595,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "bd6938c2966ac368d2e5b864975c950e0981977dd116c72b3bf245a129dfda65",
+      "trace": "c3813b70fd89aecaaa6679a4838a5f0e97a22e16ef08a96fc38921f8353cde26",
+      "audit": null
+    },
+    {
+      "seed": 10596,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "bedba1a710a989938fe003f2ffba97a7738b6e54a9f38c776684a6ad6c791ede",
+      "trace": "f18dab40d21108d25c06aef3aa3d513b8e0f96a8d1c9a29ff1fc5da14dfb6b34",
+      "audit": null
+    },
+    {
+      "seed": 10596,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "bedba1a710a989938fe003f2ffba97a7738b6e54a9f38c776684a6ad6c791ede",
+      "trace": "06848c0af63ce0ffe65b169a91bc6110cbccf5dba892fca339c18c679ad84ed2",
+      "audit": null
+    },
+    {
+      "seed": 10597,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "69994ac8866da8bcfde10638d1d2015d68d96a77f5879ab38840648371fdc450",
+      "trace": "301815047b1cf28f3012570a54613271ee280136213ad5b8027170fa6e76059c",
+      "audit": null
+    },
+    {
+      "seed": 10597,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "69994ac8866da8bcfde10638d1d2015d68d96a77f5879ab38840648371fdc450",
+      "trace": "14140c1e4460ecbabe4424e9169ebaa05439fe4147367a880e9211497a85ea98",
+      "audit": null
+    },
+    {
+      "seed": 10598,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "5155e4e0f807dc50d1b9c7e5f2ecc94ebcc0beb2220dfc29afd8ed9baffd98b8",
+      "trace": "c26657ac3911b6763f29aa871ebb83205240cf6cc7f8890e5a78c59c4a6a2326",
+      "audit": null
+    },
+    {
+      "seed": 10598,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "5155e4e0f807dc50d1b9c7e5f2ecc94ebcc0beb2220dfc29afd8ed9baffd98b8",
+      "trace": "e36720b9b69bf829a044770f2f8e9505352fde64758b470e02a7ac83cc5281ee",
+      "audit": null
+    },
+    {
+      "seed": 10599,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "c27777265efbdd9b401cc26dc2784838e133705066fbd1613deaf4ad97915472",
+      "trace": "9580252f83f94ecdd8bf6abd8511a820818492268313c102de552815150a69f5",
+      "audit": null
+    },
+    {
+      "seed": 10599,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "c27777265efbdd9b401cc26dc2784838e133705066fbd1613deaf4ad97915472",
+      "trace": "75c8f1080bfd81bde366f72081f9b4ade8dd51312867c1e27f55cb12cbb47ed5",
+      "audit": null
+    },
+    {
+      "seed": 10600,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "4c64f8b50d5253a99fd3441fb5dfda18850a30aecac2c7c42829a41ec96d076a",
+      "trace": "39ddd9aebb4bc799766146fd2f3d1ae423a4076dacb040482e5a4b0e0462b5c5",
+      "audit": null
+    },
+    {
+      "seed": 10600,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "4c64f8b50d5253a99fd3441fb5dfda18850a30aecac2c7c42829a41ec96d076a",
+      "trace": "be5c78b94ba02035bba5a4832891d6a624e2dd0347cb0f4b52ec87ccfd4e2225",
+      "audit": null
+    },
+    {
+      "seed": 10601,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "f3f50c6b1b44ea12a61c67339bd02e1f25ff68e84bf95830fb2af075b72a4f87",
+      "trace": "f90c3332468e770b90d9133a8441dea409f5c85099ee3ad754aa519e08a7aafa",
+      "audit": null
+    },
+    {
+      "seed": 10601,
+      "first": "B",
+      "winner": "A",
+      "sp": false,
+      "setup": "f3f50c6b1b44ea12a61c67339bd02e1f25ff68e84bf95830fb2af075b72a4f87",
+      "trace": "ee8887e86e6b426bb9b09113b33a4f54240d88cf30bc4b9381e6ff4e272be7b5",
+      "audit": null
+    },
+    {
+      "seed": 10602,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "42ad506cbc82a2e017e9cc862f491be40adf2a7fbe709357e3110ffb9030d0be",
+      "trace": "d188f3e5b87af55ee7fef920896fd2e6cff12d0b923e68a4c5be135bee5961c2",
+      "audit": null
+    },
+    {
+      "seed": 10602,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "42ad506cbc82a2e017e9cc862f491be40adf2a7fbe709357e3110ffb9030d0be",
+      "trace": "4b9257ff9ed645603876695ec6a84eea10ed335bbfe83b56420031e055c78a84",
+      "audit": null
+    },
+    {
+      "seed": 10603,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "f2f96409f981eb70140beed18b88999173c3292ef49f8d50b8f65036a34a10c5",
+      "trace": "7763f5fe3c5b52617c899e2b510916d62eca78e10c2ad108d4762dcc2ab375bb",
+      "audit": null
+    },
+    {
+      "seed": 10603,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "f2f96409f981eb70140beed18b88999173c3292ef49f8d50b8f65036a34a10c5",
+      "trace": "393ba6b759ac93cbf531a19c3fe2f3f4d833de75ae718386a8eb07038f9a38c4",
+      "audit": null
+    },
+    {
+      "seed": 10604,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "a44e6ffbacd51060572ae98b7f5f6c5373b4597585b95c49eb6082e626998509",
+      "trace": "0fbbe79933ab639994fab7af4d429ce7434ad2e7b875292788640c4babdc448a",
+      "audit": null
+    },
+    {
+      "seed": 10604,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "a44e6ffbacd51060572ae98b7f5f6c5373b4597585b95c49eb6082e626998509",
+      "trace": "6c7d35e4eb72b77844c9e9d420076bd8324f8647688c5cbada288618ab03f9a8",
+      "audit": null
+    },
+    {
+      "seed": 10605,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "aa3c66b825a208fe04fa4114914afaba43e17a92a91c538741195f1fcbf3e266",
+      "trace": "a9db44572648cd2e753878e83d312a01ee6ecf5e45f8fea53dd35efbe582319b",
+      "audit": null
+    },
+    {
+      "seed": 10605,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "aa3c66b825a208fe04fa4114914afaba43e17a92a91c538741195f1fcbf3e266",
+      "trace": "5df633ac337c6e7bbca9474d058ddb2e9f178056ca9317063b838b76738c589e",
+      "audit": null
+    },
+    {
+      "seed": 10606,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "2081910f9e94840fe27d880f485ecf02eec3f7b0ea8f572b2bd68bb2a40b0011",
+      "trace": "204c8b54fc3f6b86ec834d2c81a365dfed83f90b7884f168756b4ac23bbc227a",
+      "audit": null
+    },
+    {
+      "seed": 10606,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "2081910f9e94840fe27d880f485ecf02eec3f7b0ea8f572b2bd68bb2a40b0011",
+      "trace": "3d0ab1024249c05d135d945c7f2ff38b83b43396e448604e4e2f93ea43b30146",
+      "audit": null
+    },
+    {
+      "seed": 10607,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "a6102032b7f27016c1e53498174e9203090a5ba732392a023b8d1f273ca35301",
+      "trace": "f40e980c96925c7a0c388c51cd4a041433dc812e6efb252504a435979fd23555",
+      "audit": null
+    },
+    {
+      "seed": 10607,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "a6102032b7f27016c1e53498174e9203090a5ba732392a023b8d1f273ca35301",
+      "trace": "222b54c1b89a17784eaa09da2fd387de8435fccb6de0a9cd7133a1f17375e1c2",
+      "audit": null
+    },
+    {
+      "seed": 10608,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "a2d108bcc49c2c3fa11caecbf91207c31e6c58988eda083171c2ff99903f700f",
+      "trace": "8a4a5df3c764b2ed606e6ac86abddb845c67cf3eb3a1ea0c272d28fb52612508",
+      "audit": null
+    },
+    {
+      "seed": 10608,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "a2d108bcc49c2c3fa11caecbf91207c31e6c58988eda083171c2ff99903f700f",
+      "trace": "75ed96ee049d39454595f989347a45536bdec71edf22808d8242739872dcfb15",
+      "audit": null
+    },
+    {
+      "seed": 10609,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "6e99fcf4b691211081d607df454804f0a06843a85b9c5b871641be348df915cb",
+      "trace": "ea15885b5bc5d81fed607db0b7424a795e4782be4bd66e6d0e02856ee31e5d19",
+      "audit": null
+    },
+    {
+      "seed": 10609,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "6e99fcf4b691211081d607df454804f0a06843a85b9c5b871641be348df915cb",
+      "trace": "6af043ee55cd241a8d2bf9bc1e837f91eca1c3d2b850af26fc30b75f2baf75fe",
+      "audit": null
+    },
+    {
+      "seed": 10610,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "faf5cc3cb49c392816b9178e17a3f9e4639a2ef4c7b0bbef38782f50f37e931e",
+      "trace": "7caf9ed185b727294af46375ba8dad2c36d7fab1a9de0fc04eebe5f10597a803",
+      "audit": null
+    },
+    {
+      "seed": 10610,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "faf5cc3cb49c392816b9178e17a3f9e4639a2ef4c7b0bbef38782f50f37e931e",
+      "trace": "e04f4b9e78b4634704ffd5258ddab2c8fead6663df1158e249a73686eb74cdfd",
+      "audit": null
+    },
+    {
+      "seed": 10611,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "3796f6394749037ebcacae62fa2de2f3bff9a070b38d3be3442ebf7e7af6d228",
+      "trace": "29fd19f77bc7e57b36206fb2652a0075d24067dbc2d0649cbd43ba7dfe7f257b",
+      "audit": null
+    },
+    {
+      "seed": 10611,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "3796f6394749037ebcacae62fa2de2f3bff9a070b38d3be3442ebf7e7af6d228",
+      "trace": "eef36d38aca88659f900d017da91d058918f92341f3e2a6eb1fae1f631c0a724",
+      "audit": null
+    },
+    {
+      "seed": 10612,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "19a70d6c4021b8a7f66e1755c8c89f1060f099c478143a7c74423bb90e27e4e2",
+      "trace": "8886e3345a128f1a062879eb137410ec10bb65274c34ec8b15faf43b277bfb29",
+      "audit": null
+    },
+    {
+      "seed": 10612,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "19a70d6c4021b8a7f66e1755c8c89f1060f099c478143a7c74423bb90e27e4e2",
+      "trace": "6dde6d7da60309ecdb4f3dca1344cafd11376e124fc392185918d13d22b7f38d",
+      "audit": null
+    },
+    {
+      "seed": 10613,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "f34dfe51f5dd49a9b91311dda8d90f60c953d6b47d6a2a17f716452331e2746c",
+      "trace": "ea818040d9156d9b1a91b80f0d89189c0d4fb4e52210f4ab4006b992db5c73b1",
+      "audit": null
+    },
+    {
+      "seed": 10613,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "f34dfe51f5dd49a9b91311dda8d90f60c953d6b47d6a2a17f716452331e2746c",
+      "trace": "d19881ddb690f6eb3b990a77c975ea22483cd19889c1cc30302437d051a53f18",
+      "audit": null
+    },
+    {
+      "seed": 10614,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "9cc16ce4b58d624f50f301184d0bb62e85f09ba471edcdc739ae846a441883db",
+      "trace": "dcd4221bb0fa6f86751392694842ec9aed9f77ae00b0b7b99e18f8eee705ffe6",
+      "audit": null
+    },
+    {
+      "seed": 10614,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "9cc16ce4b58d624f50f301184d0bb62e85f09ba471edcdc739ae846a441883db",
+      "trace": "63d34f8905ba79e2e38a4d7d4b2e18b9cd041b6afbbef05074c47c8e97528ae8",
+      "audit": null
+    },
+    {
+      "seed": 10615,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "94390c558ff0c0b3fd98bdb30c34af4bc10840767fbef62925f2c73b0d62364c",
+      "trace": "9afd278b2ad53a8882e524d8abdf70142b6ee78a04d4c43064b0f3163ac851a0",
+      "audit": null
+    },
+    {
+      "seed": 10615,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "94390c558ff0c0b3fd98bdb30c34af4bc10840767fbef62925f2c73b0d62364c",
+      "trace": "28e21f493080d0c05a33ec27f10bda862dd744004b8afbc4101913c5aeaf01f2",
+      "audit": null
+    },
+    {
+      "seed": 10616,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "470cacaae4b9a1b5a82f1d94f4a512821030758e1d72d65a98b075582b04590d",
+      "trace": "367b53b4d5a43107aaacd89cb1d8fce5800710aa3e2f20fce950a2fa07cace3c",
+      "audit": null
+    },
+    {
+      "seed": 10616,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "470cacaae4b9a1b5a82f1d94f4a512821030758e1d72d65a98b075582b04590d",
+      "trace": "68d0397b08c6918f80226c4416b73a4d9363ca38615330c711a57d9181556eb2",
+      "audit": null
+    },
+    {
+      "seed": 10617,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "6bf0066e2372bd3b4cfa6f8093045f5ba8cc94915530e577c68393ba338d7c1e",
+      "trace": "9328e1d6e27f0fca31e227cf59f5369dc0d120b6325ee0875fbbd77f98e6da08",
+      "audit": null
+    },
+    {
+      "seed": 10617,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "6bf0066e2372bd3b4cfa6f8093045f5ba8cc94915530e577c68393ba338d7c1e",
+      "trace": "374b954fe6aca86a27d716e3eded0b06770931ccd2fad292702aaf324c9de712",
+      "audit": null
+    },
+    {
+      "seed": 10618,
+      "first": "A",
+      "winner": "A",
+      "sp": false,
+      "setup": "341735e71657d1d4e6efc66c90b5e4ba8bdb045271c7916288addabefb217c37",
+      "trace": "5edc3a50e86e1c79fa033aaf04a21f4aab0383bda6bc4e8d8422b56a87a23fae",
+      "audit": null
+    },
+    {
+      "seed": 10618,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "341735e71657d1d4e6efc66c90b5e4ba8bdb045271c7916288addabefb217c37",
+      "trace": "50b87b5cfe072bf7ff0d9c103069a48d084482cd492ea5a48a9ba09aa5f10f61",
+      "audit": null
+    },
+    {
+      "seed": 10619,
+      "first": "A",
+      "winner": "A",
+      "sp": false,
+      "setup": "6babd8564d51d561cdbbbae5f230548db3f1d629a50e820a3ef62f0ee36b9ecf",
+      "trace": "98465d949bdefe96fe8d128563d4e42bf4722e2f049632eaf44031b348177f71",
+      "audit": null
+    },
+    {
+      "seed": 10619,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "6babd8564d51d561cdbbbae5f230548db3f1d629a50e820a3ef62f0ee36b9ecf",
+      "trace": "d94cd8ba48b4c0f53671670f7cfed935584673eec7c4e860106122bf608091a8",
+      "audit": null
+    },
+    {
+      "seed": 10620,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "e29c58f5b1f64b6dd4f55f97b89e68a64c6330ebb271c9ad1eb288635e07f6a9",
+      "trace": "3e45d608129ecf9e79b5057ff7292e50efeaa28b0e243de078b596d32e370ed3",
+      "audit": null
+    },
+    {
+      "seed": 10620,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "e29c58f5b1f64b6dd4f55f97b89e68a64c6330ebb271c9ad1eb288635e07f6a9",
+      "trace": "5d527693bbf89caf5c50748aea25947bc5ec066f71a9a71588af00b2cfd5ce89",
+      "audit": null
+    },
+    {
+      "seed": 10621,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "e26a028431edd9e0d4b4b03979e5d4b18aa54498ccf19fcc4400f603c6d5cc11",
+      "trace": "807b2691f17f0ec66a6622ae62fbd94fe27462b3a5d2f555a32948baff6751e0",
+      "audit": null
+    },
+    {
+      "seed": 10621,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "e26a028431edd9e0d4b4b03979e5d4b18aa54498ccf19fcc4400f603c6d5cc11",
+      "trace": "6295058bfb8e1db6aabe6816e690a7b3c2329804c42e4de8e0a84e4b3aa30110",
+      "audit": null
+    },
+    {
+      "seed": 10622,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "fc3b56fbd22e0e1f6862ec2ae9402a9a7ef746bc06e66c35d771e8cd483c074a",
+      "trace": "1782e41b1037c6d054dc32a74bf452ec408ec2ae80138335af228a8470adbbc4",
+      "audit": null
+    },
+    {
+      "seed": 10622,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "fc3b56fbd22e0e1f6862ec2ae9402a9a7ef746bc06e66c35d771e8cd483c074a",
+      "trace": "71e4f7ef7f79f7eeaf5c4d4f22cdba13a27d74ce50399cf83973e810950631d5",
+      "audit": null
+    },
+    {
+      "seed": 10623,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "4788cf3b3cab8209b547f9e00af7e0ed4f6489cba0e43f8db1201bccbb6ad58e",
+      "trace": "0c7677fb91bfcf7538b0d959d5e29af38ebc9e98bfaae8c3d1083751e327af3d",
+      "audit": null
+    },
+    {
+      "seed": 10623,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "4788cf3b3cab8209b547f9e00af7e0ed4f6489cba0e43f8db1201bccbb6ad58e",
+      "trace": "5ed0ef32dd82ceed3ba73f71e96db2d670105f21c9264ba94cdb77322325b53c",
+      "audit": null
+    },
+    {
+      "seed": 10624,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "589e4dbf86ba7f81dc4f55247692394a59d8e889c671081b7264bc61c244cdb5",
+      "trace": "13e8c38984821717906e238cf5097b896cd146b61859ca64540daa82ef33a8a7",
+      "audit": null
+    },
+    {
+      "seed": 10624,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "589e4dbf86ba7f81dc4f55247692394a59d8e889c671081b7264bc61c244cdb5",
+      "trace": "953da7c3a09e0bb5f428a6f775e4bd4849b3cbe6d6f886def23366495570975a",
+      "audit": null
+    },
+    {
+      "seed": 10625,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "f7f915d2b8559426763a7e0d752ebca22310acd1c828a2c073c796177b9def75",
+      "trace": "1f24a2db66d6d1bdfcfbc797ac8960b9451e1e40cb56214f32b45abda131a198",
+      "audit": null
+    },
+    {
+      "seed": 10625,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "f7f915d2b8559426763a7e0d752ebca22310acd1c828a2c073c796177b9def75",
+      "trace": "f59ee672849a6f0644ef556dadb178a25ff8cddad90987a5749dfaf7d04b9bf2",
+      "audit": null
+    },
+    {
+      "seed": 10626,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "b2ebcafba36e9370db9cc65ad26e5b2bce74fed80061ce2bcb1bb8b20f3f9dd9",
+      "trace": "be04852c5c1d6ac16723488c05f0044666d76b44fc63ed747789435d3d800ea8",
+      "audit": null
+    },
+    {
+      "seed": 10626,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "b2ebcafba36e9370db9cc65ad26e5b2bce74fed80061ce2bcb1bb8b20f3f9dd9",
+      "trace": "abc56a3068280e864a8e489b81b16f5733a3b290edfa34b49eff57e3acf187a2",
+      "audit": null
+    },
+    {
+      "seed": 10627,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "d84b12a683d7c231ec59efcf9006ec4e3d3df0e7ad27a1d964327ad24640f4fd",
+      "trace": "ca2262e4d606c895cc9596cf7a49459140b7b8e7d56d125296ab556865df521f",
+      "audit": null
+    },
+    {
+      "seed": 10627,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "d84b12a683d7c231ec59efcf9006ec4e3d3df0e7ad27a1d964327ad24640f4fd",
+      "trace": "8e1b90f10360ec85a01c3de8554ea416f50d36d88df95562c4317f25d0ffb71e",
+      "audit": null
+    },
+    {
+      "seed": 10628,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "097af6169d3a5e37bbae7a1dce83767053a7a12ebdd59fb620160bbd98672fdf",
+      "trace": "f790f5aa80a5053ede5e9afd87ac9a468288f40020ef8965f0d421793dd1621a",
+      "audit": null
+    },
+    {
+      "seed": 10628,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "097af6169d3a5e37bbae7a1dce83767053a7a12ebdd59fb620160bbd98672fdf",
+      "trace": "372313598a44b43d6ce6291b2c6ccc6b996b00f0b1972c606b9bf3cf0699220f",
+      "audit": null
+    },
+    {
+      "seed": 10629,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "6336afbcd37b24a54f8641990c3cba3e879e9e5628da61fefce54ba9f62aba0e",
+      "trace": "e58136a7f8c6c6187cbbf04ce8962ff12a49d857a15c0d099903e64ca1c3fe3f",
+      "audit": null
+    },
+    {
+      "seed": 10629,
+      "first": "B",
+      "winner": "B",
+      "sp": false,
+      "setup": "6336afbcd37b24a54f8641990c3cba3e879e9e5628da61fefce54ba9f62aba0e",
+      "trace": "e86177f103e3453420e51e99d2cef026ea59e85566668539439f75b5c8eb9779",
+      "audit": null
+    },
+    {
+      "seed": 10630,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "fa81408b3ee1e841c23622cc552e7204ad5206677b54cf79632b62802be8fc44",
+      "trace": "5be1b307c04ffd9070b0d13a17b3b6e76adafa1f4752e152cd172a4a43def04e",
+      "audit": null
+    },
+    {
+      "seed": 10630,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "fa81408b3ee1e841c23622cc552e7204ad5206677b54cf79632b62802be8fc44",
+      "trace": "5e5a358fa77d4410b51fa89a7593fa7a5f8398b0c2ef2985bd08fe190a62a80c",
+      "audit": null
+    },
+    {
+      "seed": 10631,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "c107a2620bfe41e4173d0ca31dbe751b86c4a5e0e68825af636df97f2d4f5af6",
+      "trace": "61915e6855586c09553a11d8066ae5572b8ea653b51a8d21cfe9273e7833647a",
+      "audit": null
+    },
+    {
+      "seed": 10631,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "c107a2620bfe41e4173d0ca31dbe751b86c4a5e0e68825af636df97f2d4f5af6",
+      "trace": "2c727125266f8a67a1b7a4a2341b46245032842b51cd473f4de39791e4ea57d4",
+      "audit": null
+    },
+    {
+      "seed": 10632,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "7205ad9ead9686e56df5f4784a659e4d5b1b022aa9fd0e1c16de00a1c1629594",
+      "trace": "4b0ecd9ef5cde73df49ff7f7df9a150074354484786a92927fc9282465a6048a",
+      "audit": null
+    },
+    {
+      "seed": 10632,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "7205ad9ead9686e56df5f4784a659e4d5b1b022aa9fd0e1c16de00a1c1629594",
+      "trace": "3196a2c9627ebd8bbade71b22156aab6e87cfdb44af4d4c0acaae9b887f42c24",
+      "audit": null
+    },
+    {
+      "seed": 10633,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "ba43c542c8d848d1483b3b293dc7eba79b60311e80fba0396ef46436fdfd0b0f",
+      "trace": "da94c41415b8d33b27a82c297dfef7c9c560e709893a8b286e2046986509f9d9",
+      "audit": null
+    },
+    {
+      "seed": 10633,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "ba43c542c8d848d1483b3b293dc7eba79b60311e80fba0396ef46436fdfd0b0f",
+      "trace": "998b857de5cc69202075c8a31151ebcebe07e0ebd673ab539cae232cb72a7498",
+      "audit": null
+    },
+    {
+      "seed": 10634,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "158abc9b5d1ce276ba63f5d6a135a0dd774eef0c57a20d2d5200113a12451430",
+      "trace": "52c2026e36dc78bdbc839a894c1bbdddb987cbed70cc4376bfacbad27b5c35df",
+      "audit": null
+    },
+    {
+      "seed": 10634,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "158abc9b5d1ce276ba63f5d6a135a0dd774eef0c57a20d2d5200113a12451430",
+      "trace": "c2ddc5fbd8e973271fb2e54a0ea3ec05f9b332f6ffd5f43de576b33ea3c58a8f",
+      "audit": null
+    },
+    {
+      "seed": 10635,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "58efef49815d5d87e4ad8c10b8e8f14f7d2707596816a651560cd01f78d3f34d",
+      "trace": "b53c5d5d1ac2558c2c2ad5ab3545592aa64e2ab46b149f940248ae4d2d7b4945",
+      "audit": null
+    },
+    {
+      "seed": 10635,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "58efef49815d5d87e4ad8c10b8e8f14f7d2707596816a651560cd01f78d3f34d",
+      "trace": "001f6991e7cfc25f6d45087c8a3b289d067f621e18917c596de47d51afdab1d1",
+      "audit": null
+    },
+    {
+      "seed": 10636,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "3690b24cbb5bf97e7d81a39922005bfdea33e03bd789deae9734d991627d129f",
+      "trace": "762b1a1a10330fbedcb01eeedd82e8cfb7cff9e7e9feb341a4ea620df0528a09",
+      "audit": null
+    },
+    {
+      "seed": 10636,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "3690b24cbb5bf97e7d81a39922005bfdea33e03bd789deae9734d991627d129f",
+      "trace": "319dcb162ab3c67b880d699fa821c98c998253b76fded216c9ac2313a74ca4ff",
+      "audit": null
+    },
+    {
+      "seed": 10637,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "ff51e9e2f8183f36da5c17e89b1ca3bf9ea20ded560d3f0ded467764ee9537d0",
+      "trace": "bbd644445a2245636af8ba6df2be7886db0a9b0cfe5babd49a3f290baf01cc73",
+      "audit": null
+    },
+    {
+      "seed": 10637,
+      "first": "B",
+      "winner": "B",
+      "sp": false,
+      "setup": "ff51e9e2f8183f36da5c17e89b1ca3bf9ea20ded560d3f0ded467764ee9537d0",
+      "trace": "f83bf7174ffbfe35fd9fddad490146e05b0ca2a1e7bbd846a8b03d8a146aac10",
+      "audit": null
+    },
+    {
+      "seed": 10638,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "08775508dc37b73b53fe47b36425f020aa934b53f4885ac1d171bd34548138da",
+      "trace": "f8b69fac5d117dc2429dc380a3ab30e95af46527e7316608cef792c8d27c64a1",
+      "audit": null
+    },
+    {
+      "seed": 10638,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "08775508dc37b73b53fe47b36425f020aa934b53f4885ac1d171bd34548138da",
+      "trace": "086d91781e8b91e2d56058302f5b613ba4caf7d6e5b87248c2fa1fb7749e3dd4",
+      "audit": null
+    },
+    {
+      "seed": 10639,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "1d513b90ff698b252a8c29605b87ccadb1eb52545e852ed2ac9bda5635157432",
+      "trace": "2cc309e3362088888c9fc8f99a5c8d09f9abb4eb4c52cc22f90c5e87361f171a",
+      "audit": null
+    },
+    {
+      "seed": 10639,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "1d513b90ff698b252a8c29605b87ccadb1eb52545e852ed2ac9bda5635157432",
+      "trace": "8954a259c9309907f2dd7e654ff069ea1c864cd5034bcc5dccd15746252ad108",
+      "audit": null
+    },
+    {
+      "seed": 10640,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "575410b7c680756133e689636204312ab2edbc96517ebf3ec62fb196f5067c1c",
+      "trace": "b630adbbe2ee251c16d5ee536dd0c4c6194b3831bb114dc15cc4456919e54a7d",
+      "audit": null
+    },
+    {
+      "seed": 10640,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "575410b7c680756133e689636204312ab2edbc96517ebf3ec62fb196f5067c1c",
+      "trace": "9317b00bda49337e0a2f659b370c9fcc85bbd8f366ba7a381a85aa485a3efa67",
+      "audit": null
+    },
+    {
+      "seed": 10641,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "82dd8093ca812cfed766c0782c24b7cd478fd50818773568ab27f7d692df8ed9",
+      "trace": "d0f956cc765dc3e36a4b279391e89d0096df5dd689230236bf0e7c87ea63df96",
+      "audit": null
+    },
+    {
+      "seed": 10641,
+      "first": "B",
+      "winner": "B",
+      "sp": false,
+      "setup": "82dd8093ca812cfed766c0782c24b7cd478fd50818773568ab27f7d692df8ed9",
+      "trace": "12b53dc173ae547138bf445537dfa9020eb6bf7e0f11ef9e9b2aeb44e2c8ef30",
+      "audit": null
+    },
+    {
+      "seed": 10642,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "c58af686dce57aa2924cfd835e5d55ccf57c61911786896da37781806d28d798",
+      "trace": "a8b5cc203b27bc80477c80c9a4a26c49dc553c31cdacc6d7ddcd135a0b54d535",
+      "audit": null
+    },
+    {
+      "seed": 10642,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "c58af686dce57aa2924cfd835e5d55ccf57c61911786896da37781806d28d798",
+      "trace": "c9e5831bbfd48d64018a7e04bd3a8c0e1f8832bff173995af30fbb4e3dd524f3",
+      "audit": null
+    },
+    {
+      "seed": 10643,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "926f96b2dd8456b117ef23ba0f487290375626a95b9ef92466c39e913a5c55d1",
+      "trace": "975da95f518919d122b15e5821843208c5227f767350d7046e53f821d6b83119",
+      "audit": null
+    },
+    {
+      "seed": 10643,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "926f96b2dd8456b117ef23ba0f487290375626a95b9ef92466c39e913a5c55d1",
+      "trace": "cd05d85d59836e7bae4db910637a0ee4e3be74c57f9c0499eba1679be364943a",
+      "audit": null
+    },
+    {
+      "seed": 10644,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "1ab124d639355512ed9eed8ad41f016db4d756d5ad1239571e1c6fb2ec02e25d",
+      "trace": "6aa62ae038cb8858d8813f5b6df82149f0dd430cae626ea0b64dfc86a4b7d04d",
+      "audit": null
+    },
+    {
+      "seed": 10644,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "1ab124d639355512ed9eed8ad41f016db4d756d5ad1239571e1c6fb2ec02e25d",
+      "trace": "3e708e7c4e86e3a931cf3ebbf03dd79441d08ab8f5a1cf4a8de8630dc0238213",
+      "audit": null
+    },
+    {
+      "seed": 10645,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "3dfa2d67a83262bac23966cbc76a2afe8cf5709c2d1d330f301b85a9427cfa92",
+      "trace": "894ad97a8de775445359f8a688db4585d5b2812b56ab4bd61d8a4d7c8050c82f",
+      "audit": null
+    },
+    {
+      "seed": 10645,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "3dfa2d67a83262bac23966cbc76a2afe8cf5709c2d1d330f301b85a9427cfa92",
+      "trace": "a60562d63c15c809f10e0ee450c2d7f8bae762239b7f5468820e229b45b20404",
+      "audit": null
+    },
+    {
+      "seed": 10646,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "2d8b32fd0dd788410a73aa74c295db0617726730b3470e47fc612096321ce604",
+      "trace": "d36750cf2c1c02897bf9fe62eb8479c81eb744d0ef6066add09486a3d1b060c1",
+      "audit": null
+    },
+    {
+      "seed": 10646,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "2d8b32fd0dd788410a73aa74c295db0617726730b3470e47fc612096321ce604",
+      "trace": "03ec8dd6178ca877725c704f62c9848decb397839e38b04f122a6df48323578c",
+      "audit": null
+    },
+    {
+      "seed": 10647,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "d03978e44f3d2ab82229cf9bb81d53ebf616ee8f01c12569a20bd79722c0915c",
+      "trace": "76b395f2fbecfd48f3a0df7015a8310585b89b3580916ea805a5ba824e7c7be8",
+      "audit": null
+    },
+    {
+      "seed": 10647,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "d03978e44f3d2ab82229cf9bb81d53ebf616ee8f01c12569a20bd79722c0915c",
+      "trace": "e491c327535848c7cb78b43fdec52c8351ae6ed1b641a8c252e30a90517c9f25",
+      "audit": null
+    },
+    {
+      "seed": 10648,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "62bb70a4cfe73b6a84166c5b607167fcb4d77f3d0f61b10f9aa67043f6a2d170",
+      "trace": "191574efd5a55308561c96e8f1e55b7cdfc2b7338957645351f80e87541bdeb9",
+      "audit": null
+    },
+    {
+      "seed": 10648,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "62bb70a4cfe73b6a84166c5b607167fcb4d77f3d0f61b10f9aa67043f6a2d170",
+      "trace": "936fbd35362057b7c890fb2e68206a3054fd137ca3cd1b74b5c7f22d7a977eda",
+      "audit": null
+    },
+    {
+      "seed": 10649,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "28898e2c32f0d94a7c827897fb374c84904e3eb4403471e9c2294fd82fb0b108",
+      "trace": "7afe58e1cb424de0b6d2ce8467a1a167089fe5a6b12556ef4d73366ccf9a1d12",
+      "audit": null
+    },
+    {
+      "seed": 10649,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "28898e2c32f0d94a7c827897fb374c84904e3eb4403471e9c2294fd82fb0b108",
+      "trace": "31c275bab71854df66fa1d156292ece286db8c71179c3b8fa13405c85de8c5d3",
+      "audit": null
+    },
+    {
+      "seed": 10650,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "4150d828349afce08c339bad3eee8a192e6c1d17638c0c83b054e213f4fab650",
+      "trace": "9e444790adcdbfef037b8dad7dd25e7a3e28a7fd366dc88177c735dfd558e486",
+      "audit": null
+    },
+    {
+      "seed": 10650,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "4150d828349afce08c339bad3eee8a192e6c1d17638c0c83b054e213f4fab650",
+      "trace": "8610b8ba531155b085997e318f51243db7e8cf01bebb40f194238fe5155938d2",
+      "audit": null
+    },
+    {
+      "seed": 10651,
+      "first": "A",
+      "winner": "B",
+      "sp": false,
+      "setup": "f38d5bb52b12b08274ca12b05312f144b34237d481ee18c1654d98d1dd883465",
+      "trace": "559e3a1b34e1424ad055539ea35fde89e7f5d57a9e648bc71bfc009c27d23ab0",
+      "audit": null
+    },
+    {
+      "seed": 10651,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "f38d5bb52b12b08274ca12b05312f144b34237d481ee18c1654d98d1dd883465",
+      "trace": "8d556305abd9735c30140a727dab8019783a54285dbaca52206cccfa24213724",
+      "audit": null
+    },
+    {
+      "seed": 10652,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "3ea832252c58e3d628e15cf6ff9cc98639f5751ceb6d262f09c0f6909e651c76",
+      "trace": "10c2d847b543aa635757756105629ca135020b070f3a22de7a66b8c981c35f83",
+      "audit": null
+    },
+    {
+      "seed": 10652,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "3ea832252c58e3d628e15cf6ff9cc98639f5751ceb6d262f09c0f6909e651c76",
+      "trace": "2dd5d881154877f0225150bc8c4c5dd510f6234ec4b8a9df6b38b16e07ee0307",
+      "audit": null
+    },
+    {
+      "seed": 10653,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "f0b50bd74f14dd1f9c115b0c2cda3fcfb8c9fd9137c0c1506c041850d90b9b78",
+      "trace": "4c9e837c9b1c111e5cc0adfecec9fc49eed24c5426e030bb93d8f75c7c802180",
+      "audit": null
+    },
+    {
+      "seed": 10653,
+      "first": "B",
+      "winner": "A",
+      "sp": false,
+      "setup": "f0b50bd74f14dd1f9c115b0c2cda3fcfb8c9fd9137c0c1506c041850d90b9b78",
+      "trace": "5fe35f006b8d906639bda64fcb20adc3766187b8d1329cd54c8f647e36a3560d",
+      "audit": null
+    },
+    {
+      "seed": 10654,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "244b1e18ca4be7de1c0b1239f98e05c15a7412d6b2ac56844dac3fec48a7166b",
+      "trace": "fb14e6bdcb9e5f077fbd104ac07f94d48e769458c2f6d4086d1129f0c48869f5",
+      "audit": null
+    },
+    {
+      "seed": 10654,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "244b1e18ca4be7de1c0b1239f98e05c15a7412d6b2ac56844dac3fec48a7166b",
+      "trace": "5a40c0a465d3be4296ce2aa7cdc6584f7297597e83259a8557804dbc32e86a7d",
+      "audit": null
+    },
+    {
+      "seed": 10655,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "acf395dfe7cad7055eb5f09721cdea9a46c204bb2e7b205f082fd891daf9b15d",
+      "trace": "763f047f34ee6f3397f65f9670733ea501a75663455c5162577183ede115bf77",
+      "audit": null
+    },
+    {
+      "seed": 10655,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "acf395dfe7cad7055eb5f09721cdea9a46c204bb2e7b205f082fd891daf9b15d",
+      "trace": "88188ddaa3d4c66c06fa14ebafb091464535ca393c25119a60deba95877ea820",
+      "audit": null
+    },
+    {
+      "seed": 10656,
+      "first": "A",
+      "winner": "A",
+      "sp": false,
+      "setup": "29752224b26ec93961f3809cc2fb8b34d727ea3e7ea2d75f3ab9a5636d403c13",
+      "trace": "02527f1fb6c0353974916378f33d94f88193f0540cbbbe1c2cfe309a0a90a0ee",
+      "audit": null
+    },
+    {
+      "seed": 10656,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "29752224b26ec93961f3809cc2fb8b34d727ea3e7ea2d75f3ab9a5636d403c13",
+      "trace": "813bb2b01dd7c07129bcaa991bd62733c86b6d067be784481cc0d641e9599625",
+      "audit": null
+    },
+    {
+      "seed": 10657,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "bcedaf7a2f729c3c6f889d817066d508f0e35aeea22bfac1f1c0fed2a52e1a60",
+      "trace": "6d70a1f6ac45b72cea82b1b824165eeff6754c1f4be26a1c14c65a73ff7041ee",
+      "audit": null
+    },
+    {
+      "seed": 10657,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "bcedaf7a2f729c3c6f889d817066d508f0e35aeea22bfac1f1c0fed2a52e1a60",
+      "trace": "fc05a4e94c63163b0efc5bde61e8e2b0af857c9dd1742b8784442979fc68cddf",
+      "audit": null
+    },
+    {
+      "seed": 10658,
+      "first": "A",
+      "winner": "B",
+      "sp": false,
+      "setup": "7a7361379f0c02363d8afd26b164c8a761ad06c06f8916c3b80fe514d60de889",
+      "trace": "bdd2669c87212f60bd99d074f4e657873397907093c36d4217b73168b2b546b6",
+      "audit": null
+    },
+    {
+      "seed": 10658,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "7a7361379f0c02363d8afd26b164c8a761ad06c06f8916c3b80fe514d60de889",
+      "trace": "a1c878b05831b29cafb3efc2feb5634194a670aa780af8e0f70b00b7cf0eb829",
+      "audit": null
+    },
+    {
+      "seed": 10659,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "7b2a0b8b154c1ca91676a8699f66b381e92f17fc9abc8159f8f1e96fa350930f",
+      "trace": "16527002d8ca5a01c5d498e125c0ad58e23e37ea4baf094d7457e2aacbcd404c",
+      "audit": null
+    },
+    {
+      "seed": 10659,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "7b2a0b8b154c1ca91676a8699f66b381e92f17fc9abc8159f8f1e96fa350930f",
+      "trace": "31de86b2c7ad0db84330c98b8cc580f295a402e2a7da086fbae9b5ad56de3aa7",
+      "audit": null
+    },
+    {
+      "seed": 10660,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "083c977722ffb9870ec4a356773cf83755e47afc0bc28751af2a02d015cfecc3",
+      "trace": "fb466a819e4f04f4f1846ca1cf2bbe5176a0b39bad0d3b5b28d82b3db4b3ebdd",
+      "audit": null
+    },
+    {
+      "seed": 10660,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "083c977722ffb9870ec4a356773cf83755e47afc0bc28751af2a02d015cfecc3",
+      "trace": "39484414760ee0f16e314095f0059748d6efa3b7ecf3ae6a825344d3ed99fb8e",
+      "audit": null
+    },
+    {
+      "seed": 10661,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "b6d9eb5b1ec9688b798750e488de507233a48fddfcc77a84f851d458fb301478",
+      "trace": "3945f3b6526d15312263a1105240195dbb0419753c472b619e965b948ffb2a0d",
+      "audit": null
+    },
+    {
+      "seed": 10661,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "b6d9eb5b1ec9688b798750e488de507233a48fddfcc77a84f851d458fb301478",
+      "trace": "0c685e444c972cf6a13fcea6d138a6112b047847506feeca3f3bf9599c8a6573",
+      "audit": null
+    },
+    {
+      "seed": 10662,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "f5862f7165b0a55aac380eaf441fcc805a51fbcced237e3cd9235e56272a2d6b",
+      "trace": "2e6a20ab938abe79230dba17b4e4e07c13cf79adedcae411772b8f3e581e7367",
+      "audit": null
+    },
+    {
+      "seed": 10662,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "f5862f7165b0a55aac380eaf441fcc805a51fbcced237e3cd9235e56272a2d6b",
+      "trace": "0a07fd4a2858a4d2f92446529718e75f30393bfda5a2572390b8a0d22e4b55ea",
+      "audit": null
+    },
+    {
+      "seed": 10663,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "26f8b7761a12bd302e82c50c1d3c5fe68bc86d69a5b9a5d645319bb9105be841",
+      "trace": "1a4e7aadfb624e471b3c6f5216d5d2999953ee1d5dbeda17d043d26f08c1b453",
+      "audit": null
+    },
+    {
+      "seed": 10663,
+      "first": "B",
+      "winner": "A",
+      "sp": false,
+      "setup": "26f8b7761a12bd302e82c50c1d3c5fe68bc86d69a5b9a5d645319bb9105be841",
+      "trace": "04d79440ae8a026424ebdb07681f42bd7cff9bb8c9569f3892b987bc3a19ba01",
+      "audit": null
+    },
+    {
+      "seed": 10664,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "e26ce0d386fe050a4aea9b1a1570eb36a9d7e9119df5ff67fa89e0b6fac8fb2b",
+      "trace": "632110a489015acfdcce63573844ee4ed68d490eef1d9932dfd608eb11ae2a25",
+      "audit": null
+    },
+    {
+      "seed": 10664,
+      "first": "B",
+      "winner": "A",
+      "sp": false,
+      "setup": "e26ce0d386fe050a4aea9b1a1570eb36a9d7e9119df5ff67fa89e0b6fac8fb2b",
+      "trace": "70e38b8ace8b39f5c509e1331e34cd123f1b5a3668ec9b19d1ebb66fec2c4b66",
+      "audit": null
+    },
+    {
+      "seed": 10665,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "867e6fe83dd5e0c28a2f3e7d58684ff629d7b20934f9242ebd615188fe946558",
+      "trace": "fac582e56544541315f9f9b92e8e5e7d3598e52cf01ca37cd338ec7ffe7e3872",
+      "audit": null
+    },
+    {
+      "seed": 10665,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "867e6fe83dd5e0c28a2f3e7d58684ff629d7b20934f9242ebd615188fe946558",
+      "trace": "2ebcf221c2259d9b24e7d4b3711c2084cc56a952c0759c6f0490094cc3ee8c9f",
+      "audit": null
+    },
+    {
+      "seed": 10666,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "797a5009c6a04d2acaf113c318a86e89ff98afdc455eeb08f15c3bd97fb99784",
+      "trace": "e5b91c4913ac68acc0ea443bd3bf1915465cd096daf3869b50f4b16247bba03d",
+      "audit": null
+    },
+    {
+      "seed": 10666,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "797a5009c6a04d2acaf113c318a86e89ff98afdc455eeb08f15c3bd97fb99784",
+      "trace": "ab6f9c2afc81d5bd417fcbb7a2a3efec7f801287aff396a7493aedf773399ae5",
+      "audit": null
+    },
+    {
+      "seed": 10667,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "a7209ce5aa0859af63f97a1c0bef73b1a0d1c2aaac6cc3748b496fdf3a900d2b",
+      "trace": "ea02d7521605004b849cb5e4b1481de18f2f7c634e80a9ecb78d3091d716f6d5",
+      "audit": null
+    },
+    {
+      "seed": 10667,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "a7209ce5aa0859af63f97a1c0bef73b1a0d1c2aaac6cc3748b496fdf3a900d2b",
+      "trace": "3e3d731c127855b69f0fe910b1450ebe27a517b309725545f21bc6fea8bcfbfd",
+      "audit": null
+    },
+    {
+      "seed": 10668,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "06c50b8240299cfb9eaecdccedeafd92b8bf7fadcd00ee11d05189db14ef6569",
+      "trace": "48a9e41ae8bb6bb0b70ab53df4403f3f9cff0ebf1bfd1f51f5f16e53a90b3140",
+      "audit": null
+    },
+    {
+      "seed": 10668,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "06c50b8240299cfb9eaecdccedeafd92b8bf7fadcd00ee11d05189db14ef6569",
+      "trace": "85d94ae696dc253ea754c2fa5870d9b263d2b0344b95e17394bc3e636f829652",
+      "audit": null
+    },
+    {
+      "seed": 10669,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "5768049c1915715a64e21d86aa5140b3d8a4e8cd3d7252205247416b1eea9ea0",
+      "trace": "81d6c06f430452c0ef227fc577443530992798c5d23ffd4a7af91d34728d2fe4",
+      "audit": null
+    },
+    {
+      "seed": 10669,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "5768049c1915715a64e21d86aa5140b3d8a4e8cd3d7252205247416b1eea9ea0",
+      "trace": "5096343f9d06b620ef803ef18b65b30907b3770477588cafcc645d1b590c5ace",
+      "audit": null
+    },
+    {
+      "seed": 10670,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "58065b716e17d7fb637fc5aa99ecfa1a2c1db171fd6912a8c17bf6d5fe88c243",
+      "trace": "ea24f2ef1a91fada89247886084c5d177698c84ff88affa3d005e0bc6368dcc6",
+      "audit": null
+    },
+    {
+      "seed": 10670,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "58065b716e17d7fb637fc5aa99ecfa1a2c1db171fd6912a8c17bf6d5fe88c243",
+      "trace": "e898f113ff7a474c0a33d017b711729b474ab7b2bd54057278ec76ad67254eda",
+      "audit": null
+    },
+    {
+      "seed": 10671,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "e2c48ff467aad5326484c4f97cdfd662d1e76ee3cb1b49d9a7a1141f42d24586",
+      "trace": "cc007b443b6864eafe5165e411b1d3cd4091a71fcf45b23fc6d8aae46e03f424",
+      "audit": null
+    },
+    {
+      "seed": 10671,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "e2c48ff467aad5326484c4f97cdfd662d1e76ee3cb1b49d9a7a1141f42d24586",
+      "trace": "b50bbbecf49b55f45c50d4128f240526ff2b2f3a4a2d46a7403efb40ae6cd93f",
+      "audit": null
+    },
+    {
+      "seed": 10672,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "eb11a55f7f6f4d28230e7d9822d4bb2417d8e1506670c9e9f0e542a572ef2615",
+      "trace": "95810c0b0f64675e32686abc4be3a37609653d886c53d6c68ac204fcd2540014",
+      "audit": null
+    },
+    {
+      "seed": 10672,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "eb11a55f7f6f4d28230e7d9822d4bb2417d8e1506670c9e9f0e542a572ef2615",
+      "trace": "ac2612d56d2b5a485bffeee61a156167a58d2ef0a907cc0c3f6c54cbd7d8fcec",
+      "audit": null
+    },
+    {
+      "seed": 10673,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "dea2e41277a7cc7dc530092825aa069778d21b98a52cf3129844ff10775bb717",
+      "trace": "10cd6fe34123cdd3f6b29f820925b1f3a106e26315b1e78ff0bd6dca8deb8ec5",
+      "audit": null
+    },
+    {
+      "seed": 10673,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "dea2e41277a7cc7dc530092825aa069778d21b98a52cf3129844ff10775bb717",
+      "trace": "096a52caa9ad525d498bdd6a1455eafda0877ccb7ca48cf607f2c68542be2fc7",
+      "audit": null
+    },
+    {
+      "seed": 10674,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "cbdc2c0cd430fa9df9478d3e9a324bb4374f11ad34b55a9a904d5463ac076e80",
+      "trace": "196f9f3d63b6bbdcfd59668425c8940da08aa8aed243ed9e478cad21e4d771c4",
+      "audit": null
+    },
+    {
+      "seed": 10674,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "cbdc2c0cd430fa9df9478d3e9a324bb4374f11ad34b55a9a904d5463ac076e80",
+      "trace": "bca77b8701a6f29cbc21c94e6d8f2d4a4c8fd6c54d715fbd9b25b0f632510092",
+      "audit": null
+    },
+    {
+      "seed": 10675,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "a03bc385931b5cd1219248f2a78622672eafc6756cb60ab292bcbb61724502cf",
+      "trace": "aabbecbfa979da5392b708ec07fb0163a708e127aa4462daf5459033cf448312",
+      "audit": null
+    },
+    {
+      "seed": 10675,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "a03bc385931b5cd1219248f2a78622672eafc6756cb60ab292bcbb61724502cf",
+      "trace": "7490c541d1d858ac36a050fb2ae39aae698612b5b468f57c7b2fa85fc5517c68",
+      "audit": null
+    },
+    {
+      "seed": 10676,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "b5d7f5ec44f9d5e72bc256444899e772ac12b185c481ef181ed0ce0a9a832f8d",
+      "trace": "96898d10139538107700c43e9b2d21c3b25eb67147197780d50f25279b26ce5b",
+      "audit": null
+    },
+    {
+      "seed": 10676,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "b5d7f5ec44f9d5e72bc256444899e772ac12b185c481ef181ed0ce0a9a832f8d",
+      "trace": "dac829e4f3a1236c3cb4e1e2e449f6244d6b7c85a33cb89dcc9d2f57e97ae371",
+      "audit": null
+    },
+    {
+      "seed": 10677,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "5c097367c5a3dcb79453ca9a52f1defb5a7b5dbab364a31948e4221b9c9b9654",
+      "trace": "444e38cbb8380bdda5492cfcc82338931909c573a58d24cf1f260ab857388088",
+      "audit": null
+    },
+    {
+      "seed": 10677,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "5c097367c5a3dcb79453ca9a52f1defb5a7b5dbab364a31948e4221b9c9b9654",
+      "trace": "3bb4702416c38228a160d29b65ef1460fbddef5b77eb6fa1f909cfcedcfc56cc",
+      "audit": null
+    },
+    {
+      "seed": 10678,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "d9d4f07e1273fb5ec5c484daef0d6318a72ca5434626d0a50ad9c33707960e01",
+      "trace": "751548c360392e7e6b77c73188307ec4ae9d96f25690c405379956fbf92d0eee",
+      "audit": null
+    },
+    {
+      "seed": 10678,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "d9d4f07e1273fb5ec5c484daef0d6318a72ca5434626d0a50ad9c33707960e01",
+      "trace": "f7d5b9410f48036209035d0e9145558e3f545913a65ec2470c07f6397d63ded9",
+      "audit": null
+    },
+    {
+      "seed": 10679,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "0d7a2dd7bf6239a2c8dc5cfa49d2e8c7f1c8bfed2e8f455e315c3a3f9d2624cd",
+      "trace": "42cae52f42bd3f22c8419821eee1d52a0fc741a760904e7bf5a6c4540dacbc80",
+      "audit": null
+    },
+    {
+      "seed": 10679,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "0d7a2dd7bf6239a2c8dc5cfa49d2e8c7f1c8bfed2e8f455e315c3a3f9d2624cd",
+      "trace": "6b74c16e323ec05a9a1ef971ac0ba71135f9f3c39ace21f64a9ab88d8b65f46a",
+      "audit": null
+    },
+    {
+      "seed": 10680,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "bd3e9e01549812c8963808120bbf4edf446ba2d75638690c1e0ede1b028abd46",
+      "trace": "911d9bc363d9b633d070627a57dac07f3ffa9d4564fafbb4864d092b028d2624",
+      "audit": null
+    },
+    {
+      "seed": 10680,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "bd3e9e01549812c8963808120bbf4edf446ba2d75638690c1e0ede1b028abd46",
+      "trace": "3af444fb09fc6c456bad977139e28cdd8bb3f52ee25e3d99347de75ca4f160ea",
+      "audit": null
+    },
+    {
+      "seed": 10681,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "172d4d0c4515a557e9dc402cd6cd8d3cdf3c59e93ba64485459e9b5fbc7d5444",
+      "trace": "8b9024e6e5bb41520703a1745d0b602aeb827847e96c29e9da283548b011dcbf",
+      "audit": null
+    },
+    {
+      "seed": 10681,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "172d4d0c4515a557e9dc402cd6cd8d3cdf3c59e93ba64485459e9b5fbc7d5444",
+      "trace": "ed208a5b6214187879e31219724fe7b3c5ddd6d295fb12a93cbd69cdc7162089",
+      "audit": null
+    },
+    {
+      "seed": 10682,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "ff032279b4b468c0ea4ff8c21a2b1f92ff2bd7bf32439556b7397a381e512abf",
+      "trace": "f9ae4ac9c1b097f61952831a1d9642f295245554482b4282889dde5771843896",
+      "audit": null
+    },
+    {
+      "seed": 10682,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "ff032279b4b468c0ea4ff8c21a2b1f92ff2bd7bf32439556b7397a381e512abf",
+      "trace": "ffb64fb533c81a552677ae71d2b40ffc966daf169343d66b382426689fb0c9c5",
+      "audit": null
+    },
+    {
+      "seed": 10683,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "40a56177ec5cee6672b8bd41b8664ee1d3a5b0f3dccbfa7426b5e07768592e98",
+      "trace": "1ed706b2909c2b408c8eaada6ed9001dc00580908427409596bab6bad12bdddb",
+      "audit": null
+    },
+    {
+      "seed": 10683,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "40a56177ec5cee6672b8bd41b8664ee1d3a5b0f3dccbfa7426b5e07768592e98",
+      "trace": "66a277729d5ec73aaab529bbaa00136aa121cf8e9bc0f3af6f37b74bec35517c",
+      "audit": null
+    },
+    {
+      "seed": 10684,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "56ed3a55aadf63d23281602f56b928be173cea3b5892c138ee8e07e466d45138",
+      "trace": "c5dff41e8c96bd533e1fa96f0554c1aea65aef2d5a4306642621bd37c5a92828",
+      "audit": null
+    },
+    {
+      "seed": 10684,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "56ed3a55aadf63d23281602f56b928be173cea3b5892c138ee8e07e466d45138",
+      "trace": "d454b9fff9fdb9fe075d0538f523471d2fe6377597ae0201bae36532fc876e71",
+      "audit": null
+    },
+    {
+      "seed": 10685,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "4ed13cb62eade9d921e6222f95b95adad00e0514d03feceabe49ae4011a3efa6",
+      "trace": "8f1473dcc7e4e877e5738f72d606afdf99f4a67b73be847a577c607e874f0e56",
+      "audit": null
+    },
+    {
+      "seed": 10685,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "4ed13cb62eade9d921e6222f95b95adad00e0514d03feceabe49ae4011a3efa6",
+      "trace": "58cf0b337ee223c959d01c7d953f3a6860810e4938a14c648f47fb52f3427d01",
+      "audit": null
+    },
+    {
+      "seed": 10686,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "3bd6b40fd1efea04c0ecc4fc1d256caccfa6038f0b67af5808c8b0f92a265ac9",
+      "trace": "97a207a72aae2bad19573e3d4f9b89e4566e2f1141077b50526b088a6704aae1",
+      "audit": null
+    },
+    {
+      "seed": 10686,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "3bd6b40fd1efea04c0ecc4fc1d256caccfa6038f0b67af5808c8b0f92a265ac9",
+      "trace": "b38e2e51fd24ba7cb98abeda477eb79ed71a0d3fc8c5983771bf38c34fcb3c53",
+      "audit": null
+    },
+    {
+      "seed": 10687,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "4ab7ef3d7e31ef278c650d6b6f964af5c9bd7a3aed7a08613d9d1986205447fc",
+      "trace": "8ea57d031d843f8b9946f0c2b5397e073d6be48c4a08fc975735668120e6b5e9",
+      "audit": null
+    },
+    {
+      "seed": 10687,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "4ab7ef3d7e31ef278c650d6b6f964af5c9bd7a3aed7a08613d9d1986205447fc",
+      "trace": "2217333530be1bf0015e33e33f3dce29a401343e6090fa5145dc6639f9d75bd4",
+      "audit": null
+    },
+    {
+      "seed": 10688,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "777c359b87dc6ad18d6b310ee4d08099d9b7f03a6e77c3ba28bd25d2ee86e36a",
+      "trace": "2ce1f30416a381eee2c2a4410077b335d2c99fa14cfbeae498abfa43f7f12651",
+      "audit": null
+    },
+    {
+      "seed": 10688,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "777c359b87dc6ad18d6b310ee4d08099d9b7f03a6e77c3ba28bd25d2ee86e36a",
+      "trace": "27fd0099a1bf6871cf914f4418eaeb6f9fa8abf1d1f3bd02169c73f802c2f813",
+      "audit": null
+    },
+    {
+      "seed": 10689,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "8802b8b79f311fb304374711259fac5e86a353faace6520ae540baa7033884c7",
+      "trace": "32c43c8cbaf6642a662df520e8307dea705e9881ef9273468cae64771c8ed0e0",
+      "audit": null
+    },
+    {
+      "seed": 10689,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "8802b8b79f311fb304374711259fac5e86a353faace6520ae540baa7033884c7",
+      "trace": "ab898ac331a70e88fc6f21f20a66a3d4120e0b84bd69f59ea708f12db0482c86",
+      "audit": null
+    },
+    {
+      "seed": 10690,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "a1e20a59ccb5e9e0540cb1428356e1386e8db11155c5e4ccfcc1a3a15e3bac5f",
+      "trace": "26126767823db19b109a589a4ee3ee05ca0d7f690a0e95ed920d5d5c30657aad",
+      "audit": null
+    },
+    {
+      "seed": 10690,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "a1e20a59ccb5e9e0540cb1428356e1386e8db11155c5e4ccfcc1a3a15e3bac5f",
+      "trace": "668c66e298b86070fb50dcb2f66a3a45a251ac291f1e64731b57a876846ff93e",
+      "audit": null
+    },
+    {
+      "seed": 10691,
+      "first": "A",
+      "winner": "B",
+      "sp": false,
+      "setup": "82186cac9d8820094871955a28a4ac7bda90108025b76b80259ae41cc02d1dbc",
+      "trace": "7038fac348ccef12e684fb524258f18cb8bb4733f3280f5235144c1650ef173f",
+      "audit": null
+    },
+    {
+      "seed": 10691,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "82186cac9d8820094871955a28a4ac7bda90108025b76b80259ae41cc02d1dbc",
+      "trace": "6b8023796b33e9376e4aafab50579d0a1313ca6a78203ff2313c9e92647c0e38",
+      "audit": null
+    },
+    {
+      "seed": 10692,
+      "first": "A",
+      "winner": "A",
+      "sp": false,
+      "setup": "f301936fe5dd696f42da442602353f804a82bc5afd18d16d0a5c34297f539cdb",
+      "trace": "74ce6d49221e56ea16c22514e6f30bcb09ebbb20fda72b95e9fbd7d238f8dd2e",
+      "audit": null
+    },
+    {
+      "seed": 10692,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "f301936fe5dd696f42da442602353f804a82bc5afd18d16d0a5c34297f539cdb",
+      "trace": "3cafe63dd1ec864586d81c3da2dafa4a02828a2dc21ba2c95df4245d9232abe4",
+      "audit": null
+    },
+    {
+      "seed": 10693,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "4431d7d2fabe9f960a4e73d7975d890732078f5ea9c99ec0dd45dce904da3bed",
+      "trace": "b6edc4bfd67f6be0a55e72616274d439102d4a15188b7fe0821181e601e406ce",
+      "audit": null
+    },
+    {
+      "seed": 10693,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "4431d7d2fabe9f960a4e73d7975d890732078f5ea9c99ec0dd45dce904da3bed",
+      "trace": "4442fabe45bbf65fb1d78ddd98567ed25837a226ea3430d39b4fc9883b36cb26",
+      "audit": null
+    },
+    {
+      "seed": 10694,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "22165c59cfa7fff731d453a9fc6ecea90504d907a2d3a3b7e9abec811c66ea1a",
+      "trace": "1fccdc5fd271b30bd4ece1753b9a54599182cd9aeaaeb200cdd071fc9d34ca33",
+      "audit": null
+    },
+    {
+      "seed": 10694,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "22165c59cfa7fff731d453a9fc6ecea90504d907a2d3a3b7e9abec811c66ea1a",
+      "trace": "061da003880c0c14946c9fcd4d93198dccfec73f7a5a64485e9c97a5049f36fa",
+      "audit": null
+    },
+    {
+      "seed": 10695,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "5d0b1d6430c4348775155b0ebed35d7faa5924c464f87e8dcb3687254099807f",
+      "trace": "a18cba37e4e41327f37848c9aaf47696b898aec295fd8130b5e894614a7aca3e",
+      "audit": null
+    },
+    {
+      "seed": 10695,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "5d0b1d6430c4348775155b0ebed35d7faa5924c464f87e8dcb3687254099807f",
+      "trace": "bfe37ee37d127225dd6848a6798da34836b178fef5356af8722bdedaa5b9953b",
+      "audit": null
+    },
+    {
+      "seed": 10696,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "7df02ccf4af55e3e8c1a26e8b8fe815bc8e7888a4e6e0a448e4e63629d9ee3a3",
+      "trace": "d5312f0d91c7a96dd2b0e339eaf630ae8f2b95131a49665743b442d7e881ceb3",
+      "audit": null
+    },
+    {
+      "seed": 10696,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "7df02ccf4af55e3e8c1a26e8b8fe815bc8e7888a4e6e0a448e4e63629d9ee3a3",
+      "trace": "e86295a8abe5bb729ade372abc64d97c001d28c384ab08c78d51ae9eca14888a",
+      "audit": null
+    },
+    {
+      "seed": 10697,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "e747b61f28d771608912d6a5cac7c999165631e5d96e5704f420c993d242835a",
+      "trace": "3819e7104a933c9564d9560b69542a89cb3fcc08d4d90e9828ba56bd58735989",
+      "audit": null
+    },
+    {
+      "seed": 10697,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "e747b61f28d771608912d6a5cac7c999165631e5d96e5704f420c993d242835a",
+      "trace": "912dd78ffddcdbbeb9b35af60967847b00519432590ba85862163aa7ab196a25",
+      "audit": null
+    },
+    {
+      "seed": 10698,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "cb212deda7fcbbd08b930c9ea761565ae6456b065e10fd9c5ea2374e54267e58",
+      "trace": "e51f9aa1abc84f317d8f3890e848afd8625713c15a8352ab274507b7161f9d66",
+      "audit": null
+    },
+    {
+      "seed": 10698,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "cb212deda7fcbbd08b930c9ea761565ae6456b065e10fd9c5ea2374e54267e58",
+      "trace": "8c3b640c6e91e1d313bdecc21c6735c3731d682e8f33b57c8164545f0c3595c5",
+      "audit": null
+    },
+    {
+      "seed": 10699,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "4ee1bbdb38a74c1f03b6743e07aafd181889fc9d9887e38e03801181ab72f682",
+      "trace": "b7a25abdf6666c218e6065942df78928cae254d8aa58a4d175604ea8a6473e36",
+      "audit": null
+    },
+    {
+      "seed": 10699,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "4ee1bbdb38a74c1f03b6743e07aafd181889fc9d9887e38e03801181ab72f682",
+      "trace": "fedf54e53c998efeec22267c246012df5b01d05bb94bea5692104839592a6367",
+      "audit": null
+    }
+  ]
+}

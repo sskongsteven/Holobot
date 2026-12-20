@@ -1,0 +1,4628 @@
+{
+  "azki_wins": {
+    "A": 110,
+    "B": 133
+  },
+  "matches": [
+    {
+      "seed": 11500,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "b9f2ec56f7b13c4b42df4b50e40880ebbff2fb979a06fc4e8affa776d83bca34",
+      "trace": "40ea0f77bf919abeb86d7be867539360c702d27e38effe5cb810db9e38238f4b",
+      "audits": {}
+    },
+    {
+      "seed": 11500,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 2,
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "b9f2ec56f7b13c4b42df4b50e40880ebbff2fb979a06fc4e8affa776d83bca34",
+      "trace": "5360a4dd7a7dc1db4b93a2e216b2bc243a2da0cdf10e76615ff8f2b767b82647",
+      "audits": {}
+    },
+    {
+      "seed": 11501,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "5db8e317e2db853369c9b1793a780475b6d72b1d87ce1bc92ad1ffd960b2404b",
+      "trace": "ca610ac4b8279e36a0b87bb2f4610b515cf271274070206e44ed1259c3563575",
+      "audits": {}
+    },
+    {
+      "seed": 11501,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "5db8e317e2db853369c9b1793a780475b6d72b1d87ce1bc92ad1ffd960b2404b",
+      "trace": "65ccb9f07dc618348f2be95779b694053fd3e171a731c527cc939a8fd939a35e",
+      "audits": {}
+    },
+    {
+      "seed": 11502,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "e18fd027f2025a25068ab3fa562c8047c3ab842e35ebb26da6dc6765ad95e975",
+      "trace": "dcb2b62162a96ff19ce400e50595d5b4eb43df9694d43d2c4b1c767ae692b627",
+      "audits": {}
+    },
+    {
+      "seed": 11502,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "e18fd027f2025a25068ab3fa562c8047c3ab842e35ebb26da6dc6765ad95e975",
+      "trace": "35cb8e149f7c41ce4974703b48360b1e1c2014997b10a2271c1cb70619d77762",
+      "audits": {}
+    },
+    {
+      "seed": 11503,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "8dc2b3ee1ea97ec7f57fc5439413f46380826a0e293012cd57a3e20e2b821280",
+      "trace": "b7f75fa542a85d278d382571d7ed9d623c3c24c24d0069367042eb15a19d48ba",
+      "audits": {}
+    },
+    {
+      "seed": 11503,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 1,
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "8dc2b3ee1ea97ec7f57fc5439413f46380826a0e293012cd57a3e20e2b821280",
+      "trace": "717c44935c08cd5db0b9a36ed7b8d79caad7545821c13b8962e76c3c614526f7",
+      "audits": {}
+    },
+    {
+      "seed": 11504,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "5d3c6f91d702ada33e66cf74d9f12ec5fb68c25bfee57044229a8a0e9815430a",
+      "trace": "9fd43f76773fe0cebb5592c126fca11ba98e8096d375ccc4d7bc4f0a83f5d145",
+      "audits": {}
+    },
+    {
+      "seed": 11504,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "5d3c6f91d702ada33e66cf74d9f12ec5fb68c25bfee57044229a8a0e9815430a",
+      "trace": "37ef506e4de5e67be0a70d1efe1143c95a6863750a240442db1892d43afa48b5",
+      "audits": {}
+    },
+    {
+      "seed": 11505,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "187b05d0878ddca13d0ee69785f2f6f111b3e33fc2277c7f73d857ff55c3a801",
+      "trace": "de79db865281b07409cc67ff05d9002ca2a6f29c87fcd1ee489602514771e768",
+      "audits": {}
+    },
+    {
+      "seed": 11505,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1
+      },
+      "setup": "187b05d0878ddca13d0ee69785f2f6f111b3e33fc2277c7f73d857ff55c3a801",
+      "trace": "cf8814521e60a3f7d3361257b4764b59187818179d00546593db673763e05a53",
+      "audits": {}
+    },
+    {
+      "seed": 11506,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 1,
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "725a5504bcffe86341edaab1cefea0ea37cae72cbdeb213fc78f60e021829b09",
+      "trace": "13d259a30d72a378856d03f41de8bc9203a237151bb9202eb127ef44cc1bd699",
+      "audits": {}
+    },
+    {
+      "seed": 11506,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-013.art.1 free": 2,
+        "hSD01-009.collab free": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "725a5504bcffe86341edaab1cefea0ea37cae72cbdeb213fc78f60e021829b09",
+      "trace": "884b5fc3c9ba0f42f8e5129e52a1aa0f0f95355c8acaf6a4b5099d08a3259952",
+      "audits": {}
+    },
+    {
+      "seed": 11507,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 2,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "d7054a95be15b4d72b347132e7160dac15d79f8c22385c1a6c83f46894c33017",
+      "trace": "62c023435132262389c72350a2790ecac108cde6c10e00a0d334d82430399c31",
+      "audits": {}
+    },
+    {
+      "seed": 11507,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "d7054a95be15b4d72b347132e7160dac15d79f8c22385c1a6c83f46894c33017",
+      "trace": "ed2e3140f43e7ac2f639c88c66d05f939fee1f688ef4537bbe369169541f0c1b",
+      "audits": {}
+    },
+    {
+      "seed": 11508,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "c7f2e11af28dc56911d543f357e8fd248cd2418fe65023c55ff08bbc39aa34b5",
+      "trace": "9d9c4100b464d7f1308d73a9f976038056e050f9ebfb080fe2c7674b70dc1b68",
+      "audits": {}
+    },
+    {
+      "seed": 11508,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "c7f2e11af28dc56911d543f357e8fd248cd2418fe65023c55ff08bbc39aa34b5",
+      "trace": "d45036dd9efb40a1aac330b02f75f0eb8c28b7fdaa844965eaf1d44cb00960dd",
+      "audits": {}
+    },
+    {
+      "seed": 11509,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 2,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "10538b5c987485c1ba07ce8d2395fe958a01bede0a824c0d82d6c5c3d37faf2f",
+      "trace": "8a02fc5b063ee48d88429c3dd625f9b8843070d6ff00f51d7551724b4e152487",
+      "audits": {}
+    },
+    {
+      "seed": 11509,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "10538b5c987485c1ba07ce8d2395fe958a01bede0a824c0d82d6c5c3d37faf2f",
+      "trace": "7d2662fcbee34ba62f53d24c1886ce42b750628aee364eb756171b11566636d0",
+      "audits": {}
+    },
+    {
+      "seed": 11510,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-009.collab free": 1,
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "b64681ea04b6cb3dfc8fd94c37e767ba9a4c357b9bf305bcf14726770ee5c4ec",
+      "trace": "adad6670c8a6a86117f6d07f4f0df9de4e50e524f2c76c3f53468d7e643284f0",
+      "audits": {}
+    },
+    {
+      "seed": 11510,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "b64681ea04b6cb3dfc8fd94c37e767ba9a4c357b9bf305bcf14726770ee5c4ec",
+      "trace": "63f1ffe881861b8a69c9249cf35d8b058f4f674811786cc979e36876f6fbbb7d",
+      "audits": {}
+    },
+    {
+      "seed": 11511,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "bdafab1e9531a780f41cc2e44b30184909c89e6411da83be215cd1af9f711f90",
+      "trace": "a42042701db937b0f217cbc54f23f343411dc96a248d2973096e6c0e7ad36827",
+      "audits": {}
+    },
+    {
+      "seed": 11511,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "bdafab1e9531a780f41cc2e44b30184909c89e6411da83be215cd1af9f711f90",
+      "trace": "9e1468deba594816faebc43cf07309af0f1485376b48c2cbaadd63553a8539e3",
+      "audits": {}
+    },
+    {
+      "seed": 11512,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "e5113d49188d1b07b26c97cfa63ee24985a1ec737451e862807aad89e8663fbf",
+      "trace": "b2e88b8d1c9c294a87667f4ec65b94d16758ffc26d55f876bf911e238e18e94c",
+      "audits": {}
+    },
+    {
+      "seed": 11512,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "e5113d49188d1b07b26c97cfa63ee24985a1ec737451e862807aad89e8663fbf",
+      "trace": "9f2e0ea1764247fea9604c4e2757d8b671405ec32222f84c86fb7c7cd6d533f0",
+      "audits": {}
+    },
+    {
+      "seed": 11513,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1
+      },
+      "setup": "656eb54585afaf8ea2b9f978ab4dfe6c905b2b3b43633b34cef2861aa81e0adc",
+      "trace": "75a489e24d147a13560d8f8f292bc2cae64c1b14347428d36e26b786c07d4bac",
+      "audits": {}
+    },
+    {
+      "seed": 11513,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "656eb54585afaf8ea2b9f978ab4dfe6c905b2b3b43633b34cef2861aa81e0adc",
+      "trace": "4c7776d8c2302a7826a69c50ccb08630b36abc637d6b108db13a88a9d0b20edf",
+      "audits": {}
+    },
+    {
+      "seed": 11514,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "35a481625772e9430f1ae0f716a32bc8aed64152815bc6881f03b9912d694063",
+      "trace": "de5133c53ca7cab4d4dd78ec4046df866bc94de704f04981fec25ba449a1cc96",
+      "audits": {}
+    },
+    {
+      "seed": 11514,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "35a481625772e9430f1ae0f716a32bc8aed64152815bc6881f03b9912d694063",
+      "trace": "8a9643817b198ea037d8792ac0d94a04d0ef6b0fd3c6727e7667e8bd3feec827",
+      "audits": {}
+    },
+    {
+      "seed": 11515,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "8dbeede90f9ad5b636620762660a2ef770ed066874a1c964b03ed9c96cea4431",
+      "trace": "161ed5b2bf3a946dfe1effd09b7e74020225b59a7e0316b02e6ad0c4295a49ad",
+      "audits": {}
+    },
+    {
+      "seed": 11515,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "8dbeede90f9ad5b636620762660a2ef770ed066874a1c964b03ed9c96cea4431",
+      "trace": "e10993be8fdc04d1b993115e6bb9e8e46db8a29c0997f773276fe340e79964eb",
+      "audits": {}
+    },
+    {
+      "seed": 11516,
+      "first": "A",
+      "winner": "B",
+      "counts": {},
+      "setup": "f6f2d3b1adc24077a4b5a659111719e629f1d2f6ea5920b7db4b92d929f82950",
+      "trace": "8a956117edb14c43aadc9f8a76db00ab9443fe26fce82529cf07b7e5783a97df",
+      "audits": {}
+    },
+    {
+      "seed": 11516,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "f6f2d3b1adc24077a4b5a659111719e629f1d2f6ea5920b7db4b92d929f82950",
+      "trace": "00f1a56c49d90254064d3a089267781c77165a177c23fb91a7eb56796130aa67",
+      "audits": {}
+    },
+    {
+      "seed": 11517,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "877fa3979c02d8e960569d270995b05e36386e862ee37b6aca32e76efba18880",
+      "trace": "c74488a268b80227f1a6c3a007729f111ce5880fd594adb1fcc8810e6fb5686a",
+      "audits": {}
+    },
+    {
+      "seed": 11517,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "877fa3979c02d8e960569d270995b05e36386e862ee37b6aca32e76efba18880",
+      "trace": "6cb9053e4ce4a66fde11b45e73053a941f3c7e99ea3c4d28936f1b4b87e3e61f",
+      "audits": {}
+    },
+    {
+      "seed": 11518,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "469a2deafa487020ff2e6bb842d50f887e7cd2de1550b17424cd5ee92cc9218d",
+      "trace": "adc9e8366a52ca5594e9fb570bed49090a4c6d2f07890d726b65e7a5a09c9381",
+      "audits": {}
+    },
+    {
+      "seed": 11518,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "469a2deafa487020ff2e6bb842d50f887e7cd2de1550b17424cd5ee92cc9218d",
+      "trace": "a9d30a6b0b1d42f7ca3970c1979aad112eeff9dc6421a619a91994d1c7e72a02",
+      "audits": {}
+    },
+    {
+      "seed": 11519,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "7b1f2402e843f11495ee06ff984127a666a431a26a5abeb09501c95c5eb2936d",
+      "trace": "0575cfe3ae7453274b2e36d9d325ae29c062a9936f210ee695512ce74589ca08",
+      "audits": {}
+    },
+    {
+      "seed": 11519,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "7b1f2402e843f11495ee06ff984127a666a431a26a5abeb09501c95c5eb2936d",
+      "trace": "14984a60f6b5e015acf2980418094fbd593865078a37133318e3dbac56c68b08",
+      "audits": {}
+    },
+    {
+      "seed": 11520,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 free": 3
+      },
+      "setup": "7efd22e10b563e9c165617eb817ca64b9b9c9521b079f984b20288d5473e6bc1",
+      "trace": "9f3f7962721bd8e42ff043e4cee9168ff20d164a63ef3bea4ffd7cb7833234c8",
+      "audits": {}
+    },
+    {
+      "seed": 11520,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "7efd22e10b563e9c165617eb817ca64b9b9c9521b079f984b20288d5473e6bc1",
+      "trace": "5d71889cbefd20b40899559f5b4b230a0ccf52b98255edd4756ab47bfec9ed5b",
+      "audits": {}
+    },
+    {
+      "seed": 11521,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 3
+      },
+      "setup": "2da583f0b0fbb1c70b04f4f5c3ba5668684d51c223b6a532a2bac63e73672254",
+      "trace": "79381231efc3d0c97f93c4de63c7067befa85190e9124b98334b265bf96181c4",
+      "audits": {}
+    },
+    {
+      "seed": 11521,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 4
+      },
+      "setup": "2da583f0b0fbb1c70b04f4f5c3ba5668684d51c223b6a532a2bac63e73672254",
+      "trace": "39bac9a67badeac7260eecfc9a7f9bcf664a86c7f390698d7507f181980808e6",
+      "audits": {}
+    },
+    {
+      "seed": 11522,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "c7739a74ee8779236c4eaeccbcbec27e753c2d50618bb7c2f192b102b9ef5b78",
+      "trace": "8fac8ecc1d4f28bb23b7f3db29c833caf752808edcc9a7f20accaa2ea8738a39",
+      "audits": {}
+    },
+    {
+      "seed": 11522,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 3,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "c7739a74ee8779236c4eaeccbcbec27e753c2d50618bb7c2f192b102b9ef5b78",
+      "trace": "f646e8b24932d3dbbc5efce6d69bb735d248a1165862dad119402b192e5dd79d",
+      "audits": {}
+    },
+    {
+      "seed": 11523,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-009.collab free": 1,
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "57b614cad9bd3d770f7b7d8db0f7221b50b27efb4de124e7790bd73ce5f7407e",
+      "trace": "22ebeec63c34af809042fc8f00ed037a8949a811d5136ad8322d9ae57a414109",
+      "audits": {}
+    },
+    {
+      "seed": 11523,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "57b614cad9bd3d770f7b7d8db0f7221b50b27efb4de124e7790bd73ce5f7407e",
+      "trace": "24802abe7df95ec9ddc8af21a59101ef1c9c6e96f56882be1d83972b923a3242",
+      "audits": {}
+    },
+    {
+      "seed": 11524,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "22204bdd29a0124cf2f6cc0f172a5ca9ef2879cd050e2123e079bf8fce1aabe6",
+      "trace": "b4de6a400d54742f064a55c223d4b03f76c1d2454498ba42626debf013d5cff0",
+      "audits": {}
+    },
+    {
+      "seed": 11524,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "22204bdd29a0124cf2f6cc0f172a5ca9ef2879cd050e2123e079bf8fce1aabe6",
+      "trace": "5d908e6e0de2935c30768690748e37796c8cefc4bffbd5749e918b9b51b8cec0",
+      "audits": {}
+    },
+    {
+      "seed": 11525,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 3,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "cabac4ea65b2609f45c42ec8d10f7bb251c3e371bc5cdef3aac78ed8f462abb0",
+      "trace": "582da9d330fbde5e180cdae04484dcd218211223c68e108aef0c8d670b9493dd",
+      "audits": {}
+    },
+    {
+      "seed": 11525,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 1,
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "cabac4ea65b2609f45c42ec8d10f7bb251c3e371bc5cdef3aac78ed8f462abb0",
+      "trace": "1b9979da8b325b1f517b4fa04023d28251259c86d22ce4662c768517f6a9f766",
+      "audits": {}
+    },
+    {
+      "seed": 11526,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "6d4eccc1bb6c195a04d59ad7b05208cec87d3155e9c5ccf0dde0fd3922411a5f",
+      "trace": "b27bc7e89236fc884e456c180c05b391134d471df979beeaddab60520bb2e2ab",
+      "audits": {}
+    },
+    {
+      "seed": 11526,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "6d4eccc1bb6c195a04d59ad7b05208cec87d3155e9c5ccf0dde0fd3922411a5f",
+      "trace": "ac4391e4915022dfa858a95f98cbd4b0dd4009563914b1e0309fd9046885d944",
+      "audits": {}
+    },
+    {
+      "seed": 11527,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "82b20f741d1a610cee8aeebe4b265a12443d6a98c21c735b4ee68c0350a86ce6",
+      "trace": "5bdf3101c699a5e918701da4b9245a398e36a1b323bc943ac5755ac9ef30c1f7",
+      "audits": {}
+    },
+    {
+      "seed": 11527,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1,
+        "SP": 1
+      },
+      "setup": "82b20f741d1a610cee8aeebe4b265a12443d6a98c21c735b4ee68c0350a86ce6",
+      "trace": "f8dc53be19e66417f33cf4a2bafa1dcf2ffe5fe75997c0ddd7b1b102f7175b9e",
+      "audits": {}
+    },
+    {
+      "seed": 11528,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "94127c570a8c03d80bdae116d3e03e62d4500c9fcc593da7342f360a921bdfa3",
+      "trace": "c574b62a8b7891147c029183dddcf09e391d104adbc98d4471f43754eaee4875",
+      "audits": {}
+    },
+    {
+      "seed": 11528,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "94127c570a8c03d80bdae116d3e03e62d4500c9fcc593da7342f360a921bdfa3",
+      "trace": "9038eacac419ab7a47b8a7e5d28bcb308e50a7bf019fec5e6784ca73a66db5a8",
+      "audits": {}
+    },
+    {
+      "seed": 11529,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "fd050b8ae7d2ab42b617ddb186b29c7b16707d221027d6ca09960d5d86aa1b03",
+      "trace": "facfa57fb32c0358a8e9f821d0dc56b424ced1010e3666d27b63e7e3d36bfe5d",
+      "audits": {}
+    },
+    {
+      "seed": 11529,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "fd050b8ae7d2ab42b617ddb186b29c7b16707d221027d6ca09960d5d86aa1b03",
+      "trace": "5e87de429c1ef1f0233bcf47b270877d792326e6506c1c2df999760dcdb7c350",
+      "audits": {}
+    },
+    {
+      "seed": 11530,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "1a8ed73a78eefc70e3db2d6337b12e8e41cbdf76589c094217c08ea0f3acfdd2",
+      "trace": "26f008091f9fc3eeea5520780063a56893be5ad6cba66a7f783b565c5e9e4be3",
+      "audits": {}
+    },
+    {
+      "seed": 11530,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "1a8ed73a78eefc70e3db2d6337b12e8e41cbdf76589c094217c08ea0f3acfdd2",
+      "trace": "86904c5ee1dad00c62fa94d74fadd4c8f7095352bea86e2f47b9a06f96fe6563",
+      "audits": {}
+    },
+    {
+      "seed": 11531,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "b542fe9221b8a23b5b5c5343e6102b417f1533c34588bc638bb8da5e7dbe9745",
+      "trace": "8ec6df434dd8deb013e9db3f447f5b319e59e91ffba58ad749a1eeef93edb4d3",
+      "audits": {}
+    },
+    {
+      "seed": 11531,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "b542fe9221b8a23b5b5c5343e6102b417f1533c34588bc638bb8da5e7dbe9745",
+      "trace": "854caf2e6f76526caa528e07599f379a967b67922a30f3502c581345231de7e0",
+      "audits": {}
+    },
+    {
+      "seed": 11532,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "be06d5b19004cb1f3fca6029ef583b931cc3841f79dbb8599a15ab53782ddc55",
+      "trace": "d394e68009e8e70083ed2782593352c2551d4f8e3503cabf33ef4e484c08cebe",
+      "audits": {}
+    },
+    {
+      "seed": 11532,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "be06d5b19004cb1f3fca6029ef583b931cc3841f79dbb8599a15ab53782ddc55",
+      "trace": "20d27b1184be0e10de4c6a0ba476da8ac8e196439dcc75e9829748aa9c31576c",
+      "audits": {}
+    },
+    {
+      "seed": 11533,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "fa92d35d82ec2aee3aebcbcc8cb392587706b0f6e274ded3eaae269008d7e010",
+      "trace": "3977ea6994c69629092654076e6c1720be9f7fc4421149b7789ae2dc5af1f592",
+      "audits": {}
+    },
+    {
+      "seed": 11533,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-009.collab free": 2,
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "fa92d35d82ec2aee3aebcbcc8cb392587706b0f6e274ded3eaae269008d7e010",
+      "trace": "b72f498e2bc1d27e380f2d84f0a32d8624c59de82c730ed92ea0241a156f41e5",
+      "audits": {}
+    },
+    {
+      "seed": 11534,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "e3602b0ffe1ffe334415645abc924a197d683f64dd80cfa329e32afcefe4271f",
+      "trace": "d73abd225394aa61bf98f3f73a5e3afbad5b51881c6d8b66c5c4622a5a8147ff",
+      "audits": {}
+    },
+    {
+      "seed": 11534,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "e3602b0ffe1ffe334415645abc924a197d683f64dd80cfa329e32afcefe4271f",
+      "trace": "5881ede6ffd216685ee20c8c5f02ac3ec27c9063c6d37bbe50b8a8ff184ee952",
+      "audits": {}
+    },
+    {
+      "seed": 11535,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-011.art.2 free": 2,
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "9d33d90a059facdffe4786171a6ab2ffd0672065131191a5be9484e46b8ed144",
+      "trace": "eaa83bd579a7be9f1da58b6343342bd0067e752003a1372dc125bf728ce4357f",
+      "audits": {}
+    },
+    {
+      "seed": 11535,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "9d33d90a059facdffe4786171a6ab2ffd0672065131191a5be9484e46b8ed144",
+      "trace": "5ffd71a971d1086a66d151b8aae47082fc625f9194456f7ae0b0af79fea2651a",
+      "audits": {}
+    },
+    {
+      "seed": 11536,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 free": 2
+      },
+      "setup": "ed0c519dff136e890315f17f406ffc31ca2320f2004cc15756e494ca154309e0",
+      "trace": "9d3a32dd0dd09c7c381ef6d5db20ee9d3c8b2284fec2fea59521d4981002c2e7",
+      "audits": {}
+    },
+    {
+      "seed": 11536,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 3
+      },
+      "setup": "ed0c519dff136e890315f17f406ffc31ca2320f2004cc15756e494ca154309e0",
+      "trace": "44356905a0516e79f62f2ff1b0a8598527b3b963e6feb100095432a55e869eb7",
+      "audits": {}
+    },
+    {
+      "seed": 11537,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "c7aa6ee2fdc9118dbf23b78ee6eca9bb0b63994ffaa3012cac7d382c4980b65f",
+      "trace": "ed28f5c30d12afaf82bbdfc779912b4750a8e37321a0b6fcd45e2338a0f097d0",
+      "audits": {}
+    },
+    {
+      "seed": 11537,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "c7aa6ee2fdc9118dbf23b78ee6eca9bb0b63994ffaa3012cac7d382c4980b65f",
+      "trace": "a39ffffc4ead4561e777d3f42e22e72439b545790161361cfc17d881ae9ab597",
+      "audits": {}
+    },
+    {
+      "seed": 11538,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "ab8bd5fa9c7c3c15364e5491cc46cd8ae50f99e27fec092dfbe37e6e9e3cb408",
+      "trace": "90727de99dc5734ef5ac44a412b612e142c75ecc6848d62cc4f7df3a2564fa4e",
+      "audits": {}
+    },
+    {
+      "seed": 11538,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "ab8bd5fa9c7c3c15364e5491cc46cd8ae50f99e27fec092dfbe37e6e9e3cb408",
+      "trace": "5ccc4e10cf93ff522fdb0495cc6750183ae7ebb69410183cfc8f990dbbd9a55f",
+      "audits": {}
+    },
+    {
+      "seed": 11539,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "ca55ebd40c623275037d1c7d1329824daf54f6e0f79f185d15146ee2e0b4c325",
+      "trace": "95bf7e227a1a7f30ce590c1b6bc8c8433a2692e962750e160b9c804e656432ae",
+      "audits": {}
+    },
+    {
+      "seed": 11539,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "ca55ebd40c623275037d1c7d1329824daf54f6e0f79f185d15146ee2e0b4c325",
+      "trace": "4661b41f465b6a21ed9cd4f5be125fe2284cbaa02b14bc1870fe00ba6040e481",
+      "audits": {}
+    },
+    {
+      "seed": 11540,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "4d035d2797c7d2deb391dfc31be10d554d0b8ea347a58a1d2dd4b46a7ad1bc27",
+      "trace": "7453766c07cab6ca8b4532c24731e9e83e6ad372e1b59840ca7a983846d469fe",
+      "audits": {}
+    },
+    {
+      "seed": 11540,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "4d035d2797c7d2deb391dfc31be10d554d0b8ea347a58a1d2dd4b46a7ad1bc27",
+      "trace": "527b10f509b3ed802cf10807e685d86cc0ef8fdc390e5f0d736a317be1d0f7d4",
+      "audits": {}
+    },
+    {
+      "seed": 11541,
+      "first": "A",
+      "winner": "B",
+      "counts": {},
+      "setup": "5460708a99349d374d71fcd82b5c5938c9b70357d098f001eeb09d16f8f32c35",
+      "trace": "d4b2c2dcb6751c2e4b6e7a4aeb3a115225aa7f5581cea6929d9463797b67fa5b",
+      "audits": {}
+    },
+    {
+      "seed": 11541,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "5460708a99349d374d71fcd82b5c5938c9b70357d098f001eeb09d16f8f32c35",
+      "trace": "b20c00894196633c9a84d8a88ea364e28febd9f8e4d8006f031068648e1df869",
+      "audits": {}
+    },
+    {
+      "seed": 11542,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "f018fb0ed28d0d4eca4ca9a83a2f94b16dd7e9a333153082491dc82e073a940d",
+      "trace": "135b51d88487f3f4aa916bd11df8a827f6d81d97f97b838423bbf682323c894a",
+      "audits": {}
+    },
+    {
+      "seed": 11542,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "f018fb0ed28d0d4eca4ca9a83a2f94b16dd7e9a333153082491dc82e073a940d",
+      "trace": "dbc1c6806535c0c0b86dfffe0e806c72cadb4a18f34ace65c1a09353df091b65",
+      "audits": {}
+    },
+    {
+      "seed": 11543,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "0df047cb7ebc7bd3e1fee8382a0a1d2c753799e5b6425078f1746304dd057340",
+      "trace": "524da366ff402ef21f6396cd32632568014b06cea12bc6f0cdf7fbf4216a6063",
+      "audits": {}
+    },
+    {
+      "seed": 11543,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "0df047cb7ebc7bd3e1fee8382a0a1d2c753799e5b6425078f1746304dd057340",
+      "trace": "58e32e2582c874f506c7cff6c69d4e0489d107358d19469b9f6ad5c3fc6e6b1d",
+      "audits": {}
+    },
+    {
+      "seed": 11544,
+      "first": "A",
+      "winner": "B",
+      "counts": {},
+      "setup": "f89fd8962dad5ce87f111653cfc90ef2792876188252ffc722d2e36c021fef93",
+      "trace": "e4c5fae6d037d9581d4979f0ed19b6c68fd705c0303722e33bbf5789a19f7180",
+      "audits": {}
+    },
+    {
+      "seed": 11544,
+      "first": "B",
+      "winner": "B",
+      "counts": {},
+      "setup": "f89fd8962dad5ce87f111653cfc90ef2792876188252ffc722d2e36c021fef93",
+      "trace": "5a5d8bb2d88fb5dba6714ec37411238f4ef338936eaafb484efa45f88c1c52fb",
+      "audits": {}
+    },
+    {
+      "seed": 11545,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "e595c6904b45a945963abd93b56572a99c58522d5e407f0711b3c84c1a6dc1ec",
+      "trace": "9b3f78f5c68b9b409ed6709a3927953aa94a49cfe251c968df9081ef94beaae5",
+      "audits": {}
+    },
+    {
+      "seed": 11545,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "e595c6904b45a945963abd93b56572a99c58522d5e407f0711b3c84c1a6dc1ec",
+      "trace": "c0315f1c6a8c68888d926bacff3733acc5357f45540434ea313474cb82ff603b",
+      "audits": {}
+    },
+    {
+      "seed": 11546,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "35e1abd8b35e6b7d55a3fbe74b260ba39d82d2fb533288aff785c9cf1e27c477",
+      "trace": "6eb327bf8b1645436b4297236c4538ccda4e83cad86a999c9f13a41d15263b5e",
+      "audits": {}
+    },
+    {
+      "seed": 11546,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1
+      },
+      "setup": "35e1abd8b35e6b7d55a3fbe74b260ba39d82d2fb533288aff785c9cf1e27c477",
+      "trace": "ce1f034806e0d9d496c136d8ffb03045b1a51421b9db4d92c3e8a2682bd23dcb",
+      "audits": {}
+    },
+    {
+      "seed": 11547,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "9f9da115ab6421ac5e673cbd5d6e497b5e965bd497f045135b4f12f5e0eab2b6",
+      "trace": "ecdad42a22be59f02127e125f416b3fedb8d7ca6f182effa9af4a45ac6dc5f88",
+      "audits": {}
+    },
+    {
+      "seed": 11547,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "9f9da115ab6421ac5e673cbd5d6e497b5e965bd497f045135b4f12f5e0eab2b6",
+      "trace": "def5b1bc97240f647a60a49bbffd5a84395e4314081c962199942d58781fe936",
+      "audits": {}
+    },
+    {
+      "seed": 11548,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "0c87df156e4c62044b66379e9327a15edbb01260f28a0a1ed75a4886088d277d",
+      "trace": "d47f38f35a528e85b0f012c16c9f227dbd78f4cf699eb3db4e3621925f4aefa7",
+      "audits": {}
+    },
+    {
+      "seed": 11548,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "0c87df156e4c62044b66379e9327a15edbb01260f28a0a1ed75a4886088d277d",
+      "trace": "30c47381ac58dd05015a4a8e638964fd8f9ad19b6802c7aae3885995a21e9810",
+      "audits": {}
+    },
+    {
+      "seed": 11549,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-009.collab free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "630ac9439cf80354dad521dbae85fa8ef025c6618d6a70f8fedf2a88f1b77404",
+      "trace": "5e31b018d3dafde6c21fef03c8d8e04b1dd9b8ef468dc09a2bdbef69612d18ea",
+      "audits": {}
+    },
+    {
+      "seed": 11549,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1
+      },
+      "setup": "630ac9439cf80354dad521dbae85fa8ef025c6618d6a70f8fedf2a88f1b77404",
+      "trace": "e7d929e9f319d78bdc045cca8c530ce8278fe5785e4f2e98101cb0352c65e555",
+      "audits": {}
+    },
+    {
+      "seed": 11550,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "3addbc6a43b13b1db2504032d26c066a4c46624448844ed4231efb914f09f401",
+      "trace": "df569b96a4782e780a4d3e7bc61807954d02e0f66b6723ead04b7e0facf30e53",
+      "audits": {}
+    },
+    {
+      "seed": 11550,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "3addbc6a43b13b1db2504032d26c066a4c46624448844ed4231efb914f09f401",
+      "trace": "4435f90b562d87368a6e8c70def04e20368bce9e0d2b86e2231d78b16ed94438",
+      "audits": {}
+    },
+    {
+      "seed": 11551,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "22ccd5a27c84eef140047d6cfbe4aa012dac1260ab403b4a50b854c10f421355",
+      "trace": "7f958312d55d2d822242168a5c61a559be8a2f43f10e6a66ea1678d9232e9dc0",
+      "audits": {}
+    },
+    {
+      "seed": 11551,
+      "first": "B",
+      "winner": "B",
+      "counts": {},
+      "setup": "22ccd5a27c84eef140047d6cfbe4aa012dac1260ab403b4a50b854c10f421355",
+      "trace": "a2d5423d3e75c6435cc4eb87480f66cfde25a8673d4651af9cd8383e97cb63f3",
+      "audits": {}
+    },
+    {
+      "seed": 11552,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "967b1fa6004863d8b4f5ab96343d8b2b36d9a5aa5306bfba500d51102d28bcee",
+      "trace": "57b87f45ca86c6f5dcedf33ac78b27d5cf5462ea2244dc93b62079dd20d0773f",
+      "audits": {}
+    },
+    {
+      "seed": 11552,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 3
+      },
+      "setup": "967b1fa6004863d8b4f5ab96343d8b2b36d9a5aa5306bfba500d51102d28bcee",
+      "trace": "4b7d42e3bfcf51757a32c3964a94fe7c375c2843aa4668c50f902b55926f0985",
+      "audits": {}
+    },
+    {
+      "seed": 11553,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "00dae0bdbc1cc3587fe6bd159026b42420a7cd182f0c546b6e20a40534ed9b75",
+      "trace": "eb6e5f18a86d893a18e46404b89e3855d4ac431dc98552d0a3cb9e8bab74e535",
+      "audits": {}
+    },
+    {
+      "seed": 11553,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "00dae0bdbc1cc3587fe6bd159026b42420a7cd182f0c546b6e20a40534ed9b75",
+      "trace": "17db19d57a881f5b4a78b7933c292b1ca9fb90c5e243875fae2bf61316e60768",
+      "audits": {}
+    },
+    {
+      "seed": 11554,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "3797faa73fb787838fc752d2f4a0080f997227b0533b3ab1b741aaa4552a418c",
+      "trace": "fa1cedd3cfb53cbff93f400301c2f3f5a47e5b3696b17d384cb1e598ab65cd41",
+      "audits": {}
+    },
+    {
+      "seed": 11554,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "3797faa73fb787838fc752d2f4a0080f997227b0533b3ab1b741aaa4552a418c",
+      "trace": "1622f1d895f1d2845e32ea58cc05f0bedd74e031c610d7c23a52fc3cca1af927",
+      "audits": {}
+    },
+    {
+      "seed": 11555,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 3,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "9bc5912e8667cb58873fbf7c409d37fcd959ef47d7279fc3050584ce83727db5",
+      "trace": "a8d88e26e34834ea181be14a85eb38eb8a0df4e2c4d3423d2fd1ebf8e9a1dc53",
+      "audits": {}
+    },
+    {
+      "seed": 11555,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "9bc5912e8667cb58873fbf7c409d37fcd959ef47d7279fc3050584ce83727db5",
+      "trace": "4d8a2ecca2fc46af6602a78b780fd6b58fd3d0576746f320a639c7f8eeea9ddd",
+      "audits": {}
+    },
+    {
+      "seed": 11556,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1
+      },
+      "setup": "2c9ab87728fb0983c731494ab6e3605ccff00709fa565a2bb23d64570718425d",
+      "trace": "ed1a628bf39ba371b40adf9cf6ffee29fd481fe93432edd970a1eb0f32d0be4b",
+      "audits": {}
+    },
+    {
+      "seed": 11556,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "2c9ab87728fb0983c731494ab6e3605ccff00709fa565a2bb23d64570718425d",
+      "trace": "b7bcd95472a38e9f92f489cbe1d8394ab446af712ab180336d329325b575cbc1",
+      "audits": {}
+    },
+    {
+      "seed": 11557,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "fbab1b801346a02ca08fbf366b7b6b57dc7515ba99cc922134e97cd815ce4506",
+      "trace": "84fc8c4351d4bbdff11cbc3c55cc0d29fafbd06630077e6ee55051f7d7cb56f8",
+      "audits": {}
+    },
+    {
+      "seed": 11557,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "fbab1b801346a02ca08fbf366b7b6b57dc7515ba99cc922134e97cd815ce4506",
+      "trace": "830299958ada71a9322c3db4399726491ceb78b42d245fd471bdb488b1bcdc62",
+      "audits": {}
+    },
+    {
+      "seed": 11558,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "15b10a3204ad7e15ffbf5a3c3f283fafb52fd6483e69cba22d27b4c066b01bd2",
+      "trace": "7ae757b297509710fa1ff85d5dd6b7bbf774e69d8e2d0b0a9708e4357374631a",
+      "audits": {}
+    },
+    {
+      "seed": 11558,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "15b10a3204ad7e15ffbf5a3c3f283fafb52fd6483e69cba22d27b4c066b01bd2",
+      "trace": "c1a379fc7ce1d7ba8dfba4ef4acc21366316468ba4430f25ddd8a9fbfb1f3c73",
+      "audits": {}
+    },
+    {
+      "seed": 11559,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "68a0d9da7f476f823e5aa42794b505daf506a7b307c0d15ded02b67a61fcc7ce",
+      "trace": "bb6950f8f1da15bd4ba57d9cc0a82728973f04c1fa89f3bfe8b9cbb97270238a",
+      "audits": {}
+    },
+    {
+      "seed": 11559,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "68a0d9da7f476f823e5aa42794b505daf506a7b307c0d15ded02b67a61fcc7ce",
+      "trace": "d09c0cee4f1cd10a35c41d2435da21fac157a2fed6f1e3ce4df87b59054dd319",
+      "audits": {}
+    },
+    {
+      "seed": 11560,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "eb863b037c1a5d28f65f0e21fb626fa68e4f2a6570a5f01d72907f9852d8c858",
+      "trace": "4a513e979654dda5d586fbcef4a58bcae5cfe6f522d9cd6fbea8ab51bb1e71a7",
+      "audits": {}
+    },
+    {
+      "seed": 11560,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "eb863b037c1a5d28f65f0e21fb626fa68e4f2a6570a5f01d72907f9852d8c858",
+      "trace": "292a56f41ba19baf63b9a6fa985603029a74fd021959c87682226f2b3601ec62",
+      "audits": {}
+    },
+    {
+      "seed": 11561,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "df94691d7e14b9ab72447627fc7a22313cf5fb36303cf2e159ee46456f557e66",
+      "trace": "d40c10f5a0838a6f51ed0922605ef913ee2582ec13d3403b765cb25acdc762f0",
+      "audits": {}
+    },
+    {
+      "seed": 11561,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "df94691d7e14b9ab72447627fc7a22313cf5fb36303cf2e159ee46456f557e66",
+      "trace": "bedca643de39ebaf8247c9d3d9d54265aed48b50b78e2d447d9c12a34ac4d837",
+      "audits": {}
+    },
+    {
+      "seed": 11562,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "191ade24325ff7f5d4b0c2b7d82b875d7b6466e5b3a301a96c56a22402e85f14",
+      "trace": "237d53d37f5fb0283f23c32a1b8c57bf1215b870bdaa5b06cb0de2292a5b14f2",
+      "audits": {}
+    },
+    {
+      "seed": 11562,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "191ade24325ff7f5d4b0c2b7d82b875d7b6466e5b3a301a96c56a22402e85f14",
+      "trace": "0cad3ce179e4a91683d61f6c8e53cf1dc0b0fb114272ee0297905dbe62ff7017",
+      "audits": {}
+    },
+    {
+      "seed": 11563,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "ae977c50fc23252269a56cb5b3dcd3db4f123d1c1baf6b92525a90f5c7d23d5b",
+      "trace": "9fbf9e8d05721eb0bb80def33e781d8ce92ccdb6f5fbf6a6255f42ff04220dd1",
+      "audits": {}
+    },
+    {
+      "seed": 11563,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "ae977c50fc23252269a56cb5b3dcd3db4f123d1c1baf6b92525a90f5c7d23d5b",
+      "trace": "2aca535f48e888d082113712f286d579e4720f1865beecd180544fbdb506c96f",
+      "audits": {}
+    },
+    {
+      "seed": 11564,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "ac730195767971a2b9c9cac08aaa6f2e8623f2fd5f860a1155d49b02a29f6e16",
+      "trace": "24d8b5440f5c1756eb226935d870aedadfc7799a10e3c3a1900c0ffff747c321",
+      "audits": {}
+    },
+    {
+      "seed": 11564,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "ac730195767971a2b9c9cac08aaa6f2e8623f2fd5f860a1155d49b02a29f6e16",
+      "trace": "32955ede31d6de7065cc8bf70eb17af8bee1e62a84be5e540fe560b84f01d1fa",
+      "audits": {}
+    },
+    {
+      "seed": 11565,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "0db028fa5dfc81345f2d7f61dfa5152c71d53c77b8e51b6902fc375365d86114",
+      "trace": "0141daabf4b39e5e9f92ba4975c2549f36b80504085907c12832c221c4bc2b1d",
+      "audits": {}
+    },
+    {
+      "seed": 11565,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "0db028fa5dfc81345f2d7f61dfa5152c71d53c77b8e51b6902fc375365d86114",
+      "trace": "bb81893899203d35e7a095315b385325e5111d657a91fc21a850c1388f48786d",
+      "audits": {}
+    },
+    {
+      "seed": 11566,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "6710f17a1fc207f682e5a351fd9d5ec7ab179e6f25996dc962dabd9f634ccf3f",
+      "trace": "b2aa621e9f6a1591a555ed998c03f8e12ad61ad13994a59b23b6d80d3fa37c59",
+      "audits": {}
+    },
+    {
+      "seed": 11566,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 2,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "6710f17a1fc207f682e5a351fd9d5ec7ab179e6f25996dc962dabd9f634ccf3f",
+      "trace": "6af7a66190824d07ee90b5317713171ae4f40d283cebde1b50fab924b56c35f3",
+      "audits": {}
+    },
+    {
+      "seed": 11567,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "ff627d04fb1c8207986ec42ab7e0196092a41fdb245d6ddee041043d22651a1f",
+      "trace": "9d74a1a755c90e510fef4051ade98cba1bb65e19769b7413494c01ec6044275c",
+      "audits": {}
+    },
+    {
+      "seed": 11567,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "ff627d04fb1c8207986ec42ab7e0196092a41fdb245d6ddee041043d22651a1f",
+      "trace": "c80bee507ff4efe06ce099d9c555a602ec9b4154ae23297d2bf9a29f4615de92",
+      "audits": {}
+    },
+    {
+      "seed": 11568,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "f868353d226ef88959354b74285040964c15c740763ccde69ac0652231be13b4",
+      "trace": "00f37ba6270e3c6912d780cd8d5e500904cad6262c9b4dc42ab6ff6442d6a155",
+      "audits": {}
+    },
+    {
+      "seed": 11568,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "f868353d226ef88959354b74285040964c15c740763ccde69ac0652231be13b4",
+      "trace": "e09b8e3980c9b663cf76942851872577aae14a791ef653848357bd21a19ab5a2",
+      "audits": {}
+    },
+    {
+      "seed": 11569,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "ccc9b9700ddc25fbbd77c00a563a75c4fbc5ac6e0ac2b6f01eeb9d7e2829210e",
+      "trace": "6f3014023831a4a7cd33cbb0f1b9a4475df59a93dbcac08bc9aab8ee7b8bba55",
+      "audits": {}
+    },
+    {
+      "seed": 11569,
+      "first": "B",
+      "winner": "B",
+      "counts": {},
+      "setup": "ccc9b9700ddc25fbbd77c00a563a75c4fbc5ac6e0ac2b6f01eeb9d7e2829210e",
+      "trace": "6ae5c7e45653d0df0631657ffedc00644809951e445829d68848ac3b007a2ff6",
+      "audits": {}
+    },
+    {
+      "seed": 11570,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "af379ff21656eeac026618197fe28e5a77748d46bfe82dcfc19c4cb6e112b250",
+      "trace": "739f3c194532e7476cf67de4904f927ce40a360ec2d903565fc7aa7650953fa3",
+      "audits": {}
+    },
+    {
+      "seed": 11570,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "af379ff21656eeac026618197fe28e5a77748d46bfe82dcfc19c4cb6e112b250",
+      "trace": "0624992564ae00d7e7a3f3d7711a5931179087e7cf1702844bd5111a4a67bb41",
+      "audits": {}
+    },
+    {
+      "seed": 11571,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-009.collab free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "c3ab8bd9713060b361d86a582cb4728cedda22c8673168058cd30967899b0ebe",
+      "trace": "f9fbf54878c4d57b2eea8572f0178bc871cc03f7c65ba76c4fd4fc44b3062b89",
+      "audits": {}
+    },
+    {
+      "seed": 11571,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "c3ab8bd9713060b361d86a582cb4728cedda22c8673168058cd30967899b0ebe",
+      "trace": "b713bb30006fd62b302f3bfed4787c11ecbdfe8905af4bf75c36738e0b57ccf7",
+      "audits": {}
+    },
+    {
+      "seed": 11572,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-009.collab free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "2555564d087256d3fd97058be94d4a016f30d10c2ad8d67407ed716609a89b6d",
+      "trace": "568305faf5e7ecffeb4fd41763fcaf296ef29c711d03f008054d23ded07023c7",
+      "audits": {}
+    },
+    {
+      "seed": 11572,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1
+      },
+      "setup": "2555564d087256d3fd97058be94d4a016f30d10c2ad8d67407ed716609a89b6d",
+      "trace": "47b1cc7446d12449432b924dca314f72f663735639e2f3c09d487aad88af5bc2",
+      "audits": {}
+    },
+    {
+      "seed": 11573,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "03056e4b423ec5bf5a0d1427f474f10254ed7d4cbba145fafa6f95ac1573b2ad",
+      "trace": "5de88f2a7e7285efbbce9d3aa376ea5ad131238cf2a1f4b24b1598cafd467965",
+      "audits": {}
+    },
+    {
+      "seed": 11573,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 2,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "03056e4b423ec5bf5a0d1427f474f10254ed7d4cbba145fafa6f95ac1573b2ad",
+      "trace": "10a052596bdb6484ffff80e53549a4eb5a8e0209fbb408bfbd8488ee542d24cd",
+      "audits": {}
+    },
+    {
+      "seed": 11574,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1
+      },
+      "setup": "ebcc8cb66dfd26d8e9cdedf8577f8f2a97f3d6625248eb456874fe93237db76b",
+      "trace": "6e2e205778bb87d0bbea375851364f8437a1acd2bef268f2db216005ca7fff35",
+      "audits": {}
+    },
+    {
+      "seed": 11574,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 4
+      },
+      "setup": "ebcc8cb66dfd26d8e9cdedf8577f8f2a97f3d6625248eb456874fe93237db76b",
+      "trace": "128acfa21bf79f6057698f1b33e0cca7d4838b9ff47bca7f30714104103bd104",
+      "audits": {}
+    },
+    {
+      "seed": 11575,
+      "first": "A",
+      "winner": "B",
+      "counts": {},
+      "setup": "951d663302a77d136c31f48c95e9e65bd2a515f5e9e25b81ef66eca42a227b79",
+      "trace": "29ab9e8b46a6cedf354d0e1b01c680e2fab07bcb51b931cb340dde9095c83cbd",
+      "audits": {}
+    },
+    {
+      "seed": 11575,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "951d663302a77d136c31f48c95e9e65bd2a515f5e9e25b81ef66eca42a227b79",
+      "trace": "58712def572ec9104d3a5ec7425a8b5e073a310d5e445453e648ada3c87cb2a5",
+      "audits": {}
+    },
+    {
+      "seed": 11576,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "449d221099fdc7c3b3002f92b78e071634b552bc8b86aab6f2889c534eea27f3",
+      "trace": "4bc33b7f85dd2146ad010ea204a02f67c1f884c0b04d27c16648927438a7c03f",
+      "audits": {}
+    },
+    {
+      "seed": 11576,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 4,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "449d221099fdc7c3b3002f92b78e071634b552bc8b86aab6f2889c534eea27f3",
+      "trace": "559309adb409f28ec7a0e36c6e5b26bee6bebe6574cfb7a399e3d595df4ed9aa",
+      "audits": {}
+    },
+    {
+      "seed": 11577,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "8d6b0936284ccf2394facf583335e08ad4fb5f351dea995c9851c04fbdadec6c",
+      "trace": "3ac766adf373b2b94164fa772f62e876e3a39e9f26027e812b3cf712b239170e",
+      "audits": {}
+    },
+    {
+      "seed": 11577,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "8d6b0936284ccf2394facf583335e08ad4fb5f351dea995c9851c04fbdadec6c",
+      "trace": "3ecbea21a99b4d1a79f3131cc852a3d8ddded072f37fbe4323fe61ddf1779333",
+      "audits": {}
+    },
+    {
+      "seed": 11578,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "de45b333af0f5bafa5c014cd37832be2c11ca4a68060dde2adab2dccc1f35c44",
+      "trace": "58a58f6a8bc5bacfa7f5f0ed8f29bfc65ad656ee08e7da0a83320d25b2f87794",
+      "audits": {}
+    },
+    {
+      "seed": 11578,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "de45b333af0f5bafa5c014cd37832be2c11ca4a68060dde2adab2dccc1f35c44",
+      "trace": "870f66515bbc51cf235802b54d13f219d1eed740cfcceb32581212daa7b59127",
+      "audits": {}
+    },
+    {
+      "seed": 11579,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "fbdb66202c8eaf49141d7892791eef5e23fe478431b03f3cc4a6dd518a7d0d71",
+      "trace": "d22acfe0ac9e9767565f97d4c7f845288f900e2cb66c055be826a6e366430f07",
+      "audits": {}
+    },
+    {
+      "seed": 11579,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "fbdb66202c8eaf49141d7892791eef5e23fe478431b03f3cc4a6dd518a7d0d71",
+      "trace": "d9a35edcda162046df0769c45f338c29cb1fbfcea9a6f7baddba5610d575a591",
+      "audits": {}
+    },
+    {
+      "seed": 11580,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1
+      },
+      "setup": "a2d1edd30bcd949f987507840f36e43bec2a1f8e059e8ee0da15b855f861fe56",
+      "trace": "bfe23e4e9ae0eb9440e32d965850c4f1d0ed1a5bdf01772aead22f36a2093837",
+      "audits": {}
+    },
+    {
+      "seed": 11580,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "a2d1edd30bcd949f987507840f36e43bec2a1f8e059e8ee0da15b855f861fe56",
+      "trace": "ef26b7f11960cec244797803beca9095fc1fb1500a40b0722c3cdf230abe3cee",
+      "audits": {}
+    },
+    {
+      "seed": 11581,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "425dc62bf56e3d9bad3d2e3605bae810da161e1f9adab4115ed4494b6796f57e",
+      "trace": "cc33edaf14775f9296784d3c7b2013444a32964d2b3d094e8635134e0dd46c7b",
+      "audits": {}
+    },
+    {
+      "seed": 11581,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "425dc62bf56e3d9bad3d2e3605bae810da161e1f9adab4115ed4494b6796f57e",
+      "trace": "bcb696991d265785bb359d3eb7471e3e81cdb7ac82f5c64a5a7522ee3018e7db",
+      "audits": {}
+    },
+    {
+      "seed": 11582,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-009.collab free": 1
+      },
+      "setup": "62d18abbfe9e3d1ef26ce43d6160ea336a6b4e562820349d3e8c6469b0f365ab",
+      "trace": "a0e9b9eca92952882e1f22c58ee7b008c573a692e25d43e189815769e7436ed6",
+      "audits": {}
+    },
+    {
+      "seed": 11582,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "62d18abbfe9e3d1ef26ce43d6160ea336a6b4e562820349d3e8c6469b0f365ab",
+      "trace": "691695993cf53771c36b33c85da882268915f98b5426171a132215f755022495",
+      "audits": {}
+    },
+    {
+      "seed": 11583,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "8d04c49612fb40ed75e050aca8e4b8355518e13c8305f5496a1fe4176f5c013d",
+      "trace": "93861a5c6c17991eae8867d183b7b0ccef67d327499999a9df17a7b2088f05ba",
+      "audits": {}
+    },
+    {
+      "seed": 11583,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "8d04c49612fb40ed75e050aca8e4b8355518e13c8305f5496a1fe4176f5c013d",
+      "trace": "db0c6cdeb3e6bc5ec823ce24f9df798bbd5983177cc54f71f0f3de3d5d179bdf",
+      "audits": {}
+    },
+    {
+      "seed": 11584,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1
+      },
+      "setup": "038f41912bd72d4237dcdc6186cab8c0f8c12604a858f7bec9de3c9bf482b472",
+      "trace": "bffdaad58bebb3ef846753939d8615e5ee9b38dfbd8e9b3f2f207b34543c3c7a",
+      "audits": {}
+    },
+    {
+      "seed": 11584,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "038f41912bd72d4237dcdc6186cab8c0f8c12604a858f7bec9de3c9bf482b472",
+      "trace": "51a6310a3f1e53d3ae66515833784a5a1b972a37ed4831a466d1b1af306e66b9",
+      "audits": {}
+    },
+    {
+      "seed": 11585,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "8c2d7cf640d4766b06865ca3754d6fb24a79029595e863b7e2c6d0475e2fdb03",
+      "trace": "b0ecb0bdd3f203faab83a7596bb14dbc288f29bc133c28a751fc29e7fbf1aeee",
+      "audits": {}
+    },
+    {
+      "seed": 11585,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "8c2d7cf640d4766b06865ca3754d6fb24a79029595e863b7e2c6d0475e2fdb03",
+      "trace": "d529f34f706d4c597b6ef1d3f35ebf69fe5b8a8e803de322f16a8723e326900c",
+      "audits": {}
+    },
+    {
+      "seed": 11586,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 free": 2
+      },
+      "setup": "ca06672161288b98563401f5c47228cdc11f63a717bf6115621ced9d2f4f055f",
+      "trace": "05e70c71d9e86d64872b543f11461d527a1c2efc6741a8845a7fdd77e80d7fce",
+      "audits": {}
+    },
+    {
+      "seed": 11586,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 free": 2
+      },
+      "setup": "ca06672161288b98563401f5c47228cdc11f63a717bf6115621ced9d2f4f055f",
+      "trace": "41809e5645d72eec7ce51f82168b171ad83ec8a9fa811450410be7019a8d82bd",
+      "audits": {}
+    },
+    {
+      "seed": 11587,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "c712d34f3de7ce7db3f2324633f651aa65fa7541d6b922531ffc15eaaf834016",
+      "trace": "d812d652803886df02e27f9fe5ff2b49fdf23f8f8326e7059f6514e999d03841",
+      "audits": {}
+    },
+    {
+      "seed": 11587,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1
+      },
+      "setup": "c712d34f3de7ce7db3f2324633f651aa65fa7541d6b922531ffc15eaaf834016",
+      "trace": "5ead5fd9b6abae670f980b6199864f4be2bcfbfba4c450083702ebf243635af7",
+      "audits": {}
+    },
+    {
+      "seed": 11588,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "928f61023fff31c6e0a7b1b5fa8f54f5a59ddff646782c4394824619dbfb67ab",
+      "trace": "20da86d4d5c0d939823a541a85c180e15c5c2c0a31ae5fff56e3691041617e48",
+      "audits": {}
+    },
+    {
+      "seed": 11588,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "928f61023fff31c6e0a7b1b5fa8f54f5a59ddff646782c4394824619dbfb67ab",
+      "trace": "b45f6530440da1ef262b7c530d7a3a9ae480aa629bd6449db6bc16db153e993b",
+      "audits": {}
+    },
+    {
+      "seed": 11589,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1
+      },
+      "setup": "32fe1ed155728c2d94afba9524788a98b4b19ff860bf8b807da1c624c3686191",
+      "trace": "aad080100ad64f2d209f884591d83d6cab54e5e72a5d142c36bab8a9b17b4a45",
+      "audits": {}
+    },
+    {
+      "seed": 11589,
+      "first": "B",
+      "winner": "B",
+      "counts": {},
+      "setup": "32fe1ed155728c2d94afba9524788a98b4b19ff860bf8b807da1c624c3686191",
+      "trace": "58ceb4b71caebbdd841e2b1200fd4565af50abfbccf811f1807d463d5e081786",
+      "audits": {}
+    },
+    {
+      "seed": 11590,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "8fbd9f5eaa3db3533541e4078bb291647f5e943fe8e35aea29bbb33ed19e6fc3",
+      "trace": "65cf7e8f5306d2b146c6d3d725c64136f83e4824cedfc176c2f20b1c8f338026",
+      "audits": {}
+    },
+    {
+      "seed": 11590,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 3,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "8fbd9f5eaa3db3533541e4078bb291647f5e943fe8e35aea29bbb33ed19e6fc3",
+      "trace": "bb9e985ca018b4dddd6cf1a276b96defe7e2b00303f59726abd871750dcf7ed3",
+      "audits": {}
+    },
+    {
+      "seed": 11591,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "104797c4cd9cc5061c0f4070b8cd6469ac6fd2bbe287b53963aede9ef41c8d16",
+      "trace": "3396407d956271092ed2717994c9472fcc4057eb2c74a8ebd7de1133b5f7b0c0",
+      "audits": {}
+    },
+    {
+      "seed": 11591,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "104797c4cd9cc5061c0f4070b8cd6469ac6fd2bbe287b53963aede9ef41c8d16",
+      "trace": "28459277f80830579ab3a01cb7f9bf5d50bbd1a53614d68b69042b7324ea2dc5",
+      "audits": {}
+    },
+    {
+      "seed": 11592,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "c2414ce97056f5cc5d25988b0ab5e2e24517a2dd0ff99cddd72deff6d77996b4",
+      "trace": "abe518ac622e6a2a88b35c35c1ec04c3c58a547be80e45dd5ff822d7b51db4a4",
+      "audits": {}
+    },
+    {
+      "seed": 11592,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "c2414ce97056f5cc5d25988b0ab5e2e24517a2dd0ff99cddd72deff6d77996b4",
+      "trace": "61edfc01dc34a8d4fd61fc0c75adcd0ec103c693284c9b2df266fb1d284ab66e",
+      "audits": {}
+    },
+    {
+      "seed": 11593,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "6cce9b522d7b999a6470d1f4d19089e4379a9a541b7b5485c03a8f74a22c1544",
+      "trace": "4c7d9a951a1bd478952ab74175c5fe80497b3fd7b37c7ad1836c4566cebce270",
+      "audits": {}
+    },
+    {
+      "seed": 11593,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "6cce9b522d7b999a6470d1f4d19089e4379a9a541b7b5485c03a8f74a22c1544",
+      "trace": "4a3db64f2c6c965a5ca03516e38ae5b5ae0c67bf2edc45c2b2cf683b97a33edc",
+      "audits": {}
+    },
+    {
+      "seed": 11594,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "580d09d85dad5ea4c12ad935bfd275d40a8011a3dd4cadc7dbbfe89879a9cb82",
+      "trace": "39a7c03d6653e2da7038d994932ae01b8de349314568804f2cf51dcd3f612853",
+      "audits": {}
+    },
+    {
+      "seed": 11594,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "580d09d85dad5ea4c12ad935bfd275d40a8011a3dd4cadc7dbbfe89879a9cb82",
+      "trace": "6df28882edf542b79b178c075237561ba834d3228436992af216ce00441f08a3",
+      "audits": {}
+    },
+    {
+      "seed": 11595,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "ba50251f01420fa126675ccca0e883714393c65bfcf6699cd640b6c840620bed",
+      "trace": "cca7033d0e91868cf447babfc710f7c69bcc8d6b94e6b0afc4c2290d9c8e80ba",
+      "audits": {}
+    },
+    {
+      "seed": 11595,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 3,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "ba50251f01420fa126675ccca0e883714393c65bfcf6699cd640b6c840620bed",
+      "trace": "155718ac4eaf97d664dc1c18fc378766aa31ecfb20a0311a56da12477f693e4f",
+      "audits": {}
+    },
+    {
+      "seed": 11596,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "da65f62f2a34e640e4dfc53e557c2cbab4b7403442ea8eb3afacdd239be4b81d",
+      "trace": "694e790212a8b8a09fe1616ae692b1d4a30e3eaa14abea3cae648380adad0b8f",
+      "audits": {}
+    },
+    {
+      "seed": 11596,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "da65f62f2a34e640e4dfc53e557c2cbab4b7403442ea8eb3afacdd239be4b81d",
+      "trace": "2e4d6288cbead90a5ea75658d5149a2d7a3710a9c97a6dd2c99e818c7b69f165",
+      "audits": {}
+    },
+    {
+      "seed": 11597,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "e0314988388aea1b0c82fc04c3fa6b794e1c4e2e4674af95f2581870c3acf483",
+      "trace": "4c7229b204993f2839bb2dce115b896b4bfe73607ff827b85d79f2da63049717",
+      "audits": {}
+    },
+    {
+      "seed": 11597,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 3,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "e0314988388aea1b0c82fc04c3fa6b794e1c4e2e4674af95f2581870c3acf483",
+      "trace": "4bb09361c3378766269f7493c705e12de39b460f97d9d2376e985b90484930c1",
+      "audits": {}
+    },
+    {
+      "seed": 11598,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "502f33974a8d1efaae9d6baf85910036186d1f232e93ec88d1cfb7e8622b325f",
+      "trace": "951123d3ff8a99e81dc7d03cbff9b14323bb6613040173b3709c18145ad6a525",
+      "audits": {}
+    },
+    {
+      "seed": 11598,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "502f33974a8d1efaae9d6baf85910036186d1f232e93ec88d1cfb7e8622b325f",
+      "trace": "62ee57551d0e04832418ba55f208a31f41315bb89656f0d31c57f68f381e6171",
+      "audits": {}
+    },
+    {
+      "seed": 11599,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "f4855168ea5ad47fa6a11612c24c117b367b2fa58b7021bb451d8a2b12b7ef78",
+      "trace": "f05b1c1807c68e66220a4c7f023ee52bd1967acdd5c9b5cd92cfd2c891974acd",
+      "audits": {}
+    },
+    {
+      "seed": 11599,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "f4855168ea5ad47fa6a11612c24c117b367b2fa58b7021bb451d8a2b12b7ef78",
+      "trace": "212bbfb8169a8db19ee31da9583c24827552483b81704855ea296fbbabcc3137",
+      "audits": {}
+    },
+    {
+      "seed": 11600,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "df390fc2b2bb05355bd579f1f0fff033cf0967c74ee996826e5a78ed5bafbf42",
+      "trace": "02883594c574e97d343fa0072357278068e943cf2966392037e50841a2622211",
+      "audits": {}
+    },
+    {
+      "seed": 11600,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "df390fc2b2bb05355bd579f1f0fff033cf0967c74ee996826e5a78ed5bafbf42",
+      "trace": "9e6305916dae618424cfea94784fefc9091d2f7a301215645733761e523b659e",
+      "audits": {}
+    },
+    {
+      "seed": 11601,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "222d50311820b43e29e88a3d47aaaecb5cec0fcfa44aafdd0e59b3b9302af9c9",
+      "trace": "39a2d31ac6ffc01fc735636821f31e80804fc434eba98dc0c872d1f0fc876084",
+      "audits": {}
+    },
+    {
+      "seed": 11601,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "222d50311820b43e29e88a3d47aaaecb5cec0fcfa44aafdd0e59b3b9302af9c9",
+      "trace": "54ad199dd54e8e9def7955e0ea1374bfae0b8f2584de39a2e0e3b812cad72a9c",
+      "audits": {}
+    },
+    {
+      "seed": 11602,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "b6237c75af0dbd60d0df0757df625090a58a7f1558d0ad4db4994a731022eca9",
+      "trace": "efa38085f72e89dc4f795822d9fdcca857af6f4b218499bedf20125ee90fe77c",
+      "audits": {}
+    },
+    {
+      "seed": 11602,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1,
+        "SP": 1
+      },
+      "setup": "b6237c75af0dbd60d0df0757df625090a58a7f1558d0ad4db4994a731022eca9",
+      "trace": "eacfc8b92fb087607cb7ea55030e4f87feec43d1accf3587313f309c17ab3171",
+      "audits": {}
+    },
+    {
+      "seed": 11603,
+      "first": "A",
+      "winner": "B",
+      "counts": {},
+      "setup": "e98a76442f719f903f5ccd03780ad0e4b118a6e6d714ca0a4032eb3d2b7073b9",
+      "trace": "6f5a0de823fa31177ccef53e6a87302551637abeb6a74c64da6b3f12f6701f4c",
+      "audits": {}
+    },
+    {
+      "seed": 11603,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "e98a76442f719f903f5ccd03780ad0e4b118a6e6d714ca0a4032eb3d2b7073b9",
+      "trace": "036adf662bc82767bbe19128554aa4d5dfcb69ee4c1d9176eac1255209a32793",
+      "audits": {}
+    },
+    {
+      "seed": 11604,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "2be89ddbce315040ab34df01095a2de052f7ae21c24f33a2aa138e2e951b5ef9",
+      "trace": "e3a22848ede4b6b149d32276a8d078df3c64c38a831e478ffa1a61a7f2e89cb3",
+      "audits": {}
+    },
+    {
+      "seed": 11604,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "2be89ddbce315040ab34df01095a2de052f7ae21c24f33a2aa138e2e951b5ef9",
+      "trace": "a6276cd36f8029e37a960af8bbd9402cf97078380efdf94385047617cfca78aa",
+      "audits": {}
+    },
+    {
+      "seed": 11605,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "072ce04d3a7507b2e5103c5daa2aca6d09b49a26dbb02d565dd86cbc3be18e3c",
+      "trace": "31ea97a165e5390ef5125cfbdbff7e51b3d44a660f0c5390a1cb27329b1ef7dd",
+      "audits": {}
+    },
+    {
+      "seed": 11605,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "hSD01-011.art.2 free": 2
+      },
+      "setup": "072ce04d3a7507b2e5103c5daa2aca6d09b49a26dbb02d565dd86cbc3be18e3c",
+      "trace": "43e19bfeedaee21108a9106b9f44fb4d66bd490f775a427b353a769f80cb922f",
+      "audits": {}
+    },
+    {
+      "seed": 11606,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1
+      },
+      "setup": "131068258a93ec00531c1d7910eb274268ce76f289f8286a55816ac1cdd86254",
+      "trace": "20d3d7cc642a3d16734e8902e30b6d81661681f3be9d2c5ce069170294fceab4",
+      "audits": {}
+    },
+    {
+      "seed": 11606,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "131068258a93ec00531c1d7910eb274268ce76f289f8286a55816ac1cdd86254",
+      "trace": "c3a642a85b66a706d96625e5e0db4f92327f7e41e79f25a74ac7142ede84de9c",
+      "audits": {}
+    },
+    {
+      "seed": 11607,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "9af4cb57a62fd3a61033723030cd87431d0b7757dc7bc8b93f047a667ba3b992",
+      "trace": "56b13f59a80c1d08471e221727642211c7836c8d9e9466e4b98fdce5308aa039",
+      "audits": {}
+    },
+    {
+      "seed": 11607,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "9af4cb57a62fd3a61033723030cd87431d0b7757dc7bc8b93f047a667ba3b992",
+      "trace": "6e97fb8afe5da90d5914970570ce1047f502473d34d9833f4628cfdd4377b90e",
+      "audits": {}
+    },
+    {
+      "seed": 11608,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-011.art.2 free": 2
+      },
+      "setup": "2010caca4375ee3c35e50a3bba48ad44fdfc8a0983be6575fdcf7dcf37c43b49",
+      "trace": "f2891f7562c07da29f5a891f9a2c1bb65d176f5b553f3e2622eb1e9812f330c7",
+      "audits": {}
+    },
+    {
+      "seed": 11608,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "2010caca4375ee3c35e50a3bba48ad44fdfc8a0983be6575fdcf7dcf37c43b49",
+      "trace": "3e23f3dfffb7e9d30b53b89186682152d9da362f2e9a0f68e553092c63f58d1a",
+      "audits": {}
+    },
+    {
+      "seed": 11609,
+      "first": "A",
+      "winner": "B",
+      "counts": {},
+      "setup": "ed584ef5c0a2398a43ad6ee82f89ba1e0e15f628d8bf8c3cc29a9caf986b721a",
+      "trace": "c64b44e4e5514070f39644d63013421af22dfd9370b9fd186ed699201a9974cd",
+      "audits": {}
+    },
+    {
+      "seed": 11609,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "ed584ef5c0a2398a43ad6ee82f89ba1e0e15f628d8bf8c3cc29a9caf986b721a",
+      "trace": "a96da329c76e1d565f7f6f08feb5a93beae03bbb032d95043ed38802c1221e93",
+      "audits": {}
+    },
+    {
+      "seed": 11610,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "62d9cc7ebef0c63ffb68563551b56a445196dad775dc3800f9f73cd9a9bcd114",
+      "trace": "89cdeebdd724fff94bced0bbcd6f0116454d0d176eff64f4289b35feed00e461",
+      "audits": {}
+    },
+    {
+      "seed": 11610,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "62d9cc7ebef0c63ffb68563551b56a445196dad775dc3800f9f73cd9a9bcd114",
+      "trace": "dda79f5ac078ceabd22cc4bb04abd2dc4d5adbaa8342bc18eaf4454e1eb63cb2",
+      "audits": {}
+    },
+    {
+      "seed": 11611,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "1ff3fa9d589a434c18dd3c34d244c808dbf08f268b22688a962c37dacdeb9d88",
+      "trace": "e86cc13462c33993939671be67376b871c1343b62bbaaa7649141b63f9d78b67",
+      "audits": {}
+    },
+    {
+      "seed": 11611,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "1ff3fa9d589a434c18dd3c34d244c808dbf08f268b22688a962c37dacdeb9d88",
+      "trace": "c6abf0bedae65f203411ced533937b0c6f4bb8be0acdf8fa021e46bf54927399",
+      "audits": {}
+    },
+    {
+      "seed": 11612,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "43f8bb45f3b419da3266ae9edeebdc681ecc5f4f0b2ed510b7e76e230362260f",
+      "trace": "f4b24517cc781c3a1d2d37dae4f1eb3d78cee734f1758bfd1b735f10a8c3f46b",
+      "audits": {}
+    },
+    {
+      "seed": 11612,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "43f8bb45f3b419da3266ae9edeebdc681ecc5f4f0b2ed510b7e76e230362260f",
+      "trace": "f41b7d68378618359794bc7bacf3b5280a139376877045e72bc91e4f5264b8db",
+      "audits": {}
+    },
+    {
+      "seed": 11613,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "083f2516616a22f4fc742d93bf2e4fc519524c4356becb7e4bf04b5a10346a26",
+      "trace": "24701acca53f5fb88c70eb34c148ef94aa87c740d95622abf734610589543825",
+      "audits": {}
+    },
+    {
+      "seed": 11613,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "083f2516616a22f4fc742d93bf2e4fc519524c4356becb7e4bf04b5a10346a26",
+      "trace": "6541049ca8f9caaa238babf0e2fc2e3cb6c212c0cc72e25bdabbda276a070f55",
+      "audits": {}
+    },
+    {
+      "seed": 11614,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "c8e3328be0b273fba8c6d0567046e4e4f3b9bcf42a3e7596c8e8ae8d54a297f2",
+      "trace": "c9b584319f3e3cb2e3fa3d479d82cbc9071a312a1eb3b002f4d94b6b5db21892",
+      "audits": {}
+    },
+    {
+      "seed": 11614,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "c8e3328be0b273fba8c6d0567046e4e4f3b9bcf42a3e7596c8e8ae8d54a297f2",
+      "trace": "03e98fa7d94cc16b2b76746782851b54c4eb3835d88b39dc935be288ecc22456",
+      "audits": {}
+    },
+    {
+      "seed": 11615,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "33f2b0cd477f0b06734acd376e60b0b39765fb328ad9415c331e1cba59bc638d",
+      "trace": "fe359f0b984eb221dec144261f45870e2ba1adc69348264695103bb9dfebc624",
+      "audits": {}
+    },
+    {
+      "seed": 11615,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-009.collab free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "33f2b0cd477f0b06734acd376e60b0b39765fb328ad9415c331e1cba59bc638d",
+      "trace": "76d2f8f18fc9dfacabdff2812021a120201f5d61c76f5dff35518a63d0c720c2",
+      "audits": {}
+    },
+    {
+      "seed": 11616,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "1a2ebfc0068dcb6771f801cdb018c2102a048efda0117fa679a4dee02229a242",
+      "trace": "970721150d91d2943adc8894ffd39ffe88e4e9c83eaac03f33100531e58265d4",
+      "audits": {}
+    },
+    {
+      "seed": 11616,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "1a2ebfc0068dcb6771f801cdb018c2102a048efda0117fa679a4dee02229a242",
+      "trace": "1554c79c9aa7cf420b006cf50060e9b0950236062bed7cef5ed25d3f87774f88",
+      "audits": {}
+    },
+    {
+      "seed": 11617,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "74f34d252e580caf5b6d295b3cee44b06e09e8b85ebb6fa956c2b6b7e5e5faf7",
+      "trace": "ef6967acaad71582f6b358f8a2cd3b31c926ca7d1ccbedee5af1b84f6a993014",
+      "audits": {}
+    },
+    {
+      "seed": 11617,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 4
+      },
+      "setup": "74f34d252e580caf5b6d295b3cee44b06e09e8b85ebb6fa956c2b6b7e5e5faf7",
+      "trace": "a8ec2697cc6edee50fcc8ebea18a65384c7270dd97e13d93eecc57aeb7e149c3",
+      "audits": {}
+    },
+    {
+      "seed": 11618,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "d1155607fbb825d82faf31314ca675c561da6840f5cb078e4da2a265bd66d6ec",
+      "trace": "b029641f49ca13e5c0ab35740fdc29dde40c4cd21e0a15b1334f50b93d75207c",
+      "audits": {}
+    },
+    {
+      "seed": 11618,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 3
+      },
+      "setup": "d1155607fbb825d82faf31314ca675c561da6840f5cb078e4da2a265bd66d6ec",
+      "trace": "de4c96a267a05c6a4ec1e40bd9c6372ec82e14ba40af54d48f09739c9c9a44e5",
+      "audits": {}
+    },
+    {
+      "seed": 11619,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "5a689b9d562126f143e0e34757c1b89cbac0ae57101e325092cc355a0a80f786",
+      "trace": "9625be69ee8e42073fc63e6d10744bd1325247c58b7a41e9ff88747a05c164f3",
+      "audits": {}
+    },
+    {
+      "seed": 11619,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "5a689b9d562126f143e0e34757c1b89cbac0ae57101e325092cc355a0a80f786",
+      "trace": "e4abbca99cf1b4f6850f6020db34daa01ecc1f96414d8e6b9784b4fb9d13fbb6",
+      "audits": {}
+    },
+    {
+      "seed": 11620,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "9ad2736250664e67ef4ec25cb04e69d2fb2f4168840e4df76dd9438d315b09e8",
+      "trace": "42fc0671e64b54d13102616535ef674cc8a1f27d0d28e3e0e5a3705891860349",
+      "audits": {}
+    },
+    {
+      "seed": 11620,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "9ad2736250664e67ef4ec25cb04e69d2fb2f4168840e4df76dd9438d315b09e8",
+      "trace": "2211fd4280c089216d8ddb70545906153f9a967224051825153581426b7f4a41",
+      "audits": {}
+    },
+    {
+      "seed": 11621,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "cc328546244d432782d73e2b582431ceaca0bc45dd63abdad4c45c487ce15d11",
+      "trace": "e3a1a0bb8141458b9539d80f2339d828aac6f1faecc27e4a88af6e0813cba643",
+      "audits": {}
+    },
+    {
+      "seed": 11621,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-009.collab free": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "cc328546244d432782d73e2b582431ceaca0bc45dd63abdad4c45c487ce15d11",
+      "trace": "43f0093db3b1509b3e71ba7b5962919a584dcb3c55892473de4bd152aee7b47c",
+      "audits": {}
+    },
+    {
+      "seed": 11622,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "369070eb06a883488a82b4855a1b0920f4ef0543cc927110b65300ba97a98f50",
+      "trace": "439a4c6d0b3b70e5a8b13dc3b77ef469d0aebc97c81108841148f55b5a81f35b",
+      "audits": {}
+    },
+    {
+      "seed": 11622,
+      "first": "B",
+      "winner": "B",
+      "counts": {},
+      "setup": "369070eb06a883488a82b4855a1b0920f4ef0543cc927110b65300ba97a98f50",
+      "trace": "54d6b72b54a726b12fc3d81e69af2e9432f56d8d659c443590f797fbf5701735",
+      "audits": {}
+    },
+    {
+      "seed": 11623,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "2cdfcb761c5893913657832cca9537a48eeb1aba36c3d2aead0c8bb3baabc70e",
+      "trace": "d22196a0364d1b5cc35513c9be1d706c25195a7b059ea704d9b47dfa1ed5d3c7",
+      "audits": {}
+    },
+    {
+      "seed": 11623,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "2cdfcb761c5893913657832cca9537a48eeb1aba36c3d2aead0c8bb3baabc70e",
+      "trace": "bb4c57c34ef4697e5a223e6aa766ec86aedd7497164f440758b2a0ee7f03e616",
+      "audits": {}
+    },
+    {
+      "seed": 11624,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "c278fb8532e7eb28ffcaadbc7584047c26cc80d81edc8710d6977aa2b63d55c5",
+      "trace": "a674d9b9ec028f6c39010e54dc021c3a7d6deee89e1e737232506fe05d9fc7e1",
+      "audits": {}
+    },
+    {
+      "seed": 11624,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "c278fb8532e7eb28ffcaadbc7584047c26cc80d81edc8710d6977aa2b63d55c5",
+      "trace": "5e39960eb28f1c4b6a127ed19e3ca8fa8955f6115293093364f59194afa33e40",
+      "audits": {}
+    },
+    {
+      "seed": 11625,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "a6cfb991860c9f4d15f0a876f1af1368a1b9cee125399312d73d435bccea572d",
+      "trace": "41764320b73f0ec2f89f685de9d1d163b0983984cec946c97fca16d7453758d4",
+      "audits": {}
+    },
+    {
+      "seed": 11625,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1
+      },
+      "setup": "a6cfb991860c9f4d15f0a876f1af1368a1b9cee125399312d73d435bccea572d",
+      "trace": "a133ff3bb3e0bbb80abc048c8b85d947fca37090a204c63769194be84d2c2f58",
+      "audits": {}
+    },
+    {
+      "seed": 11626,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "1ae275f78f3c938b68f70a48207e7c007ea1bedf5fd1c935c1e8f8ce74d7bae1",
+      "trace": "a628bc35c4cd519aa797a506ffc7c05303efb15c27033aa4421e7d7ad5eb491c",
+      "audits": {}
+    },
+    {
+      "seed": 11626,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "1ae275f78f3c938b68f70a48207e7c007ea1bedf5fd1c935c1e8f8ce74d7bae1",
+      "trace": "875a8dff77301b41730088498f41cacbfd43de44cae0d3cefc89f88f10df58f1",
+      "audits": {}
+    },
+    {
+      "seed": 11627,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "bb6abbd3f7b0123780bc150a60079a9791ec0f0c56425b666c7353d245ba33c6",
+      "trace": "62236369360baeea1415614a31b2face2fb4e2b849af984e7b8099673fa8e2d8",
+      "audits": {}
+    },
+    {
+      "seed": 11627,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "bb6abbd3f7b0123780bc150a60079a9791ec0f0c56425b666c7353d245ba33c6",
+      "trace": "4c3739d8b6ffff2c7017ccb72f07544028673fc21529ad2100a4eeab47fd4bc6",
+      "audits": {}
+    },
+    {
+      "seed": 11628,
+      "first": "A",
+      "winner": "B",
+      "counts": {},
+      "setup": "0fc5f8880f2ac08c695fbeb96fc544c7d289a972ec4a1cd15779b97bebc02d47",
+      "trace": "47216822d874ceddc998f80c7fd100f5e6017b4608b6b9536ffd4ac25be937f9",
+      "audits": {}
+    },
+    {
+      "seed": 11628,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "0fc5f8880f2ac08c695fbeb96fc544c7d289a972ec4a1cd15779b97bebc02d47",
+      "trace": "3dcdd0cd15d29ae78b1ec77f9ad66ea2ab904c09e7e59ee5e967eec77fad2570",
+      "audits": {}
+    },
+    {
+      "seed": 11629,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "9bc65324b13dea57783d20578add31d9a04c33f3f4e04efde7c95eafaeed941d",
+      "trace": "b3189984da5c50fb2c9ce3d0332dd56044c2d3c17ebfeb614d7a44304f485cb3",
+      "audits": {}
+    },
+    {
+      "seed": 11629,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "9bc65324b13dea57783d20578add31d9a04c33f3f4e04efde7c95eafaeed941d",
+      "trace": "066d0ca0e76047d9d2d252f5ecb95dd4d5d5f1efc8f572c032781780b6f33641",
+      "audits": {}
+    },
+    {
+      "seed": 11630,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "5e1d16617990e8e6048ac92ef427c5f858cade46c8ca47c5b49d9111d325ac47",
+      "trace": "f5b0e11ec3b38b446e849bb746d554ce172773368a05d42b1e4ad9c83ab42e2e",
+      "audits": {}
+    },
+    {
+      "seed": 11630,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "5e1d16617990e8e6048ac92ef427c5f858cade46c8ca47c5b49d9111d325ac47",
+      "trace": "0e0dabc6f43f38c8a1e4101dd720b7788b5efec19447bb356a6fc6c8289a88dc",
+      "audits": {}
+    },
+    {
+      "seed": 11631,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 2,
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "760ab2841927d8c6ce5c571b5a140b52ba137c033acfe19d1b4328b6448e3f44",
+      "trace": "926ffd56bb8f284e8ec0c1827f9d68e83ccd36da68b076bd0382c4e091279c3e",
+      "audits": {}
+    },
+    {
+      "seed": 11631,
+      "first": "B",
+      "winner": "B",
+      "counts": {},
+      "setup": "760ab2841927d8c6ce5c571b5a140b52ba137c033acfe19d1b4328b6448e3f44",
+      "trace": "0c7c6473c5eb06f7b76837ab3ccbc2c4d0326e69aed13af6707698ac42d9b0b4",
+      "audits": {}
+    },
+    {
+      "seed": 11632,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "587bab7695453edead21814a541028f6bd8b97d31e7570ec7788ce0be346684a",
+      "trace": "52b2cdc25af0db72bc6bf4dc4b828161c30d1e8a7ba247703419ae835f287343",
+      "audits": {}
+    },
+    {
+      "seed": 11632,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 2,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "587bab7695453edead21814a541028f6bd8b97d31e7570ec7788ce0be346684a",
+      "trace": "00df5778f8e0223b8580b766cebee00cc862c509847d8a0b2a3d2508882c8e60",
+      "audits": {}
+    },
+    {
+      "seed": 11633,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "0472a8e6d414978a05565d1036677f49bd5ec3e88dcae7e4ef6aae218dbec151",
+      "trace": "20f7a1072aeaee5b601e1d73f98591521ec0b60e6e9698456c429d8512a75813",
+      "audits": {}
+    },
+    {
+      "seed": 11633,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "0472a8e6d414978a05565d1036677f49bd5ec3e88dcae7e4ef6aae218dbec151",
+      "trace": "16f31b2831c404dcc11dfbb701c3c05b14a7eabec972de1e6d7dabb39d345956",
+      "audits": {}
+    },
+    {
+      "seed": 11634,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "3209b3771c0b63cbc7bc827042c101f8ae50aac7cf6848c593acd883ff1e0c93",
+      "trace": "ec9979b26bb9c94c7dbf27aeca93f92b46ee3917499b95768fd8e401af1dd9ea",
+      "audits": {}
+    },
+    {
+      "seed": 11634,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "3209b3771c0b63cbc7bc827042c101f8ae50aac7cf6848c593acd883ff1e0c93",
+      "trace": "3878f3ad861289262d9b64849d598f9ee1529683aead6122804eeec4bfb0e29d",
+      "audits": {}
+    },
+    {
+      "seed": 11635,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "94f468f25f2b982d0448e502cc07f72b6c9f7864808c1a992bc172de8bfa1797",
+      "trace": "d460a60a5fee94506f884d1643374619996f6fe2627e1ccbe8a5c83cffc26a68",
+      "audits": {}
+    },
+    {
+      "seed": 11635,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "94f468f25f2b982d0448e502cc07f72b6c9f7864808c1a992bc172de8bfa1797",
+      "trace": "963d16772668df7b2eb1cf6f74e4dcaab216d4673c0f485c7c50b85867366c82",
+      "audits": {}
+    },
+    {
+      "seed": 11636,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "a83b8612f774c16dabf6d8efba1f64f23f985a0cc34d548e4679932a23f49da9",
+      "trace": "531d86fd97e0038175e6a41198e24ea8a9ae68a7fc754ab28b874d4a4da843a6",
+      "audits": {}
+    },
+    {
+      "seed": 11636,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-009.collab free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "a83b8612f774c16dabf6d8efba1f64f23f985a0cc34d548e4679932a23f49da9",
+      "trace": "2855b29a3cc30fd4c7f0106ffe6da1cebfa77f0c93fd955d86e97ab4dcae4506",
+      "audits": {}
+    },
+    {
+      "seed": 11637,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "865eb4a25ef291a7153c685c2bfbf22eba1cde7803dfd02e1b93c4ef26cec3d5",
+      "trace": "00dbc3d70b197a3b897fb1c146c8a746acd71cbbdd431fb9ea75d0bb2f60086f",
+      "audits": {}
+    },
+    {
+      "seed": 11637,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "865eb4a25ef291a7153c685c2bfbf22eba1cde7803dfd02e1b93c4ef26cec3d5",
+      "trace": "7575589fe7bc57998fb82c3bb5891a20689707ced97cfd101313842eadf605cd",
+      "audits": {}
+    },
+    {
+      "seed": 11638,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 free": 2,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "9b2f66cf5942c907a706936f43ea59a6dbd75729ab5de844ed2a3af6afd5613e",
+      "trace": "845bc0be712559ed8d3b7bbe00d760c9983a910601c8033f1c0ce9a536f07889",
+      "audits": {}
+    },
+    {
+      "seed": 11638,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "9b2f66cf5942c907a706936f43ea59a6dbd75729ab5de844ed2a3af6afd5613e",
+      "trace": "503206fca166bd46de9ee9fcb79c3f3efd50af8cb97ea07453d64e21a3de2eda",
+      "audits": {}
+    },
+    {
+      "seed": 11639,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "008046af4a4f17480e7d2cc15cc3a535c1030042771a6579525583e5022bf7a3",
+      "trace": "ff4cd5ec34ad93da63aaf4f28104a85c1cdb38a4b2a433a228ea9331aaab6e05",
+      "audits": {}
+    },
+    {
+      "seed": 11639,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "008046af4a4f17480e7d2cc15cc3a535c1030042771a6579525583e5022bf7a3",
+      "trace": "30a772944aacc3eeacbccc9cee656b5bd99837d13ce3c83dee9e03d7804e0d81",
+      "audits": {}
+    },
+    {
+      "seed": 11640,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "f89fac9d9dca7fc2b9f3385ba12b6d5e901bf161c49cd09496b6b51faa3acdce",
+      "trace": "40979e70175c589adaa0ae44daa5215a510425a4a704e898e6e57d4f5bc8be1d",
+      "audits": {}
+    },
+    {
+      "seed": 11640,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "f89fac9d9dca7fc2b9f3385ba12b6d5e901bf161c49cd09496b6b51faa3acdce",
+      "trace": "cafe4731c20cad29a21cdcb0ecd2000979dab12c79bbcf88c815fbbbd4e5e955",
+      "audits": {}
+    },
+    {
+      "seed": 11641,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "7048fbc6bed9c1950d08ef2b9702647249a970e429fc48cdb8432a46d6ea6565",
+      "trace": "af5523bbd96baeab3d00e41bd9264e4c498c977ec8a264b8021d336887f9cc7f",
+      "audits": {}
+    },
+    {
+      "seed": 11641,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "7048fbc6bed9c1950d08ef2b9702647249a970e429fc48cdb8432a46d6ea6565",
+      "trace": "408fe93886232514133711f7139b94bc5bb90ff12cf365be29e80bcf9615a5e1",
+      "audits": {}
+    },
+    {
+      "seed": 11642,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "a680dcf61b246e0a52496dde093a743008806e02c8935a771af1b7f3881ea9fb",
+      "trace": "99fd03d5cd7daf5b2f3da017d393a5bd5e13828e716efb70632df6508f458b7d",
+      "audits": {}
+    },
+    {
+      "seed": 11642,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "a680dcf61b246e0a52496dde093a743008806e02c8935a771af1b7f3881ea9fb",
+      "trace": "66425304a126ed853f729710322b45455848d282022c381fe6bd1dadf66e2834",
+      "audits": {}
+    },
+    {
+      "seed": 11643,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "f4b159d75a0d76ba31ee3864aaaa5a99bf90acb7b85b8ba030b79938857fcd5c",
+      "trace": "fea1ab8ab75fa63cfec40897fd53756c38d99933bebe876ceb1e86cedb2ac9b1",
+      "audits": {}
+    },
+    {
+      "seed": 11643,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "f4b159d75a0d76ba31ee3864aaaa5a99bf90acb7b85b8ba030b79938857fcd5c",
+      "trace": "2d5efd12c594745f1109d0a6e3d12f026fa6fe9c2c248547ef234a13818e63ed",
+      "audits": {}
+    },
+    {
+      "seed": 11644,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "dd62d84a4cc8497e42cdd7d3a255e3bad02b5480853dbc928b54c1ac3b4d25ec",
+      "trace": "217d57fcd4ceb00b1dda416395ff45aacbba0e008229481d49a43517d9fddc11",
+      "audits": {}
+    },
+    {
+      "seed": 11644,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "dd62d84a4cc8497e42cdd7d3a255e3bad02b5480853dbc928b54c1ac3b4d25ec",
+      "trace": "15ec5282c81f6db6f765b056090ce53986854934a9a71f127ae204be301825f5",
+      "audits": {}
+    },
+    {
+      "seed": 11645,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "8c264e6a1957e001f340017627e43c5f5e28d8deaee86d92dc81879733149e7a",
+      "trace": "4a0b9846f1c2cc1bdd42af0c90795c2706347d379c88a00661f35e633b086b38",
+      "audits": {}
+    },
+    {
+      "seed": 11645,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "8c264e6a1957e001f340017627e43c5f5e28d8deaee86d92dc81879733149e7a",
+      "trace": "e6fc4f75ff1e8aeb44dec5d7872466c2e739ee7f82f6eac50809d75eeae811ab",
+      "audits": {}
+    },
+    {
+      "seed": 11646,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "02f4f6a8fee43fcc9b85ac114addaca449c134f410817bed29d794d9df79e7d7",
+      "trace": "4c83603a8892187c920c246b348ea3c20d0fa9d8716294dc6dd8692b22defeb8",
+      "audits": {}
+    },
+    {
+      "seed": 11646,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "02f4f6a8fee43fcc9b85ac114addaca449c134f410817bed29d794d9df79e7d7",
+      "trace": "a98907353223a52d21acf7993029ee707d3b3e4ba25881658705acbbed1d0aaf",
+      "audits": {}
+    },
+    {
+      "seed": 11647,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "8db1843a16385dffe369f749f37ad3258e23482e356562a9f83d3770a2c29210",
+      "trace": "574ca258029a93237411725fec4c40be24335d4859d33da2f293d010e1c1f49c",
+      "audits": {}
+    },
+    {
+      "seed": 11647,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "8db1843a16385dffe369f749f37ad3258e23482e356562a9f83d3770a2c29210",
+      "trace": "355b89c807fe5fc3d1cdbbf9de3144cd2e72923b02eb83a7e64102653e1c2305",
+      "audits": {}
+    },
+    {
+      "seed": 11648,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "9267ab2a963d9455dd687e67bc2cf5d5f11403046abaa6087be5690b19934c0d",
+      "trace": "185d85e9044b156423195e7ce32746d174b3e3da85d1a724205d5d680ff76259",
+      "audits": {}
+    },
+    {
+      "seed": 11648,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "9267ab2a963d9455dd687e67bc2cf5d5f11403046abaa6087be5690b19934c0d",
+      "trace": "9f032eee8ee4f727496fcff0876eab6dd962210c6bcaefab5debd5ae97dfd379",
+      "audits": {}
+    },
+    {
+      "seed": 11649,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "205eeef9bed0cdcb7c4c86b7c3555124f1d73d40862a537fd490f1416d5f2d9d",
+      "trace": "90b505bb949a93b86798e93bdd727939d314e382909b015452c265b675d3ed57",
+      "audits": {}
+    },
+    {
+      "seed": 11649,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "205eeef9bed0cdcb7c4c86b7c3555124f1d73d40862a537fd490f1416d5f2d9d",
+      "trace": "a680b2b0e5c5001b7c211480d69e90064e1fb365d9e2fa678669074e6c01e3e5",
+      "audits": {}
+    },
+    {
+      "seed": 11650,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "6cadc9fff677f446ecdd2793bf2491eed54102188d1bd35cbfa6c1f3109decf3",
+      "trace": "d9042893d03b78c29788b7a3131286c5cc1d30acc33387fc19f499d6cf9a6764",
+      "audits": {}
+    },
+    {
+      "seed": 11650,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-009.collab free": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "6cadc9fff677f446ecdd2793bf2491eed54102188d1bd35cbfa6c1f3109decf3",
+      "trace": "5298f163c06b90a760c50ca07c417fb8b52bc716fcdb0cbdb26257d850799d81",
+      "audits": {}
+    },
+    {
+      "seed": 11651,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "5b2c61d188ff2c39644e3f5e52782357f77f60e4f9634bb9b5c04c4a3b966a66",
+      "trace": "b05629edc916b0f8619541706c4534eb126d1861eb6f383266f87de1d5ff0513",
+      "audits": {}
+    },
+    {
+      "seed": 11651,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "5b2c61d188ff2c39644e3f5e52782357f77f60e4f9634bb9b5c04c4a3b966a66",
+      "trace": "d6873be3902ab49517efad73e546d2f51a28a648c80c4b036b133661250e6197",
+      "audits": {}
+    },
+    {
+      "seed": 11652,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "3d37bfec5ed61430911648422a6591318f3b499771f07bf442777bb9fc534349",
+      "trace": "47ba582bbb5dbcc28ce9584130fec0cb9a3ce25cd2306f17895ac97487f61ef2",
+      "audits": {}
+    },
+    {
+      "seed": 11652,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "3d37bfec5ed61430911648422a6591318f3b499771f07bf442777bb9fc534349",
+      "trace": "765d7267625453b71ce60f2321f89fbb5293baa8a8197fc78445a67350e1956b",
+      "audits": {}
+    },
+    {
+      "seed": 11653,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "ac5a1ac0609cc112a4c7c782ab959c9e14706ba5c222b58780ed0d78d44d777e",
+      "trace": "d6e2180ed4908f11ee2541026e7e64cae849afa1b890807688c93e7890459cb5",
+      "audits": {}
+    },
+    {
+      "seed": 11653,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "ac5a1ac0609cc112a4c7c782ab959c9e14706ba5c222b58780ed0d78d44d777e",
+      "trace": "5421f86a8d3001d1f8d186bcdabda597fc203e3ae1fa8fe5026c5b0fc2f43a99",
+      "audits": {}
+    },
+    {
+      "seed": 11654,
+      "first": "A",
+      "winner": "B",
+      "counts": {},
+      "setup": "1e82c95a0a3059fc7a0f25ae378eafd1e872a11e0d9baf8844d45ed51b85aa99",
+      "trace": "5fce68ba83bf2594d15af3c1944b0ba784861a4c637233a33ce162854c37552f",
+      "audits": {}
+    },
+    {
+      "seed": 11654,
+      "first": "B",
+      "winner": "B",
+      "counts": {},
+      "setup": "1e82c95a0a3059fc7a0f25ae378eafd1e872a11e0d9baf8844d45ed51b85aa99",
+      "trace": "5bb981a144e8d7e64a2a956b0ab0d60e1c3d5255ce23ad09df1c1ed93d996f90",
+      "audits": {}
+    },
+    {
+      "seed": 11655,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "6eabd1ba0d20480ab90a5a07bda3fc085e10207ba1330567289c0036ed0ae385",
+      "trace": "904e8f1f0720bdce3f26c7e65a2a8ed2a0762aff1095545c2120fd304abc18a7",
+      "audits": {}
+    },
+    {
+      "seed": 11655,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 3,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "6eabd1ba0d20480ab90a5a07bda3fc085e10207ba1330567289c0036ed0ae385",
+      "trace": "fd9fcc29266d84ccdc7175123bd09e6a8f5372c5b72b0e917f9e4605f8c0aca1",
+      "audits": {}
+    },
+    {
+      "seed": 11656,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "f818ddea2cce86e6764b349b6ec82bf751adf9f53478f3b53be140341725bb3f",
+      "trace": "9d6e90aa3549cf2a0041f7d64f755c60fc8268a883ad04aeec6b2e57162f847a",
+      "audits": {}
+    },
+    {
+      "seed": 11656,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 2,
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "f818ddea2cce86e6764b349b6ec82bf751adf9f53478f3b53be140341725bb3f",
+      "trace": "68baa1c6aa4c28b58af734298937ebc33abfe7f7a7bf0d637b3d08d12da0dd4e",
+      "audits": {}
+    },
+    {
+      "seed": 11657,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 4
+      },
+      "setup": "d2fafeba3ed0be2a92f3f230d9d3f00db309b6771e89dfb15962d00562c69482",
+      "trace": "7f757daf4b1170af5b59cf2f442b16651af3ba9c8e4ed74cb66eceb25f28e056",
+      "audits": {}
+    },
+    {
+      "seed": 11657,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "d2fafeba3ed0be2a92f3f230d9d3f00db309b6771e89dfb15962d00562c69482",
+      "trace": "a98a9e682bc4f1efece1afc117de3c37500526677c9c6d07252acc99b6441b45",
+      "audits": {}
+    },
+    {
+      "seed": 11658,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "f0d0fce767e8f7a469e2e359660ef9efc0663bf5b2ff2d2bb44b34ed5c648b0b",
+      "trace": "3702547b02d748efc5f18a2fdd03a0d1201ae955a9376935313bfde3cab2b272",
+      "audits": {}
+    },
+    {
+      "seed": 11658,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "f0d0fce767e8f7a469e2e359660ef9efc0663bf5b2ff2d2bb44b34ed5c648b0b",
+      "trace": "8d6a9fe198f0133d6f19ec95b4f0e854f46c9926aa49f80851bfec2c5d2e952c",
+      "audits": {}
+    },
+    {
+      "seed": 11659,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "4fbc5e219259602381486f043376e97411c09ecd88f68bc4971c19e398dca52b",
+      "trace": "4a6902b795a10986816c94bb3ee81aed403e9e5ca843bd911ea43d0663395468",
+      "audits": {}
+    },
+    {
+      "seed": 11659,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 4,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "4fbc5e219259602381486f043376e97411c09ecd88f68bc4971c19e398dca52b",
+      "trace": "731c53001cd4f55ea314822e7bc5cd4c1a293e96f70235d350316c731997a0dc",
+      "audits": {}
+    },
+    {
+      "seed": 11660,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "020068afa8e6a9bc0d3528865e528feb4906ae4ce5595488b6585df6516d1e6a",
+      "trace": "494bca92b16ee757c7d7d7cbcb641f6cc28b54c72b5717c378e78b32cd14f521",
+      "audits": {}
+    },
+    {
+      "seed": 11660,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "020068afa8e6a9bc0d3528865e528feb4906ae4ce5595488b6585df6516d1e6a",
+      "trace": "65b14e596f621cee919a8d0df3d79e260b27240b35d15961d1b82a2520a7aba5",
+      "audits": {}
+    },
+    {
+      "seed": 11661,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "ba99f1ecf3773afab1ef65e878e81cfd8f1e886f1a5682ed7f8d7d7e44ba6975",
+      "trace": "776f8fa07b81c6689aea124ba4f6facb6ff53cd4a085f96fa9a58a65a7febd25",
+      "audits": {}
+    },
+    {
+      "seed": 11661,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 2,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "ba99f1ecf3773afab1ef65e878e81cfd8f1e886f1a5682ed7f8d7d7e44ba6975",
+      "trace": "47c60176e442595ad2c8d728a16a9ce55cd0ef810b25dafa117593725646b110",
+      "audits": {}
+    },
+    {
+      "seed": 11662,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "d01e128800f76be23321c73277806b5f2cab1151faa080ea6a355cf27f62e3bd",
+      "trace": "35b461d12f443456d27342809515e6c9114840e6bb9f05416233e7f3c1d3452d",
+      "audits": {}
+    },
+    {
+      "seed": 11662,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 3,
+        "SP": 1
+      },
+      "setup": "d01e128800f76be23321c73277806b5f2cab1151faa080ea6a355cf27f62e3bd",
+      "trace": "96547cce39005cda37e296132092483a711bb54e9cc645fd663c814caed190ce",
+      "audits": {}
+    },
+    {
+      "seed": 11663,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "c160e5f4d4d43e6022a34e17106304d0b6ce702e6ce72491e3fbb57973b4408d",
+      "trace": "2210df018515362ca0e3e9fe724e658359ea2dcb7c443043c9ebd8815ece0b25",
+      "audits": {}
+    },
+    {
+      "seed": 11663,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "c160e5f4d4d43e6022a34e17106304d0b6ce702e6ce72491e3fbb57973b4408d",
+      "trace": "de04c5e05b56945ca6b4bcf430551ef5689f012eaefbac5d4f51b9682340a9e5",
+      "audits": {}
+    },
+    {
+      "seed": 11664,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-009.collab free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "04938ced83b66466e7e06e88da17ef4917eaf3c71921211a01680e2e34ed0ec6",
+      "trace": "23d0547df88f98695f1c33147646ca59f05ef6304cfa055bc7ecd91a17173492",
+      "audits": {}
+    },
+    {
+      "seed": 11664,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 2,
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "04938ced83b66466e7e06e88da17ef4917eaf3c71921211a01680e2e34ed0ec6",
+      "trace": "faaf852584f32d75aedf1960841aa67d479698f8abaf2229ba0e0e26b4e00181",
+      "audits": {}
+    },
+    {
+      "seed": 11665,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "765b968ebac549a3571cee5b6206a241b1f71e29120c87ffaa0eaff720567bce",
+      "trace": "11dbfb52558f5156d28749662c795019555591037e1e3687ad98910613a55364",
+      "audits": {}
+    },
+    {
+      "seed": 11665,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "765b968ebac549a3571cee5b6206a241b1f71e29120c87ffaa0eaff720567bce",
+      "trace": "6733bb33844ff8ba8de7f8fed3e29578d0554219cd95a0b8646e79f092002d5f",
+      "audits": {}
+    },
+    {
+      "seed": 11666,
+      "first": "A",
+      "winner": "B",
+      "counts": {},
+      "setup": "b31dbeca35b0705f170c139fc26d6fccb14f464b8c9bb337ee4d6dd524a6c01f",
+      "trace": "dcdba2475183fd429234d534845f4ddfcc105e8832225795532e8d3a70acaa23",
+      "audits": {}
+    },
+    {
+      "seed": 11666,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "b31dbeca35b0705f170c139fc26d6fccb14f464b8c9bb337ee4d6dd524a6c01f",
+      "trace": "4d01b89c125bc712cf334c11925f1f2622ab9b92ff646f7fc5a6eff32ee68d22",
+      "audits": {}
+    },
+    {
+      "seed": 11667,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "f31e467c2bb96f631a1f869f1a24413937db11acb3a6a4268ac1a0d985855e10",
+      "trace": "ca754554dff46b65881ccb0dc46db5b1da60a0b671443d7fbfb670957ff0f147",
+      "audits": {}
+    },
+    {
+      "seed": 11667,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-009.collab free": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "f31e467c2bb96f631a1f869f1a24413937db11acb3a6a4268ac1a0d985855e10",
+      "trace": "e2ed19c1533d8f452ceb50bc7c9608cb032e1f1b1bd20213474935810c1c190b",
+      "audits": {}
+    },
+    {
+      "seed": 11668,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-009.collab free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "a3f200f907f7345c4f105b89d56963e356a9b6690791ef67728e20719d169121",
+      "trace": "afec1e951708708c9a5b30f635f6565d7cce31092dfea76ee230827d82aa0f8b",
+      "audits": {}
+    },
+    {
+      "seed": 11668,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "a3f200f907f7345c4f105b89d56963e356a9b6690791ef67728e20719d169121",
+      "trace": "bdf05ee3cb30e7596918a8cd97261085e1eaff840770eba747eb661b7b28760c",
+      "audits": {}
+    },
+    {
+      "seed": 11669,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-009.collab free": 1,
+        "hSD01-011.art.2 declared": 2,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "04f108677a1210643846763f05270df2ee289485d144d306b52e39cd1fd5b853",
+      "trace": "68e4d361243cc239f3ee36824eba1d6884f015cbe56b3fd19e53efc8c2dc4900",
+      "audits": {}
+    },
+    {
+      "seed": 11669,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "04f108677a1210643846763f05270df2ee289485d144d306b52e39cd1fd5b853",
+      "trace": "2d21c58313f7c216975f8ed8c1c535e506b7ae67de59e34fb9c3327c8554aef0",
+      "audits": {}
+    },
+    {
+      "seed": 11670,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "5fce7a02855c019efdf5b72c08b3afd6bcd635b036e12c6f0aace7a384897182",
+      "trace": "1de2d1136cc16fec482539ef12e8e7a7e2fef43e6d9ab0d8280a4f699dff8b6b",
+      "audits": {}
+    },
+    {
+      "seed": 11670,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "5fce7a02855c019efdf5b72c08b3afd6bcd635b036e12c6f0aace7a384897182",
+      "trace": "920f98f29a5ff590ce83a9e09eaa46632b661038a56d83defd9963df18f56deb",
+      "audits": {}
+    },
+    {
+      "seed": 11671,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "5d505124f8331f23ea281063e28c88be995e9fde2a450ba103441830001d0f45",
+      "trace": "e2e28b142cd942d74ef1597a94b10c1b6760ad170bdeda7c3654dcbae7cd23f1",
+      "audits": {}
+    },
+    {
+      "seed": 11671,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "5d505124f8331f23ea281063e28c88be995e9fde2a450ba103441830001d0f45",
+      "trace": "57b892001836c414fba94e01bef4c4ebed98721184e34af19092da51ea54fc40",
+      "audits": {}
+    },
+    {
+      "seed": 11672,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 3,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "a8e9fe6ff51e2f762ac3d9729c5809eb0920b49af8df45087732881bf04408b6",
+      "trace": "b28c035cec0ed544051b5290169e91ff03cbcfbd59aa892ffbe9597c93b29547",
+      "audits": {}
+    },
+    {
+      "seed": 11672,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "a8e9fe6ff51e2f762ac3d9729c5809eb0920b49af8df45087732881bf04408b6",
+      "trace": "6e70ac655a86daac1f54e63114cafb4631ad1f8439cc55efdefdfd52e5119492",
+      "audits": {}
+    },
+    {
+      "seed": 11673,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-009.collab free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "b19ebd198744e580baec5b6f70a64fe91e6aeeb5a8d3378c8ec15f8ebb1b6374",
+      "trace": "5f0caf70808c8d27afe47f094274d0dc999fb23330282aa3596c6ee654c91497",
+      "audits": {}
+    },
+    {
+      "seed": 11673,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "hSD01-009.collab free": 1
+      },
+      "setup": "b19ebd198744e580baec5b6f70a64fe91e6aeeb5a8d3378c8ec15f8ebb1b6374",
+      "trace": "90fb527c357c5ff6e615b2ec6891155527b527b2ae21b87b06ca07e700a79b20",
+      "audits": {}
+    },
+    {
+      "seed": 11674,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "c9730b4039e183dfdad96236ee93b923b68a3f9cbfb81ba73a3ddab842ed9b58",
+      "trace": "75c7f3a64c96da8f955b9043ded73e6b1064629b0f5917fa0ab52571d7d2d4f4",
+      "audits": {}
+    },
+    {
+      "seed": 11674,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-009.collab free": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "c9730b4039e183dfdad96236ee93b923b68a3f9cbfb81ba73a3ddab842ed9b58",
+      "trace": "5b861603471a888578c93996b3cd2a62ca702e64ecbf36c8a0ce560c8a13b960",
+      "audits": {}
+    },
+    {
+      "seed": 11675,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "df2e41ed18a9e7fe8a3cbccefce982e559a69129c8c27d2d094df6f2daaecd29",
+      "trace": "804430874aff4e257a59c0599a524fe099302bde63244ca2ed1dd91c19e0908b",
+      "audits": {}
+    },
+    {
+      "seed": 11675,
+      "first": "B",
+      "winner": "B",
+      "counts": {},
+      "setup": "df2e41ed18a9e7fe8a3cbccefce982e559a69129c8c27d2d094df6f2daaecd29",
+      "trace": "8e48f15da3f922384a6cbaad5e25e5b93a1f2c235670030b74be334532b936d2",
+      "audits": {}
+    },
+    {
+      "seed": 11676,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "0fe6d7edf7beff8f46e8a7d6fe6d7dc871c31fd1104be21ba9d59215690b051a",
+      "trace": "6ec0f0d69b55ed74003d0974e4fa8bdc5d991b8b3fa004e78612dbf722980e41",
+      "audits": {}
+    },
+    {
+      "seed": 11676,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "0fe6d7edf7beff8f46e8a7d6fe6d7dc871c31fd1104be21ba9d59215690b051a",
+      "trace": "782cae62503f6dd68a30d1ebb89fd9006da3ad4798dcd07281343060b21e61ce",
+      "audits": {}
+    },
+    {
+      "seed": 11677,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "a0fa4d054c5c360fdfe291877d1072621cfe51dfe55da22b9830a66650c15a53",
+      "trace": "7e3b1a9299daa90ff25cecb8785279eef6b5ee68d9929896d2e182fbb19ce55a",
+      "audits": {}
+    },
+    {
+      "seed": 11677,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 free": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "a0fa4d054c5c360fdfe291877d1072621cfe51dfe55da22b9830a66650c15a53",
+      "trace": "053a0216d71a1e309234701831ac43cb27cb7bf85c9b5b87ce1df53fde4fe005",
+      "audits": {}
+    },
+    {
+      "seed": 11678,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "19f44719aa891f1b421b22afdad49f4bb40c3752a250f3d162b948a5b54a6dae",
+      "trace": "fb72861d4f08a729c4ddd63b1a8c84eaf80a48c0388d69106cd951cfce331767",
+      "audits": {}
+    },
+    {
+      "seed": 11678,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "19f44719aa891f1b421b22afdad49f4bb40c3752a250f3d162b948a5b54a6dae",
+      "trace": "90ae492b5f7e02d561ecb255f6fd3756e479e8d05ceed33c4118d0ddac5b7521",
+      "audits": {}
+    },
+    {
+      "seed": 11679,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "4b5afd2283aa1dccace0f8b31e9f72d1e2c5d0c0f54a6cb1d2a83975ba50d481",
+      "trace": "9b572a83bdce877722511259e14508b25ea7473c2c648423a652ac815a6e59e7",
+      "audits": {}
+    },
+    {
+      "seed": 11679,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "4b5afd2283aa1dccace0f8b31e9f72d1e2c5d0c0f54a6cb1d2a83975ba50d481",
+      "trace": "503378d4b419a094494e8e3cbfd276d94a2b6d3e480f6826140b589b7ed664ea",
+      "audits": {}
+    },
+    {
+      "seed": 11680,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "018ee55621115b8dfb5cde0053c85601bf6d87abf50e97711036533e9f0d0405",
+      "trace": "118f9535680a4d5d67915a3b1fd2d2689ce15a7d16143a254baf218a4de318bd",
+      "audits": {}
+    },
+    {
+      "seed": 11680,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "018ee55621115b8dfb5cde0053c85601bf6d87abf50e97711036533e9f0d0405",
+      "trace": "74d7484fe322cfee7086d3874bd62f3795693d8acf9f1696aa2b3ab714100e8b",
+      "audits": {}
+    },
+    {
+      "seed": 11681,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "4f70bfb43c5ec4a22f6d44bff872181727160ee9678f1706be2e013a18e3fef2",
+      "trace": "bd48f9e3fdc57b45ed7a2d708f8c535acc615a024cc5d646060aaacf2377327c",
+      "audits": {}
+    },
+    {
+      "seed": 11681,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "4f70bfb43c5ec4a22f6d44bff872181727160ee9678f1706be2e013a18e3fef2",
+      "trace": "8c694a1c02f12ddf5e023c15170841bb20f36f0ec24272b70c0030feb5831afd",
+      "audits": {}
+    },
+    {
+      "seed": 11682,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "e26e2477fad11ea2cef35394f9212ca4fb31fc8df8438028c0d4e6fa33da6ae8",
+      "trace": "779b82001706d34dc8349642b6710fa07fae552b4c0c6ffb7840587d9f661b1c",
+      "audits": {}
+    },
+    {
+      "seed": 11682,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "e26e2477fad11ea2cef35394f9212ca4fb31fc8df8438028c0d4e6fa33da6ae8",
+      "trace": "558417c83f827ab52b6b397ee2545f57958e06852de438794112d9b373209517",
+      "audits": {}
+    },
+    {
+      "seed": 11683,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "7649912722a98ff2c65ff67838f92319641be8a6fdfc94d13fa2e6a12d8ae47c",
+      "trace": "98aa0e7b631e2bfaeca77a91a767b29242443ecd61425566e62801936766853a",
+      "audits": {}
+    },
+    {
+      "seed": 11683,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "7649912722a98ff2c65ff67838f92319641be8a6fdfc94d13fa2e6a12d8ae47c",
+      "trace": "2062d1d872f5f1f4cdac91b6638bff1d31919d28eaa7f4cd9ed044d3e5885382",
+      "audits": {}
+    },
+    {
+      "seed": 11684,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "f1033b99b90bf1367a55a50a9d861a5e86e14746a2e71312e2cb52a864302546",
+      "trace": "5bcb7a3bd744d2656e577915cf164f0189c8ef2e289c3dbf8df29d42eed5ae7b",
+      "audits": {}
+    },
+    {
+      "seed": 11684,
+      "first": "B",
+      "winner": "A",
+      "counts": {},
+      "setup": "f1033b99b90bf1367a55a50a9d861a5e86e14746a2e71312e2cb52a864302546",
+      "trace": "d87e1ec007875defb44dfba878e835229f3d62225c23827ad1776843cc77cad2",
+      "audits": {}
+    },
+    {
+      "seed": 11685,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "fcfeadacb562cb6b34f9cab530bc7dc0d1d3ab0fcd2f885821d875ac9664dc7c",
+      "trace": "8c0bad822e81c893670d4811e7c9948625fa484273e34737fd9dd565ea8efd4b",
+      "audits": {}
+    },
+    {
+      "seed": 11685,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "hSD01-011.art.2 declared": 1,
+        "hSD01-009.collab free": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "fcfeadacb562cb6b34f9cab530bc7dc0d1d3ab0fcd2f885821d875ac9664dc7c",
+      "trace": "0f0d902fc73d8b004c85971295d8109825e88a8b1a1032d1ba2c8efd980c8166",
+      "audits": {}
+    },
+    {
+      "seed": 11686,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 2
+      },
+      "setup": "2c5857843bfc2d3161a8bf064d9a9feb6830b0ccbf04fce4fec2a300e74de876",
+      "trace": "a4d50769001ac5e26efa2f701fc9f23c25f1d822a9a32378af5335d844051bfc",
+      "audits": {}
+    },
+    {
+      "seed": 11686,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1
+      },
+      "setup": "2c5857843bfc2d3161a8bf064d9a9feb6830b0ccbf04fce4fec2a300e74de876",
+      "trace": "99dbebc1e8db9040696ff560f25a27ec42aa5fe7803e7babe4c826e589cfe1db",
+      "audits": {}
+    },
+    {
+      "seed": 11687,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "d915600a0b3c421468f22310473bfe7fdd6e38bf3e40d7a6287766e76e0697e7",
+      "trace": "12512ffd0bfe61d83b250ef02346a3153b9e5f69c53dd13660f0231db7ffe813",
+      "audits": {}
+    },
+    {
+      "seed": 11687,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1
+      },
+      "setup": "d915600a0b3c421468f22310473bfe7fdd6e38bf3e40d7a6287766e76e0697e7",
+      "trace": "72f6b34891a9b384fa775b5ba0bee0b3b3f1d51a277e7613346b649d47fb4d48",
+      "audits": {}
+    },
+    {
+      "seed": 11688,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 3,
+        "SP": 1,
+        "hSD01-011.art.2 free": 1
+      },
+      "setup": "56c83d9cfb1713fcffc1b3fbd46e661fdb6492095e688667355df289c95572c1",
+      "trace": "13581c1ceb088dc2b2447e88c27545d9b2b9dfd2ac52cf5997b27a6717fcf2e0",
+      "audits": {}
+    },
+    {
+      "seed": 11688,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "56c83d9cfb1713fcffc1b3fbd46e661fdb6492095e688667355df289c95572c1",
+      "trace": "9c1c8b7f277b962da85855844afb932cb8b527927a160e8974597bf93bfea99e",
+      "audits": {}
+    },
+    {
+      "seed": 11689,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "0c16cc1a1ee8cfa9f62daea07e826e4a67194b82915e867120a714fedb60528d",
+      "trace": "358e7e9c339f484ebe355dac12987924e473d9df395e9faba01a7863945a6c2c",
+      "audits": {}
+    },
+    {
+      "seed": 11689,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "0c16cc1a1ee8cfa9f62daea07e826e4a67194b82915e867120a714fedb60528d",
+      "trace": "f24da372e1abdf2a52b29e5320324ecc0a139fa711db46b9a68d05d151b6000f",
+      "audits": {}
+    },
+    {
+      "seed": 11690,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "67779b8300dd2bd2213cfb6f53ab8fba1cfadb416f5e09c74291df1c151756e9",
+      "trace": "188325696bf7cb12be023ee0dac9b314abab4e12ff360d59bdbdfb219b8416a2",
+      "audits": {}
+    },
+    {
+      "seed": 11690,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-009.collab free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "67779b8300dd2bd2213cfb6f53ab8fba1cfadb416f5e09c74291df1c151756e9",
+      "trace": "97d6f489939e0b5eedfc985ae9e8623b5446007edb0b6ca3b58c17143b26fccc",
+      "audits": {}
+    },
+    {
+      "seed": 11691,
+      "first": "A",
+      "winner": "A",
+      "counts": {},
+      "setup": "37f590a590eadaddf918f6d851375c858efa16438dd0ac85a297c786c18454f6",
+      "trace": "37322ebd5bec55702b2b810e4698291281a82ce66844549dec20c3cd2dbe1d43",
+      "audits": {}
+    },
+    {
+      "seed": 11691,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-013.art.1 free": 1
+      },
+      "setup": "37f590a590eadaddf918f6d851375c858efa16438dd0ac85a297c786c18454f6",
+      "trace": "79ff939fea701ce5dcf2c137a83ff4212ee2139a45b2ee333c05eb91e39dc809",
+      "audits": {}
+    },
+    {
+      "seed": 11692,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "a02d71878a8a30a80f3a19227889ee4ba1ab54e3134b375cf4cb7146b9e7cbe7",
+      "trace": "140936b40175696457a4a7464281e7fb9256fc996f10cac52aad392d43887886",
+      "audits": {}
+    },
+    {
+      "seed": 11692,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "a02d71878a8a30a80f3a19227889ee4ba1ab54e3134b375cf4cb7146b9e7cbe7",
+      "trace": "f7d6a5cda5a58aecf1d15c9088bc692cee8b39f09d690143e73cedbe12082aed",
+      "audits": {}
+    },
+    {
+      "seed": 11693,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "5e1b265c8c0ebcbb1ce5c2462f02e666105eb398f5f4037bc413375380affbaa",
+      "trace": "dfa720477fa23fba5b3d3535984ee0bf61dcb7b117a8748b6897e16d41953f8f",
+      "audits": {}
+    },
+    {
+      "seed": 11693,
+      "first": "B",
+      "winner": "A",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "5e1b265c8c0ebcbb1ce5c2462f02e666105eb398f5f4037bc413375380affbaa",
+      "trace": "55767d709894ab02a92fd6f7488146a0ba7026cd365ed0e3a3a1d974299c62cc",
+      "audits": {}
+    },
+    {
+      "seed": 11694,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "87599126811ddcf434639ec1de8d6d247b4f471e8c809bcb783e966f26ffdac3",
+      "trace": "283e4b3327d58597e07a265b68df6a75e4d4e55c470055b577590df71bfa8a1c",
+      "audits": {}
+    },
+    {
+      "seed": 11694,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 2
+      },
+      "setup": "87599126811ddcf434639ec1de8d6d247b4f471e8c809bcb783e966f26ffdac3",
+      "trace": "fca225a757e6544e8756f6181fc1aa2939cbfeab698a97e566d8603062ace248",
+      "audits": {}
+    },
+    {
+      "seed": 11695,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "b21b0b54ee0ab89926407543cd18a4b82e7f67fa8d62a93db1b4d42011a6ff85",
+      "trace": "57dbf69d611d646a71f6802a0534ff446593f173fc191aaae003001ad69622ae",
+      "audits": {}
+    },
+    {
+      "seed": 11695,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "b21b0b54ee0ab89926407543cd18a4b82e7f67fa8d62a93db1b4d42011a6ff85",
+      "trace": "2e7a07b7b7a3161cb0395ba8014f018d731a1db77b373404fd54609ed911dc57",
+      "audits": {}
+    },
+    {
+      "seed": 11696,
+      "first": "A",
+      "winner": "B",
+      "counts": {
+        "SP": 1,
+        "hSD01-013.art.1 free": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "96d89bb4b2071d06b4f1c988a82086fa733cc085ec6ef761f38fd5c4daf61df8",
+      "trace": "5756d2c55fa137198f2f61a679a1aaa5e1b240624a400d018053c2fb3415b55e",
+      "audits": {}
+    },
+    {
+      "seed": 11696,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "96d89bb4b2071d06b4f1c988a82086fa733cc085ec6ef761f38fd5c4daf61df8",
+      "trace": "3017048bb57d41da019efc7e056d423cb1bc2336f19b05ae96ca19def1b88173",
+      "audits": {}
+    },
+    {
+      "seed": 11697,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "f0baa9eb55183b26da5028d9d8dde920c362e9e3da00cf985a4665cccf02ec4f",
+      "trace": "85c6eeb0710fcf8b740d7ea71890637c55a58c39773f8ecf58389d7aee46d75f",
+      "audits": {}
+    },
+    {
+      "seed": 11697,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 1,
+        "SP": 1
+      },
+      "setup": "f0baa9eb55183b26da5028d9d8dde920c362e9e3da00cf985a4665cccf02ec4f",
+      "trace": "67889fe6e207729baa62f8d12f59713c399e0743ccd8a29ac3405665c3b8d4e9",
+      "audits": {}
+    },
+    {
+      "seed": 11698,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "61f2e1f2bf8b6809ca93be5d79324f342b0083d0aa1a11b0ced723a2fa2a7515",
+      "trace": "4991e7649b3f2f0d5638989f5f4f44e50c5a319c4cd559cc2e03d933f0398315",
+      "audits": {}
+    },
+    {
+      "seed": 11698,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 2,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "61f2e1f2bf8b6809ca93be5d79324f342b0083d0aa1a11b0ced723a2fa2a7515",
+      "trace": "2e3c9917db83563322a979d1f90c950ec7267a22f01b85441d027b2ef9d40764",
+      "audits": {}
+    },
+    {
+      "seed": 11699,
+      "first": "A",
+      "winner": "A",
+      "counts": {
+        "SP": 1
+      },
+      "setup": "070fc0af08cddbaa2af785b1d397624dce1bd7de8698a3e603e94bec73f07642",
+      "trace": "5fcc6b61c1add7405f696396efd7c4f215a77f67a090e163213b6233e269a962",
+      "audits": {}
+    },
+    {
+      "seed": 11699,
+      "first": "B",
+      "winner": "B",
+      "counts": {
+        "hSD01-013.art.1 free": 5,
+        "SP": 1,
+        "hSD01-011.art.2 declared": 1
+      },
+      "setup": "070fc0af08cddbaa2af785b1d397624dce1bd7de8698a3e603e94bec73f07642",
+      "trace": "66ff82ae4b50a46598e9336c8b61cc73e13296dacc2f2e25dedd48e6af3513d4",
+      "audits": {}
+    }
+  ]
+}

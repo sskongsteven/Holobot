@@ -1,0 +1,6479 @@
+{
+  "summary": {
+    "wins": {
+      "A": 53,
+      "B": 34
+    },
+    "sp": 189,
+    "forks": 29,
+    "branches": 109,
+    "better_hold": 1,
+    "better_pull": 5,
+    "better_any": 5
+  },
+  "matches": [
+    {
+      "seed": 10200,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "8016e694909198d6d6ec5b1669a6ef883becd90bbbf5abe350c228f14682b155",
+      "trace": "999aac9c6b8ef043b5e67973bf0c9987d05b26941e1838ef0b18f9fed1d4a788",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          },
+          "Collab": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 1
+          },
+          "Back2": {
+            "number": "hSD01-007",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-015",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-007",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back5": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              18,
+              "hSD01-008",
+              50
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back2"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back2",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                14,
+                "hSD01-007",
+                10
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                35,
+                "hSD01-015",
+                10
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                15,
+                "hSD01-007",
+                10
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back4"
+              ]
+            ]
+          },
+          {
+            "zone": "Back5",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                17,
+                "hSD01-008",
+                10
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back5"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              18,
+              "hSD01-008",
+              50
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10200,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "8016e694909198d6d6ec5b1669a6ef883becd90bbbf5abe350c228f14682b155",
+      "trace": "eb7d09e713c3054d7be86fe4b946eaae8f958de5a61906c3aadc19bbbd5c26e1",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-008",
+            "hp_left": 40,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          },
+          "Back1": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 1
+          },
+          "Back2": {
+            "number": "hSD01-007",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-015",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-007",
+            "hp_left": 50,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 3,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              18,
+              "hSD01-008",
+              30
+            ],
+            [
+              "Collab",
+              0,
+              18,
+              "hSD01-008",
+              10
+            ]
+          ],
+          "sp_turns": [
+            6
+          ],
+          "pulls": [
+            [
+              6,
+              "Back4"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                17,
+                "hSD01-008",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                33,
+                "hSD01-014",
+                10
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back2",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                17,
+                "hSD01-008",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                14,
+                "hSD01-007",
+                10
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                17,
+                "hSD01-008",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                35,
+                "hSD01-015",
+                10
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                17,
+                "hSD01-008",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                15,
+                "hSD01-007",
+                10
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back4"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 3,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              18,
+              "hSD01-008",
+              30
+            ],
+            [
+              "Collab",
+              0,
+              18,
+              "hSD01-008",
+              10
+            ]
+          ],
+          "sp_turns": [
+            6
+          ],
+          "pulls": [
+            [
+              6,
+              "Back4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10201,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "c453d58259129c9ca6f9213a3c2cf45f60063661a60703fab5bd3308ba869e9f",
+      "trace": "849699bba4d88d74a6e1e7a02adec53df3a21b48c84d2dac524c2ed155196863",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          },
+          "Collab": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 1
+          },
+          "Back2": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 1,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              19,
+              "hSD01-008",
+              20
+            ],
+            [
+              "Collab",
+              0,
+              19,
+              "hSD01-008",
+              10
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back4"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back2",
+            "taken": 0,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                5,
+                "hSD01-003",
+                20
+              ],
+              [
+                "Collab",
+                0,
+                5,
+                "hSD01-003",
+                10
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 0,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                6,
+                "hSD01-004",
+                20
+              ],
+              [
+                "Collab",
+                0,
+                6,
+                "hSD01-004",
+                10
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back3"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 0,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              6,
+              "hSD01-004",
+              20
+            ],
+            [
+              "Collab",
+              0,
+              6,
+              "hSD01-004",
+              10
+            ]
+          ],
+          "sp_turns": [
+            3
+          ],
+          "pulls": [
+            [
+              3,
+              "Back3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10201,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "c453d58259129c9ca6f9213a3c2cf45f60063661a60703fab5bd3308ba869e9f",
+      "trace": "920f7921ad05ebaa4aec9cf3a0142d6a13ec56e8530a92df6915e4318c14542a",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-010",
+            "hp_left": 120,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back1": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 1
+          },
+          "Back2": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              5,
+              "hSD01-003",
+              20
+            ],
+            [
+              "Collab",
+              0,
+              5,
+              "hSD01-003",
+              50
+            ]
+          ],
+          "sp_turns": [
+            6
+          ],
+          "pulls": [
+            [
+              6,
+              "Back3"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                5,
+                "hSD01-003",
+                20
+              ],
+              [
+                "Collab",
+                0,
+                5,
+                "hSD01-003",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back2",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                6,
+                "hSD01-004",
+                50
+              ],
+              [
+                "Center",
+                0,
+                5,
+                "hSD01-003",
+                20
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                17,
+                "hSD01-008",
+                50
+              ],
+              [
+                "Center",
+                0,
+                17,
+                "hSD01-008",
+                20
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back4"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              5,
+              "hSD01-003",
+              20
+            ],
+            [
+              "Collab",
+              0,
+              5,
+              "hSD01-003",
+              50
+            ]
+          ],
+          "sp_turns": [
+            6
+          ],
+          "pulls": [
+            [
+              6,
+              "Back3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10202,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "dc4912214a09e05ca48924353f65200b618a65418bc2ff8d76754082088c69f9",
+      "trace": "58ca8671d0eadff00cd23b98b2bd987cece08e3b32b0dc638f7d923698392b2f",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              3,
+              "hSD01-003",
+              70
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back1"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": null,
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                3,
+                "hSD01-003",
+                120
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": []
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              3,
+              "hSD01-003",
+              70
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10202,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "dc4912214a09e05ca48924353f65200b618a65418bc2ff8d76754082088c69f9",
+      "trace": "47ba4d687322c46cf5657fff519511a5d8fd607cfb4ed469a895bd75f5593f04",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-013",
+            "hp_left": 100,
+            "cheer": 2
+          },
+          "Collab": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          },
+          "Back1": {
+            "number": "hSD01-013",
+            "hp_left": 130,
+            "cheer": 1
+          },
+          "Back3": {
+            "number": "hSD01-015",
+            "hp_left": 50,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              18,
+              "hSD01-008",
+              70
+            ]
+          ],
+          "sp_turns": [
+            6
+          ],
+          "pulls": [
+            [
+              6,
+              "Back3"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                18,
+                "hSD01-008",
+                120
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                18,
+                "hSD01-008",
+                120
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back3"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              18,
+              "hSD01-008",
+              120
+            ]
+          ],
+          "sp_turns": [
+            4
+          ],
+          "pulls": [
+            [
+              4,
+              "Back3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10203,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "df89543ca42221421e02593b8842ab50e39f42c56e2af8438d97607e5deaaa73",
+      "trace": "3cc1368eb636a71e0b7276811bdd90693d124728eba12e363ef2f63cfc93029f",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          },
+          "Back2": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-012",
+            "hp_left": 70,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              4,
+              "hSD01-003",
+              50
+            ],
+            [
+              "Center",
+              0,
+              4,
+              "hSD01-003",
+              30
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        },
+        "pulls": [
+          {
+            "zone": "Back2",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                2,
+                "hSD01-003",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                32,
+                "hSD01-014",
+                50
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                29,
+                "hSD01-012",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                32,
+                "hSD01-014",
+                50
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back3"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              4,
+              "hSD01-003",
+              50
+            ],
+            [
+              "Center",
+              0,
+              4,
+              "hSD01-003",
+              30
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        }
+      }
+    },
+    {
+      "seed": 10203,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "df89543ca42221421e02593b8842ab50e39f42c56e2af8438d97607e5deaaa73",
+      "trace": "a4a5b82675e67568f27cd7f7e752b325907755bf2dd3e8171e4cfe518252d905",
+      "audit": {
+        "turn": 6,
+        "board": {
+          "Center": {
+            "number": "hSD01-013",
+            "hp_left": 80,
+            "cheer": 3
+          },
+          "Collab": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 1
+          },
+          "Back3": {
+            "number": "hSD01-012",
+            "hp_left": 70,
+            "cheer": 0
+          }
+        },
+        "own_life": 4,
+        "enemy_life": 5,
+        "hold": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              30,
+              "hSD01-013",
+              50
+            ],
+            [
+              "Center",
+              0,
+              30,
+              "hSD01-013",
+              30
+            ]
+          ],
+          "sp_turns": [
+            8
+          ],
+          "pulls": [
+            [
+              8,
+              "Back3"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back3",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                29,
+                "hSD01-012",
+                50
+              ],
+              [
+                "Center",
+                0,
+                29,
+                "hSD01-012",
+                30
+              ]
+            ],
+            "sp_turns": [
+              6
+            ],
+            "pulls": [
+              [
+                6,
+                "Back3"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              30,
+              "hSD01-013",
+              50
+            ],
+            [
+              "Center",
+              0,
+              30,
+              "hSD01-013",
+              30
+            ]
+          ],
+          "sp_turns": [
+            8
+          ],
+          "pulls": [
+            [
+              8,
+              "Back3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10204,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "956670f5a26e1b6e5cd49efd59e31d609ff222b10e595d5b67df4ea6a14eadc1",
+      "trace": "fb8bda333730e3829a2d88d2ced9e48f14a7be02dd3387d569f0f141bb8ea69b",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          },
+          "Back2": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              19,
+              "hSD01-008",
+              70
+            ],
+            [
+              "Collab",
+              0,
+              3,
+              "hSD01-003",
+              20
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back3"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back2",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                19,
+                "hSD01-008",
+                120
+              ],
+              [
+                "Collab",
+                0,
+                21,
+                "hSD01-009",
+                20
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back2"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              19,
+              "hSD01-008",
+              70
+            ],
+            [
+              "Collab",
+              0,
+              3,
+              "hSD01-003",
+              20
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10204,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "956670f5a26e1b6e5cd49efd59e31d609ff222b10e595d5b67df4ea6a14eadc1",
+      "trace": "b41b172756062c0b17d14ddb6e17487f5dfc2f354f992a79166f7f23e5750e1a",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-005",
+            "hp_left": 100,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          },
+          "Back1": {
+            "number": "hSD01-010",
+            "hp_left": 160,
+            "cheer": 1
+          },
+          "Back3": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 1,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              10,
+              "hSD01-005",
+              30
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                23,
+                "hSD01-010",
+                80
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                5,
+                "hSD01-003",
+                80
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                18,
+                "hSD01-008",
+                80
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back4"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 1,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              18,
+              "hSD01-008",
+              80
+            ]
+          ],
+          "sp_turns": [
+            4
+          ],
+          "pulls": [
+            [
+              4,
+              "Back4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10205,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "19c25f3cbdcacbc5061387cf5f9be145988277e18547171cc226c447ad45a20a",
+      "trace": "42cbdf3ccce154f3f5b9caf1382561c6d985b4280fb60e1341581bb537517402",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back2": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 1,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              6,
+              "hSD01-004",
+              50
+            ],
+            [
+              "Center",
+              0,
+              2,
+              "hSD01-003",
+              20
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        },
+        "pulls": [
+          {
+            "zone": "Back2",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                6,
+                "hSD01-004",
+                50
+              ],
+              [
+                "Center",
+                0,
+                21,
+                "hSD01-009",
+                20
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back2"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 1,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              6,
+              "hSD01-004",
+              50
+            ],
+            [
+              "Center",
+              0,
+              2,
+              "hSD01-003",
+              20
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        }
+      }
+    },
+    {
+      "seed": 10205,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "19c25f3cbdcacbc5061387cf5f9be145988277e18547171cc226c447ad45a20a",
+      "trace": "9227c38d0976eb26669881a6465556710ada61e4305dad443b5e743d66715120",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-003",
+            "hp_left": 40,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-013",
+            "hp_left": 130,
+            "cheer": 1
+          },
+          "Back1": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          }
+        },
+        "own_life": 4,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              2,
+              "hSD01-003",
+              50
+            ],
+            [
+              "Collab",
+              0,
+              31,
+              "hSD01-013",
+              30
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                6,
+                "hSD01-004",
+                100
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                32,
+                "hSD01-014",
+                100
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back3"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              2,
+              "hSD01-003",
+              50
+            ],
+            [
+              "Collab",
+              0,
+              31,
+              "hSD01-013",
+              30
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        }
+      }
+    },
+    {
+      "seed": 10206,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "04af57c50d8bbb1cb703ef7b95dc627f14da7da981d24215e7997516c206c106",
+      "trace": "6394d16064e0c8acbb1137506ddc9a12d9cef021839554a3126b5a4a9e5b4201",
+      "audit": {
+        "turn": 5,
+        "board": {
+          "Center": {
+            "number": "hSD01-003",
+            "hp_left": 10,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 1
+          },
+          "Back1": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-010",
+            "hp_left": 160,
+            "cheer": 0
+          },
+          "Back5": {
+            "number": "hSD01-015",
+            "hp_left": 50,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              17,
+              "hSD01-008",
+              60
+            ],
+            [
+              "Collab",
+              0,
+              5,
+              "hSD01-003",
+              30
+            ]
+          ],
+          "sp_turns": [
+            7
+          ],
+          "pulls": [
+            [
+              7,
+              "Back2"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                17,
+                "hSD01-008",
+                60
+              ],
+              [
+                "Collab",
+                0,
+                17,
+                "hSD01-008",
+                30
+              ]
+            ],
+            "sp_turns": [
+              5
+            ],
+            "pulls": [
+              [
+                5,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                18,
+                "hSD01-008",
+                60
+              ],
+              [
+                "Collab",
+                0,
+                18,
+                "hSD01-008",
+                30
+              ]
+            ],
+            "sp_turns": [
+              5
+            ],
+            "pulls": [
+              [
+                5,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                17,
+                "hSD01-008",
+                60
+              ],
+              [
+                "Collab",
+                0,
+                17,
+                "hSD01-008",
+                30
+              ]
+            ],
+            "sp_turns": [
+              5
+            ],
+            "pulls": [
+              [
+                5,
+                "Back4"
+              ]
+            ]
+          },
+          {
+            "zone": "Back5",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                34,
+                "hSD01-015",
+                60
+              ],
+              [
+                "Collab",
+                0,
+                17,
+                "hSD01-008",
+                30
+              ]
+            ],
+            "sp_turns": [
+              5
+            ],
+            "pulls": [
+              [
+                5,
+                "Back5"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              17,
+              "hSD01-008",
+              60
+            ],
+            [
+              "Collab",
+              0,
+              5,
+              "hSD01-003",
+              30
+            ]
+          ],
+          "sp_turns": [
+            7
+          ],
+          "pulls": [
+            [
+              7,
+              "Back2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10206,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "04af57c50d8bbb1cb703ef7b95dc627f14da7da981d24215e7997516c206c106",
+      "trace": "09f0d30fd60e924a1ddafaa13e9272a286ef6b3a79efc5d368c67ea3b67c1c27",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-003",
+            "hp_left": 40,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 1
+          },
+          "Back1": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-010",
+            "hp_left": 160,
+            "cheer": 0
+          },
+          "Back5": {
+            "number": "hSD01-015",
+            "hp_left": 50,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 1,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              17,
+              "hSD01-008",
+              20
+            ],
+            [
+              "Collab",
+              0,
+              17,
+              "hSD01-008",
+              50
+            ]
+          ],
+          "sp_turns": [
+            6
+          ],
+          "pulls": [
+            [
+              6,
+              "Back5"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                17,
+                "hSD01-008",
+                20
+              ],
+              [
+                "Collab",
+                0,
+                17,
+                "hSD01-008",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                18,
+                "hSD01-008",
+                50
+              ],
+              [
+                "Center",
+                0,
+                18,
+                "hSD01-008",
+                20
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                17,
+                "hSD01-008",
+                20
+              ],
+              [
+                "Collab",
+                0,
+                17,
+                "hSD01-008",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back4"
+              ]
+            ]
+          },
+          {
+            "zone": "Back5",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                34,
+                "hSD01-015",
+                50
+              ],
+              [
+                "Center",
+                0,
+                17,
+                "hSD01-008",
+                20
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back5"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 1,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              17,
+              "hSD01-008",
+              20
+            ],
+            [
+              "Collab",
+              0,
+              17,
+              "hSD01-008",
+              50
+            ]
+          ],
+          "sp_turns": [
+            6
+          ],
+          "pulls": [
+            [
+              6,
+              "Back5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10207,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "2d396e340f9dc77dd8d1886f58ea7858d8683b634e88e2a0fbad97cd779b086f",
+      "trace": "da3aab48abba936915c1ce0ff1a8b7558486ee81b6d207a00c082764ece42890",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back1": {
+            "number": "hSD01-007",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          }
+        },
+        "own_life": 4,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              8,
+              "hSD01-004",
+              50
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back3"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                15,
+                "hSD01-007",
+                50
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                8,
+                "hSD01-004",
+                50
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                8,
+                "hSD01-004",
+                50
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back4"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              8,
+              "hSD01-004",
+              50
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10207,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "2d396e340f9dc77dd8d1886f58ea7858d8683b634e88e2a0fbad97cd779b086f",
+      "trace": "95fe9821f0d136ddda35a17fd550821d84a8e846c7c55f975e327aaa061696be",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-013",
+            "hp_left": 90,
+            "cheer": 2
+          },
+          "Collab": {
+            "number": "hSD01-006",
+            "hp_left": 240,
+            "cheer": 0
+          },
+          "Back1": {
+            "number": "hSD01-007",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          }
+        },
+        "own_life": 4,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 3,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              31,
+              "hSD01-013",
+              50
+            ],
+            [
+              "Collab",
+              0,
+              31,
+              "hSD01-013",
+              50
+            ]
+          ],
+          "sp_turns": [
+            6
+          ],
+          "pulls": [
+            [
+              6,
+              "Back1"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                13,
+                "hSD01-006",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                15,
+                "hSD01-007",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                21,
+                "hSD01-009",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                13,
+                "hSD01-006",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                17,
+                "hSD01-008",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                13,
+                "hSD01-006",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back4"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 3,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              31,
+              "hSD01-013",
+              50
+            ],
+            [
+              "Collab",
+              0,
+              31,
+              "hSD01-013",
+              50
+            ]
+          ],
+          "sp_turns": [
+            6
+          ],
+          "pulls": [
+            [
+              6,
+              "Back1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10208,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "20359ba54fd0bdf0ed3c21029e2a197d22d4e5124fb4c57f622e5f4ca4344fd0",
+      "trace": "40a1d37105d3badfa30e8e32ad52f24c72236dc81c1402b10423d4e1ecb9d9c7",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          },
+          "Back2": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              2,
+              "hSD01-003",
+              50
+            ],
+            [
+              "Center",
+              0,
+              2,
+              "hSD01-003",
+              30
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back2"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back2",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                20,
+                "hSD01-009",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                33,
+                "hSD01-014",
+                50
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                18,
+                "hSD01-008",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                33,
+                "hSD01-014",
+                50
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                21,
+                "hSD01-009",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                33,
+                "hSD01-014",
+                50
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back4"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              2,
+              "hSD01-003",
+              50
+            ],
+            [
+              "Center",
+              0,
+              2,
+              "hSD01-003",
+              30
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10208,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "20359ba54fd0bdf0ed3c21029e2a197d22d4e5124fb4c57f622e5f4ca4344fd0",
+      "trace": "f9235105bf0d58b456a3861d50bed4d5247aa86e709eddf33c362b4c555183a8",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-003",
+            "hp_left": 10,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-013",
+            "hp_left": 130,
+            "cheer": 1
+          },
+          "Back1": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          }
+        },
+        "own_life": 4,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              2,
+              "hSD01-003",
+              50
+            ],
+            [
+              "Collab",
+              0,
+              31,
+              "hSD01-013",
+              50
+            ]
+          ],
+          "sp_turns": [
+            6
+          ],
+          "pulls": [
+            [
+              6,
+              "Back1"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                33,
+                "hSD01-014",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                33,
+                "hSD01-014",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                31,
+                "hSD01-013",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                31,
+                "hSD01-013",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                31,
+                "hSD01-013",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                31,
+                "hSD01-013",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back4"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              31,
+              "hSD01-013",
+              100
+            ],
+            [
+              "Collab",
+              0,
+              31,
+              "hSD01-013",
+              50
+            ]
+          ],
+          "sp_turns": [
+            4
+          ],
+          "pulls": [
+            [
+              4,
+              "Back3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10209,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "6b0c1eee7c867b9a62b0f58a99fdf3a590990186332800492c31ea0c315bc6ec",
+      "trace": "c336c73640a0070b142862bf7d1ceaa29454fd536a571c7df218d8eeca943ab6",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back1": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-007",
+            "hp_left": 50,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              18,
+              "hSD01-008",
+              70
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                22,
+                "hSD01-009",
+                120
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                15,
+                "hSD01-007",
+                120
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back3"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              18,
+              "hSD01-008",
+              70
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        }
+      }
+    },
+    {
+      "seed": 10209,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "6b0c1eee7c867b9a62b0f58a99fdf3a590990186332800492c31ea0c315bc6ec",
+      "trace": "170af6aa87b674c943dfadb0bf33f5f3abfe30c89af0a20b3610844c8e99d1e6",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-010",
+            "hp_left": 120,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back2": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          }
+        },
+        "own_life": 4,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 1,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              22,
+              "hSD01-009",
+              50
+            ],
+            [
+              "Collab",
+              0,
+              22,
+              "hSD01-009",
+              30
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        },
+        "pulls": [
+          {
+            "zone": "Back2",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                22,
+                "hSD01-009",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                8,
+                "hSD01-004",
+                30
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back2"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 1,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              22,
+              "hSD01-009",
+              50
+            ],
+            [
+              "Collab",
+              0,
+              22,
+              "hSD01-009",
+              30
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        }
+      }
+    },
+    {
+      "seed": 10210,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "734e47a1a3211628977a3084ad997f1391576c70b3def2a9c424508e3fa96949",
+      "trace": "3d216cbc95dee8b76d47dafc3d97465ddfd2374012074367782af12ecc2a9c87",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back1": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          },
+          "Back2": {
+            "number": "hSD01-015",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              6,
+              "hSD01-004",
+              50
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                8,
+                "hSD01-004",
+                100
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back2",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                34,
+                "hSD01-015",
+                100
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                8,
+                "hSD01-004",
+                100
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back3"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              6,
+              "hSD01-004",
+              50
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        }
+      }
+    },
+    {
+      "seed": 10210,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "734e47a1a3211628977a3084ad997f1391576c70b3def2a9c424508e3fa96949",
+      "trace": "7535e532116da63ffdee86f95d2148f9e1608d17b97a42ddc7c85728082856fa",
+      "audit": {
+        "turn": 6,
+        "board": {
+          "Center": {
+            "number": "hSD01-005",
+            "hp_left": 130,
+            "cheer": 3
+          },
+          "Collab": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back1": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 1
+          },
+          "Back4": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          },
+          "Back5": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          }
+        },
+        "own_life": 4,
+        "enemy_life": 5,
+        "hold": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              8,
+              "hSD01-004",
+              50
+            ],
+            [
+              "Collab",
+              0,
+              10,
+              "hSD01-005",
+              30
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                8,
+                "hSD01-004",
+                50
+              ],
+              [
+                "Collab",
+                0,
+                32,
+                "hSD01-014",
+                30
+              ]
+            ],
+            "sp_turns": [
+              6
+            ],
+            "pulls": [
+              [
+                6,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                8,
+                "hSD01-004",
+                50
+              ],
+              [
+                "Collab",
+                0,
+                19,
+                "hSD01-008",
+                30
+              ]
+            ],
+            "sp_turns": [
+              6
+            ],
+            "pulls": [
+              [
+                6,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                8,
+                "hSD01-004",
+                50
+              ],
+              [
+                "Collab",
+                0,
+                33,
+                "hSD01-014",
+                30
+              ]
+            ],
+            "sp_turns": [
+              6
+            ],
+            "pulls": [
+              [
+                6,
+                "Back4"
+              ]
+            ]
+          },
+          {
+            "zone": "Back5",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                8,
+                "hSD01-004",
+                50
+              ],
+              [
+                "Collab",
+                0,
+                16,
+                "hSD01-008",
+                30
+              ]
+            ],
+            "sp_turns": [
+              6
+            ],
+            "pulls": [
+              [
+                6,
+                "Back5"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              8,
+              "hSD01-004",
+              50
+            ],
+            [
+              "Collab",
+              0,
+              10,
+              "hSD01-005",
+              30
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        }
+      }
+    },
+    {
+      "seed": 10211,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "0b568346e20dcd10cb80d5896d865906ff492ebdbdca424d6b8fe9c91145f3c9",
+      "trace": "d7dd659eeb4bdd30905d495f21ff1d415392aa99ce07c98a78185f8d50e095f4",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          },
+          "Back2": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              21,
+              "hSD01-009",
+              50
+            ],
+            [
+              "Center",
+              0,
+              21,
+              "hSD01-009",
+              30
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back1"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back2",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                33,
+                "hSD01-014",
+                50
+              ],
+              [
+                "Center",
+                0,
+                33,
+                "hSD01-014",
+                80
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                3,
+                "hSD01-003",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                32,
+                "hSD01-014",
+                50
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                19,
+                "hSD01-008",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                32,
+                "hSD01-014",
+                50
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back4"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              21,
+              "hSD01-009",
+              50
+            ],
+            [
+              "Center",
+              0,
+              21,
+              "hSD01-009",
+              30
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10211,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "0b568346e20dcd10cb80d5896d865906ff492ebdbdca424d6b8fe9c91145f3c9",
+      "trace": "3265c3bb1dc72cbee4912b0a15cc058980556202951ea46964875a945bf4a9b5",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-010",
+            "hp_left": 130,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back1": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 1
+          },
+          "Back2": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 0
+          }
+        },
+        "own_life": 4,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 1,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              8,
+              "hSD01-004",
+              50
+            ],
+            [
+              "Collab",
+              0,
+              23,
+              "hSD01-010",
+              50
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                32,
+                "hSD01-014",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                32,
+                "hSD01-014",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back2",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                3,
+                "hSD01-003",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                8,
+                "hSD01-004",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back2"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              3,
+              "hSD01-003",
+              100
+            ],
+            [
+              "Collab",
+              0,
+              8,
+              "hSD01-004",
+              50
+            ]
+          ],
+          "sp_turns": [
+            4
+          ],
+          "pulls": [
+            [
+              4,
+              "Back2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10212,
+      "first": "A",
+      "winner": "B",
+      "sp": false,
+      "setup": "e67d7bb9330f50ae15f2e9b1d1908e3f6e352341ec9643be8b2cee3b071e3067",
+      "trace": "743f53024ccc67497bb90ff056e9431c84c3511db413a8be6761df4252a3cd3a",
+      "audit": null
+    },
+    {
+      "seed": 10212,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "e67d7bb9330f50ae15f2e9b1d1908e3f6e352341ec9643be8b2cee3b071e3067",
+      "trace": "f0b68d56b4dad56132d7970d822fd74cc7d9b2817b034c285c0b1db678b05741",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-006",
+            "hp_left": 210,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 1
+          },
+          "Back1": {
+            "number": "hSD01-012",
+            "hp_left": 70,
+            "cheer": 0
+          },
+          "Back2": {
+            "number": "hSD01-010",
+            "hp_left": 160,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-015",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back5": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 1,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              13,
+              "hSD01-006",
+              30
+            ],
+            [
+              "Collab",
+              0,
+              13,
+              "hSD01-006",
+              30
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                28,
+                "hSD01-012",
+                80
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back2",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                19,
+                "hSD01-008",
+                80
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 2,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                19,
+                "hSD01-008",
+                80
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back4"
+              ]
+            ]
+          },
+          {
+            "zone": "Back5",
+            "taken": 1,
+            "lost": 0,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                19,
+                "hSD01-008",
+                80
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back5"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 1,
+          "lost": 0,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              19,
+              "hSD01-008",
+              80
+            ]
+          ],
+          "sp_turns": [
+            4
+          ],
+          "pulls": [
+            [
+              4,
+              "Back2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10213,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "1aea6a8676c6989e8c35907500f6b7d334d28a192610a7df69ccc5593c988dae",
+      "trace": "eb8c935e38c9a70d89b3215a127ae083fd0ebdf59e5cee32d6099fce889d88a8",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back1": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back2": {
+            "number": "hSD01-015",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 1,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              6,
+              "hSD01-004",
+              10
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back2"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                21,
+                "hSD01-009",
+                10
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back2",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                35,
+                "hSD01-015",
+                10
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 0,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Collab",
+                0,
+                5,
+                "hSD01-003",
+                10
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back3"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 1,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Collab",
+              0,
+              6,
+              "hSD01-004",
+              10
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10213,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "1aea6a8676c6989e8c35907500f6b7d334d28a192610a7df69ccc5593c988dae",
+      "trace": "ca8c60932e1097996a54afa2b4a2f05d92475d699a454a359c0e106aaa386dc9",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-013",
+            "hp_left": 110,
+            "cheer": 2
+          },
+          "Collab": {
+            "number": "hSD01-015",
+            "hp_left": 50,
+            "cheer": 1
+          },
+          "Back1": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 1
+          },
+          "Back2": {
+            "number": "hSD01-007",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-007",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 0
+          }
+        },
+        "own_life": 4,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 3,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              35,
+              "hSD01-015",
+              50
+            ],
+            [
+              "Collab",
+              0,
+              31,
+              "hSD01-013",
+              20
+            ]
+          ],
+          "sp_turns": [
+            6
+          ],
+          "pulls": [
+            [
+              6,
+              "Back5"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                35,
+                "hSD01-015",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back2",
+            "taken": 3,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                15,
+                "hSD01-007",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 3,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                14,
+                "hSD01-007",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 2,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                35,
+                "hSD01-015",
+                50
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back4"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              35,
+              "hSD01-015",
+              50
+            ]
+          ],
+          "sp_turns": [
+            4
+          ],
+          "pulls": [
+            [
+              4,
+              "Back1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10214,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "3e81c500cad53f77f2d17bb0fb8abb804d78f2ea03f8464514ccbb2235b804ea",
+      "trace": "7171be90f18616e763d5acb4abbe6245ec7e1f48c7fe09edd642cee18e121f7a",
+      "audit": {
+        "turn": 3,
+        "board": {
+          "Center": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-004",
+            "hp_left": 50,
+            "cheer": 0
+          },
+          "Back1": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back2": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back3": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back5": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              6,
+              "hSD01-004",
+              30
+            ],
+            [
+              "Collab",
+              0,
+              6,
+              "hSD01-004",
+              20
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back4"
+            ]
+          ]
+        },
+        "pulls": [
+          {
+            "zone": "Back1",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                21,
+                "hSD01-009",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                6,
+                "hSD01-004",
+                20
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back1"
+              ]
+            ]
+          },
+          {
+            "zone": "Back2",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                3,
+                "hSD01-003",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                6,
+                "hSD01-004",
+                20
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                2,
+                "hSD01-003",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                6,
+                "hSD01-004",
+                20
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back5",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                20,
+                "hSD01-009",
+                80
+              ],
+              [
+                "Collab",
+                0,
+                6,
+                "hSD01-004",
+                20
+              ]
+            ],
+            "sp_turns": [
+              3
+            ],
+            "pulls": [
+              [
+                3,
+                "Back5"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 2,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              6,
+              "hSD01-004",
+              30
+            ],
+            [
+              "Collab",
+              0,
+              6,
+              "hSD01-004",
+              20
+            ]
+          ],
+          "sp_turns": [
+            5
+          ],
+          "pulls": [
+            [
+              5,
+              "Back4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10214,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "3e81c500cad53f77f2d17bb0fb8abb804d78f2ea03f8464514ccbb2235b804ea",
+      "trace": "09a8b1f17666bc1d3192a2fc39c37ffb4bf24097cdc862217b25fb0aad389cf7",
+      "audit": {
+        "turn": 4,
+        "board": {
+          "Center": {
+            "number": "hSD01-005",
+            "hp_left": 120,
+            "cheer": 1
+          },
+          "Collab": {
+            "number": "hSD01-009",
+            "hp_left": 60,
+            "cheer": 1
+          },
+          "Back2": {
+            "number": "hSD01-005",
+            "hp_left": 150,
+            "cheer": 1
+          },
+          "Back3": {
+            "number": "hSD01-003",
+            "hp_left": 60,
+            "cheer": 0
+          },
+          "Back4": {
+            "number": "hSD01-014",
+            "hp_left": 150,
+            "cheer": 0
+          },
+          "Back5": {
+            "number": "hSD01-008",
+            "hp_left": 70,
+            "cheer": 0
+          }
+        },
+        "own_life": 5,
+        "enemy_life": 6,
+        "hold": {
+          "taken": 1,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              21,
+              "hSD01-009",
+              50
+            ],
+            [
+              "Collab",
+              0,
+              21,
+              "hSD01-009",
+              20
+            ]
+          ],
+          "sp_turns": [],
+          "pulls": []
+        },
+        "pulls": [
+          {
+            "zone": "Back2",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                21,
+                "hSD01-009",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                11,
+                "hSD01-005",
+                20
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back2"
+              ]
+            ]
+          },
+          {
+            "zone": "Back3",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                2,
+                "hSD01-003",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                21,
+                "hSD01-009",
+                20
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back3"
+              ]
+            ]
+          },
+          {
+            "zone": "Back4",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                21,
+                "hSD01-009",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                32,
+                "hSD01-014",
+                20
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back4"
+              ]
+            ]
+          },
+          {
+            "zone": "Back5",
+            "taken": 1,
+            "lost": 1,
+            "winner": null,
+            "attacks": [
+              [
+                "Center",
+                0,
+                18,
+                "hSD01-008",
+                100
+              ],
+              [
+                "Collab",
+                0,
+                21,
+                "hSD01-009",
+                20
+              ]
+            ],
+            "sp_turns": [
+              4
+            ],
+            "pulls": [
+              [
+                4,
+                "Back5"
+              ]
+            ]
+          }
+        ],
+        "normal": {
+          "taken": 1,
+          "lost": 1,
+          "winner": null,
+          "attacks": [
+            [
+              "Center",
+              0,
+              21,
+              "hSD01-009",
+              100
+            ],
+            [
+              "Collab",
+              0,
+              32,
+              "hSD01-014",
+              20
+            ]
+          ],
+          "sp_turns": [
+            4
+          ],
+          "pulls": [
+            [
+              4,
+              "Back4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10215,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "237e613afe29876e7e95e63f0cb0ec1f3e4187b67e335f0defaf60a3dadaaed2",
+      "trace": "e4b76d543a466adcb489e45d56a35e419e0904aba6f74743b1f2bd73a75de176",
+      "audit": null
+    },
+    {
+      "seed": 10215,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "237e613afe29876e7e95e63f0cb0ec1f3e4187b67e335f0defaf60a3dadaaed2",
+      "trace": "5bf34dd85ded32739f2591ae6ff18fdce1c93b4a63a4709034795078b86db47e",
+      "audit": null
+    },
+    {
+      "seed": 10216,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "b7788d15fe5e9d94ffc65965841aa10e9d2c47be58fe967bad4b544f506662c1",
+      "trace": "e18b1f6912d49b48ae7818df82ce3d8e8b41e088ec68f2af5e60b860f458c2fd",
+      "audit": null
+    },
+    {
+      "seed": 10216,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "b7788d15fe5e9d94ffc65965841aa10e9d2c47be58fe967bad4b544f506662c1",
+      "trace": "18d5f2bb1aee2e679e52364ddec8accdcf7ab682d4d63b740d904aa0cafccbd1",
+      "audit": null
+    },
+    {
+      "seed": 10217,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "3de9ae8858fd477e2368e8d2e23635a1213d911b8b4f9eeadba99fa62f1c1171",
+      "trace": "70c01ba193bf60cf1fdcaebb2b5c8cb49fa105416bb03835d70aea04e560fdd8",
+      "audit": null
+    },
+    {
+      "seed": 10217,
+      "first": "B",
+      "winner": "B",
+      "sp": false,
+      "setup": "3de9ae8858fd477e2368e8d2e23635a1213d911b8b4f9eeadba99fa62f1c1171",
+      "trace": "5a3c60635fb6d4803322c554c67bea37f41723d875a16474407e8026d9a6c5d8",
+      "audit": null
+    },
+    {
+      "seed": 10218,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "385a001fcc6038cb36549ed900afc5475715d6f325acbf8b0e410a6af5361ab6",
+      "trace": "7b5c97c896de593ac776e3aef67d648aa1b68864fb767e21909b2b1b4374b06e",
+      "audit": null
+    },
+    {
+      "seed": 10218,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "385a001fcc6038cb36549ed900afc5475715d6f325acbf8b0e410a6af5361ab6",
+      "trace": "77a27980000cbaf745115dac7e2824cf422cb96134724addff93969e50cd8bec",
+      "audit": null
+    },
+    {
+      "seed": 10219,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "17eae72272991255a280c5eef91a3cbebd96414c9fb231f484685c61ecb92dda",
+      "trace": "9304ef27b3f6687af9611f53adc3808ded84384067d871f9a4579af370d6525b",
+      "audit": null
+    },
+    {
+      "seed": 10219,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "17eae72272991255a280c5eef91a3cbebd96414c9fb231f484685c61ecb92dda",
+      "trace": "017ff24f4d147a246ef47bd53e7e949d665b6d9f09149caefee897b3f01bd5d7",
+      "audit": null
+    },
+    {
+      "seed": 10220,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "32e8add1499df8f1c184ef20d62f8405f2ffdd50c180729dfeb2ad85563ec858",
+      "trace": "9037f1aa142f0d1f0e155e39886836a75e2c50085e800cd7e1893fea34a17aae",
+      "audit": null
+    },
+    {
+      "seed": 10220,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "32e8add1499df8f1c184ef20d62f8405f2ffdd50c180729dfeb2ad85563ec858",
+      "trace": "f2c116a61f65f9ce2bb8bca9ac5e02aa9779478e56575a18c404b02d8e9ef50c",
+      "audit": null
+    },
+    {
+      "seed": 10221,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "7d9173c38a64df795d61d79a0f9ee66698cde9dce12f6d88586c004442b8812d",
+      "trace": "1064d21bf56ec0657614714cae996a8ea09933066600b57a700e813f0699a244",
+      "audit": null
+    },
+    {
+      "seed": 10221,
+      "first": "B",
+      "winner": "A",
+      "sp": false,
+      "setup": "7d9173c38a64df795d61d79a0f9ee66698cde9dce12f6d88586c004442b8812d",
+      "trace": "66f98886857a1171b1b01aef7d2031a3a2359a499f6d3f01e9f0e573b244130f",
+      "audit": null
+    },
+    {
+      "seed": 10222,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "d8055af9a71dc7755e54df5da0be03313e9e9633555d2023fa81be5a84b5887c",
+      "trace": "5650c886b8a553bdd8ef1e88b5c1fae020548996669e00a97449a1a2bf7f1377",
+      "audit": null
+    },
+    {
+      "seed": 10222,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "d8055af9a71dc7755e54df5da0be03313e9e9633555d2023fa81be5a84b5887c",
+      "trace": "f8ce400886c02c655702dee7ff86a442ffbc36ff5687b9f4e1064f91ee345ad0",
+      "audit": null
+    },
+    {
+      "seed": 10223,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "c4422519c968dc9b371b4bb6c87e1114cf794b1b8fd18708235076ebff97335b",
+      "trace": "d7e9032b935222bade553588a77a17708550d77c15de0f095eac6b19ae5174cc",
+      "audit": null
+    },
+    {
+      "seed": 10223,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "c4422519c968dc9b371b4bb6c87e1114cf794b1b8fd18708235076ebff97335b",
+      "trace": "86ad04cc957408ce49667821765eaa7d96091ecd8b441460f97d0dbf0833e621",
+      "audit": null
+    },
+    {
+      "seed": 10224,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "6edd61e32b31f3af6f91af243b2b2eecfe5957f6990e2524c9d79835f80769a3",
+      "trace": "98f7702f9205f6e767f5f8d2848d91ed9c7098eef585839de7703fa9a09b7c04",
+      "audit": null
+    },
+    {
+      "seed": 10224,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "6edd61e32b31f3af6f91af243b2b2eecfe5957f6990e2524c9d79835f80769a3",
+      "trace": "ba8d89a40376ed73cbf1611446495124d800cbbf0d47e42ed11401a9b554c419",
+      "audit": null
+    },
+    {
+      "seed": 10225,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "dcc96af1b9885db58f78cc0eb037d7c3e915e3e3bc002c68ee0616a0b1c20996",
+      "trace": "bf89df17325509780c25f48f01906f28aeeac01e3a0f6c3fdd53b317fb8ee4a1",
+      "audit": null
+    },
+    {
+      "seed": 10225,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "dcc96af1b9885db58f78cc0eb037d7c3e915e3e3bc002c68ee0616a0b1c20996",
+      "trace": "e8c68ad36bef64e9244adb9bf93103df22a08aff05dbefdd0243c70b285d263f",
+      "audit": null
+    },
+    {
+      "seed": 10226,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "00fefb51be7b77ae66a7363802e9dcb5364e3c31fc05e6299723f0e80b69695b",
+      "trace": "ab6bbbcd04ef728b15f33a3d38996608fd3633c8ce0550ffe932bafd3bd4e296",
+      "audit": null
+    },
+    {
+      "seed": 10226,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "00fefb51be7b77ae66a7363802e9dcb5364e3c31fc05e6299723f0e80b69695b",
+      "trace": "4d885c0373575b9124537834c9a2335693224bab08c7a253e6b36a97bb39ecd2",
+      "audit": null
+    },
+    {
+      "seed": 10227,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "25bf34702ba6e7b68c3a93f3686dfa3e51bb7811012a84ee14e4c58b955b409e",
+      "trace": "09f642741ce4280367159562d4e3dea508d2c79c1f26f774ae69fd1e4d19a3d6",
+      "audit": null
+    },
+    {
+      "seed": 10227,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "25bf34702ba6e7b68c3a93f3686dfa3e51bb7811012a84ee14e4c58b955b409e",
+      "trace": "69f46ae8b2d45f7363cc094d09b52632e122d8d8b8c78ca0c63b7256fe3731ee",
+      "audit": null
+    },
+    {
+      "seed": 10228,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "498727af5338697810633e061922b17f379a78191fecbaaa9ccbf5c34bacd56a",
+      "trace": "7e9e6833f2773532cbf3262de46cb3ba4eb68ecc355c7105451fe1858a5b81eb",
+      "audit": null
+    },
+    {
+      "seed": 10228,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "498727af5338697810633e061922b17f379a78191fecbaaa9ccbf5c34bacd56a",
+      "trace": "fd261e38731213ddc2301109cfd4f9c96d50a3571e8c60e03354b3eda5ce2f3a",
+      "audit": null
+    },
+    {
+      "seed": 10229,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "20d2cf1b7deb146fbd999a010e393981053bd91165fa07ab8a922ef1ca277c87",
+      "trace": "9d90e26790f9be0ef8a12c1a0736c9e1850d38df8faa44c788a0d741cc824335",
+      "audit": null
+    },
+    {
+      "seed": 10229,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "20d2cf1b7deb146fbd999a010e393981053bd91165fa07ab8a922ef1ca277c87",
+      "trace": "2d3242cefdd27586232685b30f4df2e1e7458c7d8e86fc8921b1ccb5d223a831",
+      "audit": null
+    },
+    {
+      "seed": 10230,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "52d63e522699dfc42f600319b9d797f1dcaf12fd9f42581faed4d142a932eb3d",
+      "trace": "c4d66cd1f3bfedc6cacdf8f786ad0ffd8b284715fe457744b5ab6fdf8b79e13c",
+      "audit": null
+    },
+    {
+      "seed": 10230,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "52d63e522699dfc42f600319b9d797f1dcaf12fd9f42581faed4d142a932eb3d",
+      "trace": "5c2eebe270e3f26bb797e076095d3e1092a5da5180b01fe898c2e561e1ce75cf",
+      "audit": null
+    },
+    {
+      "seed": 10231,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "98acf96ecf5e5116a739f5a361eef5de405521de9bbb289126807dec993a81c6",
+      "trace": "d29f8209177099b334dd9e4e411d6231853f1737a4751e5678560d626f2cb38f",
+      "audit": null
+    },
+    {
+      "seed": 10231,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "98acf96ecf5e5116a739f5a361eef5de405521de9bbb289126807dec993a81c6",
+      "trace": "bd55d0114c33c39f2d00fa837238541add05cf87e4ce7da9fd23824d77f2748e",
+      "audit": null
+    },
+    {
+      "seed": 10232,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "d7a58a16407d325da2734897af809288c36164330c8b49960db9dbdbe9490e41",
+      "trace": "33aff778567897adb2b8ad8c6d0cfc1f08c29c5747397d43a6acda5d48ddac60",
+      "audit": null
+    },
+    {
+      "seed": 10232,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "d7a58a16407d325da2734897af809288c36164330c8b49960db9dbdbe9490e41",
+      "trace": "3f53bc4ef380aa6a81dce87e2823e304560e0ffdf9e1b89dd456fd16ef676551",
+      "audit": null
+    },
+    {
+      "seed": 10233,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "5d1621ebf671cb8b4a07d3a0ad9ed0d6b8fb1b434c0c64cddccb5f35b610e370",
+      "trace": "615decc076aa2a3881ef97a0d2bc1fb486672e1ea8e0aa0ec4ad6f41dc80e7cc",
+      "audit": null
+    },
+    {
+      "seed": 10233,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "5d1621ebf671cb8b4a07d3a0ad9ed0d6b8fb1b434c0c64cddccb5f35b610e370",
+      "trace": "5175a8b62dcc799ba6d695164acb291e19ea0a021145d17695aefe998b9d0552",
+      "audit": null
+    },
+    {
+      "seed": 10234,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "984ec616579d5f2a04444d5861d8152c915d48ec836b49ddda2d9c42ec1a2a47",
+      "trace": "f15c2a61d71be2e0dc4b01d7704873ad76c0ceb0e5fc48e5d57e9fa24e637d1c",
+      "audit": null
+    },
+    {
+      "seed": 10234,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "984ec616579d5f2a04444d5861d8152c915d48ec836b49ddda2d9c42ec1a2a47",
+      "trace": "a3ae19a347781134402c99b3792d0568b54c75d14067bf59ec9f8835d6302494",
+      "audit": null
+    },
+    {
+      "seed": 10235,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "1426d87636b10d739a1d4e80c2276b79da4bceb87b7a88beb987ef67b6285452",
+      "trace": "a15e5d804b623e4c5629f7e5f2879973db4ce70b6e477eb332549a6403c564fd",
+      "audit": null
+    },
+    {
+      "seed": 10235,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "1426d87636b10d739a1d4e80c2276b79da4bceb87b7a88beb987ef67b6285452",
+      "trace": "1ef730d317f93c7d74f789a26c751b39670d3f5df64896e46321515d39d8c4a8",
+      "audit": null
+    },
+    {
+      "seed": 10236,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "07861e29586221910fbae51996bef21797d0c6c550b32947168fb2e597b8f406",
+      "trace": "18d8eb2bd1cc04556cebabfa28ea545ab89728129f6f2f0e019111e71bd08d50",
+      "audit": null
+    },
+    {
+      "seed": 10236,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "07861e29586221910fbae51996bef21797d0c6c550b32947168fb2e597b8f406",
+      "trace": "e7b7922abb664a60003ab56efca063c353ede48e5832dafe04d90fd71267c780",
+      "audit": null
+    },
+    {
+      "seed": 10237,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "1e473ed55c1b718202156aa6b5c91b009ea5c33c9fffea65d442120b224db144",
+      "trace": "e8edc98c96ea38560dd3d29aa813d4a6e013595387bf4a2ced65a75608adb6d1",
+      "audit": null
+    },
+    {
+      "seed": 10237,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "1e473ed55c1b718202156aa6b5c91b009ea5c33c9fffea65d442120b224db144",
+      "trace": "6bc0859df48877c0d6a3d0693a9f0fc13f4a6d0e0f7214b96bf52cf194f2d5f8",
+      "audit": null
+    },
+    {
+      "seed": 10238,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "244152f744d0a3e6198e57ef15eb76c0bfd08381849249fa7569e0f847ecce86",
+      "trace": "706d8afad4b73fa3c9b92aecc78f0f828ff5fb7944379127e6f3637989758cec",
+      "audit": null
+    },
+    {
+      "seed": 10238,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "244152f744d0a3e6198e57ef15eb76c0bfd08381849249fa7569e0f847ecce86",
+      "trace": "8ebbc66a5a87240c8034e854523532170ed37db78a84d25f084b443ba080dd4a",
+      "audit": null
+    },
+    {
+      "seed": 10239,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "e0cf8b697619fd0cde5a4aa1245ebcdb52a2e324cc073c1793265a9afcf3f68a",
+      "trace": "03bd03001495d12dbc74de0a2df3cd46fea200fcaeea0a11809a3f44e1044f15",
+      "audit": null
+    },
+    {
+      "seed": 10239,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "e0cf8b697619fd0cde5a4aa1245ebcdb52a2e324cc073c1793265a9afcf3f68a",
+      "trace": "4bfa34e7aad30a0d2ca1a89c32a97b4ab80aee2107c5a40f01414251811a0f0e",
+      "audit": null
+    },
+    {
+      "seed": 10240,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "5c9b5663fa7c4d984034d7795a81baf4f76a833d92fc5e67fa132b78a42fbf65",
+      "trace": "e248550b05fc1d600a6e1e2e230f9e0ff88736fef7b62d873e7f607e06298008",
+      "audit": null
+    },
+    {
+      "seed": 10240,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "5c9b5663fa7c4d984034d7795a81baf4f76a833d92fc5e67fa132b78a42fbf65",
+      "trace": "e1c2279b38c9f23ea8ed4d3bb1b573c97338f34cc17e1e764af9c0c2a025b94a",
+      "audit": null
+    },
+    {
+      "seed": 10241,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "7025ff2d201449078f97f1b4eab27a0a26b0e859c2bb4d0448de087661b0a40d",
+      "trace": "f6b85ac1e1b6f3b0bd9d872749f85af2341261e4a664c316f1243af1e15cb902",
+      "audit": null
+    },
+    {
+      "seed": 10241,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "7025ff2d201449078f97f1b4eab27a0a26b0e859c2bb4d0448de087661b0a40d",
+      "trace": "6b1003fec13f4020cb4ad3c21e3e2c310b781e1b10509ce125bf765315bd28dd",
+      "audit": null
+    },
+    {
+      "seed": 10242,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "8c9c27aa97275daf4af01a997929a14073e38d9829be4af0cf5f2a6f1e907c4b",
+      "trace": "802b02d34ebba81b5d2ca3864ecffb2e246817e9be644aa4d94c6c0377530cf6",
+      "audit": null
+    },
+    {
+      "seed": 10242,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "8c9c27aa97275daf4af01a997929a14073e38d9829be4af0cf5f2a6f1e907c4b",
+      "trace": "6aafe04ea7175753406d18c1290b69b2623bee209eb21bc16879cc3dcf45b137",
+      "audit": null
+    },
+    {
+      "seed": 10243,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "ba8fd4968577a415f8ed2c539f5f2bc0a2a453249ab9c54f9853c1c02e9e958d",
+      "trace": "bcab50e7ef34eed02172145435c57a57fee260b7f1ce8cea94a7301009f0caae",
+      "audit": null
+    },
+    {
+      "seed": 10243,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "ba8fd4968577a415f8ed2c539f5f2bc0a2a453249ab9c54f9853c1c02e9e958d",
+      "trace": "2403eda489a5bd7c8ce9e5f50b895ef78d735f4aa1bcc2de7a86bcf0fb9d4bff",
+      "audit": null
+    },
+    {
+      "seed": 10244,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "9d039f13fce6fb5d5a6291a2164f1ef90149e71b0d41c68114e224e713ab9193",
+      "trace": "fa0d5be45d91f9c525a2118030f802a4931a319ac80ba07984dfd4e33694b45a",
+      "audit": null
+    },
+    {
+      "seed": 10244,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "9d039f13fce6fb5d5a6291a2164f1ef90149e71b0d41c68114e224e713ab9193",
+      "trace": "9f41d7f8e80b73a23c23c5ffdb60a74112959cc0183de09941e45e56949c711f",
+      "audit": null
+    },
+    {
+      "seed": 10245,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "644c0763e43a8ea262f46a91f01a2d03a02e132e4a260243f82610b13e9a1ff6",
+      "trace": "3924bb40779c93adffc5c593baa217fdcdf084cef46f195ab41c8fcd78ef0ca3",
+      "audit": null
+    },
+    {
+      "seed": 10245,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "644c0763e43a8ea262f46a91f01a2d03a02e132e4a260243f82610b13e9a1ff6",
+      "trace": "cad06a02bb8f851c5d7420e04d7ed0439c32212cbcfa92913eba0d997b0974f1",
+      "audit": null
+    },
+    {
+      "seed": 10246,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "81d81aadbb68ff58a29a25d8332ab5f5461e566fccd41c8293fa0cb0f131213a",
+      "trace": "72f08b6f7541f00244f7fdb69524960db959baab015f7049f0c2b57a744e1932",
+      "audit": null
+    },
+    {
+      "seed": 10246,
+      "first": "B",
+      "winner": "A",
+      "sp": false,
+      "setup": "81d81aadbb68ff58a29a25d8332ab5f5461e566fccd41c8293fa0cb0f131213a",
+      "trace": "9c135125fc74bb2fdf56ed5edfc00d39c2106d78815e49751d8277765b25ab8b",
+      "audit": null
+    },
+    {
+      "seed": 10247,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "583f2632bb1e767260b9aef388aaf9ed172c423c597de3efd8e6efd358ccbf57",
+      "trace": "c173e9c26e1e728a89e134e282c05a60cf0a665aaa7ee67f9f3daef0d4afddf3",
+      "audit": null
+    },
+    {
+      "seed": 10247,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "583f2632bb1e767260b9aef388aaf9ed172c423c597de3efd8e6efd358ccbf57",
+      "trace": "727cd92ef79725e6400900c43ecbd84f828e149eac12d42aea5d4bbb98f97827",
+      "audit": null
+    },
+    {
+      "seed": 10248,
+      "first": "A",
+      "winner": "A",
+      "sp": false,
+      "setup": "3d9244d8534f763750841c34c522a52f4d9b1672fb66669f1485305fd8cd26c7",
+      "trace": "1dfbe11c766671f0ab00e0e2f241360cb6a2fbfc929675673bcbb570e15256a8",
+      "audit": null
+    },
+    {
+      "seed": 10248,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "3d9244d8534f763750841c34c522a52f4d9b1672fb66669f1485305fd8cd26c7",
+      "trace": "efd35713f8bb5b300aa8d0bae5c36fab74683e7b2e44e440952738af8f9cd749",
+      "audit": null
+    },
+    {
+      "seed": 10249,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "b9e02f57b798e379119274cbaf18bbce0161966da14d4505ff88a4f13fe88685",
+      "trace": "9dcbbd7d03e9b1e219c037a5a6df2d855bdc061e0c657348313caa7daa072a04",
+      "audit": null
+    },
+    {
+      "seed": 10249,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "b9e02f57b798e379119274cbaf18bbce0161966da14d4505ff88a4f13fe88685",
+      "trace": "b741481f645f70ef930e42c9d0b9ee73d96690ede27062e5f8ed67493ad341b3",
+      "audit": null
+    },
+    {
+      "seed": 10250,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "0ad5ef7f14823c11dbf5d82a3d9c1b2661d51ca9c780a54b82df0fae1b7b88a6",
+      "trace": "046fd34526995d0bb5ee53ecc53e54b0afa05136a66576ea55b3d98e09dfd570",
+      "audit": null
+    },
+    {
+      "seed": 10250,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "0ad5ef7f14823c11dbf5d82a3d9c1b2661d51ca9c780a54b82df0fae1b7b88a6",
+      "trace": "52ca3c37fbe278166e565ffcab74d8c256cff9c56f7710b8e6520a418bd56da0",
+      "audit": null
+    },
+    {
+      "seed": 10251,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "06cd6582f4aae74fad8c4a557a28659d0cc9a6f3c5244e4b8225b8e7f2917850",
+      "trace": "760447d1ff10fa5d1eeb3a154bb5c48ab94322d682062ce84ee0c3740eb53052",
+      "audit": null
+    },
+    {
+      "seed": 10251,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "06cd6582f4aae74fad8c4a557a28659d0cc9a6f3c5244e4b8225b8e7f2917850",
+      "trace": "9a80fa47a2ede970705a7a514437a31ccbd7f8e1dfc477045aa269f1948fdd94",
+      "audit": null
+    },
+    {
+      "seed": 10252,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "ee00ecf62ce8f3c4acb4a66392840bfaebaa2605e3d8b45ed4023ffb6d02052e",
+      "trace": "6e18939aef26c728e26d42a48c8a7c566a2424f0dfd0166b7d836494b930ee0e",
+      "audit": null
+    },
+    {
+      "seed": 10252,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "ee00ecf62ce8f3c4acb4a66392840bfaebaa2605e3d8b45ed4023ffb6d02052e",
+      "trace": "27842f56672dac0611dff7d6a5448ba10ef2a132dbffa3adad856dca3ca2e960",
+      "audit": null
+    },
+    {
+      "seed": 10253,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "70ae33663bfd9e6ed99bb758d39eef7639fb39019e7143582b19566b94b3d2da",
+      "trace": "c5d2c6d543f135ddbad428abbf7d6bd1927821f68d6d723fc6f480c1e07eb1df",
+      "audit": null
+    },
+    {
+      "seed": 10253,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "70ae33663bfd9e6ed99bb758d39eef7639fb39019e7143582b19566b94b3d2da",
+      "trace": "bd9fb4410d6bfdf3d1e834ab730100520b9dbc8288fe9d1639f97b23d54ed8cd",
+      "audit": null
+    },
+    {
+      "seed": 10254,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "1f047835abe677e4cef1d099ae44c000f3eec0a03dc52fb1320c12815b284a81",
+      "trace": "8e216f249218e98d191af2743d9aea964a9b461a49424684ca86a1550383adf4",
+      "audit": null
+    },
+    {
+      "seed": 10254,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "1f047835abe677e4cef1d099ae44c000f3eec0a03dc52fb1320c12815b284a81",
+      "trace": "a6233d46e83be9d8bb6f2902f734b238ffe5f8bb81d9e13a3e38b1f841e44e20",
+      "audit": null
+    },
+    {
+      "seed": 10255,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "0763cb9c8791a43837968dda53a6a122a091eba73bcf82fbd1fa84f69cd1fcb8",
+      "trace": "51bc729ac70e6a1f1d65d4ee60b81ab95ed1a50472392263cb1bb98b2996d963",
+      "audit": null
+    },
+    {
+      "seed": 10255,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "0763cb9c8791a43837968dda53a6a122a091eba73bcf82fbd1fa84f69cd1fcb8",
+      "trace": "ce718da433f9f79e0c8e1e0df7c8ba3f26b45ad084a2a6dd408d90039a15da20",
+      "audit": null
+    },
+    {
+      "seed": 10256,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "ab255c1a45635ec8a6781c4b055866e4742060c4787bde01ac04af2be0da98ae",
+      "trace": "40927dc45ea36c8a8dbcdd7c1f61d208cc2af1f449a0eb4aa6bab64503940733",
+      "audit": null
+    },
+    {
+      "seed": 10256,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "ab255c1a45635ec8a6781c4b055866e4742060c4787bde01ac04af2be0da98ae",
+      "trace": "13c8eeab5d4d8ad387ca5f86a6b9cef78d7ffaf2718dac23d69a3521c881a654",
+      "audit": null
+    },
+    {
+      "seed": 10257,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "a3df2736bd0c92842193aa4e651bbda57a8f0fa7438f9a1e202e824ab46da3d5",
+      "trace": "9c65fe779c934e64a1dc021da92896a0b078bb01cd8d7cfed2fa09f682ea110e",
+      "audit": null
+    },
+    {
+      "seed": 10257,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "a3df2736bd0c92842193aa4e651bbda57a8f0fa7438f9a1e202e824ab46da3d5",
+      "trace": "57c16ef04b68cc726a1f0a2b81cbd1c490bf552755cef63e3fd837757c74176c",
+      "audit": null
+    },
+    {
+      "seed": 10258,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "7dcaaabae0fc9828d6a3871002cd9a6918b27b3791f070148428199efd301fc5",
+      "trace": "36761f71dc1390fe9ebdf23be9818685bce0ded6d97a2f4392c880593562f0e6",
+      "audit": null
+    },
+    {
+      "seed": 10258,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "7dcaaabae0fc9828d6a3871002cd9a6918b27b3791f070148428199efd301fc5",
+      "trace": "d721b20a7b8e08990a3b583cb6100b5ef7bbd71bca43cec8708696d03f460925",
+      "audit": null
+    },
+    {
+      "seed": 10259,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "e58974f26ee06bc52ca50645e3673efc4a8bc387146696cd96c63414d4ae4fba",
+      "trace": "eea28e45e833761bd732ea8bf167564c28ef68074d10f350c326d3748ea78694",
+      "audit": null
+    },
+    {
+      "seed": 10259,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "e58974f26ee06bc52ca50645e3673efc4a8bc387146696cd96c63414d4ae4fba",
+      "trace": "8df055ee36c6409556965c2ab8011ad853b363faab1ac726d2969aa70200fc88",
+      "audit": null
+    },
+    {
+      "seed": 10260,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "1e4c056c4983e327d8a4674319127d4bfa12fdc9a6c54ae6e19fc159923b6f7a",
+      "trace": "e93c5daa212337f418efe50dbd87a794b80e6ed5f7156d3b683fc163ee80850d",
+      "audit": null
+    },
+    {
+      "seed": 10260,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "1e4c056c4983e327d8a4674319127d4bfa12fdc9a6c54ae6e19fc159923b6f7a",
+      "trace": "4bdf2431bfddf4abffbf487989e9d52f210a4abc18564325a2691ffce3b7e5da",
+      "audit": null
+    },
+    {
+      "seed": 10261,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "d0df60632838b1b781ea021ce96850e3e34ec1e97b635b52b74a71f2906e0e05",
+      "trace": "9634214ad9320cfd40166e37b70ca7abc72411c729f167b8c0d0cf5c160761ce",
+      "audit": null
+    },
+    {
+      "seed": 10261,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "d0df60632838b1b781ea021ce96850e3e34ec1e97b635b52b74a71f2906e0e05",
+      "trace": "5a270d77b89747e5c05694cf98276ca4f0a3f9cb0be59ed5fe480cd1787ee68c",
+      "audit": null
+    },
+    {
+      "seed": 10262,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "fbad5e6452cffdedc2b2bc0de3340a93ce3b17464fa4ca1a9ffbee960af62755",
+      "trace": "85bd40e409b31381440af255a00882c589d6baaef4578404376b0e96701f5624",
+      "audit": null
+    },
+    {
+      "seed": 10262,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "fbad5e6452cffdedc2b2bc0de3340a93ce3b17464fa4ca1a9ffbee960af62755",
+      "trace": "9116e97c5fb83b6b1372a96671bd9c373494aad7669ec41dc6f4b47f86c41796",
+      "audit": null
+    },
+    {
+      "seed": 10263,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "866f9ed89681432d51e9e422b7995857c3c9f8771b947a8a940a146989cb3c88",
+      "trace": "cd37eef75e8f12d8f487a7dbe1b3cb9c173e27b0871a7ae1af842b8e5ea98187",
+      "audit": null
+    },
+    {
+      "seed": 10263,
+      "first": "B",
+      "winner": "B",
+      "sp": false,
+      "setup": "866f9ed89681432d51e9e422b7995857c3c9f8771b947a8a940a146989cb3c88",
+      "trace": "b3cff7d5dc34a25e2e53ff4c895eeeaf48ec14a6397e9f47b67f49da4299a910",
+      "audit": null
+    },
+    {
+      "seed": 10264,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "1c4a948c689eec5c8ce09bb67f361797d2b0c025412c14d8f9309ccfac455b8c",
+      "trace": "217f0e756a947014fdbece691b0c4a6508e15965c1f863a93ca6541e1d13eb16",
+      "audit": null
+    },
+    {
+      "seed": 10264,
+      "first": "B",
+      "winner": "B",
+      "sp": false,
+      "setup": "1c4a948c689eec5c8ce09bb67f361797d2b0c025412c14d8f9309ccfac455b8c",
+      "trace": "8d19115db63a53bee34703243a69eb695e416775337c18f254283fa7c0c44d9e",
+      "audit": null
+    },
+    {
+      "seed": 10265,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "e0e52d5858989ca7ad008b8ab651b7e38d26d90732bdb03a5725359359fec87e",
+      "trace": "b4db4e55eb8c503321586aa9b91c75ce5d043ee7b484266a0850ce03b5218c49",
+      "audit": null
+    },
+    {
+      "seed": 10265,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "e0e52d5858989ca7ad008b8ab651b7e38d26d90732bdb03a5725359359fec87e",
+      "trace": "52ddf976c91ad4025ce833f7c3c7bb5d64dddf5eae31ace0a3982be8aacb69e9",
+      "audit": null
+    },
+    {
+      "seed": 10266,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "d7e87f2ebba0cc05fd63ea637ea2c12cb705d9258ca9d4afbe017f8d2662341e",
+      "trace": "ee9bdb747551ca0d3cadbaf0b2c0a547ed6311547c0198bd98b17e780a787c20",
+      "audit": null
+    },
+    {
+      "seed": 10266,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "d7e87f2ebba0cc05fd63ea637ea2c12cb705d9258ca9d4afbe017f8d2662341e",
+      "trace": "991e3158d190bedbca8e04a352d8a71018c442ba89150c1b7cc8d1ce4c5a41f8",
+      "audit": null
+    },
+    {
+      "seed": 10267,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "45d49958a87f194bfa10395a4db3e71171f756d28fe2a60f8dc55ccdd423a1d8",
+      "trace": "c57bc8943f30ed9a742faa8d40f74208c557b171532578264b25c6cb39f8c614",
+      "audit": null
+    },
+    {
+      "seed": 10267,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "45d49958a87f194bfa10395a4db3e71171f756d28fe2a60f8dc55ccdd423a1d8",
+      "trace": "68e4bbdc762acc3fac84e9e6adab83a62be9839d92776ac0e0cca8e936d45aba",
+      "audit": null
+    },
+    {
+      "seed": 10268,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "74e6cf31acc31386601fde79ad0ba4883881c421b0ed8f2a925bfcecc3516826",
+      "trace": "0dd303246f7ca14eb4a05d24ce5434643816597ea6358473f0da5557e41c05b0",
+      "audit": null
+    },
+    {
+      "seed": 10268,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "74e6cf31acc31386601fde79ad0ba4883881c421b0ed8f2a925bfcecc3516826",
+      "trace": "3e9d6c3ba521362c4fcff71d298313ed12b84a76548fd8ff2bed1def2088c2c7",
+      "audit": null
+    },
+    {
+      "seed": 10269,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "2992b7fa123c82aca1d6bd78a91cc988d9c5cdf112cd687e084b9bfd7a33c30a",
+      "trace": "5f02dd7a7fd96989f05849e8eb0b0b249159e197ee070a8c5b5a1d7ee812c1b5",
+      "audit": null
+    },
+    {
+      "seed": 10269,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "2992b7fa123c82aca1d6bd78a91cc988d9c5cdf112cd687e084b9bfd7a33c30a",
+      "trace": "5457436875c5a12cdba9ef0728e143aa8faaac962530aab54707448a0fcb7568",
+      "audit": null
+    },
+    {
+      "seed": 10270,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "20886b002f4872dd22ce3fd597447708f5a2a8e79fa20403c7dd5db728239080",
+      "trace": "794f750fb9f11a2b89d3fc752d6572238207bbe12b5c8e94adbf95973de01e95",
+      "audit": null
+    },
+    {
+      "seed": 10270,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "20886b002f4872dd22ce3fd597447708f5a2a8e79fa20403c7dd5db728239080",
+      "trace": "2e1e646874be29a8b6a7b9b7eaf00fccec582c2fde36729bbaa37a11b21ffb9e",
+      "audit": null
+    },
+    {
+      "seed": 10271,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "3eeafda2780e72ac2ac51936da7d3791205550e31f0b6f1e9970d5098048ce0e",
+      "trace": "3633fe9d0e6748d42bac60b2494b7a306bb698557f777fc80fb8e26c0830c9c3",
+      "audit": null
+    },
+    {
+      "seed": 10271,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "3eeafda2780e72ac2ac51936da7d3791205550e31f0b6f1e9970d5098048ce0e",
+      "trace": "4eee07c77a6a91c30d6fbfb54b3044d57daf826e1fd5a01f92377e99cc86c494",
+      "audit": null
+    },
+    {
+      "seed": 10272,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "eb29ab5cfd55c3fc07b696e5c153471b3e87e65146c136feb21b08f5a63a9f6a",
+      "trace": "c5df773fb53972eb8b9ebaeae34b25b1bb1db8d4f015385c814eeeda86dd23ca",
+      "audit": null
+    },
+    {
+      "seed": 10272,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "eb29ab5cfd55c3fc07b696e5c153471b3e87e65146c136feb21b08f5a63a9f6a",
+      "trace": "04630d74b54b74955884803338dc3360e5951555213dc378716384568315b306",
+      "audit": null
+    },
+    {
+      "seed": 10273,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "b1d1e3f17318262197e1f94c0e57ae369f5e4b03a753c31c8cd4a95f7f9f726d",
+      "trace": "e2ec5cd6a3c18edaf40717db805d2874bb7d13f1acbf1a45403b0406d8fb37e9",
+      "audit": null
+    },
+    {
+      "seed": 10273,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "b1d1e3f17318262197e1f94c0e57ae369f5e4b03a753c31c8cd4a95f7f9f726d",
+      "trace": "1c6748dbea34ad9891e7dcb0db2b4a258334c037ec669154d62b927b346dea4b",
+      "audit": null
+    },
+    {
+      "seed": 10274,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "f565877c466725e7351d2bb793713143d837aae9c9fa32614a857a73287e1adb",
+      "trace": "f5dee35a7c166f6f3476dc9867792e146fe2bc7aeb68496b9ea11d25b4a0c949",
+      "audit": null
+    },
+    {
+      "seed": 10274,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "f565877c466725e7351d2bb793713143d837aae9c9fa32614a857a73287e1adb",
+      "trace": "4b6b010e3f3ba16d1f475ddf2fc7c4a59ca97e55446422b79db093431cb0ee00",
+      "audit": null
+    },
+    {
+      "seed": 10275,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "a59bcf1b48da7d2030889516fde290e0dd8320ede5c99c715cde180930f962d3",
+      "trace": "c1e2e7b134fd12e00ea9e7ff506ff51d26a4bbf493cd85cd3f7eb295c021f92c",
+      "audit": null
+    },
+    {
+      "seed": 10275,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "a59bcf1b48da7d2030889516fde290e0dd8320ede5c99c715cde180930f962d3",
+      "trace": "c11c22302047639f0b3b054a1dcc7f4becc0c00c15d6f20fe6e3454169a0f2ea",
+      "audit": null
+    },
+    {
+      "seed": 10276,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "5d4f4f6c92fd8c6bdde287acca47dc86dc78528329ac4976b9e0dd0293fce80b",
+      "trace": "a817fa6525d51623a83a051c5a2b9a3dcfeac6973ddae4bdbd6ca0e51aa59228",
+      "audit": null
+    },
+    {
+      "seed": 10276,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "5d4f4f6c92fd8c6bdde287acca47dc86dc78528329ac4976b9e0dd0293fce80b",
+      "trace": "ab784ccb04dbf84eb4ea4235692776f7e409eaa7298d458ec0a07d387144a6c2",
+      "audit": null
+    },
+    {
+      "seed": 10277,
+      "first": "A",
+      "winner": "A",
+      "sp": false,
+      "setup": "3c5d3ebb4cf92cfd8c7a873d2e927e14b6921c319f5918b3085114cf2bdc61db",
+      "trace": "34cc19d82b7df202b510ad035d544067126a000e9c7dec72ed956f2b59e971bb",
+      "audit": null
+    },
+    {
+      "seed": 10277,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "3c5d3ebb4cf92cfd8c7a873d2e927e14b6921c319f5918b3085114cf2bdc61db",
+      "trace": "255657199254663b78845dc95f74a8a32eb7826f7419d972d39c5b8882dcd56a",
+      "audit": null
+    },
+    {
+      "seed": 10278,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "34edeea9c399dd9f06fbd5df54b390277a4b764b1fb050e9e1670e8b45ff7639",
+      "trace": "e9b35db07b3c7524dce2d0229f557f79949547076b1898d79059998ee1167596",
+      "audit": null
+    },
+    {
+      "seed": 10278,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "34edeea9c399dd9f06fbd5df54b390277a4b764b1fb050e9e1670e8b45ff7639",
+      "trace": "cdcc405a5fcd82b46f69341c5337a63bbae2b474080db9ec508e6dd0aacd6f35",
+      "audit": null
+    },
+    {
+      "seed": 10279,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "14247353174ccb03f9aa95c90a323d622b3bfd6cc1abdd5f52f947c362488458",
+      "trace": "da29dfab62054e6c6a275ed5c7fedb9ffb2d36f2adfdf19ee6d850d6964044bf",
+      "audit": null
+    },
+    {
+      "seed": 10279,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "14247353174ccb03f9aa95c90a323d622b3bfd6cc1abdd5f52f947c362488458",
+      "trace": "c96fdb19048a87ce591b8173ec5dc09b9d4fabebf59da11db90e4b417599d4fc",
+      "audit": null
+    },
+    {
+      "seed": 10280,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "2c68944e816c2f7774ef95132119b2ba148a07c3532873c2c453414bab2aa27a",
+      "trace": "46e2764b96ddd763289fad4d66f4e22653bfa32436901462f31c20e3baa27682",
+      "audit": null
+    },
+    {
+      "seed": 10280,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "2c68944e816c2f7774ef95132119b2ba148a07c3532873c2c453414bab2aa27a",
+      "trace": "240e519c0b960d027133356e1d971489e7f80b68451b7cd23ae93e27da5d2bdc",
+      "audit": null
+    },
+    {
+      "seed": 10281,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "af13cdc1049c78fce4539aabe012e060ff8d72a592396f6b5970795ed93c1e4f",
+      "trace": "c6e6c9731a0515441fa8f144b783d5cad9e670ac246b6f252583f38fb22caa2d",
+      "audit": null
+    },
+    {
+      "seed": 10281,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "af13cdc1049c78fce4539aabe012e060ff8d72a592396f6b5970795ed93c1e4f",
+      "trace": "119041b9646f53125e3762fc3c6afd53b40495cf2c0be44aacd9a06f48e18d2e",
+      "audit": null
+    },
+    {
+      "seed": 10282,
+      "first": "A",
+      "winner": "A",
+      "sp": false,
+      "setup": "e6b04f6661c9fa72002e6b244076fe014c47d9db8e1d3a2415612e793bc6e72e",
+      "trace": "db7f784765efc22a36dd1bd6f45cb96d55be1a8387d6b40fab378c120b4453a2",
+      "audit": null
+    },
+    {
+      "seed": 10282,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "e6b04f6661c9fa72002e6b244076fe014c47d9db8e1d3a2415612e793bc6e72e",
+      "trace": "1c067e364eea0a101e1769685cc9b1b18c48078dc5e531bb396b365e52f26c42",
+      "audit": null
+    },
+    {
+      "seed": 10283,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "d1950ff985106fae1e879abbb1ac1ccb6b0ce333ce3fc74e87ce0610e54de778",
+      "trace": "ff537005dcf4389d02d1cd4be5858ec54635ebd2a2705abfa708630357445414",
+      "audit": null
+    },
+    {
+      "seed": 10283,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "d1950ff985106fae1e879abbb1ac1ccb6b0ce333ce3fc74e87ce0610e54de778",
+      "trace": "94cd6b908002a892460b88d66690f19bf2873f3f2b240030a0257323237bfe62",
+      "audit": null
+    },
+    {
+      "seed": 10284,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "a1d7fbaa492e6c71dcea81c0ce0fff2327d14b17e824f518b4d231d12c0bee55",
+      "trace": "69bcc7f455be9e6124ae07b2ab0b9d409a1cb575c2c58162fc1f08e136b60c8d",
+      "audit": null
+    },
+    {
+      "seed": 10284,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "a1d7fbaa492e6c71dcea81c0ce0fff2327d14b17e824f518b4d231d12c0bee55",
+      "trace": "3bbab9a0fe16bc8aca183f1192bf6fc6b66f56dc7fe7c2c984b88eec4423f3ab",
+      "audit": null
+    },
+    {
+      "seed": 10285,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "8959e529a23320a8a1494982029be2d861328cb3e658d4eaa95f20d78e5201f4",
+      "trace": "657de271315c05fa961e984f423fe91358ed69ccbff66f60cfe3c8323f211737",
+      "audit": null
+    },
+    {
+      "seed": 10285,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "8959e529a23320a8a1494982029be2d861328cb3e658d4eaa95f20d78e5201f4",
+      "trace": "906ca0e412b64894213069059560cf83fd214f64214e67bed643daaa40db61d0",
+      "audit": null
+    },
+    {
+      "seed": 10286,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "d58b237f1862c8aaa3bcbb364f12f98313e7c23c4cd9a2f10c3c2e16fc8f9ec5",
+      "trace": "daeacfee92585f220961a55c811afeeac4e0aa220f9af84cd73b5dbe10af8b58",
+      "audit": null
+    },
+    {
+      "seed": 10286,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "d58b237f1862c8aaa3bcbb364f12f98313e7c23c4cd9a2f10c3c2e16fc8f9ec5",
+      "trace": "4fbaba85ca396e7e01d3dc62a66f0a0dacb6b4e848cbab27360f3752129f2199",
+      "audit": null
+    },
+    {
+      "seed": 10287,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "e2e774cc15425f7368cd7ceb451a1e2e450dfb928ba7197536b77bcb3ba39de2",
+      "trace": "480f3065cc1f15e416cbd7aab49afdceb390507e605bec64e8b3c07e2e598eb9",
+      "audit": null
+    },
+    {
+      "seed": 10287,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "e2e774cc15425f7368cd7ceb451a1e2e450dfb928ba7197536b77bcb3ba39de2",
+      "trace": "3f7615eaba0f793d4faa3fc3347bfe37e6dbced757b39dadc24ea8ba15ce807b",
+      "audit": null
+    },
+    {
+      "seed": 10288,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "eeb3a2d3087addffba9f55287face939923768ea5da03f6f4c473c8f4d7a20f4",
+      "trace": "192a39aca48fac450e1c0f2b2d49b325ac89087dce2a72529478c7f21fbd3e0b",
+      "audit": null
+    },
+    {
+      "seed": 10288,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "eeb3a2d3087addffba9f55287face939923768ea5da03f6f4c473c8f4d7a20f4",
+      "trace": "6bbc04d86700a8d89a6fbc177ac6a46581741c1d7fa9b1934deabdb1612070b8",
+      "audit": null
+    },
+    {
+      "seed": 10289,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "e2a1c6ace2ed95a0b5560272960afe369489c5067927928830a15b2225b05157",
+      "trace": "ecb33a3105faf4ffad7b360a6d3179ee0408a6ce083e8fa8b066b256fd34d0b2",
+      "audit": null
+    },
+    {
+      "seed": 10289,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "e2a1c6ace2ed95a0b5560272960afe369489c5067927928830a15b2225b05157",
+      "trace": "640fcfc1f1566a17279132c18672b556437d0f37fce5b989d5693a7fe07d80c7",
+      "audit": null
+    },
+    {
+      "seed": 10290,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "c5416871c9cdd0e02884dfa4fc957813edf2496020f9b0b5eb61148346921af0",
+      "trace": "4bac164cf9627e8cec1ef8c931890b235e4914fd8df138b3208d5ad5bfe63df9",
+      "audit": null
+    },
+    {
+      "seed": 10290,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "c5416871c9cdd0e02884dfa4fc957813edf2496020f9b0b5eb61148346921af0",
+      "trace": "891f4a969b6b332f4881b29d02005807f5f0499baa2b1f939ca7b1ff8faea881",
+      "audit": null
+    },
+    {
+      "seed": 10291,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "0c1c736e0d3f9bbd9c59e00ed06364a8234ab2c835048c064d788dbbd0ca5a76",
+      "trace": "934b91d329caa46e33e27c4a6b9057614fdc701d692d8185807059f1a3efd7ea",
+      "audit": null
+    },
+    {
+      "seed": 10291,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "0c1c736e0d3f9bbd9c59e00ed06364a8234ab2c835048c064d788dbbd0ca5a76",
+      "trace": "28781a29be90b167e2686173dc750b224ba9e05bdf48a0d00cf78012777c4d6b",
+      "audit": null
+    },
+    {
+      "seed": 10292,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "b80bf685a03d229f8d36b7d79aed6d240a5b1a0ea72ebee94a5a8d3d3a495c09",
+      "trace": "098e88ff69da86fc6e470c990a190374db8cefb72095b68a3af021c8934c3ac3",
+      "audit": null
+    },
+    {
+      "seed": 10292,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "b80bf685a03d229f8d36b7d79aed6d240a5b1a0ea72ebee94a5a8d3d3a495c09",
+      "trace": "64b26b21dd8e6024ced1181a4574d2318746008d2ae24baec5f12dc6fa03b424",
+      "audit": null
+    },
+    {
+      "seed": 10293,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "916ed7836e8c7b8dbbed2317d5f7597955a2436b46b071914d6f244ab0cedc65",
+      "trace": "59c1a27e721467d0edbdd5cd03f133fc71c74b75ed5dfa7fae92731cf02ceaac",
+      "audit": null
+    },
+    {
+      "seed": 10293,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "916ed7836e8c7b8dbbed2317d5f7597955a2436b46b071914d6f244ab0cedc65",
+      "trace": "ffbb98fccfad7bfc3394c3c14e18c4074ab735c87521855dbf4c460e29f7e0d0",
+      "audit": null
+    },
+    {
+      "seed": 10294,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "ca27afbb3af481cecf120337a2dcb88310d98bf9cdb1546ed6b82da164e2fe44",
+      "trace": "f6de5e9595939e7d71bff7a0d88fbeb9b7386dc5f61a5f6bb19d1142199bdd92",
+      "audit": null
+    },
+    {
+      "seed": 10294,
+      "first": "B",
+      "winner": "A",
+      "sp": false,
+      "setup": "ca27afbb3af481cecf120337a2dcb88310d98bf9cdb1546ed6b82da164e2fe44",
+      "trace": "7eff926154a2334009ba5a72663b8f0198399b593f53c38734c6b323747e8e25",
+      "audit": null
+    },
+    {
+      "seed": 10295,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "4a9c52eb29122c3907f53ca727dac03d5e5ad68acd0511de3576993cb5939ca5",
+      "trace": "55def212fcc4bad8302a482948b7043613c1686f09ba99ed3ea187de50c0cecb",
+      "audit": null
+    },
+    {
+      "seed": 10295,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "4a9c52eb29122c3907f53ca727dac03d5e5ad68acd0511de3576993cb5939ca5",
+      "trace": "de923e789b161a46920d8a866d98317543cfc294a40dbae10592c8c43f651249",
+      "audit": null
+    },
+    {
+      "seed": 10296,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "9ac4a58f0bcb0ce8e42cb00c25c531b43470bec17352f0ca7aad3f0a68bccb4a",
+      "trace": "ea95f38ee97c63f429519f3985a7c24ebe0da73fd33f5a04084a34df748159df",
+      "audit": null
+    },
+    {
+      "seed": 10296,
+      "first": "B",
+      "winner": "A",
+      "sp": true,
+      "setup": "9ac4a58f0bcb0ce8e42cb00c25c531b43470bec17352f0ca7aad3f0a68bccb4a",
+      "trace": "bad59e76f6c3b9500bae6ed2bc3cfb87456797ab3d762a545e5616a7810a2743",
+      "audit": null
+    },
+    {
+      "seed": 10297,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "ac1782f419cdc715fad82fd95574e708b112962856a3a52e7a271d4d0b9cc4c4",
+      "trace": "678ed7e08b24b49f7773f857433229aa34e9892e4fa3c3d07819e67c86d30b58",
+      "audit": null
+    },
+    {
+      "seed": 10297,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "ac1782f419cdc715fad82fd95574e708b112962856a3a52e7a271d4d0b9cc4c4",
+      "trace": "a60156120e84ba9de119b734a7b3653f4387a15941c6d441194efcb46e740d99",
+      "audit": null
+    },
+    {
+      "seed": 10298,
+      "first": "A",
+      "winner": "B",
+      "sp": true,
+      "setup": "bf9f742a2ad4294d92bba0cd35148e6cb983c83d3f33f5709e8ba60477011c2e",
+      "trace": "e03858858a8c0936598c5c845e6f24d7bc6cb23af9128c05ce8007f3e68b6a28",
+      "audit": null
+    },
+    {
+      "seed": 10298,
+      "first": "B",
+      "winner": "B",
+      "sp": true,
+      "setup": "bf9f742a2ad4294d92bba0cd35148e6cb983c83d3f33f5709e8ba60477011c2e",
+      "trace": "32ce475038c830be0ecfe828c491dd869a93d8c2ffa7f4b79aee7583ce12923f",
+      "audit": null
+    },
+    {
+      "seed": 10299,
+      "first": "A",
+      "winner": "A",
+      "sp": true,
+      "setup": "5823a599d158a2b3bbb8fa25413718d2fb9c18bfd4a8070ab65ca69b9f0ab439",
+      "trace": "61451a30dbbb1f6a4fbc4a432308f29c374a6f6eb2836666638eb8889fef22e3",
+      "audit": null
+    },
+    {
+      "seed": 10299,
+      "first": "B",
+      "winner": "B",
+      "sp": false,
+      "setup": "5823a599d158a2b3bbb8fa25413718d2fb9c18bfd4a8070ab65ca69b9f0ab439",
+      "trace": "40a93529bb58e26bc7c01f689c16e5c16a80e1195fe99f20746f7133352cc415",
+      "audit": null
+    }
+  ]
+}

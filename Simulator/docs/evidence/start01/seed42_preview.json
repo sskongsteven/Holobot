@@ -1,0 +1,164 @@
+{
+  "summary": {
+    "rules_mode": "setup_preview",
+    "seed": 42,
+    "setup_complete": true,
+    "full_match_played": false,
+    "full_gameplay_ready": false,
+    "phase": "first_turn_pending",
+    "winner": null,
+    "end_reason": null,
+    "actions": 14,
+    "checks_passed": 360,
+    "card_definitions": 23,
+    "effect_text_entries": 25,
+    "implemented_effects": 0,
+    "decks": {
+      "A": {
+        "oshi": "hSD01-001",
+        "main_count": 50,
+        "main_types": {
+          "Holomem": 34,
+          "Support": 16
+        },
+        "cheer_count": 20,
+        "life_count_after_setup": 5
+      },
+      "B": {
+        "oshi": "hSD01-002",
+        "main_count": 50,
+        "main_types": {
+          "Holomem": 34,
+          "Support": 16
+        },
+        "cheer_count": 20,
+        "life_count_after_setup": 6
+      }
+    },
+    "action_sha256": "732d0695bfc56526973fda098b4cd6f2ff3580c8da5b577b804a7cacb157a61c",
+    "data_sha256": {
+      "cards.json": "e9ed5ae71ddf51eb1b6597753709bb3278c9725b7c81741690297ec2a08565e5",
+      "effects.json": "6c881af3366435233dcb70ec4e33f7104f082e7c62ce4de41e9423a1251856d7",
+      "decks/start01_sora.json": "019f7deaf51eee6b64fb3813d3df2e38adec3faf658a6b148e93b3614b2fd71e",
+      "decks/start01_azki.json": "23a3c169a20f890a9239fbaa351e95420aedb94e7a83e96acd8c3e377f2967ee"
+    },
+    "next_requirement": "Implement and test effect handlers before enabling turn play for these decks."
+  },
+  "public_events": [
+    {
+      "type": "rules_profile",
+      "mode": "setup_preview",
+      "card_text_effects": false,
+      "support_and_oshi_skills": false
+    },
+    {
+      "type": "choose_first_player",
+      "chooser_id": "B"
+    },
+    {
+      "type": "first_player_selected",
+      "first_player_id": "A"
+    },
+    {
+      "type": "voluntary_mulligan_decision",
+      "player_id": "A",
+      "redraw": false
+    },
+    {
+      "type": "voluntary_mulligan_decision",
+      "player_id": "B",
+      "redraw": false
+    },
+    {
+      "type": "center_decision",
+      "player_id": "A",
+      "placed": true
+    },
+    {
+      "type": "mulligan_penalty",
+      "player_id": "A",
+      "count": 0
+    },
+    {
+      "type": "back_placement",
+      "player_id": "A",
+      "zone": "Back1"
+    },
+    {
+      "type": "back_placement",
+      "player_id": "A",
+      "zone": "Back2"
+    },
+    {
+      "type": "center_decision",
+      "player_id": "B",
+      "placed": true
+    },
+    {
+      "type": "mulligan_penalty",
+      "player_id": "B",
+      "count": 0
+    },
+    {
+      "type": "back_placement",
+      "player_id": "B",
+      "zone": "Back1"
+    },
+    {
+      "type": "back_placement",
+      "player_id": "B",
+      "zone": "Back2"
+    },
+    {
+      "type": "back_placement",
+      "player_id": "B",
+      "zone": "Back3"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "A",
+      "zone": "Center",
+      "card_number": "hSD01-009"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "A",
+      "zone": "Back1",
+      "card_number": "hSD01-004"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "A",
+      "zone": "Back2",
+      "card_number": "hSD01-012"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "B",
+      "zone": "Center",
+      "card_number": "hSD01-003"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "B",
+      "zone": "Back1",
+      "card_number": "hSD01-004"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "B",
+      "zone": "Back2",
+      "card_number": "hSD01-008"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "B",
+      "zone": "Back3",
+      "card_number": "hSD01-009"
+    },
+    {
+      "type": "setup_preview_complete",
+      "reason": "Turn play blocked: card effect handlers are not implemented."
+    }
+  ]
+}

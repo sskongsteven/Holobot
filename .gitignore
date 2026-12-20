@@ -1,0 +1,34 @@
+# Unity generated folders and IDE files
+/Library/
+/Temp/
+/Logs/
+/obj/
+/UserSettings/
+/Builds/
+/.idea/
+/.vs/
+*.csproj
+*.sln
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Python caches and local RL virtual environment (recreated per PC)
+__pycache__/
+*.py[cod]
+*$py.class
+/Simulator/.venv-rl/
+
+# Heavy local training checkpoints & runtime locks (synced via Relay folder, not Git)
+/Simulator/runs/
+*.tmp
+.train.lock
+
+# Per-machine relay sync folder config & temporary handoff bundles
+/relay_config.local.json
+/handoff_*.zip

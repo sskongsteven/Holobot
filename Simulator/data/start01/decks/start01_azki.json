@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0.0",
+  "deck_id": "start01_azki",
+  "name": "Start Deck 01 - AZKi",
+  "oshi": {
+    "card_id": "hSD01-002",
+    "source_selector": 0
+  },
+  "main_deck": [
+    {
+      "card_id": "hSD01-003",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-004",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-005",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-006",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-007",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-008",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-009",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-010",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-011",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-012",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-013",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-014",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-015",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-016",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-017",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-018",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-019",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-020",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-021",
+      "quantity": 2,
+      "source_selector": 0
+    }
+  ],
+  "cheer_deck": [
+    {
+      "card_id": "hY01-001",
+      "quantity": 10,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hY02-001",
+      "quantity": 10,
+      "source_selector": 0
+    }
+  ],
+  "source_file": "start01_azki.json"
+}

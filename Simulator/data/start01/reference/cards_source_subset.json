@@ -1,0 +1,1522 @@
+[
+  {
+    "Name": "ときのそら",
+    "CardType": "推しホロメン",
+    "Rarity": "OSR",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "5",
+    "Color": "白",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": {
+      "cost": "1",
+      "name": "リプレイスメント",
+      "effect_text": "[ターンに１回]自分のステージのエール１枚を、自分のホロメンに付け替える。"
+    },
+    "SPOshiSkill": {
+      "cost": "2",
+      "name": "じゃあ敵だね？",
+      "effect_text": "[ゲームに１回]相手のセンターホロメンとバックホロメン１人を交代させる。その後、このターンの間、自分の白センターホロメンのアーツ+50。"
+    },
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "でいりー",
+    "CardNumber": "hSD01-001",
+    "Extra": [],
+    "Tags": [],
+    "Id": 1
+  },
+  {
+    "Name": "AZKi",
+    "CardType": "推しホロメン",
+    "Rarity": "OSR",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "6",
+    "Color": "緑",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": {
+      "cost": "3",
+      "name": "左手に地図",
+      "effect_text": "[ターンに１回]自分のホロメンの能力でサイコロを振る時に使える：サイコロの目の数１つを宣言し、次に出る目の数を宣言した目として扱う。"
+    },
+    "SPOshiSkill": {
+      "cost": "3",
+      "name": "右手にマイク",
+      "effect_text": "[ゲームに１回]自分のアーカイブのエールを自分の緑ホロメン１人に好きな枚数送る。"
+    },
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "Hachi",
+    "CardNumber": "hSD01-002",
+    "Extra": [],
+    "Tags": [],
+    "Id": 2
+  },
+  {
+    "Name": "ときのそら",
+    "CardType": "ホロメン",
+    "Rarity": "C",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "60",
+    "BloomLevel": "Debut",
+    "Life": "",
+    "Color": "白",
+    "Arts": [
+      {
+        "Name": "(๑╹ᆺ╹)ぬんぬん",
+        "Cost": [
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 30,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "はこに",
+    "CardNumber": "hSD01-003",
+    "Extra": [],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 3
+  },
+  {
+    "Name": "ときのそら",
+    "CardType": "ホロメン",
+    "Rarity": "R",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "50",
+    "BloomLevel": "Debut",
+    "Life": "",
+    "Color": "白",
+    "Arts": [
+      {
+        "Name": "オンステージ！",
+        "Cost": [
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 20,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": {
+      "Type": "コラボエフェクト",
+      "Name": "レッツダンス！",
+      "Text": "このターンの間、自分のセンターホロメンのアーツ+20。"
+    },
+    "Illustrator": "りんけてん",
+    "CardNumber": "hSD01-004",
+    "Extra": [],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 4
+  },
+  {
+    "Name": "ときのそら",
+    "CardType": "ホロメン",
+    "Rarity": "U",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "150",
+    "BloomLevel": "1st",
+    "Life": "",
+    "Color": "白",
+    "Arts": [
+      {
+        "Name": "ぬんぬんしよう",
+        "Cost": [
+          [
+            "白",
+            1
+          ]
+        ],
+        "Damage": 30,
+        "Tokkou": null,
+        "Effect": ""
+      },
+      {
+        "Name": "あなたの心は…くもりのち晴れ！",
+        "Cost": [
+          [
+            "白",
+            1
+          ],
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 50,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "おるだん",
+    "CardNumber": "hSD01-005",
+    "Extra": [],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 5
+  },
+  {
+    "Name": "ときのそら",
+    "CardType": "Buzzホロメン",
+    "Rarity": "RR",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "240",
+    "BloomLevel": "1st",
+    "Life": "",
+    "Color": "白",
+    "Arts": [
+      {
+        "Name": "ドリームライブ",
+        "Cost": [
+          [
+            "白",
+            1
+          ],
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 50,
+        "Tokkou": null,
+        "Effect": ""
+      },
+      {
+        "Name": "SorAZ シンパシー 60+",
+        "Cost": [
+          [
+            "白",
+            1
+          ],
+          [
+            "緑",
+            1
+          ],
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 0,
+        "Tokkou": null,
+        "Effect": "自分のステージにホロメンの〈AZKi〉がいる時、このアーツ+50。"
+      }
+    ],
+    "BatonTouchCost": [
+      "◇",
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "I☆LA",
+    "CardNumber": "hSD01-006",
+    "Extra": [
+      "このホロメンがダウンした時、自分のライフ-２"
+    ],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 6
+  },
+  {
+    "Name": "IRyS",
+    "CardType": "ホロメン",
+    "Rarity": "C",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "50",
+    "BloomLevel": "Debut",
+    "Life": "",
+    "Color": "白",
+    "Arts": [
+      {
+        "Name": "希望の化身",
+        "Cost": [
+          [
+            "白",
+            1
+          ]
+        ],
+        "Damage": 20,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": {
+      "Type": "コラボエフェクト",
+      "Name": "HOPE",
+      "Text": "自分のホロパワーを見る。その中から１枚を公開し、手札に加える。そして自分の手札１枚をホロパワーにする。"
+    },
+    "Illustrator": "",
+    "CardNumber": "hSD01-007",
+    "Extra": [],
+    "Tags": [
+      "#EN",
+      "#Promise",
+      "#歌"
+    ],
+    "Id": 7
+  },
+  {
+    "Name": "AZKi",
+    "CardType": "ホロメン",
+    "Rarity": "C",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "70",
+    "BloomLevel": "Debut",
+    "Life": "",
+    "Color": "緑",
+    "Arts": [
+      {
+        "Name": "がんばれてえらい！",
+        "Cost": [
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 20,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "はこに",
+    "CardNumber": "hSD01-008",
+    "Extra": [],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 8
+  },
+  {
+    "Name": "AZKi",
+    "CardType": "ホロメン",
+    "Rarity": "R",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "60",
+    "BloomLevel": "Debut",
+    "Life": "",
+    "Color": "緑",
+    "Arts": [
+      {
+        "Name": "ほいでほいで",
+        "Cost": [
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 10,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": {
+      "Type": "コラボエフェクト",
+      "Name": "広がる地図",
+      "Text": "サイコロを１回振れる：４以下の時、自分のエールデッキの上から１枚を、自分のバックホロメンに送る。１の時、さらに、このホロメンをバックポジションに移動できる。"
+    },
+    "Illustrator": "ヒノ",
+    "CardNumber": "hSD01-009",
+    "Extra": [],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 9
+  },
+  {
+    "Name": "AZKi",
+    "CardType": "ホロメン",
+    "Rarity": "U",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "160",
+    "BloomLevel": "1st",
+    "Life": "",
+    "Color": "緑",
+    "Arts": [
+      {
+        "Name": "きみとあてのない旅",
+        "Cost": [
+          [
+            "緑",
+            1
+          ]
+        ],
+        "Damage": 50,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "松うに",
+    "CardNumber": "hSD01-010",
+    "Extra": [],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 10
+  },
+  {
+    "Name": "AZKi",
+    "CardType": "ホロメン",
+    "Rarity": "RR",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "190",
+    "BloomLevel": "2nd",
+    "Life": "",
+    "Color": "緑",
+    "Arts": [
+      {
+        "Name": "SorAZ グラビティ",
+        "Cost": [
+          [
+            "緑",
+            1
+          ]
+        ],
+        "Damage": 60,
+        "Tokkou": {
+          "Color": "青",
+          "Amount": 50
+        },
+        "Effect": "自分のステージにホロメンの〈ときのそら〉がいる時、自分のエールデッキの上から１枚を、自分のホロメンに送る。"
+      },
+      {
+        "Name": "デスティニーソング 100+",
+        "Cost": [
+          [
+            "緑",
+            2
+          ],
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 0,
+        "Tokkou": {
+          "Color": "青",
+          "Amount": 50
+        },
+        "Effect": "サイコロを１回振れる：奇数の時、このアーツ+50。１の時、さらに、このアーツ+50。"
+      }
+    ],
+    "BatonTouchCost": [
+      "◇",
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "I☆LA",
+    "CardNumber": "hSD01-011",
+    "Extra": [],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 11
+  },
+  {
+    "Name": "アイラニ・イオフィフティーン",
+    "CardType": "ホロメン",
+    "Rarity": "C",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "70",
+    "BloomLevel": "Debut",
+    "Life": "",
+    "Color": "緑",
+    "Arts": [
+      {
+        "Name": "お絵かきたのしー！",
+        "Cost": [
+          [
+            "緑",
+            1
+          ]
+        ],
+        "Damage": 20,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": {
+      "Type": "コラボエフェクト",
+      "Name": "一緒にお絵かき！",
+      "Text": "自分のアーカイブの[白エールか緑エール]１枚を自分のセンターホロメンに送れる。"
+    },
+    "Illustrator": "",
+    "CardNumber": "hSD01-012",
+    "Extra": [],
+    "Tags": [
+      "#ID",
+      "#ID1期生",
+      "#絵"
+    ],
+    "Id": 12
+  },
+  {
+    "Name": "SorAZ",
+    "CardType": "ホロメン",
+    "Rarity": "R",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "130",
+    "BloomLevel": "1st",
+    "Life": "",
+    "Color": "白緑",
+    "Arts": [
+      {
+        "Name": "越えたい未来",
+        "Cost": [
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 50,
+        "Tokkou": null,
+        "Effect": "サイコロを１回振れる：奇数の時、自分のエールデッキの上から１枚を、このホロメンに送る。偶数の時、自分のデッキを１枚引く。"
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "© 2023 Victor Entertainment.",
+    "CardNumber": "hSD01-013",
+    "Extra": [
+      "このホロメンは〈ときのそら〉〈AZKi〉としても扱う"
+    ],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 13
+  },
+  {
+    "Name": "天音かなた",
+    "CardType": "ホロメン",
+    "Rarity": "U",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "150",
+    "BloomLevel": "Spot",
+    "Life": "",
+    "Color": "◇",
+    "Arts": [
+      {
+        "Name": "へい",
+        "Cost": [
+          [
+            "白",
+            1
+          ]
+        ],
+        "Damage": 30,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "",
+    "CardNumber": "hSD01-014",
+    "Extra": [
+      "このホロメンはBloomできない"
+    ],
+    "Tags": [
+      "#JP",
+      "#4期生",
+      "#歌"
+    ],
+    "Id": 14
+  },
+  {
+    "Name": "博衣こより",
+    "CardType": "ホロメン",
+    "Rarity": "U",
+    "Product": [
+      "【使用可能カード】エントリーカップ「アヤカシヴァーミリオン」",
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "50",
+    "BloomLevel": "Spot",
+    "Life": "",
+    "Color": "◇",
+    "Arts": [
+      {
+        "Name": "ピュアピュアピュア～",
+        "Cost": [
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 10,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": {
+      "Type": "コラボエフェクト",
+      "Name": "SoAzKo",
+      "Text": "■〈ときのそら〉とコラボした時、自分のデッキを１枚引く。■〈AZKi〉とコラボした時、自分のエールデッキの上から１枚を、自分のセンターホロメンに送る。"
+    },
+    "Illustrator": "",
+    "CardNumber": "hSD01-015",
+    "Extra": [
+      "このホロメンはBloomできない"
+    ],
+    "Tags": [
+      "#JP",
+      "#秘密結社holoX",
+      "#ケモミミ"
+    ],
+    "Id": 15
+  },
+  {
+    "Name": "春先のどか",
+    "CardType": "サポート・スタッフ・LIMITED",
+    "Rarity": "C",
+    "Product": [
+      "ブースターパック「ブルーミングレディアンス」",
+      "スタートデッキ「ときのそら＆AZKi」",
+      "スタートデッキ 赤 百鬼あやめ",
+      "スタートデッキ 青 猫又おかゆ",
+      "スタートデッキ 紫 癒月ちょこ",
+      "スタートデッキ 白 轟はじめ",
+      "スタートデッキ 緑 風真いろは",
+      "スタートデッキ 黄 不知火フレア",
+      "スタートデッキ FLOW GLOW 推し 輪堂千速",
+      "スタートデッキ FLOW GLOW 推し 虎金妃笑虎"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "自分のデッキを３枚引く。\n\nLIMITED：ターンに１枚しか使えない。"
+    ],
+    "Gift": "",
+    "Illustrator": "Yoshimo",
+    "CardNumber": "hSD01-016",
+    "Extra": [],
+    "Tags": [],
+    "Id": 16
+  },
+  {
+    "Name": "マネちゃん",
+    "CardType": "サポート・スタッフ・LIMITED",
+    "Rarity": "C",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」",
+      "スタートデッキ 赤 百鬼あやめ",
+      "スタートデッキ 青 猫又おかゆ",
+      "スタートデッキ 紫 癒月ちょこ",
+      "スタートデッキ 白 轟はじめ",
+      "スタートデッキ 緑 風真いろは",
+      "スタートデッキ 黄 不知火フレア",
+      "スタートデッキ 白 天音かなた",
+      "スタートデッキ 赤 宝鐘マリン",
+      "スタートデッキ FLOW GLOW 推し 輪堂千速",
+      "スタートデッキ FLOW GLOW 推し 虎金妃笑虎"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "このカードは、自分の手札がこのカードを含まずに１枚以上なければ使えない。\n\n自分の手札すべてをデッキに戻してシャッフルする。そして自分のデッキを５枚引く。\n\nLIMITED：ターンに１枚しか使えない。"
+    ],
+    "Gift": "",
+    "Illustrator": "株式会社HIKE / Trigono",
+    "CardNumber": "hSD01-017",
+    "Extra": [],
+    "Tags": [],
+    "Id": 17
+  },
+  {
+    "Name": "サブパソコン",
+    "CardType": "サポート・アイテム",
+    "Rarity": "C",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」",
+      "スタートデッキ 赤 百鬼あやめ",
+      "スタートデッキ 黄 不知火フレア"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "自分のデッキの上から５枚を見る。その中から、LIMITEDのサポートカード１枚を公開し、手札に加える。そして残ったカードを好きな順でデッキの下に戻す。"
+    ],
+    "Gift": "",
+    "Illustrator": "JinArt こばやかわやまと",
+    "CardNumber": "hSD01-018",
+    "Extra": [],
+    "Tags": [],
+    "Id": 18
+  },
+  {
+    "Name": "スゴイパソコン",
+    "CardType": "サポート・アイテム・LIMITED",
+    "Rarity": "C",
+    "Product": [
+      "ブースターパック「ブルーミングレディアンス」",
+      "スタートデッキ「ときのそら＆AZKi」",
+      "スタートデッキ 青 猫又おかゆ",
+      "スタートデッキ 紫 癒月ちょこ",
+      "スタートデッキ FLOW GLOW 推し 虎金妃笑虎"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "このカードは、自分のステージのエール1枚をアーカイブしなければ使えない。\n\n自分のデッキから、Buzz以外の[1stホロメンか2ndホロメン]１枚を公開し、手札に加える。そしてデッキをシャッフルする。\n\nLIMITED：ターンに1枚しか使えない。"
+    ],
+    "Gift": "",
+    "Illustrator": "JinArt KABAKURA",
+    "CardNumber": "hSD01-019",
+    "Extra": [],
+    "Tags": [],
+    "Id": 19
+  },
+  {
+    "Name": "ホロリスの輪",
+    "CardType": "サポート・イベント",
+    "Rarity": "C",
+    "Product": [
+      "ブースターパック「ブルーミングレディアンス」",
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "サイコロを１回振る：３以上の時、自分のアーカイブのエール１枚を自分のホロメンに送る。"
+    ],
+    "Gift": "",
+    "Illustrator": "JinArt KABAKURA",
+    "CardNumber": "hSD01-020",
+    "Extra": [],
+    "Tags": [],
+    "Id": 20
+  },
+  {
+    "Name": "First Gravity",
+    "CardType": "サポート・イベント・LIMITED",
+    "Rarity": "C",
+    "Product": [
+      "スタートデッキ「ときのそら＆AZKi」"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "このカードは、自分の手札がこのカードを含まずに６枚以下でなければ使えない。\n\n自分のデッキの上から４枚を見る。その中から、〈ときのそら〉と〈AZKi〉を好きな枚数公開し、公開したホロメンを手札に加える。そして残ったカードを好きな順でデッキの下に戻す。\n\nLIMITED：ターンに１枚しか使えない。"
+    ],
+    "Gift": "",
+    "Illustrator": "© 2023 Victor Entertainment. © 2016 COVER Corp.",
+    "CardNumber": "hSD01-021",
+    "Extra": [],
+    "Tags": [],
+    "Id": 21
+  },
+  {
+    "Name": "白エール",
+    "CardType": "エール",
+    "Rarity": "C",
+    "Product": [
+      "ブースターパック「ブルーミングレディアンス」",
+      "ブースターパック「クインテットスペクトラム」",
+      "ブースターパック「エリートスパーク」",
+      "スタートデッキ「ときのそら＆AZKi」",
+      "スタートデッキ 白 轟はじめ",
+      "スタートデッキ 白 天音かなた",
+      "スタートエールセット"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "白",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "■ホロメンがステージから離れる時、そのホロメンのエールすべてをアーカイブする。\n■ホロメンがバトンタッチする時、そのホロメンのエールを指定された枚数アーカイブする。"
+    ],
+    "Gift": "",
+    "Illustrator": "はずき",
+    "CardNumber": "hY01-001",
+    "Extra": [],
+    "Tags": [],
+    "Id": 168
+  },
+  {
+    "Name": "緑エール",
+    "CardType": "エール",
+    "Rarity": "C",
+    "Product": [
+      "ブースターパック「ブルーミングレディアンス」",
+      "ブースターパック「クインテットスペクトラム」",
+      "ブースターパック「エリートスパーク」",
+      "スタートデッキ「ときのそら＆AZKi」",
+      "スタートデッキ 緑 風真いろは",
+      "スタートデッキ FLOW GLOW 推し 輪堂千速",
+      "スタートエールセット"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "緑",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "■ホロメンがステージから離れる時、そのホロメンのエールすべてをアーカイブする。\n■ホロメンがバトンタッチする時、そのホロメンのエールを指定された枚数アーカイブする。"
+    ],
+    "Gift": "",
+    "Illustrator": "はずき",
+    "CardNumber": "hY02-001",
+    "Extra": [],
+    "Tags": [],
+    "Id": 169
+  },
+  {
+    "Name": "春先のどか",
+    "CardType": "サポート・スタッフ・LIMITED",
+    "Rarity": "P",
+    "Product": [
+      "PRカード"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "自分のデッキを３枚引く。\n\nLIMITED：ターンに１枚しか使えない。"
+    ],
+    "Gift": "",
+    "Illustrator": "Yoshimo",
+    "CardNumber": "hSD01-016",
+    "Extra": [],
+    "Tags": [],
+    "Id": 185
+  },
+  {
+    "Name": "ときのそら",
+    "CardType": "ホロメン",
+    "Rarity": "P",
+    "Product": [
+      "PRカード"
+    ],
+    "HP": "50",
+    "BloomLevel": "Debut",
+    "Life": "",
+    "Color": "白",
+    "Arts": [
+      {
+        "Name": "オンステージ！",
+        "Cost": [
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 20,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": {
+      "Type": "コラボエフェクト",
+      "Name": "レッツダンス！",
+      "Text": "このターンの間、自分のセンターホロメンのアーツ+20。"
+    },
+    "Illustrator": "しゅがお",
+    "CardNumber": "hSD01-004",
+    "Extra": [],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 186
+  },
+  {
+    "Name": "AZKi",
+    "CardType": "ホロメン",
+    "Rarity": "P",
+    "Product": [
+      "PRカード"
+    ],
+    "HP": "60",
+    "BloomLevel": "Debut",
+    "Life": "",
+    "Color": "緑",
+    "Arts": [
+      {
+        "Name": "ほいでほいで",
+        "Cost": [
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 10,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": {
+      "Type": "コラボエフェクト",
+      "Name": "広がる地図",
+      "Text": "サイコロを１回振れる：４以下の時、自分のエールデッキの上から１枚を、自分のバックホロメンに送る。１の時、さらに、このホロメンをバックポジションに移動できる。"
+    },
+    "Illustrator": "三九呂",
+    "CardNumber": "hSD01-009",
+    "Extra": [],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 187
+  },
+  {
+    "Name": "IRyS",
+    "CardType": "ホロメン",
+    "Rarity": "P",
+    "Product": [
+      "PRカード"
+    ],
+    "HP": "50",
+    "BloomLevel": "Debut",
+    "Life": "",
+    "Color": "白",
+    "Arts": [
+      {
+        "Name": "希望の化身",
+        "Cost": [
+          [
+            "白",
+            1
+          ]
+        ],
+        "Damage": 20,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": {
+      "Type": "コラボエフェクト",
+      "Name": "HOPE",
+      "Text": "自分のホロパワーを見る。その中から１枚を公開し、手札に加える。そして自分の手札１枚をホロパワーにする。"
+    },
+    "Illustrator": "",
+    "CardNumber": "hSD01-007",
+    "Extra": [],
+    "Tags": [
+      "#EN",
+      "#Promise",
+      "#歌"
+    ],
+    "Id": 223
+  },
+  {
+    "Name": "アイラニ・イオフィフティーン",
+    "CardType": "ホロメン",
+    "Rarity": "P",
+    "Product": [
+      "PRカード"
+    ],
+    "HP": "70",
+    "BloomLevel": "Debut",
+    "Life": "",
+    "Color": "緑",
+    "Arts": [
+      {
+        "Name": "お絵かきたのしー！",
+        "Cost": [
+          [
+            "緑",
+            1
+          ]
+        ],
+        "Damage": 20,
+        "Tokkou": null,
+        "Effect": ""
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": {
+      "Type": "コラボエフェクト",
+      "Name": "一緒にお絵かき！",
+      "Text": "自分のアーカイブの[白エールか緑エール]１枚を自分のセンターホロメンに送れる。"
+    },
+    "Illustrator": "",
+    "CardNumber": "hSD01-012",
+    "Extra": [],
+    "Tags": [
+      "#ID",
+      "#ID1期生",
+      "#絵"
+    ],
+    "Id": 224
+  },
+  {
+    "Name": "ときのそら",
+    "CardType": "Buzzホロメン",
+    "Rarity": "P",
+    "Product": [
+      "PRカード"
+    ],
+    "HP": "240",
+    "BloomLevel": "1st",
+    "Life": "",
+    "Color": "白",
+    "Arts": [
+      {
+        "Name": "ドリームライブ",
+        "Cost": [
+          [
+            "白",
+            1
+          ],
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 50,
+        "Tokkou": null,
+        "Effect": ""
+      },
+      {
+        "Name": "SorAZ シンパシー 60+",
+        "Cost": [
+          [
+            "白",
+            1
+          ],
+          [
+            "緑",
+            1
+          ],
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 0,
+        "Tokkou": null,
+        "Effect": "自分のステージにホロメンの〈AZKi〉がいる時、このアーツ+50。"
+      }
+    ],
+    "BatonTouchCost": [
+      "◇",
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "I☆LA",
+    "CardNumber": "hSD01-006",
+    "Extra": [
+      "このホロメンがダウンした時、自分のライフ-２"
+    ],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 495
+  },
+  {
+    "Name": "AZKi",
+    "CardType": "ホロメン",
+    "Rarity": "P",
+    "Product": [
+      "PRカード"
+    ],
+    "HP": "190",
+    "BloomLevel": "2nd",
+    "Life": "",
+    "Color": "緑",
+    "Arts": [
+      {
+        "Name": "SorAZ グラビティ",
+        "Cost": [
+          [
+            "緑",
+            1
+          ]
+        ],
+        "Damage": 60,
+        "Tokkou": {
+          "Color": "青",
+          "Amount": 50
+        },
+        "Effect": "自分のステージにホロメンの〈ときのそら〉がいる時、自分のエールデッキの上から１枚を、自分のホロメンに送る。"
+      },
+      {
+        "Name": "デスティニーソング 100+",
+        "Cost": [
+          [
+            "緑",
+            2
+          ],
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 0,
+        "Tokkou": {
+          "Color": "青",
+          "Amount": 50
+        },
+        "Effect": "サイコロを１回振れる：奇数の時、このアーツ+50。１の時、さらに、このアーツ+50。"
+      }
+    ],
+    "BatonTouchCost": [
+      "◇",
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "I☆LA",
+    "CardNumber": "hSD01-011",
+    "Extra": [],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 496
+  },
+  {
+    "Name": "マネちゃん",
+    "CardType": "サポート・スタッフ・LIMITED",
+    "Rarity": "P",
+    "Product": [
+      "PRカード"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "このカードは、自分の手札がこのカードを含まずに１枚以上なければ使えない。\n\n自分の手札すべてをデッキに戻してシャッフルする。そして自分のデッキを５枚引く。\n\nLIMITED：ターンに１枚しか使えない。"
+    ],
+    "Gift": "",
+    "Illustrator": "株式会社HIKE / Trigono",
+    "CardNumber": "hSD01-017",
+    "Extra": [],
+    "Tags": [],
+    "Id": 505
+  },
+  {
+    "Name": "サブパソコン",
+    "CardType": "サポート・アイテム",
+    "Rarity": "P",
+    "Product": [
+      "PRカード"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "自分のデッキの上から５枚を見る。その中から、LIMITEDのサポートカード１枚を公開し、手札に加える。そして残ったカードを好きな順でデッキの下に戻す。"
+    ],
+    "Gift": "",
+    "Illustrator": "JinArt こばやかわやまと",
+    "CardNumber": "hSD01-018",
+    "Extra": [],
+    "Tags": [],
+    "Id": 506
+  },
+  {
+    "Name": "春先のどか",
+    "CardType": "サポート・スタッフ・LIMITED",
+    "Rarity": "P",
+    "Product": [
+      "PRカード"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "自分のデッキを３枚引く。\n\nLIMITED：ターンに１枚しか使えない。"
+    ],
+    "Gift": "",
+    "Illustrator": "ryota",
+    "CardNumber": "hSD01-016",
+    "Extra": [],
+    "Tags": [],
+    "Id": 829
+  },
+  {
+    "Name": "SorAZ",
+    "CardType": "ホロメン",
+    "Rarity": "P",
+    "Product": [
+      "PRカード"
+    ],
+    "HP": "130",
+    "BloomLevel": "1st",
+    "Life": "",
+    "Color": "白緑",
+    "Arts": [
+      {
+        "Name": "越えたい未来",
+        "Cost": [
+          [
+            "無色",
+            1
+          ]
+        ],
+        "Damage": 50,
+        "Tokkou": null,
+        "Effect": "サイコロを１回振れる：奇数の時、自分のエールデッキの上から１枚を、このホロメンに送る。偶数の時、自分のデッキを１枚引く。"
+      }
+    ],
+    "BatonTouchCost": [
+      "◇"
+    ],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      ""
+    ],
+    "Gift": "",
+    "Illustrator": "はたほまめ",
+    "CardNumber": "hSD01-013",
+    "Extra": [
+      "このホロメンは〈ときのそら〉〈AZKi〉としても扱う"
+    ],
+    "Tags": [
+      "#JP",
+      "#0期生",
+      "#歌"
+    ],
+    "Id": 833
+  },
+  {
+    "Name": "サブパソコン",
+    "CardType": "サポート・アイテム",
+    "Rarity": "SR",
+    "Product": [
+      "【イベント物販／hololive production OFFICIAL SHOP限定商品】オフィシャルホロカコレクション-PCセット-"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "自分のデッキの上から５枚を見る。その中から、LIMITEDのサポートカード１枚を公開し、手札に加える。そして残ったカードを好きな順でデッキの下に戻す。"
+    ],
+    "Gift": "",
+    "Illustrator": "雨ノ坂のの",
+    "CardNumber": "hSD01-018",
+    "Extra": [],
+    "Tags": [],
+    "Id": 842
+  },
+  {
+    "Name": "スゴイパソコン",
+    "CardType": "サポート・アイテム・LIMITED",
+    "Rarity": "SR",
+    "Product": [
+      "【イベント物販／hololive production OFFICIAL SHOP限定商品】オフィシャルホロカコレクション-PCセット-"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "このカードは、自分のステージのエール１枚をアーカイブしなければ使えない。\n\n自分のデッキから、Buzz以外の[１stホロメンか２ndホロメン]１枚を公開し、手札に加える。そしてデッキをシャッフルする。\n\nLIMITED：ターンに１枚しか使えない。"
+    ],
+    "Gift": "",
+    "Illustrator": "yuki",
+    "CardNumber": "hSD01-019",
+    "Extra": [],
+    "Tags": [],
+    "Id": 843
+  },
+  {
+    "Name": "マネちゃん",
+    "CardType": "サポート・スタッフ・LIMITED",
+    "Rarity": "C",
+    "Product": [
+      "ブースターパック「キュリアスユニバース」"
+    ],
+    "HP": "",
+    "BloomLevel": "",
+    "Life": "",
+    "Color": "",
+    "Arts": [],
+    "BatonTouchCost": [],
+    "OshiSkill": "",
+    "SPOshiSkill": "",
+    "AbilityText": [
+      "このカードは、自分の手札がこのカードを含まずに1枚以上なければ使えない。\n\n自分の手札すべてをデッキに戻してシャッフルする。そして自分のデッキを5枚引く。\n\nLIMITED：ターンに１枚しか使えない。"
+    ],
+    "Gift": "",
+    "Illustrator": "こまいぬ",
+    "CardNumber": "hSD01-017",
+    "Extra": [],
+    "Tags": [],
+    "Id": 951
+  }
+]

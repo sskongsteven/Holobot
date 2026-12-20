@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0.0",
+  "validation_status": "passed_with_documented_limitations",
+  "counts": {
+    "input_card_records": 997,
+    "input_effect_entries": 130,
+    "selected_source_card_records": 37,
+    "distinct_cards": 23,
+    "imported_effect_entries": 13,
+    "project_effect_text_entries": 25,
+    "implemented_project_effects": 0
+  },
+  "decks": {
+    "sora": {
+      "main_deck_count": 50,
+      "cheer_deck_count": 20,
+      "oshi_count": 1,
+      "distinct_card_ids": 22
+    },
+    "azki": {
+      "main_deck_count": 50,
+      "cheer_deck_count": 20,
+      "oshi_count": 1,
+      "distinct_card_ids": 22
+    }
+  },
+  "same_main_and_cheer_decks": true,
+  "missing_card_ids": [],
+  "unresolved_project_effect_ids": [],
+  "checks_passed": [
+    "JSON parse round trip",
+    "All requested cards present; no unrelated cards",
+    "Deck quantities preserved, 50 main + 20 cheer + 1 Oshi each",
+    "Deck zone card types and positive counts",
+    "Main-deck copy counts at most four",
+    "Card/effect references resolve both ways",
+    "All 13 imported effect keys associated with project entries",
+    "Raw subsets equal matching source records",
+    "No semantic variant conflicts after Unicode normalization",
+    "Two documented damage corrections applied"
+  ],
+  "corrections": [
+    {
+      "card_id": "hSD01-006",
+      "art_index_1_based": 2,
+      "source_damage": 0,
+      "base_damage": 60,
+      "source_art_name": "SorAZ シンパシー 60+",
+      "name_ja": "SorAZ シンパシー",
+      "reason": "Official card lists the base damage with a plus suffix; source numeric Damage is zero. Damage suffix separated from art name.",
+      "verified_url": "https://hololive-official-cardgame.com/cardlist/?id=6&view=text"
+    },
+    {
+      "card_id": "hSD01-011",
+      "art_index_1_based": 2,
+      "source_damage": 0,
+      "base_damage": 100,
+      "source_art_name": "デスティニーソング 100+",
+      "name_ja": "デスティニーソング",
+      "reason": "Official card lists the base damage with a plus suffix; source numeric Damage is zero. Damage suffix separated from art name.",
+      "verified_url": "https://hololive-official-cardgame.com/cardlist/?expansion=hSD01&id=11&view=image"
+    }
+  ],
+  "variant_selection": "First supplied record for each CardNumber associated with the starter product; source_selector retained without assuming its meaning.",
+  "variant_differences": [
+    {
+      "card_id": "hSD01-004",
+      "selected_record_id": 4,
+      "record_ids": [
+        4,
+        186
+      ],
+      "varying_fields": [
+        "Id",
+        "Illustrator",
+        "Product",
+        "Rarity"
+      ],
+      "gameplay_conflicts_after_unicode_normalization": []
+    },
+    {
+      "card_id": "hSD01-006",
+      "selected_record_id": 6,
+      "record_ids": [
+        6,
+        495
+      ],
+      "varying_fields": [
+        "Id",
+        "Product",
+        "Rarity"
+      ],
+      "gameplay_conflicts_after_unicode_normalization": []
+    },
+    {
+      "card_id": "hSD01-007",
+      "selected_record_id": 7,
+      "record_ids": [
+        7,
+        223
+      ],
+      "varying_fields": [
+        "Id",
+        "Product",
+        "Rarity"
+      ],
+      "gameplay_conflicts_after_unicode_normalization": []
+    },
+    {
+      "card_id": "hSD01-009",
+      "selected_record_id": 9,
+      "record_ids": [
+        9,
+        187
+      ],
+      "varying_fields": [
+        "Id",
+        "Illustrator",
+        "Product",
+        "Rarity"
+      ],
+      "gameplay_conflicts_after_unicode_normalization": []
+    },
+    {
+      "card_id": "hSD01-011",
+      "selected_record_id": 11,
+      "record_ids": [
+        11,
+        496
+      ],
+      "varying_fields": [
+        "Id",
+        "Product",
+        "Rarity"
+      ],
+      "gameplay_conflicts_after_unicode_normalization": []
+    },
+    {
+      "card_id": "hSD01-012",
+      "selected_record_id": 12,
+      "record_ids": [
+        12,
+        224
+      ],
+      "varying_fields": [
+        "Id",
+        "Product",
+        "Rarity"
+      ],
+      "gameplay_conflicts_after_unicode_normalization": []
+    },
+    {
+      "card_id": "hSD01-013",
+      "selected_record_id": 13,
+      "record_ids": [
+        13,
+        833
+      ],
+      "varying_fields": [
+        "Id",
+        "Illustrator",
+        "Product",
+        "Rarity"
+      ],
+      "gameplay_conflicts_after_unicode_normalization": []
+    },
+    {
+      "card_id": "hSD01-016",
+      "selected_record_id": 16,
+      "record_ids": [
+        16,
+        185,
+        829
+      ],
+      "varying_fields": [
+        "Id",
+        "Illustrator",
+        "Product",
+        "Rarity"
+      ],
+      "gameplay_conflicts_after_unicode_normalization": []
+    },
+    {
+      "card_id": "hSD01-017",
+      "selected_record_id": 17,
+      "record_ids": [
+        17,
+        505,
+        951
+      ],
+      "varying_fields": [
+        "AbilityText",
+        "Id",
+        "Illustrator",
+        "Product",
+        "Rarity"
+      ],
+      "gameplay_conflicts_after_unicode_normalization": []
+    },
+    {
+      "card_id": "hSD01-018",
+      "selected_record_id": 18,
+      "record_ids": [
+        18,
+        506,
+        842
+      ],
+      "varying_fields": [
+        "Id",
+        "Illustrator",
+        "Product",
+        "Rarity"
+      ],
+      "gameplay_conflicts_after_unicode_normalization": []
+    },
+    {
+      "card_id": "hSD01-019",
+      "selected_record_id": 19,
+      "record_ids": [
+        19,
+        843
+      ],
+      "varying_fields": [
+        "AbilityText",
+        "Id",
+        "Illustrator",
+        "Product",
+        "Rarity"
+      ],
+      "gameplay_conflicts_after_unicode_normalization": []
+    }
+  ],
+  "effect_text_entries_without_imported_reference": [
+    "hSD01-002.sp_oshi",
+    "hSD01-006.art.2",
+    "hSD01-006.extra.1",
+    "hSD01-009.collab",
+    "hSD01-011.art.1",
+    "hSD01-011.art.2",
+    "hSD01-013.art.1",
+    "hSD01-013.extra.1",
+    "hSD01-014.extra.1",
+    "hSD01-015.extra.1",
+    "hY01-001.ability.1",
+    "hY02-001.ability.1"
+  ],
+  "limitations": [
+    "No runtime code or effect handlers implemented; not a drop-in replacement for the M2 loader.",
+    "Foreign numeric action, timing, color and zone codes are opaque without the source simulator enum definitions.",
+    "Only 13 matching imported effect keys exist; AZKi SP, AZKi hSD01-009 collab and art effects lack matching entries. Extra and Cheer rule text is also tracked separately.",
+    "Sora SP source entry visibly contains a damage modifier but no obvious swap action; exact behavior requires inspecting the original engine.",
+    "hSD01-015 imported Name filters use Azki while card Name uses AZKi; case sensitivity requires checking the original engine.",
+    "Official verification was limited to the two damage corrections; no complete rules, errata or format-legality audit was performed.",
+    "Repository URLs, revisions and licenses were not supplied; provenance records filenames and hashes only."
+  ],
+  "source_files": [
+    {
+      "filename": "cards_final.json",
+      "sha256": "04f24f5fe67a08fdb4502f05129b9b181b5b4ddc563b38c0e3fad50b748fe4cd"
+    },
+    {
+      "filename": "effectList.json",
+      "sha256": "6c1c021bea4f51d9bedc5ef77be472653583bf459ea684d628cf39a6904cc583"
+    },
+    {
+      "filename": "start01_azki.json",
+      "sha256": "ea2df5f804fcd417332958168424b822073d70ddfc123f87ce10715603563d73"
+    },
+    {
+      "filename": "start01_sora.json",
+      "sha256": "3133611f2f6e517cd91be27db4d227406e9a9e8f34753cda820e1a6f8eb24d6b"
+    }
+  ]
+}

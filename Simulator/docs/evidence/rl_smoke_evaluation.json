@@ -1,0 +1,125 @@
+{
+  "checkpoint": "latest.npz",
+  "training_matches": 32,
+  "split": "validation",
+  "summary": {
+    "A_first_A": {
+      "games": 2,
+      "wins": 0,
+      "draws": 0
+    },
+    "A_first_B": {
+      "games": 2,
+      "wins": 0,
+      "draws": 0
+    },
+    "B_first_A": {
+      "games": 2,
+      "wins": 0,
+      "draws": 0
+    },
+    "B_first_B": {
+      "games": 2,
+      "wins": 0,
+      "draws": 0
+    }
+  },
+  "matches": [
+    {
+      "seed": 100000,
+      "seat": "A",
+      "first": "A",
+      "winner": "B",
+      "reason": "Life depleted (No cards remaining in Life Area)",
+      "turns": 14,
+      "decisions": 134,
+      "engine_actions": 210,
+      "reward": -1.0,
+      "trace_sha256": "8fc88c312cd874a44968739090c9db715d5cdb2a6dfba99ca1f7d49019476397"
+    },
+    {
+      "seed": 100000,
+      "seat": "A",
+      "first": "B",
+      "winner": "B",
+      "reason": "Life depleted (No cards remaining in Life Area)",
+      "turns": 11,
+      "decisions": 104,
+      "engine_actions": 170,
+      "reward": -1.0,
+      "trace_sha256": "7204bbde1e050f9574576dbc6c0167876a9011ce09d6a38c3df085f206d5d4c5"
+    },
+    {
+      "seed": 100000,
+      "seat": "B",
+      "first": "A",
+      "winner": "A",
+      "reason": "Life depleted (No cards remaining in Life Area)",
+      "turns": 13,
+      "decisions": 79,
+      "engine_actions": 184,
+      "reward": -1.0,
+      "trace_sha256": "435608fa22221d0a633132e15c46b643a28c978e4b1cec70a95928ff3c9f51b4"
+    },
+    {
+      "seed": 100000,
+      "seat": "B",
+      "first": "B",
+      "winner": "A",
+      "reason": "Life depleted (No cards remaining in Life Area)",
+      "turns": 12,
+      "decisions": 102,
+      "engine_actions": 179,
+      "reward": -1.0,
+      "trace_sha256": "71b6aba55bf5790ac2e0282acd4efe24f85d34284f57e84653e708c90e9e5d78"
+    },
+    {
+      "seed": 100001,
+      "seat": "A",
+      "first": "A",
+      "winner": "B",
+      "reason": "Life depleted (No cards remaining in Life Area)",
+      "turns": 12,
+      "decisions": 102,
+      "engine_actions": 183,
+      "reward": -1.0,
+      "trace_sha256": "350983cb1b861f33ff50ddf3b2ecd66b427d88e48bc2291142fa5b77ad3682f1"
+    },
+    {
+      "seed": 100001,
+      "seat": "A",
+      "first": "B",
+      "winner": "B",
+      "reason": "Life depleted (No cards remaining in Life Area)",
+      "turns": 11,
+      "decisions": 98,
+      "engine_actions": 165,
+      "reward": -1.0,
+      "trace_sha256": "544305a14abe984ffed72da63bebee295b1f5799f727c7acbb1375b180cfaa12"
+    },
+    {
+      "seed": 100001,
+      "seat": "B",
+      "first": "A",
+      "winner": "A",
+      "reason": "Life depleted (No cards remaining in Life Area)",
+      "turns": 15,
+      "decisions": 98,
+      "engine_actions": 205,
+      "reward": -1.0,
+      "trace_sha256": "976b64eab08e45da8014fc2e0c4ed09ae562874da1ea0cca5b00ebd6766fd536"
+    },
+    {
+      "seed": 100001,
+      "seat": "B",
+      "first": "B",
+      "winner": "A",
+      "reason": "Life depleted (No cards remaining in Life Area)",
+      "turns": 16,
+      "decisions": 110,
+      "engine_actions": 218,
+      "reward": -1.0,
+      "trace_sha256": "168a930f38354ebc64b4d959ec81fbe8ad724d89263d00021d7a4131663e40dd"
+    }
+  ]
+}

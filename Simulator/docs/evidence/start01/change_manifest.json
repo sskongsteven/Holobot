@@ -1,0 +1,41 @@
+{
+  "baseline": "Holobot_Basic_Match_M2.zip",
+  "added": [
+    "data/start01/README.md",
+    "data/start01/cards.json",
+    "data/start01/decks/start01_azki.json",
+    "data/start01/decks/start01_sora.json",
+    "data/start01/effects.json",
+    "data/start01/reference/cards_source_subset.json",
+    "data/start01/reference/effects_source_subset.json",
+    "data/start01/reference/start01_azki.source.json",
+    "data/start01/reference/start01_sora.source.json",
+    "data/start01/validation_report.json",
+    "docs/START01_INTEGRATION.md",
+    "docs/evidence/start01/m2_console.txt",
+    "docs/evidence/start01/m2_regression.json",
+    "docs/evidence/start01/seed42_console.txt",
+    "docs/evidence/start01/seed42_preview.json",
+    "docs/evidence/start01/unit_tests.txt",
+    "engine/catalog.py",
+    "examples/demo_start01_setup.py",
+    "presentation_tests/test_18_H02_start01_setup.py",
+    "tests/test_start01_integration.py"
+  ],
+  "changed": [
+    "PROJECT_CONTEXT.md",
+    "README.md",
+    "docs/ACTION_API.md",
+    "docs/PROGRESS_REPORT.md",
+    "docs/ROADMAP.md",
+    "docs/RULE_COVERAGE.md",
+    "docs/VALIDATION.txt",
+    "engine/card.py",
+    "engine/deck_validator.py",
+    "engine/game.py",
+    "engine/validation.py"
+  ],
+  "removed": [],
+  "unchanged": 49,
+  "m2_seed42_summary_and_public_events_identical": true
+}

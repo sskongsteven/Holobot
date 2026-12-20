@@ -1,0 +1,21 @@
+PASS seed= 0 turns=22 winner=B checks=12322
+PASS seed= 1 turns=18 winner=B checks=9635
+PASS seed= 2 turns=20 winner=B checks=10577
+PASS seed= 3 turns=26 winner=B checks=15134
+PASS seed= 4 turns=23 winner=A checks=10542
+PASS seed= 5 turns=21 winner=A checks=10752
+PASS seed= 6 turns=11 winner=A checks=3891
+PASS seed= 7 turns=18 winner=B checks=10033
+PASS seed= 8 turns=23 winner=A checks=13287
+PASS seed= 9 turns=26 winner=B checks=14895
+PASS seed=10 turns=20 winner=B checks=10565
+PASS seed=11 turns=21 winner=A checks=11913
+PASS seed=12 turns=21 winner=A checks=12115
+PASS seed=13 turns=23 winner=A checks=12914
+PASS seed=14 turns=22 winner=B checks=11592
+PASS seed=15 turns=23 winner=A checks=10445
+PASS seed=16 turns=22 winner=B checks=12649
+PASS seed=17 turns=15 winner=A checks=6713
+PASS seed=18 turns=21 winner=A checks=13159
+PASS seed=19 turns=20 winner=B checks=10160
+PASS: 20 complete matches; 223293 invariant checks.

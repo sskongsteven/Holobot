@@ -1,0 +1,861 @@
+"""Board Entity-Set Tokenizer and Card-Pool-Agnostic Pointer Action Compiler.
+
+Represents any hOCG game state as a variable-length set of 128-dim Entity Tokens
+(CLS, Oshis, 16 Stage zones, Archives, Hand cards, and active Inspection/Pool cards)
+and compiles legal actions into direct entity-pointer candidates (kind, src_token,
+dst_token, 16-dim tactical context).
+
+Works both with NumPy/PyTorch during training and in pure Python stdlib inside
+Unity's bundled Tools/Python embeddable runtime.
+"""
+from __future__ import annotations
+
+from collections import Counter
+from dataclasses import dataclass
+from typing import Any
+
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover - Unity bundled stdlib Python fallback
+    np = None
+
+from engine.basic_rules import COLORS
+from rl_v2.card_encoder import COLOR_NAMES, CardFeatureDB, D_CARD_STATIC, get_card_feature_db
+
+ZONES: tuple[str, ...] = ('Center', 'Collab', 'Back1', 'Back2', 'Back3', 'Back4', 'Back5', 'Back6')
+ZONE_INDEX = {z: i for i, z in enumerate(ZONES)}
+
+# Fixed entity token indices for instant O(1) pointer lookups:
+CLS_TOKEN = 0
+OWN_OSHI_TOKEN = 1
+OPP_OSHI_TOKEN = 2
+OWN_STAGE_BASE = 3       # 3..10  -> Own Center, Collab, Back1..6
+OPP_STAGE_BASE = 11      # 11..18 -> Opp Center, Collab, Back1..6
+OWN_ARCHIVE_TOKEN = 19
+OPP_ARCHIVE_TOKEN = 20
+DYNAMIC_BASE = 21        # 21..   -> Hand tokens followed by Pool/Inspected tokens
+
+MAX_HAND_TOKENS = 16
+MAX_POOL_TOKENS = 12
+MAX_ENTITIES = DYNAMIC_BASE + MAX_HAND_TOKENS + MAX_POOL_TOKENS  # 49
+
+D_SLOT_CTX = 42
+D_ENTITY = D_CARD_STATIC + D_SLOT_CTX  # 86 + 42 = 128
+D_CAND_CTX = 16
+
+ACTION_KINDS: tuple[str, ...] = (
+    'voluntary_mulligan',
+    'choose_center',
+    'place_back',
+    'finish_back',
+    'promote_center',
+    'attach_cheer',
+    'attach_life',
+    'deploy',
+    'bloom',
+    'collab',
+    'baton_pass',
+    'baton_pick_cheer',
+    'play_support',
+    'attach_support',
+    'oshi_skill',
+    'sp_oshi_skill',
+    'stage_skill',
+    'end_main',
+    'attack',
+    'end_performance',
+    'roll',
+    'search',
+    'look_power',
+    'replace_power',
+    'reattach',
+    'swap',
+    'green_target',
+    'green_cheer',
+    'paint',
+    'recover_cheer',
+    'send_top',
+    'move_back',
+    'pick_take',
+    'finish_take',
+    'pick_bottom',
+    'pick_penalty',
+)
+KIND_INDEX = {k: i for i, k in enumerate(ACTION_KINDS)}
+NUM_ACTION_KINDS = len(ACTION_KINDS)
+
+
+def _clamp01(x: float) -> float:
+    return 0.0 if x <= 0.0 else (1.0 if x >= 1.0 else float(x))
+
+
+@dataclass
+class EncodedStep:
+    """Network-ready representation of one player decision with M >= 2 candidates."""
+    entity_feats: Any     # (N_ent, D_ENTITY) float32 ndarray (or list[list[float]] if no NumPy)
+    entity_buckets: Any   # (N_ent,) int64 ndarray (or list[int])
+    cand_kinds: Any       # (M,) int64 ndarray (or list[int])
+    cand_srcs: Any        # (M,) int64 ndarray (or list[int])
+    cand_dsts: Any        # (M,) int64 ndarray (or list[int])
+    cand_ctxs: Any        # (M, D_CAND_CTX) float32 ndarray (or list[list[float]])
+
+
+def _cheer_color(db: CardFeatureDB, card_number: str | None) -> str:
+    if not card_number:
+        return ''
+    raw = db.raw_of(card_number)
+    cols = raw.get('color') or []
+    if isinstance(cols, str):
+        return cols.title()
+    return cols[0].title() if cols else ''
+
+
+def _art_readiness(member: dict[str, Any], cheer_counts: Counter) -> list[tuple[int, int]]:
+    """Return [(gap, printed_damage)] for art slots 0 and 1."""
+    total = sum(cheer_counts.values())
+    arts = member.get('arts') or {}
+    out = []
+    for idx in (0, 1):
+        art = arts.get(idx) if idx in arts else arts.get(str(idx))
+        if not art:
+            out.append((-1, 0))
+            continue
+        cost = str(art.get('cost', '') or '')
+        req = Counter(COLORS[c] for c in cost if c in COLORS)
+        gap = max(len(cost) - total, sum((req - cheer_counts).values()))
+        out.append((gap, int(art.get('damage', 0) or 0)))
+    return out
+
+
+def _stage_cheer_counter(db: CardFeatureDB, member: dict[str, Any] | None) -> Counter:
+    c: Counter = Counter()
+    if not member:
+        return c
+    for att in member.get('attached') or ():
+        if att.get('card_type') == 'Cheer' and att.get('card_number'):
+            col = _cheer_color(db, att['card_number'])
+            if col:
+                c[col] += 1
+    return c
+
+
+def encode_board_entities(
+    view: dict[str, Any],
+    pid: str,
+    db: CardFeatureDB,
+    pool_cards: list[dict[str, Any]] = (),
+    pool_eligible: set[int] | None = None,
+    needed_left: int = 0,
+    in_draft: bool = False,
+) -> tuple[Any, Any, dict[int, int], dict[Any, int]]:
+    """Encode the board + hand + optional prompt pool into (feats, buckets, hand_id_to_tok, pool_key_to_tok)."""
+    opp_id = 'B' if pid == 'A' else 'A'
+    own = view['players'][pid]
+    opp = view['players'][opp_id]
+    eff = view.get('effect_state') or {
+        'limited_used': False, 'oshi_used': False, 'sp_used_by': [], 'bonus_by_zone': {}
+    }
+
+    hand_list = list(own.get('hand') or ())[:MAX_HAND_TOKENS]
+    pool_list = list(pool_cards)[:MAX_POOL_TOKENS]
+    n_ent = DYNAMIC_BASE + len(hand_list) + len(pool_list)
+
+    feats: list[list[float]] = [[0.0] * D_ENTITY for _ in range(n_ent)]
+    buckets: list[int] = [0] * n_ent
+    off = D_CARD_STATIC
+
+    def set_static(tok_i: int, static_seq) -> None:
+        row = feats[tok_i]
+        row[:off] = list(static_seq)
+
+    def max_front_dmg(side_dict, is_active_side: bool) -> int:
+        best = 0
+        bonuses = eff.get('bonus_by_zone', {}) if is_active_side else {}
+        for fz in ('Center', 'Collab'):
+            m = side_dict['zones'].get(fz)
+            if not m or m.get('face_down') or m.get('rested'):
+                continue
+            cc = _stage_cheer_counter(db, m)
+            for gap, dmg in _art_readiness(m, cc):
+                if gap == 0:
+                    best = max(best, dmg + int(bonuses.get(fz, 0)))
+        return best
+
+    own_active = (view.get('active_player_id') == pid)
+    own_ready_dmg = max_front_dmg(own, own_active)
+    opp_ready_dmg = max_front_dmg(opp, not own_active)
+
+    opp_front_min_hp = min(
+        (max(1, int(opp['zones'][z].get('hp', 999)) - int(opp['zones'][z].get('damage', 0)))
+         for z in ('Center', 'Collab') if opp['zones'].get(z) and not opp['zones'][z].get('face_down')),
+        default=999,
+    )
+
+    own_oshi_names = set(db.raw_of(own['oshi']).get('name') or ())
+    own_stage_names: set[str] = set()
+    own_stage_levels: dict[str, set[int]] = {}
+    for z, m in own['zones'].items():
+        if m and m.get('card_number'):
+            for nm in (m.get('name') or db.raw_of(m['card_number']).get('name') or ()):
+                own_stage_names.add(nm)
+                own_stage_levels.setdefault(nm, set()).add(int(m.get('level', 0) or 0))
+
+    # --- Token 0: [CLS] Global Match Context ---
+    cls_row = feats[CLS_TOKEN]
+    cls_row[off + 0] = 1.0
+    cls_row[off + 6] = 1.0
+    cls_row[off + 16] = min(float(view.get('current_turn', 0)) / 50.0, 1.0)
+    cls_row[off + 17] = 1.0 if view.get('first_player_id') == pid else 0.0
+    cls_row[off + 18] = 1.0 if own_active else 0.0
+    cls_row[off + 19] = 1.0 if own.get('first_turn') else 0.0
+    cls_row[off + 20] = 1.0 if opp.get('first_turn') else 0.0
+    cls_row[off + 21] = 1.0 if view.get('collab_used') else 0.0
+    cls_row[off + 22] = 1.0 if eff.get('limited_used') else 0.0
+    cls_row[off + 23] = 1.0 if eff.get('oshi_used') else 0.0
+    cls_row[off + 24] = 1.0 if pid in (eff.get('sp_used_by') or ()) else 0.0
+
+    pending_choice = view.get('pending_choice') or {}
+    rev_cheer = (view.get('pending_cheer') or {}).get('card_number') or pending_choice.get('card_number')
+    if pending_choice.get('step') == 'send_top':
+        rev_cheer = next(
+            (e['card_number'] for e in reversed(view.get('public_events') or ())
+             if e.get('type') == 'effect_cheer_revealed'),
+            None,
+        )
+    if rev_cheer:
+        rcol = _cheer_color(db, rev_cheer)
+        if rcol in COLOR_NAMES:
+            cls_row[off + 25 + COLOR_NAMES.index(rcol)] = 1.0
+        cls_row[off + 31] = 1.0
+
+    tphase = view.get('turn_phase') or ''
+    cls_row[off + 32] = 1.0 if view.get('phase') != 'playing' else 0.0
+    cls_row[off + 33] = 1.0 if tphase == 'MAIN' else 0.0
+    cls_row[off + 34] = 1.0 if tphase == 'PERFORMANCE' else 0.0
+    cls_row[off + 35] = 1.0 if (in_draft or bool(pending_choice)) else 0.0
+    cls_row[off + 36] = min(own_ready_dmg / 300.0, 1.0)
+    cls_row[off + 37] = min(opp_ready_dmg / 300.0, 1.0)
+    cls_row[off + 38] = _clamp01((own['life_count'] - opp['life_count'] + 6) / 12.0)
+    cls_row[off + 39] = sum(1 for c in own['zones'].values() if c) / 6.0
+    cls_row[off + 40] = sum(1 for c in opp['zones'].values() if c) / 6.0
+    cls_row[off + 41] = _clamp01((own['hand_count'] - opp['hand_count'] + 10) / 20.0)
+
+    # --- Tokens 1 & 2: Own Oshi & Opp Oshi ---
+    for tok_idx, side_d, is_own_side, seat_id in (
+        (OWN_OSHI_TOKEN, own, True, pid),
+        (OPP_OSHI_TOKEN, opp, False, opp_id),
+    ):
+        oshi_num = side_d['oshi']
+        set_static(tok_idx, db.static_features(oshi_num))
+        buckets[tok_idx] = db.bucket(oshi_num)
+        row = feats[tok_idx]
+        row[off + 1] = 1.0
+        row[off + (6 if is_own_side else 7)] = 1.0
+        raw_o = db.raw_of(oshi_num)
+        skills = raw_o.get('skills') or ()
+        hpwr = side_d['holopower_count']
+        norm_sk = next((s for s in skills if not s.get('sp') and not s.get('stageSkill')), None)
+        sp_sk = next((s for s in skills if s.get('sp') and not s.get('stageSkill')), None)
+        stg_sk = next((s for s in skills if s.get('stageSkill')), None)
+        sp_used = seat_id in (eff.get('sp_used_by') or ())
+        row[off + 16] = 1.0 if sp_used else 0.0
+        row[off + 17] = 1.0 if (norm_sk and hpwr >= int(norm_sk.get('cost', 99)) and not eff.get('oshi_used')) else 0.0
+        row[off + 18] = 1.0 if (sp_sk and hpwr >= int(sp_sk.get('cost', 99)) and not sp_used) else 0.0
+        row[off + 19] = 1.0 if (stg_sk and hpwr >= int(stg_sk.get('cost', 99))) else 0.0
+        row[off + 20] = min(hpwr / 15.0, 1.0)
+        row[off + 21] = min(side_d['life_count'] / 6.0, 1.0)
+        row[off + 22] = min(side_d['deck_count'] / 50.0, 1.0)
+        row[off + 23] = min(side_d['cheer_deck_count'] / 20.0, 1.0)
+        row[off + 24] = min(side_d['hand_count'] / 15.0, 1.0)
+
+    # --- Tokens 3..18: Own & Opp 8 Stage Zones ---
+    for base_tok, side_d, is_own_side in (
+        (OWN_STAGE_BASE, own, True),
+        (OPP_STAGE_BASE, opp, False),
+    ):
+        is_side_active = (own_active if is_own_side else not own_active)
+        bonuses = eff.get('bonus_by_zone', {}) if is_side_active else {}
+        for z_i, z_name in enumerate(ZONES):
+            tok_idx = base_tok + z_i
+            row = feats[tok_idx]
+            row[off + 2] = 1.0
+            row[off + (6 if is_own_side else 7)] = 1.0
+            row[off + 8 + z_i] = 1.0
+            m = side_d['zones'].get(z_name)
+            if not m:
+                continue
+            cnum = m.get('card_number')
+            if cnum:
+                set_static(tok_idx, db.static_features(cnum))
+                buckets[tok_idx] = db.bucket(cnum)
+            row[off + 16] = 1.0
+            row[off + 17] = 1.0 if m.get('face_down') else 0.0
+            row[off + 18] = 1.0 if m.get('rested') else 0.0
+            row[off + 19] = 1.0 if m.get('entered_this_turn') else 0.0
+            row[off + 20] = 1.0 if m.get('bloomed_this_turn') else 0.0
+            dmg = float(m.get('damage', 0) or 0)
+            hp = float(m.get('hp', 0) or 0)
+            rem_hp = max(0.0, hp - dmg)
+            row[off + 21] = min(dmg / 500.0, 1.0)
+            row[off + 22] = min(rem_hp / 500.0, 1.0)
+            row[off + 23] = min(len(m.get('stack') or ()) / 4.0, 1.0)
+            t_bonus = float(bonuses.get(z_name, 0) or 0)
+            row[off + 24] = min(max(0.0, t_bonus) / 200.0, 1.0)
+
+            cc = _stage_cheer_counter(db, m)
+            for c_i, cname in enumerate(COLOR_NAMES):
+                row[off + 25 + c_i] = min(cc[cname] / 6.0, 1.0)
+            row[off + 31] = min(sum(cc.values()) / 10.0, 1.0)
+
+            supp_counts: Counter = Counter()
+            for att in m.get('attached') or ():
+                if att.get('card_type') == 'Support' and att.get('card_number'):
+                    st = str(db.raw_of(att['card_number']).get('supportType', '')).title()
+                    supp_counts[st] += 1
+            row[off + 32] = min(supp_counts['Tool'] / 2.0, 1.0)
+            row[off + 33] = min(supp_counts['Mascot'] / 2.0, 1.0)
+            row[off + 34] = min(supp_counts['Fan'] / 3.0, 1.0)
+
+            if cnum and not m.get('face_down'):
+                arts_r = _art_readiness(m, cc)
+                (g0, _), (g1, _) = arts_r[0], arts_r[1]
+                row[off + 35] = 1.0 if g0 == 0 else 0.0
+                row[off + 36] = min(max(0, g0) / 4.0, 1.0) if g0 >= 0 else 1.0
+                row[off + 37] = 1.0 if g1 == 0 else 0.0
+                row[off + 38] = min(max(0, g1) / 4.0, 1.0) if g1 >= 0 else 1.0
+                best_d = max((d + int(t_bonus) for g, d in arts_r if g == 0), default=0)
+                row[off + 39] = min(best_d / 300.0, 1.0)
+                if is_own_side:
+                    row[off + 40] = 1.0 if (best_d >= opp_front_min_hp and z_name in ('Center', 'Collab')) else 0.0
+                    row[off + 41] = 1.0 if (rem_hp > 0 and opp_ready_dmg >= rem_hp and z_name in ('Center', 'Collab')) else 0.0
+                else:
+                    row[off + 41] = 1.0 if (rem_hp > 0 and own_ready_dmg >= rem_hp and z_name in ('Center', 'Collab')) else 0.0
+
+    # --- Tokens 19 & 20: Own & Opp Archives ---
+    for tok_idx, side_d, is_own_side in (
+        (OWN_ARCHIVE_TOKEN, own, True),
+        (OPP_ARCHIVE_TOKEN, opp, False),
+    ):
+        arch = side_d.get('archive') or ()
+        row = feats[tok_idx]
+        row[off + 5] = 1.0
+        row[off + (6 if is_own_side else 7)] = 1.0
+        if arch:
+            inv_len = 1.0 / len(arch)
+            acc_static = [0.0] * D_CARD_STATIC
+            n_holo = n_supp = n_cheer = n_lim = n_buzz = 0
+            arch_colors: Counter = Counter()
+            for cn in arch:
+                sf = db.static_features(cn)
+                for k_i in range(D_CARD_STATIC):
+                    acc_static[k_i] += sf[k_i]
+                r = db.raw_of(cn)
+                ct = r.get('cardType')
+                if ct == 'Holomem':
+                    n_holo += 1
+                    if r.get('buzz'):
+                        n_buzz += 1
+                elif ct == 'Support':
+                    n_supp += 1
+                    if r.get('limited'):
+                        n_lim += 1
+                elif ct == 'Cheer':
+                    n_cheer += 1
+                    col = _cheer_color(db, cn)
+                    if col:
+                        arch_colors[col] += 1
+            row[:off] = [v * inv_len for v in acc_static]
+            row[off + 16] = min(len(arch) / 50.0, 1.0)
+            row[off + 17] = min(n_holo / 30.0, 1.0)
+            row[off + 18] = min(n_supp / 20.0, 1.0)
+            row[off + 19] = min(n_cheer / 20.0, 1.0)
+            row[off + 20] = min(n_lim / 15.0, 1.0)
+            row[off + 21] = min(n_buzz / 10.0, 1.0)
+            for c_i, cname in enumerate(COLOR_NAMES):
+                row[off + 25 + c_i] = min(arch_colors[cname] / 6.0, 1.0)
+            row[off + 31] = min(n_cheer / 10.0, 1.0)
+
+    # --- Dynamic Hand Tokens ---
+    hand_id_to_tok: dict[int, int] = {}
+    hand_num_counts = Counter(c['card_number'] for c in hand_list)
+    for h_i, h_card in enumerate(hand_list):
+        tok_idx = DYNAMIC_BASE + h_i
+        cnum = h_card['card_number']
+        cid = h_card['card_id']
+        hand_id_to_tok[cid] = tok_idx
+        set_static(tok_idx, db.static_features(cnum))
+        buckets[tok_idx] = db.bucket(cnum)
+        row = feats[tok_idx]
+        row[off + 3] = 1.0
+        row[off + 6] = 1.0
+        raw_h = db.raw_of(cnum)
+        h_names = set(raw_h.get('name') or ())
+        h_lvl = raw_h.get('level')
+        can_bloom_stage = False
+        if raw_h.get('cardType') == 'Holomem' and h_lvl in (1, 2) and not own.get('first_turn'):
+            for nm in h_names:
+                lvls = own_stage_levels.get(nm, set())
+                if (h_lvl - 1) in lvls or h_lvl in lvls:
+                    can_bloom_stage = True
+                    break
+        row[off + 16] = 1.0 if can_bloom_stage else 0.0
+        row[off + 17] = 1.0 if bool(h_names & own_stage_names) else 0.0
+        row[off + 18] = 1.0 if bool(h_names & own_oshi_names) else 0.0
+        row[off + 20] = min(hand_num_counts[cnum] / 4.0, 1.0)
+        row[off + 21] = h_i / max(1.0, float(MAX_HAND_TOKENS))
+
+    # --- Dynamic Pool / Inspected Tokens ---
+    pool_key_to_tok: dict[Any, int] = {}
+    pool_base = DYNAMIC_BASE + len(hand_list)
+    pool_num_counts = Counter(p['card_number'] for p in pool_list if p.get('card_number'))
+    for p_i, p_item in enumerate(pool_list):
+        tok_idx = pool_base + p_i
+        cnum = p_item.get('card_number') or ''
+        pkey = p_item.get('key', p_item.get('card_id', cnum))
+        pool_key_to_tok[pkey] = tok_idx
+        if cnum:
+            set_static(tok_idx, db.static_features(cnum))
+            buckets[tok_idx] = db.bucket(cnum)
+        row = feats[tok_idx]
+        row[off + 4] = 1.0
+        row[off + 6] = 1.0
+        raw_p = db.raw_of(cnum) if cnum else {}
+        p_names = set(raw_p.get('name') or ())
+        row[off + 17] = 1.0 if bool(p_names & own_stage_names) else 0.0
+        row[off + 18] = 1.0 if bool(p_names & own_oshi_names) else 0.0
+        is_elig = True if pool_eligible is None else (p_item.get('card_id') in pool_eligible)
+        row[off + 19] = 1.0 if is_elig else 0.0
+        row[off + 20] = min(pool_num_counts.get(cnum, 1) / 4.0, 1.0)
+        row[off + 21] = p_i / max(1.0, float(len(pool_list)))
+        row[off + 22] = min(needed_left / 5.0, 1.0)
+
+    if np is not None:
+        return (
+            np.asarray(feats, dtype=np.float32),
+            np.asarray(buckets, dtype=np.int64),
+            hand_id_to_tok,
+            pool_key_to_tok,
+        )
+    return feats, buckets, hand_id_to_tok, pool_key_to_tok
+
+
+class DecisionSession:
+    """Card-pool-agnostic decision compiler translating legal_actions into pointer steps."""
+
+    def __init__(self, view: dict[str, Any], legal_actions: list[dict[str, Any]], db: CardFeatureDB | None = None):
+        self.view = view
+        self.pid = view['current_player_id']
+        self.opp_id = 'B' if self.pid == 'A' else 'A'
+        self.legal = legal_actions
+        self.db = db or get_card_feature_db()
+        self._draft: dict[str, Any] | None = None
+        self.final_action: dict[str, Any] | None = None
+        self.current_encoded: EncodedStep | None = None
+        self._candidate_resolvers: list[Any] = []
+        self._prepare_next()
+
+    def _own_zone_tok(self, zone: str | None) -> int:
+        return OWN_STAGE_BASE + ZONE_INDEX[zone] if zone in ZONE_INDEX else CLS_TOKEN
+
+    def _opp_zone_tok(self, zone: str | None) -> int:
+        return OPP_STAGE_BASE + ZONE_INDEX[zone] if zone in ZONE_INDEX else CLS_TOKEN
+
+    def choose_candidate(self, index: int) -> bool:
+        resolver = self._candidate_resolvers[index]
+        resolver()
+        if self.final_action is not None:
+            self.current_encoded = None
+            return True
+        self._prepare_next()
+        return self.final_action is not None
+
+    def _finish_with(self, action: dict[str, Any]) -> None:
+        self.final_action = action
+
+    def _prepare_next(self) -> None:
+        while self.final_action is None:
+            if self._draft is not None:
+                self._build_draft_candidates()
+            else:
+                self._build_root_candidates()
+            if self.final_action is not None:
+                return
+            if len(self._candidate_resolvers) == 1:
+                only = self._candidate_resolvers[0]
+                self._candidate_resolvers = []
+                only()
+                continue
+            return
+
+    def _build_draft_candidates(self) -> None:
+        d = self._draft
+        mode = d['mode']
+
+        if mode == 'baton_cheer':
+            rem_ids: list[int] = d['remaining_ids']
+            chosen: list[int] = d['chosen']
+            needed = d['cost'] - len(chosen)
+            id_to_num = d['id_to_num']
+            distinct_nums = {id_to_num[cid] for cid in rem_ids}
+            if needed <= 0 or needed == len(rem_ids) or len(distinct_nums) <= 1:
+                final_ids = chosen + rem_ids[:max(0, needed)]
+                self._draft = None
+                self._finish_with({'type': 'baton_pass', 'zone': d['zone'], 'cheer_ids': final_ids})
+                return
+            seen_nums = set()
+            pool_cards = []
+            picks = []
+            for cid in rem_ids:
+                cnum = id_to_num[cid]
+                if cnum not in seen_nums:
+                    seen_nums.add(cnum)
+                    pool_cards.append({'key': cid, 'card_id': cid, 'card_number': cnum})
+                    picks.append((cid, cnum))
+            feats, buckets, _, pool_tok = encode_board_entities(
+                self.view, self.pid, self.db, pool_cards=pool_cards, needed_left=needed, in_draft=True
+            )
+            kinds, srcs, dsts, ctxs, resolvers = [], [], [], [], []
+            dst_tok = self._own_zone_tok(d['zone'])
+            for cid, _ in picks:
+                kinds.append(KIND_INDEX['baton_pick_cheer'])
+                srcs.append(pool_tok[cid])
+                dsts.append(dst_tok)
+                ctx = [0.0] * D_CAND_CTX
+                ctx[15] = min(needed / 4.0, 1.0)
+                ctxs.append(ctx)
+
+                def _pick_cheer(picked_id=cid):
+                    d['chosen'].append(picked_id)
+                    d['remaining_ids'].remove(picked_id)
+
+                resolvers.append(_pick_cheer)
+            self._pack(feats, buckets, kinds, srcs, dsts, ctxs, resolvers)
+            return
+
+        if mode == 'penalty':
+            rem_ids = d['remaining_ids']
+            chosen = d['chosen']
+            needed = d['count'] - len(chosen)
+            id_to_num = d['id_to_num']
+            distinct_nums = {id_to_num[cid] for cid in rem_ids}
+            if needed <= 0 or needed == len(rem_ids) or len(distinct_nums) <= 1:
+                final_ids = chosen + rem_ids[:max(0, needed)]
+                self._draft = None
+                self._finish_with({'type': 'choose_penalty', 'ordered_card_ids': final_ids})
+                return
+            feats, buckets, hand_tok, _ = encode_board_entities(
+                self.view, self.pid, self.db, needed_left=needed, in_draft=True
+            )
+            seen_nums = set()
+            kinds, srcs, dsts, ctxs, resolvers = [], [], [], [], []
+            for cid in rem_ids:
+                cnum = id_to_num[cid]
+                if cnum in seen_nums:
+                    continue
+                seen_nums.add(cnum)
+                kinds.append(KIND_INDEX['pick_penalty'])
+                srcs.append(hand_tok.get(cid, CLS_TOKEN))
+                dsts.append(CLS_TOKEN)
+                ctx = [0.0] * D_CAND_CTX
+                ctx[15] = min(needed / 5.0, 1.0)
+                ctxs.append(ctx)
+
+                def _pick_pen(picked_id=cid):
+                    d['chosen'].append(picked_id)
+                    d['remaining_ids'].remove(picked_id)
+
+                resolvers.append(_pick_pen)
+            self._pack(feats, buckets, kinds, srcs, dsts, ctxs, resolvers)
+            return
+
+        if mode in ('look_take', 'look_bottom'):
+            looked: list[dict[str, Any]] = d['looked']
+            eligible: set[int] = d['eligible']
+            taken: list[int] = d['taken']
+            bottom: list[int] = d['bottom']
+            remaining = [r for r in looked if r['card_id'] not in taken and r['card_id'] not in bottom]
+
+            if mode == 'look_take':
+                rem_elig = [r for r in remaining if r['card_id'] in eligible]
+                if len(taken) >= d['max_take'] or not rem_elig:
+                    d['mode'] = 'look_bottom'
+                    self._build_draft_candidates()
+                    return
+                pool_cards = [{'key': r['card_id'], 'card_id': r['card_id'], 'card_number': r['card_number']} for r in remaining]
+                feats, buckets, _, pool_tok = encode_board_entities(
+                    self.view, self.pid, self.db, pool_cards=pool_cards,
+                    pool_eligible=eligible, needed_left=d['max_take'] - len(taken), in_draft=True,
+                )
+                kinds, srcs, dsts, ctxs, resolvers = [], [], [], [], []
+                seen_nums = set()
+                for r in rem_elig:
+                    cid, cnum = r['card_id'], r['card_number']
+                    if cnum in seen_nums:
+                        continue
+                    seen_nums.add(cnum)
+                    kinds.append(KIND_INDEX['pick_take'])
+                    srcs.append(pool_tok[cid])
+                    dsts.append(CLS_TOKEN)
+                    ctxs.append([0.0] * D_CAND_CTX)
+
+                    def _take_one(picked_id=cid):
+                        d['taken'].append(picked_id)
+
+                    resolvers.append(_take_one)
+                kinds.append(KIND_INDEX['finish_take'])
+                srcs.append(CLS_TOKEN)
+                dsts.append(CLS_TOKEN)
+                skip_ctx = [0.0] * D_CAND_CTX
+                skip_ctx[2] = 1.0
+                ctxs.append(skip_ctx)
+
+                def _stop_take():
+                    d['mode'] = 'look_bottom'
+
+                resolvers.append(_stop_take)
+                self._pack(feats, buckets, kinds, srcs, dsts, ctxs, resolvers)
+                return
+
+            distinct_rem = {r['card_number'] for r in remaining}
+            if len(remaining) <= 1 or len(distinct_rem) <= 1:
+                final_bottom = bottom + [r['card_id'] for r in remaining]
+                final_take = list(taken)
+                self._draft = None
+                self._finish_with({
+                    'type': 'effect_choice', 'step': 'look_and_order',
+                    'take': final_take, 'bottom': final_bottom,
+                })
+                return
+            pool_cards = [{'key': r['card_id'], 'card_id': r['card_id'], 'card_number': r['card_number']} for r in remaining]
+            feats, buckets, _, pool_tok = encode_board_entities(
+                self.view, self.pid, self.db, pool_cards=pool_cards,
+                needed_left=len(remaining), in_draft=True,
+            )
+            kinds, srcs, dsts, ctxs, resolvers = [], [], [], [], []
+            seen_nums = set()
+            for r in remaining:
+                cid, cnum = r['card_id'], r['card_number']
+                if cnum in seen_nums:
+                    continue
+                seen_nums.add(cnum)
+                kinds.append(KIND_INDEX['pick_bottom'])
+                srcs.append(pool_tok[cid])
+                dsts.append(CLS_TOKEN)
+                ctxs.append([0.0] * D_CAND_CTX)
+
+                def _bot_one(picked_id=cid):
+                    d['bottom'].append(picked_id)
+
+                resolvers.append(_bot_one)
+            self._pack(feats, buckets, kinds, srcs, dsts, ctxs, resolvers)
+            return
+
+    def _build_root_candidates(self) -> None:
+        own = self.view['players'][self.pid]
+        opp = self.view['players'][self.opp_id]
+        eff = self.view.get('effect_state') or {'bonus_by_zone': {}}
+        first = self.legal[0]
+        first_kind = first.get('step', first['type'])
+
+        if len(self.legal) == 1 and first_kind not in ('choose_penalty', 'look_and_order', 'baton_pass'):
+            self._finish_with(first)
+            return
+
+        if first['type'] == 'choose_penalty':
+            hand_map = {c['card_id']: c['card_number'] for c in (own.get('hand') or ())}
+            self._draft = {
+                'mode': 'penalty',
+                'count': first['count'],
+                'remaining_ids': list(first['candidate_card_ids']),
+                'chosen': [],
+                'id_to_num': hand_map,
+            }
+            self._build_draft_candidates()
+            return
+
+        if first_kind == 'look_and_order':
+            self._draft = {
+                'mode': 'look_take',
+                'looked': list(first['looked']),
+                'eligible': set(first['eligible']),
+                'max_take': int(first['max_take']),
+                'taken': [],
+                'bottom': [],
+            }
+            self._build_draft_candidates()
+            return
+
+        pool_cards: list[dict[str, Any]] = []
+        if first_kind in ('search', 'look_power', 'paint', 'green_cheer', 'recover_cheer'):
+            seen_pool = set()
+            for a in self.legal:
+                cn = a.get('card_number')
+                if cn and cn not in seen_pool:
+                    seen_pool.add(cn)
+                    pool_cards.append({'key': cn, 'card_id': a.get('card_id'), 'card_number': cn})
+
+        feats, buckets, hand_tok, pool_tok = encode_board_entities(
+            self.view, self.pid, self.db, pool_cards=pool_cards
+        )
+
+        hand_id_to_num = {c['card_id']: c['card_number'] for c in (own.get('hand') or ())}
+        stage_att_id_to_num: dict[int, str] = {}
+        for m in own['zones'].values():
+            if m:
+                for att in m.get('attached') or ():
+                    if 'card_id' in att and att.get('card_number'):
+                        stage_att_id_to_num[att['card_id']] = att['card_number']
+
+        empty_back = next((z for z, c in own['zones'].items() if z.startswith('Back') and not c), None)
+
+        pending_choice = self.view.get('pending_choice') or {}
+        rev_cheer = (self.view.get('pending_cheer') or {}).get('card_number') or pending_choice.get('card_number')
+        if first_kind == 'send_top':
+            rev_cheer = next(
+                (e['card_number'] for e in reversed(self.view.get('public_events') or ())
+                 if e.get('type') == 'effect_cheer_revealed'),
+                None,
+            )
+        rev_color = _cheer_color(self.db, rev_cheer)
+
+        kinds, srcs, dsts, ctxs, resolvers = [], [], [], [], []
+        seen_signatures: set[tuple[Any, ...]] = set()
+
+        for act in self.legal:
+            akind = act.get('step', act['type'])
+
+            if (act['type'] in ('place_back', 'deploy') or akind == 'move_back') and act.get('zone') and act['zone'] != empty_back:
+                continue
+
+            cid = act.get('card_id')
+            cnum = act.get('card_number') or (hand_id_to_num.get(cid) if cid is not None else None)
+            cheer_num = stage_att_id_to_num.get(act['cheer_id']) if 'cheer_id' in act else None
+
+            sig = (
+                akind,
+                cnum if cid is not None else ('NONE' if 'card_id' in act else ''),
+                act.get('source', ''),
+                cheer_num or '',
+                act.get('zone', ''),
+                act.get('art_index', -1),
+                act.get('target', ''),
+                act.get('redraw', None),
+                act.get('roll', None),
+                act.get('declare', -1),
+            )
+            if sig in seen_signatures:
+                continue
+            seen_signatures.add(sig)
+
+            kind_idx = KIND_INDEX[akind]
+            src_idx = CLS_TOKEN
+            dst_idx = CLS_TOKEN
+            ctx = [0.0] * D_CAND_CTX
+
+            if cid is not None and cid in hand_tok:
+                src_idx = hand_tok[cid]
+            elif cnum and cnum in pool_tok:
+                src_idx = pool_tok[cnum]
+            elif 'source' in act:
+                src_idx = self._own_zone_tok(act['source'])
+            elif akind in ('oshi_skill', 'sp_oshi_skill', 'stage_skill'):
+                src_idx = OWN_OSHI_TOKEN
+            elif akind == 'baton_pass':
+                src_idx = self._own_zone_tok('Center')
+            elif akind == 'move_back':
+                src_idx = self._own_zone_tok('Collab')
+
+            if akind == 'attack':
+                art_i = int(act['art_index'])
+                dst_idx = self._opp_zone_tok(act['target'])
+                ctx[0 if art_i == 0 else 1] = 1.0
+                attacker = own['zones'][act['source']]
+                target = opp['zones'][act['target']]
+                art = attacker['arts'][art_i] if art_i in attacker['arts'] else attacker['arts'][str(art_i)]
+                adv = art.get('advantageAmount', 0) if art.get('advantage') in (target.get('color') or ()) else 0
+                bonus = (eff.get('bonus_by_zone') or {}).get(act['source'], 0)
+                dmg = int(art.get('damage', 0)) + int(adv) + int(bonus)
+                rem_hp = max(1, int(target.get('hp', 100)) - int(target.get('damage', 0)))
+                is_ko = dmg >= rem_hp
+                is_buzz = bool(self.db.raw_of(target.get('card_number', '')).get('buzz'))
+                ctx[10] = min(dmg / 300.0, 1.0)
+                ctx[11] = 1.0 if is_ko else 0.0
+                ctx[12] = (1.0 if is_buzz else 0.5) if is_ko else 0.0
+            elif akind == 'swap':
+                dst_idx = self._opp_zone_tok(act.get('zone'))
+            elif act.get('zone'):
+                dst_idx = self._own_zone_tok(act['zone'])
+            elif akind == 'choose_center' and cid is not None:
+                dst_idx = self._own_zone_tok('Center')
+
+            if akind in ('attach_cheer', 'attach_life', 'send_top', 'reattach') and act.get('zone'):
+                t_member = own['zones'].get(act['zone'])
+                add_col = _cheer_color(self.db, cheer_num) if akind == 'reattach' else rev_color
+                if t_member and add_col:
+                    cc_before = _stage_cheer_counter(self.db, t_member)
+                    cc_after = cc_before + Counter([add_col])
+                    r_before = _art_readiness(t_member, cc_before)
+                    r_after = _art_readiness(t_member, cc_after)
+                    unlocked = any(g0 > 0 and g1 == 0 for (g0, _), (g1, _) in zip(r_before, r_after))
+                    progressed = any(0 <= g1 < g0 for (g0, _), (g1, _) in zip(r_before, r_after))
+                    ctx[13] = 1.0 if unlocked else 0.0
+                    ctx[14] = 1.0 if progressed else 0.0
+
+            if ('card_id' in act and cid is None) or akind in ('end_main', 'end_performance', 'finish_back') or (akind == 'move_back' and not act.get('zone')):
+                ctx[2] = 1.0
+            if act.get('redraw') is True or act.get('roll') is True:
+                ctx[3] = 1.0
+            if act.get('roll') is False:
+                ctx[2] = 1.0
+            if 'declare' in act:
+                face = int(act['declare'])
+                if 1 <= face <= 6:
+                    ctx[3 + face] = 1.0
+
+            if akind == 'baton_pass':
+                ctx[15] = min(float(act['cost']) / 4.0, 1.0)
+
+                def _start_baton(desc=act):
+                    self._draft = {
+                        'mode': 'baton_cheer',
+                        'zone': desc['zone'],
+                        'cost': int(desc['cost']),
+                        'remaining_ids': list(desc['candidate_cheer_ids']),
+                        'chosen': [],
+                        'id_to_num': stage_att_id_to_num,
+                    }
+
+                resolvers.append(_start_baton)
+            else:
+                resolvers.append(lambda chosen_act=act: self._finish_with(chosen_act))
+
+            kinds.append(kind_idx)
+            srcs.append(src_idx)
+            dsts.append(dst_idx)
+            ctxs.append(ctx)
+
+        self._pack(feats, buckets, kinds, srcs, dsts, ctxs, resolvers)
+
+    def _pack(self, feats, buckets, kinds, srcs, dsts, ctxs, resolvers) -> None:
+        self._candidate_resolvers = resolvers
+        if len(resolvers) <= 1:
+            self.current_encoded = None
+            return
+        if np is not None:
+            self.current_encoded = EncodedStep(
+                entity_feats=feats,
+                entity_buckets=buckets,
+                cand_kinds=np.asarray(kinds, dtype=np.int64),
+                cand_srcs=np.asarray(srcs, dtype=np.int64),
+                cand_dsts=np.asarray(dsts, dtype=np.int64),
+                cand_ctxs=np.asarray(ctxs, dtype=np.float32),
+            )
+        else:
+            self.current_encoded = EncodedStep(
+                entity_feats=feats,
+                entity_buckets=buckets,
+                cand_kinds=kinds,
+                cand_srcs=srcs,
+                cand_dsts=dsts,
+                cand_ctxs=ctxs,
+            )

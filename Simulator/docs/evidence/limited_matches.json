@@ -1,0 +1,4616 @@
+{
+  "results": {
+    "A": {
+      "loss": 89,
+      "win": 11
+    },
+    "B": {
+      "loss": 8,
+      "win": 92
+    }
+  },
+  "forks": 14,
+  "branches": 61,
+  "audit": {
+    "selected": {
+      "life_taken": 6,
+      "life_lost": 5,
+      "payable": 14,
+      "next_performance": 14
+    },
+    "hold": {
+      "life_taken": 3,
+      "life_lost": 10,
+      "payable": 14,
+      "next_performance": 14
+    }
+  },
+  "matches": [
+    {
+      "seed": 8100,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "a2d294bad3d4f135810cb22c38d7ed937db87097298b24310bb2c46c7f1627d2",
+      "support": {
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": {
+        "turn": 3,
+        "selected": {
+          "type": "play_support",
+          "card_id": 38
+        },
+        "choices": [
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 47,
+              "source": "Center",
+              "cheer_id": 67
+            },
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 47,
+              "source": "Back1",
+              "cheer_id": 70
+            },
+            "taken": 1,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-016",
+            "action": {
+              "type": "play_support",
+              "card_id": 38
+            },
+            "taken": 1,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8100,
+      "seat": "B",
+      "winner": "A",
+      "sha256": "ee49550ab7055fa547e5afbcbe065e7e8a5150d4e71494b8e6cd4b49bb613cf1",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-019": 3,
+          "hSD01-016": 3,
+          "hSD01-017": 3
+        }
+      },
+      "audit": {
+        "turn": 2,
+        "selected": {
+          "type": "play_support",
+          "card_id": 50
+        },
+        "choices": [
+          {
+            "card": "hSD01-021",
+            "action": {
+              "type": "play_support",
+              "card_id": 50
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 45,
+              "source": "Center",
+              "cheer_id": 59
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8101,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "52848260a4f55c03c61711efe6520efd9d2f87b4a80040f3241d9d4aabfd9d0f",
+      "support": {
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-019": 2,
+          "hSD01-021": 2,
+          "hSD01-017": 1
+        }
+      },
+      "audit": {
+        "turn": 3,
+        "selected": {
+          "type": "play_support",
+          "card_id": 37
+        },
+        "choices": [
+          {
+            "card": "hSD01-016",
+            "action": {
+              "type": "play_support",
+              "card_id": 37
+            },
+            "taken": 1,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-016",
+            "action": {
+              "type": "play_support",
+              "card_id": 38
+            },
+            "taken": 1,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 45,
+              "source": "Center",
+              "cheer_id": 58
+            },
+            "taken": 1,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 45,
+              "source": "Back2",
+              "cheer_id": 56
+            },
+            "taken": 1,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8101,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "51650acdec9c743d547d22783823eaaefcd8b74f7bdaa3c5ada102aeace6a747",
+      "support": {
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-019": 2,
+          "hSD01-017": 1,
+          "hSD01-016": 2
+        },
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-019": 2,
+          "hSD01-021": 1,
+          "hSD01-017": 2
+        }
+      },
+      "audit": {
+        "turn": 2,
+        "selected": {
+          "type": "play_support",
+          "card_id": 50
+        },
+        "choices": [
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 46,
+              "source": "Center",
+              "cheer_id": 62
+            },
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-021",
+            "action": {
+              "type": "play_support",
+              "card_id": 50
+            },
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8102,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "4e16fd271cd88e473d5ea779bc1fe465cc406bd6d1f12f1f72cdd102966cb547",
+      "support": {
+        "A": {},
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-016": 3,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8102,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "cb810d5054bb9acbb8d6d0ac12ff1c9bbb794b2f54a47dcd2a8caf80563ff34a",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-016": 3
+        },
+        "A": {}
+      },
+      "audit": null
+    },
+    {
+      "seed": 8103,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "69ac53a143aab5cc2d079eae40c684056ba734939c805c45e8ad6b136d809617",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-016": 1,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-017": 3,
+          "hSD01-016": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": {
+        "turn": 5,
+        "selected": {
+          "type": "play_support",
+          "card_id": 36
+        },
+        "choices": [
+          {
+            "card": "hSD01-016",
+            "action": {
+              "type": "play_support",
+              "card_id": 36
+            },
+            "taken": 1,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 47,
+              "source": "Center",
+              "cheer_id": 52
+            },
+            "taken": 1,
+            "lost": 2,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 47,
+              "source": "Center",
+              "cheer_id": 55
+            },
+            "taken": 1,
+            "lost": 2,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 47,
+              "source": "Back5",
+              "cheer_id": 60
+            },
+            "taken": 1,
+            "lost": 2,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 1,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8103,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "9b4417efc1966c5c82f502ac300f2808dcb8c21f4924d2e161ce90ed8a9cce58",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-021": 1,
+          "hSD01-016": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-021": 1,
+          "hSD01-016": 3,
+          "hSD01-019": 1
+        }
+      },
+      "audit": {
+        "turn": 2,
+        "selected": {
+          "type": "play_support",
+          "card_id": 40
+        },
+        "choices": [
+          {
+            "card": "hSD01-021",
+            "action": {
+              "type": "play_support",
+              "card_id": 50
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-017",
+            "action": {
+              "type": "play_support",
+              "card_id": 40
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 47,
+              "source": "Center",
+              "cheer_id": 55
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8104,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "d8e418b320803312a1102e6417d598961c4fa52f45c9c1ffcdc213bc0456db17",
+      "support": {
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-019": 3,
+          "hSD01-021": 2
+        },
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        }
+      },
+      "audit": {
+        "turn": 3,
+        "selected": {
+          "type": "play_support",
+          "card_id": 37
+        },
+        "choices": [
+          {
+            "card": "hSD01-016",
+            "action": {
+              "type": "play_support",
+              "card_id": 37
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-021",
+            "action": {
+              "type": "play_support",
+              "card_id": 51
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 47,
+              "source": "Center",
+              "cheer_id": 65
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 47,
+              "source": "Back2",
+              "cheer_id": 64
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 45,
+              "source": "Center",
+              "cheer_id": 65
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 45,
+              "source": "Back2",
+              "cheer_id": 64
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8104,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "44b39bd5d366569667099a476d034329e8af219fd0f5bfe0577fad72b3fce1db",
+      "support": {
+        "B": {
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-021": 2,
+          "hSD01-019": 3,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8105,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "fa362354894c8eac7d32d42581ff150411ff2b5e7b8a976eee54b81ebd253de4",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-017": 1,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": {
+        "turn": 3,
+        "selected": {
+          "type": "play_support",
+          "card_id": 41
+        },
+        "choices": [
+          {
+            "card": "hSD01-017",
+            "action": {
+              "type": "play_support",
+              "card_id": 41
+            },
+            "taken": 1,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-021",
+            "action": {
+              "type": "play_support",
+              "card_id": 51
+            },
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-016",
+            "action": {
+              "type": "play_support",
+              "card_id": 37
+            },
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8105,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "597f8bcf7fcc9eb768a18103b4d6aea0058e7f26be360ec6c93cc22ea690e6c6",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-017": 3,
+          "hSD01-016": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": {
+        "turn": 4,
+        "selected": {
+          "type": "play_support",
+          "card_id": 46,
+          "source": "Back1",
+          "cheer_id": 53
+        },
+        "choices": [
+          {
+            "card": "hSD01-017",
+            "action": {
+              "type": "play_support",
+              "card_id": 41
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 46,
+              "source": "Center",
+              "cheer_id": 69
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 46,
+              "source": "Back1",
+              "cheer_id": 53
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 46,
+              "source": "Back3",
+              "cheer_id": 66
+            },
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-017",
+            "action": {
+              "type": "play_support",
+              "card_id": 40
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-016",
+            "action": {
+              "type": "play_support",
+              "card_id": 38
+            },
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8106,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "a5d8d441ccb877997cd29332e56b8eac812c123a265f4ebab0ec2088f0afe3e4",
+      "support": {
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8106,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "0aac375eb41aaf8f402062f1c821f01aa6631ca14689a2785584f669c0fdecd2",
+      "support": {
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-021": 2,
+          "hSD01-019": 2,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": {
+        "turn": 4,
+        "selected": {
+          "type": "play_support",
+          "card_id": 51
+        },
+        "choices": [
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 46,
+              "source": "Center",
+              "cheer_id": 67
+            },
+            "taken": 1,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 46,
+              "source": "Back4",
+              "cheer_id": 58
+            },
+            "taken": 1,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-021",
+            "action": {
+              "type": "play_support",
+              "card_id": 51
+            },
+            "taken": 1,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 1,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8107,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "ea9f782834f10e3f60ad2162f4bd87e1252408c03b3cb112e341e179cdf23486",
+      "support": {
+        "A": {
+          "hSD01-019": 3,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-017": 3,
+          "hSD01-021": 1,
+          "hSD01-019": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": {
+        "turn": 3,
+        "selected": {
+          "type": "play_support",
+          "card_id": 46,
+          "source": "Back1",
+          "cheer_id": 53
+        },
+        "choices": [
+          {
+            "card": "hSD01-017",
+            "action": {
+              "type": "play_support",
+              "card_id": 39
+            },
+            "taken": 0,
+            "lost": 1,
+            "next_art": false,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 46,
+              "source": "Center",
+              "cheer_id": 61
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 46,
+              "source": "Back1",
+              "cheer_id": 53
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-016",
+            "action": {
+              "type": "play_support",
+              "card_id": 37
+            },
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8107,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "050b4411397e3f019759326b70ae88458fbbb1c68b75c0b00442af1de90058cf",
+      "support": {
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-017": 3,
+          "hSD01-016": 1
+        }
+      },
+      "audit": {
+        "turn": 2,
+        "selected": {
+          "type": "play_support",
+          "card_id": 38
+        },
+        "choices": [
+          {
+            "card": "hSD01-017",
+            "action": {
+              "type": "play_support",
+              "card_id": 40
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-016",
+            "action": {
+              "type": "play_support",
+              "card_id": 38
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8108,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "dd85f595f21f10d11379f6e689069526980af9550ee5860637e766c67815d53b",
+      "support": {
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-016": 1,
+          "hSD01-019": 1
+        },
+        "B": {}
+      },
+      "audit": {
+        "turn": 3,
+        "selected": {
+          "type": "play_support",
+          "card_id": 50
+        },
+        "choices": [
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 46,
+              "source": "Center",
+              "cheer_id": 54
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-019",
+            "action": {
+              "type": "play_support",
+              "card_id": 46,
+              "source": "Back3",
+              "cheer_id": 53
+            },
+            "taken": 1,
+            "lost": 1,
+            "next_art": false,
+            "winner": null
+          },
+          {
+            "card": "hSD01-021",
+            "action": {
+              "type": "play_support",
+              "card_id": 50
+            },
+            "taken": 1,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 1,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8108,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "aceb8249f8dbb83ec662d32410e6e2e01c012a888ba30ee8e342de502d68227d",
+      "support": {
+        "B": {},
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8109,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "e871202bff86659ef750617986954b19fc81d069858e43acde695a087c11d9df",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-016": 2,
+          "hSD01-019": 2
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": {
+        "turn": 5,
+        "selected": {
+          "type": "play_support",
+          "card_id": 40
+        },
+        "choices": [
+          {
+            "card": "hSD01-017",
+            "action": {
+              "type": "play_support",
+              "card_id": 40
+            },
+            "taken": 0,
+            "lost": 1,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hSD01-021",
+            "action": {
+              "type": "play_support",
+              "card_id": 50
+            },
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          },
+          {
+            "card": "hold",
+            "action": null,
+            "taken": 0,
+            "lost": 0,
+            "next_art": true,
+            "winner": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 8109,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "cbc59fac5adb7b9346b56438127fbdb5e689770075addf32775aac8d4d737733",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 1,
+          "hSD01-016": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8110,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "581f5873e595565a08b3ae4c9e88ece2ca8a24ee771ecaaae4aaba5e85778d85",
+      "support": {
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8110,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "fc7de12010512f8f5e3109770e72752072042164800d9e9a591cfd2ef084c9e4",
+      "support": {
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-021": 2,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-016": 2,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8111,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "436495a8f9f2c6cdf8919b2c2bb6886a26ff63a2a70fed90e0f2eaa5baaff7d3",
+      "support": {
+        "A": {
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8111,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "45a5e5b94bdec4a21e5d8ade37ac8a27717968e7eeae3b85c13fcd08b4c0df99",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8112,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "74cae745f9de2fffeb9858b65efaeea639ac9bdde883ac3419c007edb6257ec6",
+      "support": {
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-019": 2,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-019": 2,
+          "hSD01-016": 2,
+          "hSD01-017": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8112,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "0351a7c4e93b503783c7840c1eebb1e9e7b0542aafc25a3ad2dba7869c577614",
+      "support": {
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-019": 2,
+          "hSD01-017": 1,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-017": 2,
+          "hSD01-016": 2,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8113,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "6c3b37e81bc004d255524f6bc2b06b13f2427a9f0a2b6630ab976aea3c0d47fe",
+      "support": {
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-017": 1,
+          "hSD01-019": 2
+        },
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8113,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "d2a9b763b42db5ccd964bab431f7ce79d6c3488550ac54f88429bb3c123f39c2",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-017": 2,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8114,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "f18efb2d3394dd47d5746c58fba7d39a616eb51a5fe3f9de006cee019dbaeec0",
+      "support": {
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8114,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "d9b8c972a67357c11080041d7997b53a8de66dcfa3212328d8f3538a9e9c0197",
+      "support": {
+        "B": {
+          "hSD01-017": 2
+        },
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-016": 3,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8115,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "438843150a50d3d1f55a35f8caadaba520bc88fed26bae5281b06143e907d5d3",
+      "support": {
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-019": 2,
+          "hSD01-017": 2
+        },
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-017": 3,
+          "hSD01-021": 1,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8115,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "c731aadf95a0e537e48401fa0e32828f231488deb1bf1c492fc51c42c8f6e384",
+      "support": {
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-017": 2,
+          "hSD01-021": 2,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-017": 1,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8116,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "7c5e2c5353cd8d4363cc61c588187cc195ad62f04e7dd2a9b2dea0ffb9bc3a38",
+      "support": {
+        "A": {
+          "hSD01-016": 3,
+          "hSD01-019": 2,
+          "hSD01-017": 1,
+          "hSD01-021": 2
+        },
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-019": 1,
+          "hSD01-017": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8116,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "799f6a371331596e69e8d08fc19e9fc6b1c7ac6c59b4cb88ab293bb3ef6078ec",
+      "support": {
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8117,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "ad2e41911c32a52ba9e89c93a258cf6797699d3e11bd51c275c4bee3e58dd4b6",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-019": 2,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8117,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "3dc1358dce1c8c7d70b802ac5038341978e78de63333eb8a825ec41f17d94876",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8118,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "06f6136a218c2c6cbb15ea15b4daa1f4ef1d6d460ebecc4a769e18a8bfa50819",
+      "support": {
+        "A": {
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-017": 2,
+          "hSD01-016": 1,
+          "hSD01-019": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8118,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "9f7b3140fdeff10eb96239bb624d8ad2c612d28f32cd0e3a36bf6a964852f50a",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8119,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "6b04a885d013d25411d3a7e12d18f3f7fd9c62d77387c7997501045b9ec70f98",
+      "support": {
+        "A": {
+          "hSD01-016": 3,
+          "hSD01-019": 2,
+          "hSD01-021": 1,
+          "hSD01-017": 2
+        },
+        "B": {
+          "hSD01-019": 3,
+          "hSD01-017": 1,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8119,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "a50ddb01853dbdd96520452f7b3cad69ecde6e262a632059bd44af2a51130b8f",
+      "support": {
+        "B": {
+          "hSD01-017": 3,
+          "hSD01-016": 3
+        },
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-016": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8120,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "ceed05124abde6f09d458c6ac6f7e77112145c1cdf4c0db190b9e61beca48332",
+      "support": {
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8120,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "f4dcf4c7762e1825ceca7ce5fee56504766b0c441397431bc10b75bf2164d181",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-021": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8121,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "19c5d57584ccdd1ed0f837ac62273204e21685078bcd04e25bcce14b6d46b23e",
+      "support": {
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8121,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "e20a8818a34d5f6550aaf190206f463103c1367c8c11c6d46300b33aa6b1c641",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 2
+        },
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8122,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "b16cfabd7ff2a2da35c911d49d8241c08c03286ab226ac282eb429c87c26fe0e",
+      "support": {
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-017": 2,
+          "hSD01-016": 2
+        },
+        "B": {
+          "hSD01-019": 2,
+          "hSD01-016": 1,
+          "hSD01-017": 1,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8122,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "14edfccd9c7e5651161f218f22f7d9920cc5a87d5fe796a5e943fd49a987916f",
+      "support": {
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-021": 2,
+          "hSD01-019": 2,
+          "hSD01-017": 2
+        },
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-016": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8123,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "9041534805661ece82c7f2e716cafaabcd1bf6586f1b8429427dd479f3dcf3a9",
+      "support": {
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-019": 2,
+          "hSD01-021": 2
+        },
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8123,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "008fcc9da8a2e7bcbc2701192750778f98312d2678f03f4c4caaddafc823f6bb",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-021": 2,
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8124,
+      "seat": "A",
+      "winner": "A",
+      "sha256": "ab114cb1815163ac0c2e2fd6fd00f545e42c16958552003c65ef0f531b13ad28",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-019": 1,
+          "hSD01-016": 2,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-019": 3,
+          "hSD01-016": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8124,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "c98bd594857c788a54871d3e315604809968794af30e55e8f1667e483a23aa9e",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 1,
+          "hSD01-016": 2
+        },
+        "A": {
+          "hSD01-019": 3,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8125,
+      "seat": "A",
+      "winner": "A",
+      "sha256": "9c91b916c8e3249ed2fe9896467593946d691fbe2ccc405b670851a0e1068406",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        },
+        "B": {
+          "hSD01-019": 2,
+          "hSD01-016": 2,
+          "hSD01-021": 1,
+          "hSD01-017": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8125,
+      "seat": "B",
+      "winner": "A",
+      "sha256": "5584e5e454b27b0dcfe64358997cdcdfe660f473e08acfa94bdc2648f0b8951f",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-017": 2,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-021": 2,
+          "hSD01-017": 2,
+          "hSD01-019": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8126,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "6eb77456a4ceb50cf77800549066366414b870731ca1244bdabecd022b6e6d5b",
+      "support": {
+        "A": {},
+        "B": {}
+      },
+      "audit": null
+    },
+    {
+      "seed": 8126,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "6eb77456a4ceb50cf77800549066366414b870731ca1244bdabecd022b6e6d5b",
+      "support": {
+        "B": {},
+        "A": {}
+      },
+      "audit": null
+    },
+    {
+      "seed": 8127,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "e4d6e0167fd514e48f92ea791985de2188b6be0400ec4e773b5c0b9bf874f314",
+      "support": {
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-016": 2,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8127,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "ea3bbd1d0c1473f570cca1bd5b946ff1dde92105e7ca8e8f6a908e51a49a6994",
+      "support": {
+        "B": {
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-016": 1,
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8128,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "755622a3b21e422c0acb892c50ab88731b5d60d554da7794eeb613880e185d42",
+      "support": {
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-016": 3,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-019": 2,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8128,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "fcc5e7148eeb54153504cf7ca59c98bc17c621371d49191cb8c4be31083fd54e",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-019": 3,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8129,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "d7fbeb6dcfb29c65309e2f670152bc06e57f94b9e0e1dcb0f85d0212eb97acd4",
+      "support": {
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-017": 2,
+          "hSD01-016": 1
+        },
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-017": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8129,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "09d6c3481b73aaa8ca4794348dabaebe66e77c0f6224995fec8a8fad10af4019",
+      "support": {
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-017": 2,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-021": 2,
+          "hSD01-017": 1,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8130,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "880c75553a06104c6a23f3b3de4574469e40b880ba473f43b41b7311f877c3f0",
+      "support": {
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-016": 2,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-019": 2,
+          "hSD01-016": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8130,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "451ce09912c2ca36b7a5758e4d5841ee9ab90e166db82ea6e3a8f0d7a25f2adc",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-016": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8131,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "9d665661e6682995ba760b7dba0c0cfb8397542c69a5cc5c259a853785a95896",
+      "support": {
+        "A": {
+          "hSD01-021": 2,
+          "hSD01-016": 1,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-017": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8131,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "1d031c31bb3fa273142880932a02e66d2826ca40895134331d0e8b0c3c45246a",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 2,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-021": 1,
+          "hSD01-016": 3,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8132,
+      "seat": "A",
+      "winner": "A",
+      "sha256": "0327200b89ed5ae69e100d422a406316daff464b398437359896358a825639ee",
+      "support": {
+        "A": {
+          "hSD01-017": 3,
+          "hSD01-016": 2,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-017": 2,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8132,
+      "seat": "B",
+      "winner": "A",
+      "sha256": "5528450d7fa8580062e7de20a656836a354456bf9edf20362bb7d45ad156d086",
+      "support": {
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8133,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "1309377688c470233ed1e7d34ae14abaa526ab3bf1ac99d4db56809c4f39218c",
+      "support": {
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8133,
+      "seat": "B",
+      "winner": "A",
+      "sha256": "a7706be69b2a5d373f2ad688c1d94e9f81ef86e2f9fbc9892138dac08080bfa5",
+      "support": {
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-021": 1,
+          "hSD01-019": 2
+        },
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-021": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8134,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "b15c1f1a24709afb7be4fa71aa539615e65e9a21c0ab5c9c08d9db50681673f0",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 2,
+          "hSD01-016": 1
+        },
+        "B": {
+          "hSD01-019": 3,
+          "hSD01-021": 2,
+          "hSD01-016": 2,
+          "hSD01-017": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8134,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "b6769c837b050c00cd074a30cbde772b4d3bd84329428123fdac1a6cbaa167c1",
+      "support": {
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-016": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-016": 3,
+          "hSD01-017": 3,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8135,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "df688334d536115b92a385869afacaa0fc09725f208cb58a4777c9fb1306a47b",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8135,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "29387897c93415094a99d7ed805de280335e0ba593663663cf7af84148b9b5bf",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 2,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8136,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "0e526bb725158148205411a80781cf7806363b4e2223477a089d4145b09cf98e",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-017": 1,
+          "hSD01-019": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8136,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "5ad7bc9a2ddde788d79fb676b540c209515c643b0e186da9d636556c5dd8d576",
+      "support": {
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-016": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-021": 2,
+          "hSD01-016": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8137,
+      "seat": "A",
+      "winner": "A",
+      "sha256": "889131d43a5455387e3570dc02250868cadb94be60ea85e712194e46e466d6db",
+      "support": {
+        "A": {},
+        "B": {
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8137,
+      "seat": "B",
+      "winner": "A",
+      "sha256": "3eb8e1a384cd2b151f898e81909a4b47e56ffcb9d2568c8b4e8a075c59448287",
+      "support": {
+        "B": {
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8138,
+      "seat": "A",
+      "winner": "A",
+      "sha256": "714c7f2e38cf1be4f10bcc7caf6ddfa7a0bd0994590ca5a71da40303c3e24449",
+      "support": {
+        "A": {
+          "hSD01-016": 3,
+          "hSD01-021": 2,
+          "hSD01-017": 3,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-016": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8138,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "92b0bc3fc9460498b074798a4604439b10a76e47c4e67676cd5d335f8b203549",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-016": 3,
+          "hSD01-017": 2
+        },
+        "A": {
+          "hSD01-016": 3,
+          "hSD01-021": 2,
+          "hSD01-017": 2,
+          "hSD01-019": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8139,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "373f44994d9f5ed3d4d3034568df7fe46175e1f76324540e47c8d77de144b868",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-016": 2
+        },
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-019": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8139,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "6df767155412d1171195a9147669f25e4b58b86972826226c00ca073c29646bb",
+      "support": {
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-016": 1,
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8140,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "bc6ae968c48dd2c2c07f5de52dc1a5a9998ec5d41899fe51b65bafc81332d416",
+      "support": {
+        "A": {
+          "hSD01-017": 3,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 2,
+          "hSD01-017": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8140,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "8f3177a87e45f494142a32dd35e823f640689d0360924d0e814cb977e479cb45",
+      "support": {
+        "B": {
+          "hSD01-017": 3,
+          "hSD01-019": 1,
+          "hSD01-016": 2,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-019": 2,
+          "hSD01-021": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8141,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "f1f5733e1fdc1d035b20f29314063b7f2d09f6e4eae1523ea861fcca4e29a432",
+      "support": {
+        "A": {
+          "hSD01-016": 3,
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-016": 2,
+          "hSD01-017": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8141,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "f5cf01778b70bd0cdbc0301a823f4026c3751fb0c8d09fbc3a9651b5fd97e94d",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8142,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "aec24e6167502636df3104fcdf2f8c0fa9f4fa58b8614e122320cb44720af987",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-016": 1,
+          "hSD01-019": 2
+        },
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8142,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "aa7ce4c3dd372614c796a9410dfcf5ed094ddd891b12f7291eef4a1bc23c6c95",
+      "support": {
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-016": 1,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8143,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "b65a60ccdd42124f40d3976c72c08892f2cfc91cfe7101140b6066939f8dca2f",
+      "support": {
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 1,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8143,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "93629cf0f3afb6016b95afa38ad718602cd018dff7662a95b037e4ecb434e644",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 1,
+          "hSD01-019": 2
+        },
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8144,
+      "seat": "A",
+      "winner": "A",
+      "sha256": "54aabc9a2c40ac50faa870b99767e23f3522ada9a916cfc44ae3eb7f6b814342",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-021": 2,
+          "hSD01-016": 3,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-016": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8144,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "5797c25a2c47fbc411f2f1a22e4d945344f195b0ee1fec4617d02a247dd8ab19",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-021": 2,
+          "hSD01-016": 3,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8145,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "0e7e6c4fe66b59688856fead808a2a1cbf28f48da4ee0bb09493fa2309466c2b",
+      "support": {
+        "A": {
+          "hSD01-016": 3,
+          "hSD01-021": 2,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-016": 1,
+          "hSD01-021": 2,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8145,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "ff67e85301f5ec6c483dba4e09cc59956a7b6834d791c4487800fc4f5ed20c03",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 2,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-021": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8146,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "65fea6ca6b5597a7a6d81067ad62dc0f468af521bd296fb01f6d6fa80e53caa5",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-017": 3,
+          "hSD01-019": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8146,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "51cdc63f4b16630e7280aa3853d37e8bd2744fb9cc6a8bf7bfd3a403940c8c71",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-019": 2
+        },
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8147,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "df0425e1d6fa68c6ec2d51acfb00efdb0f209f513bdad90d6ff8c699ca0f5f07",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        },
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-016": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8147,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "71c959b9c2708305b88cc0ac9b3cc0fba347955eec18960cc285fa752356ad49",
+      "support": {
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-016": 3
+        },
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-016": 1,
+          "hSD01-017": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8148,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "bc86dff97243420e5ad805523121afb3531c088767cdbbc135934309dcae3815",
+      "support": {
+        "A": {
+          "hSD01-019": 3,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-017": 3,
+          "hSD01-016": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8148,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "23a04c99e849c3b43beb67f078bb2ca79494cc718ccf9dfe817e86e92d90ad0e",
+      "support": {
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-019": 2,
+          "hSD01-016": 2
+        },
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8149,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "802234cab03780735f040b01d4b8dc45ffb01b387e4d2948b011c7ace5580c5f",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-016": 1,
+          "hSD01-021": 1,
+          "hSD01-019": 2
+        },
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-019": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8149,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "ca5de6d0f7e812c037b439dc2dff3808f224490b0fa1e8aa68b012c210cb5d2b",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-019": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8150,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "8804508af04a813e9e39c2deead988fb377f435f2c5398b0cf20d7bc333f0143",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-017": 1,
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8150,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "69b3ca04ba7d6d0decc3332666ba393b50f3114954b59affd750dfaec036eda8",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-017": 1,
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8151,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "62105c02742c452a8b7344858af99b8797691bf7502ea187fdc6299347dc7b49",
+      "support": {
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-017": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-019": 2,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8151,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "9757385f9f889601708f0840fe7db6784b4a6e7e190c9755c67fa622ea7d6c74",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8152,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "3c4832964fc31e9bb73da7858b202f7ef656e55e0f3eac7d9911bc73ee5283be",
+      "support": {
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-017": 2,
+          "hSD01-021": 2
+        },
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-017": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8152,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "92f33e16c5b594459a5b0e3c5038fafeb9b9578c0803bc4df73b730f0c84d8ff",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-017": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-016": 3,
+          "hSD01-017": 3,
+          "hSD01-021": 1,
+          "hSD01-019": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8153,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "d93c420d5056469a60bd8c61274ccb1cb532447333447f0ee4919a3ed5acb558",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8153,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "fa91e25ab3c1a77fdac3d75e1b025072c84c8ddb9159653cd69c6bb6dfdf9a03",
+      "support": {
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-019": 2
+        },
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8154,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "7d8e8f5c914bc8bf0ef33d9074152ea5dae5eb1140467bbebf8ec017223bdece",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 3,
+          "hSD01-016": 2
+        },
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-017": 2,
+          "hSD01-021": 1,
+          "hSD01-016": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8154,
+      "seat": "B",
+      "winner": "A",
+      "sha256": "65b9d187a09a581377410a918f28afe57e316ccf5b130615e0674c3d8717d087",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-017": 2,
+          "hSD01-019": 2,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8155,
+      "seat": "A",
+      "winner": "A",
+      "sha256": "874a8f26f0c137ee470e3764876975fc3535a1cb888fdabf018c556d6e49c5a3",
+      "support": {
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-019": 2,
+          "hSD01-017": 2,
+          "hSD01-021": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8155,
+      "seat": "B",
+      "winner": "A",
+      "sha256": "3e01d7177a48c6904321695ed7310513c77a3eb5074542023e20ad34982e104e",
+      "support": {
+        "B": {
+          "hSD01-017": 3,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8156,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "a5acb6d07c57970c3d322ca050715e65148b7ee613d6949d64574e0ddbb9a252",
+      "support": {
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-021": 1,
+          "hSD01-017": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8156,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "944d5dc2c9541ce20ac8a0c9fc0f41b4cd7ebb9aee142600c293f46f10ae018b",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-017": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8157,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "4380e7aafccbc779db33936617d91d594493a838f30053d0d069b5caee462814",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 2,
+          "hSD01-016": 2
+        },
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8157,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "c3f96a67c3a72d1b2dfac71e742db331de4167a8778339049a68485ecb0ea214",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-021": 2,
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 2,
+          "hSD01-021": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8158,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "b2f6afd591550c54697e9cb97b5662dd208d00a9c88ad11e968665a8c5374a23",
+      "support": {
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-017": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-016": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8158,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "3fbcff0c3ae25d9fb86859292b1bf2d6d0f7bfafd338e6b06bb7846c084848e7",
+      "support": {
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-016": 2,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-017": 1,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8159,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "4f20df414ecf2226543eacfd797ce87948f71107558f2b7a33860bd5c6124c8e",
+      "support": {
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 1,
+          "hSD01-017": 2
+        },
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-017": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8159,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "6aca13ca5668d91de6bc9c17a48cca8251c5c1874470c6a168d77e1386f1fd5e",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-016": 3,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8160,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "987bd0660079a85cd81d4a5ab09121ec2d816aeb355d3f7fab1ee3393aa38c97",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-016": 2,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-016": 3,
+          "hSD01-019": 2,
+          "hSD01-017": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8160,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "47b9b249b3a9f8ceb8c7256099590ae67e7c8159a10cc86a0a269531836c31ec",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-021": 2
+        },
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-017": 2,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8161,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "0a987c00ed52cf9d96fe852955dddd3849fa163baa3a5c938593c8999f0e44af",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-021": 2,
+          "hSD01-016": 2
+        },
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-019": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8161,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "064b782d3c31a8e27213e09d3481c8321836a18818e0135304d1bc62657fe1a1",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-017": 1,
+          "hSD01-016": 3
+        },
+        "A": {
+          "hSD01-019": 3,
+          "hSD01-016": 1,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8162,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "aab05076b7a515ad4dd30193bd6d1f20a13af17e7462c36104271ba54db4ebb1",
+      "support": {
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-017": 2,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-019": 2,
+          "hSD01-016": 3,
+          "hSD01-017": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8162,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "d53bb8077e9b8c88f88a396c0f8d094b08cecd2b77279b014f5bc32d7a524094",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 2,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-016": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8163,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "ea32068a389fd7a1cdd6bfd95ac242b23469db7f8fe8d4a5cce4fb659e8507cc",
+      "support": {
+        "A": {
+          "hSD01-021": 2,
+          "hSD01-016": 1
+        },
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-016": 2,
+          "hSD01-017": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8163,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "53ad98168d7c5e410d6f648634d9f6ccdadc673f34810283bada4bab327a464c",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 1,
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8164,
+      "seat": "A",
+      "winner": "A",
+      "sha256": "6a814c4a53904092ea5e05813bd32fb1478acc598b2226e1ec94b1304cb62f4a",
+      "support": {
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-021": 1,
+          "hSD01-016": 1
+        },
+        "B": {
+          "hSD01-017": 3,
+          "hSD01-019": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8164,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "0960cc445f867e3f7099990bbb5f5094c92f15d5dc799b81c0f227cc3a5e93b5",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-019": 2
+        },
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8165,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "7d355470e40f05bb2d437a3ae6c83480c9a766c397d03f258c13c60dd0237068",
+      "support": {
+        "A": {
+          "hSD01-016": 3,
+          "hSD01-019": 3,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-017": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8165,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "0ec9b777633c7fc995881c84e46ad11aebc50ff6158f22757c7c49ad8a4bd6f1",
+      "support": {
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-019": 3,
+          "hSD01-016": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8166,
+      "seat": "A",
+      "winner": "A",
+      "sha256": "73abed526f73912eac1f0c0bdd302d612c93a7dec65744153f703fe1d76be8f6",
+      "support": {
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-019": 1,
+          "hSD01-017": 1,
+          "hSD01-016": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8166,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "b8663f0b7cfa68ba67d35763ae6a14455a9ded841f62bbec6a8a9b79ddef3bed",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 1,
+          "hSD01-016": 2
+        },
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-016": 1,
+          "hSD01-019": 2,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8167,
+      "seat": "A",
+      "winner": "A",
+      "sha256": "b7cf13d5b12f59b015e87891fa47dc5ee3e6963c2ac55f69fcd4dd4e875dcd45",
+      "support": {
+        "A": {
+          "hSD01-017": 3,
+          "hSD01-016": 1,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-021": 1,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8167,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "6a23c54d222642b005cc73591ddfd37a479050af9d5087d6edb62b42b1d8548d",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-016": 3,
+          "hSD01-017": 2,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8168,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "54a1e2a54dedd6d0c0a9a2a6672a597fa857ba31c6d2c4ac105437352d942914",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 2,
+          "hSD01-021": 1,
+          "hSD01-016": 3
+        },
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-019": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8168,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "d72fd55cc121251cdf8408f8e8c9cf5a4c5a4d3aec891967d50528f84726965a",
+      "support": {
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-019": 3,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 2,
+          "hSD01-016": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8169,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "33856a449ea80c57363dbbe4b11c28d2268b23893f06c7f3624d4f683f6d15c6",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 1,
+          "hSD01-016": 3
+        },
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8169,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "137886a2af4c8202eeb28ee716f6ce6be48018c87eca428b72c75b0f9109a472",
+      "support": {
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 2,
+          "hSD01-016": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8170,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "1516aab47e005aad59b82376c156bd2d126204109b5c1c3c6b965f8ab16d5f1e",
+      "support": {
+        "A": {
+          "hSD01-017": 3,
+          "hSD01-019": 2
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-016": 2,
+          "hSD01-017": 2,
+          "hSD01-019": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8170,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "3b5be0f7dc647084a01d6da489e6b9d110c152b79164257398da377e827585fd",
+      "support": {
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-021": 1,
+          "hSD01-019": 2,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8171,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "bf19ea1141ab06211a9a4fa23869956e7bd55dde9a21f9fc5fa422dde719898c",
+      "support": {
+        "A": {
+          "hSD01-016": 3,
+          "hSD01-017": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-019": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8171,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "7e871d5796b8d80af421b36680f28b855c0d9888beef29c4f834dfec41341b4e",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-017": 3,
+          "hSD01-019": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8172,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "b0c36e1cd34f0c6abaee9f83b679c3bdab943b1d777b12376f5aa9700932be4a",
+      "support": {
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 1,
+          "hSD01-016": 3
+        },
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-017": 1,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8172,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "9749ce9254c0e63b19f6cd471cef453aa9e7070457617a770d384539a6287887",
+      "support": {
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8173,
+      "seat": "A",
+      "winner": "A",
+      "sha256": "e30aa3915455e3f96552710500908cbd816fbfea5d602b0d8069850823b24259",
+      "support": {
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-016": 1,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8173,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "e19cb24a23f009c0074ecc5b47016904b78fdd7fec146bd6b5dc6810dec49304",
+      "support": {
+        "B": {},
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8174,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "6d16c32923a8cbfa6a0bf755027fb9b2d3a2259f6a946d4b654a87a7c6783dfc",
+      "support": {
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-021": 2
+        },
+        "B": {
+          "hSD01-019": 2,
+          "hSD01-017": 2,
+          "hSD01-021": 1,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8174,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "8ce1f7b1043215314f4f81b31e0ce02f35aacce4d96337a2c0ecee9841c5bdcc",
+      "support": {
+        "B": {
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-021": 2,
+          "hSD01-016": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8175,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "d1cbaca5cd32fb960c8f438927faab3438d895b5193926ef9d8fa8d8084b77b0",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-017": 3,
+          "hSD01-016": 2,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8175,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "d3b823d2bb6277ccd562720e309e4e5f0d8178c86a72a6af9074a7667dd20fb0",
+      "support": {
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-017": 3,
+          "hSD01-016": 2
+        },
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8176,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "a0432196a1fd0b9c796737413e87baf2c2765c6ab704ff384b9bce2ff6dcd9fe",
+      "support": {
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-021": 2
+        },
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8176,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "6aa9797b6296d850cd715b90e8169049be59ed5b1edd79e17f182120f914247e",
+      "support": {
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-019": 2
+        },
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8177,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "0a6f6e526acc9dee9c49bb9c600c1e5ddbdae2c6fa7682907829298af2c5afd9",
+      "support": {
+        "A": {
+          "hSD01-019": 3,
+          "hSD01-021": 1,
+          "hSD01-017": 2
+        },
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8177,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "f2d97301e196087a075af4a29852aa48e11653932f8c1b5d0b86afab2f84c18d",
+      "support": {
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-016": 3,
+          "hSD01-019": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8178,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "2429166a9757af7b91bbfc3a78a8af5e1a550d5943eed533262f6aa2da90fdff",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-021": 2,
+          "hSD01-016": 1
+        },
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8178,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "ab9d96be053b62706db4e7c2ba8628be175d8005bd8fc5b700dac7a80ff58114",
+      "support": {
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-017": 1,
+          "hSD01-021": 2
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 2,
+          "hSD01-021": 2,
+          "hSD01-016": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8179,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "7d7f5c287daa39e873050a815cdd729b692c1c29cd842d07b68dae7a6b330a0f",
+      "support": {
+        "A": {
+          "hSD01-017": 3,
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-019": 3,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8179,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "20f661b25d273106d5101af5c687aecb55d6fb3668af81d5202f8eaede351c28",
+      "support": {
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-021": 2,
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8180,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "9c3fdb3edba6b00c33fa08c8c14d261edfbdca793a50675b646ff9fb3d19d2be",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-016": 2,
+          "hSD01-019": 2
+        },
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 3,
+          "hSD01-017": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8180,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "ad7eaab0098242895ce1c26c93c96b709325815aa671f5c11cb7c92b8b7c4623",
+      "support": {
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-019": 2
+        },
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-016": 1,
+          "hSD01-019": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8181,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "09b4fe94b1a46d80752b4eab58109b44617ba7f34ff53741068f6ecb56ca4bb5",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-021": 2,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8181,
+      "seat": "B",
+      "winner": "A",
+      "sha256": "5c401ee467acb00afa2cddeb9338dd9d39e74f1d649d4b04395f99c72998f7e7",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-019": 2
+        },
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-017": 3,
+          "hSD01-016": 1,
+          "hSD01-019": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8182,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "68b74cd709230d39af05cfceca3353bc032c57b5d10ae1b6f3d3abc22f84773c",
+      "support": {
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-019": 1,
+          "hSD01-016": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8182,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "61fd412f4b2f32db01e480462002bad94161fd6b3ae47b80bca8eda5556a6d1e",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8183,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "a31dec90d47c97d12b31e913406879094a0b5e1d4254061b050fc33c0162bcfb",
+      "support": {
+        "A": {
+          "hSD01-019": 3,
+          "hSD01-016": 2,
+          "hSD01-021": 2
+        },
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-019": 1,
+          "hSD01-016": 2,
+          "hSD01-017": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8183,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "3e08f12d1e1c10621726da5ab113c553f4a6b0e87cc76f395ddc6d79b04aa221",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-021": 1,
+          "hSD01-017": 3,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-017": 3,
+          "hSD01-016": 2,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8184,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "26d4e2031c3e1ef2d596fb9623d75e038bb7b6f6d30fe57ecbfe01ccd53acef2",
+      "support": {
+        "A": {
+          "hSD01-016": 2
+        },
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 2,
+          "hSD01-017": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8184,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "c793e8ba1dfea5d091bc29a4ff1bbab7baca8ff9b05bcc07e28103590892bb62",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8185,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "7ceaa2e1359be19cdaf14bcc8a8bdba1cda85a9bf5c5c2c027cfa0cd406ecf04",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-016": 3,
+          "hSD01-019": 2
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-017": 1,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8185,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "3082b28e25d22210a7a5a290cf2485cf0b47a0d19dc0994be512a91e77f30f78",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 2,
+          "hSD01-017": 2,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-016": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8186,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "de83d44beb9bb604c634cddeaa63e3b6ae6c173c52c66d81511b470e561c67a3",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-016": 2
+        },
+        "B": {
+          "hSD01-017": 3,
+          "hSD01-019": 2,
+          "hSD01-016": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8186,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "f3187b80f8e55c9fc75c99d320870d19e8a818c6bc920ac92e8a553a98e60688",
+      "support": {
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8187,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "395a39508fe0266097bcc3874b7a94ca2890d4cfe124fd11d031ed897062e077",
+      "support": {
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-016": 1,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-016": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8187,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "414405bd7a5569284acd2350e4cc9cf5ad04f26ecee40a5bd15ad60662a0fe40",
+      "support": {
+        "B": {
+          "hSD01-017": 3,
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-019": 1,
+          "hSD01-021": 1,
+          "hSD01-016": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8188,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "827ae65333fbb8bdb5815163a14043dee68fd7bcc1b06fa8f8848ec4eb824d49",
+      "support": {
+        "A": {
+          "hSD01-016": 3,
+          "hSD01-019": 1,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8188,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "24a88abaa83a4da986effb84dac5465487c32aa89915de9d0183951f046f2c9a",
+      "support": {
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8189,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "4be33c5ec97e7a2ad2d52a104c9ffb2376022a6cf602a309cbd61916d8e598d7",
+      "support": {
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-021": 1,
+          "hSD01-016": 2,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-016": 3,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8189,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "11530968e2b0c60db528c8804eb7683ad6a6f633eb47bcc14b9fe12b1459b693",
+      "support": {
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-019": 1,
+          "hSD01-016": 2,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-019": 3,
+          "hSD01-017": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8190,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "d6c8b36fdf5b0e2b7295ea74dd920a39136f6f3832a38436d97ca6cbfd5bf0c2",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 2,
+          "hSD01-016": 2,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-017": 1,
+          "hSD01-016": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8190,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "85699cb91523a3d40aafeb023c838f625f97d8dfbc51749e7f9cf00588509582",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-017": 3,
+          "hSD01-019": 2,
+          "hSD01-016": 1
+        },
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-021": 2,
+          "hSD01-019": 2,
+          "hSD01-016": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8191,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "4f66a38ca01c3c7c162943c876b08ed1cc2bcd7461d8c725715e4c2feed264a6",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-021": 1,
+          "hSD01-016": 1,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 2,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8191,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "39c6d85b31068068a395b21d19dd24539431189100297c84a89677bae18c6f2d",
+      "support": {
+        "B": {
+          "hSD01-016": 2,
+          "hSD01-019": 2,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-021": 1,
+          "hSD01-016": 1,
+          "hSD01-019": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8192,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "55d61f804356ca336f0d0f0ca63e4c30f644c9b7b3157225ec9b86a53b6271be",
+      "support": {
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-021": 1,
+          "hSD01-017": 1
+        },
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8192,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "d1dca2909190674df26ed3fe90e114ea5809e61927f1bf02aaee0224d99bc1a2",
+      "support": {
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-017": 2,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-021": 2,
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8193,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "e2439f32c5487606bf3ff745ce501946f862bde145defa1748473f6492163d3b",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-021": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-016": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8193,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "ab32f2c5f1e24a151ba2ec577256315d56392269fd61cec2920f41f397860c83",
+      "support": {
+        "B": {
+          "hSD01-021": 2,
+          "hSD01-016": 1,
+          "hSD01-017": 1
+        },
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-017": 2,
+          "hSD01-016": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8194,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "a4ab2d1db14f6848ffe7176f1e22b49269e021db25f91ddd443725ca22603023",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-016": 3,
+          "hSD01-021": 1,
+          "hSD01-019": 2
+        },
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-017": 3,
+          "hSD01-019": 2,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8194,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "73b4b57f491fa5e44d80776b614ba5321d43a269d7e97fe7a63de277b9d51671",
+      "support": {
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        },
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-016": 2,
+          "hSD01-021": 1,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8195,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "1a6d010bfceda6788e1d70790745df91ec7273812af4ba762f8d407196062af2",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-016": 2,
+          "hSD01-021": 2
+        },
+        "B": {
+          "hSD01-019": 1,
+          "hSD01-017": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8195,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "6a8961882e78940654cccee61763ee4e70536c77bfe50a37c5c8d053e134db9a",
+      "support": {
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-016": 2,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-016": 1,
+          "hSD01-017": 2,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8196,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "c9a0481252220cc80809ef16ec5bd5fc9070b0ccb4d16b4a1d2795a9a9446d7f",
+      "support": {
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-019": 1,
+          "hSD01-016": 1
+        },
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-017": 3
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8196,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "0f5674be94515d3c614a6701e680d76f00dfe1e05f999aeefaa6e4d18883e23a",
+      "support": {
+        "B": {
+          "hSD01-016": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-017": 1,
+          "hSD01-016": 1,
+          "hSD01-019": 1,
+          "hSD01-021": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8197,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "aff6464172e373b67d07d48d7d69acd15e2af29597257a811baa0b88f27179a7",
+      "support": {
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-017": 2,
+          "hSD01-019": 1
+        },
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-021": 1,
+          "hSD01-017": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8197,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "46172affca5cbae05ce263627853eb0af5c0ab3437ada7a4b891330cde2adf92",
+      "support": {
+        "B": {
+          "hSD01-016": 3,
+          "hSD01-021": 1,
+          "hSD01-017": 1,
+          "hSD01-019": 1
+        },
+        "A": {
+          "hSD01-021": 1,
+          "hSD01-017": 2,
+          "hSD01-019": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8198,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "937167400f3c7ed40036369d9896752622170788a63b8e20f2e1de4876960e74",
+      "support": {
+        "A": {
+          "hSD01-016": 2,
+          "hSD01-021": 2
+        },
+        "B": {
+          "hSD01-017": 3,
+          "hSD01-019": 1,
+          "hSD01-021": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8198,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "ce59454179b187cbd154886f3a47eba3ee1f40c91a35d1169e1e9a1d957e5867",
+      "support": {
+        "B": {
+          "hSD01-017": 2,
+          "hSD01-019": 3,
+          "hSD01-021": 1,
+          "hSD01-016": 2
+        },
+        "A": {
+          "hSD01-021": 2,
+          "hSD01-016": 2
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8199,
+      "seat": "A",
+      "winner": "B",
+      "sha256": "8200a006a4fb8c24950023c0c3730e79b9b546dfa3e9529e55677f62e0a8c09d",
+      "support": {
+        "A": {
+          "hSD01-017": 2,
+          "hSD01-019": 2,
+          "hSD01-016": 1
+        },
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 3,
+          "hSD01-017": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    },
+    {
+      "seed": 8199,
+      "seat": "B",
+      "winner": "B",
+      "sha256": "79be89ca52c9f54653dc37faf8851d6b298ce3a0053ca581110280dc0237ea89",
+      "support": {
+        "B": {
+          "hSD01-021": 1,
+          "hSD01-019": 2,
+          "hSD01-017": 2,
+          "hSD01-016": 2
+        },
+        "A": {
+          "hSD01-019": 2,
+          "hSD01-017": 3,
+          "hSD01-021": 2,
+          "hSD01-016": 1
+        }
+      },
+      "audit": null
+    }
+  ]
+}

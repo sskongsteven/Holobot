@@ -1,0 +1,827 @@
+{
+  "summary": {
+    "Sora": {
+      "games": 50,
+      "wins": 13,
+      "losses": 37,
+      "draws": 0,
+      "mean_turns": 21.78
+    },
+    "AZKi": {
+      "games": 50,
+      "wins": 40,
+      "losses": 10,
+      "draws": 0,
+      "mean_turns": 20.26
+    },
+    "overall": {
+      "games": 100,
+      "wins": 53,
+      "losses": 47,
+      "draws": 0,
+      "mean_turns": 21.02
+    }
+  },
+  "matches": [
+    {
+      "seed": 2000,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 26,
+      "changed_placements": 9,
+      "trace_sha256": "8438fa249aee9c9ec6f0daa42ce76a101f47f15725c8741a09cab3ced9b13f5e"
+    },
+    {
+      "seed": 2000,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 24,
+      "changed_placements": 4,
+      "trace_sha256": "29662a957a7c983e837f8e9071a5f27ab51877a8046916ce8f37ead1694b571a"
+    },
+    {
+      "seed": 2001,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 24,
+      "changed_placements": 7,
+      "trace_sha256": "fdc7017cb92ae486f7b4187d5052e67fc63730a2930573d0f70f81021126c908"
+    },
+    {
+      "seed": 2001,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "changed_placements": 7,
+      "trace_sha256": "111cace492ea9c68966e19e8278bc925dd651c36f9b20b558729216a184129c5"
+    },
+    {
+      "seed": 2002,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 24,
+      "changed_placements": 7,
+      "trace_sha256": "2ed940d4232d3f00a59d12f7b653079e00a09c242e3c12e64329e8889363a48a"
+    },
+    {
+      "seed": 2002,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "changed_placements": 5,
+      "trace_sha256": "0f735c2149da9173e75171fa38dd992f685371869e37a0470086cbbd577b25e7"
+    },
+    {
+      "seed": 2003,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "changed_placements": 3,
+      "trace_sha256": "8ead5761f686e2b19301f2d7e0dc3ebd4a55698928af4108ad81ac34b001da22"
+    },
+    {
+      "seed": 2003,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "changed_placements": 4,
+      "trace_sha256": "adf8772a82b83466f7ee62b53c69d64940da6047df6ac06af547b4af72e25907"
+    },
+    {
+      "seed": 2004,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 24,
+      "changed_placements": 7,
+      "trace_sha256": "6f49f63bcf6a2598081df8a6a751a152df67382ce6bd43a77dacbabb05a35d18"
+    },
+    {
+      "seed": 2004,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 24,
+      "changed_placements": 0,
+      "trace_sha256": "0c40e595d5b5ed0df925e5609e8f133b9054be1ff0888d4d9bead7f22f301ca9"
+    },
+    {
+      "seed": 2005,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "changed_placements": 3,
+      "trace_sha256": "a806a361d75871a2708c431d3c8d3b58e6e5d7527d557fa29748fa325c775827"
+    },
+    {
+      "seed": 2005,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "changed_placements": 3,
+      "trace_sha256": "87a85e29b59517b076c9e8a21480a411d809995f353578d8859415cd613cc2ab"
+    },
+    {
+      "seed": 2006,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "changed_placements": 5,
+      "trace_sha256": "f7f0b54b54f5194c9f200ff682a08fb7155df71cef8852ccb1525af663b7695e"
+    },
+    {
+      "seed": 2006,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 23,
+      "changed_placements": 5,
+      "trace_sha256": "ec1906e4d4640ba1b278905394156f987e93001a46e5689f68bbce1ad7bb10ef"
+    },
+    {
+      "seed": 2007,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "changed_placements": 4,
+      "trace_sha256": "787b729900eb44416d84abb93d1267cd0161b5d039f49e8ebff6f30d7d3d57e3"
+    },
+    {
+      "seed": 2007,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "changed_placements": 4,
+      "trace_sha256": "e86517e93bc4da27d3df46577c65fe02c1cade7a69b7bfef35f159941bad65b3"
+    },
+    {
+      "seed": 2008,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 21,
+      "changed_placements": 6,
+      "trace_sha256": "56d937988f11b5136f0142ca74e183e8157b82983774e5a274c2ba07f1047ef7"
+    },
+    {
+      "seed": 2008,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "changed_placements": 4,
+      "trace_sha256": "644328264eb0c25c5371bef9961dcda3017fee54e2d6c684564b4cde60298ea2"
+    },
+    {
+      "seed": 2009,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 27,
+      "changed_placements": 7,
+      "trace_sha256": "37ee403735a70a2840b6b7240a3969fd9633ea4f54253021922d8b182cb37cee"
+    },
+    {
+      "seed": 2009,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "changed_placements": 3,
+      "trace_sha256": "b89e6749a4f4065f9eda7c2c608cef6dcae8b7c88890a3239dab1c08ba368d5f"
+    },
+    {
+      "seed": 2010,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "changed_placements": 5,
+      "trace_sha256": "0ada735e67ba74641c9ca276e5d77838961c85413070a70f5f4d4955907a9dd4"
+    },
+    {
+      "seed": 2010,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "changed_placements": 5,
+      "trace_sha256": "17fc03e1fdc43cf000b80eb3e0fb5081c11775e2b45fea1d8d9a628068106f27"
+    },
+    {
+      "seed": 2011,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 24,
+      "changed_placements": 7,
+      "trace_sha256": "7a4666d7174fa4524688cec717fad645b47498790f20338773ede8a324ed45e7"
+    },
+    {
+      "seed": 2011,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "changed_placements": 3,
+      "trace_sha256": "65725ae023585ccf01ea92ed28841f3399cdd5e9fbf65d8bc049c788c75487a6"
+    },
+    {
+      "seed": 2012,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "changed_placements": 6,
+      "trace_sha256": "61770d3c4e61f85bf48c25a14c99335c7ade755e1d7d5f1f909ac24f488dea2c"
+    },
+    {
+      "seed": 2012,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "changed_placements": 4,
+      "trace_sha256": "a30cd0b01f0f70adda61c14a0760822ad298b6ee12afdae2a1bde358d2b8fd55"
+    },
+    {
+      "seed": 2013,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 29,
+      "changed_placements": 9,
+      "trace_sha256": "0d6a4270abdf9f27a9b00e39ec6738a6ce8c319031923f998915aa3955cb2d7f"
+    },
+    {
+      "seed": 2013,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 29,
+      "changed_placements": 6,
+      "trace_sha256": "e81237acb7f9baae639fc36692042589d99442f68293ffbcf87d7b5bf65833a7"
+    },
+    {
+      "seed": 2014,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 19,
+      "changed_placements": 8,
+      "trace_sha256": "04c6b66a7762ab95f183571a04cefdfef8fb9cdd9b0335fc50302b003e17847a"
+    },
+    {
+      "seed": 2014,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 17,
+      "changed_placements": 5,
+      "trace_sha256": "06f62be5a2aad723447e3786f4eeb74aab38c124adcbb59e4f975c9990935156"
+    },
+    {
+      "seed": 2015,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 22,
+      "changed_placements": 7,
+      "trace_sha256": "49c3915cb78972790afce31e5daa6412c5f5415595d539098cb44d8ca44ad2ee"
+    },
+    {
+      "seed": 2015,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 23,
+      "changed_placements": 6,
+      "trace_sha256": "174017b6c5ade706514f4746ed8b48372abdc474a7f58123b7fdd0fde944463a"
+    },
+    {
+      "seed": 2016,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "changed_placements": 4,
+      "trace_sha256": "4400e389d16bd1e98de29939940396a5cf50d077d0a0f2ea1647be33315c94b8"
+    },
+    {
+      "seed": 2016,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "changed_placements": 2,
+      "trace_sha256": "a27a02c7442f6300c4f7e7bc1728664e789c94d47bac05851b8c2068397152ae"
+    },
+    {
+      "seed": 2017,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 24,
+      "changed_placements": 6,
+      "trace_sha256": "e7a94a31255afc62d3f25061c17b5b05faca8c7ff9f8015b56a46b0c19f53d9a"
+    },
+    {
+      "seed": 2017,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 24,
+      "changed_placements": 6,
+      "trace_sha256": "7888423aa1b6c8e1a6e4ff9c83e5dea0de8be8883d0e996f97ffa4785e7e6bbe"
+    },
+    {
+      "seed": 2018,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 27,
+      "changed_placements": 6,
+      "trace_sha256": "ac067b3f74c2a5ccc20836547fcdadd93bb1ffc0107e6f23356774d8b63c0d2a"
+    },
+    {
+      "seed": 2018,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "changed_placements": 3,
+      "trace_sha256": "b3f282a7697d70af1f76df15169857a9f7093786572884203918e440d34e0218"
+    },
+    {
+      "seed": 2019,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "changed_placements": 8,
+      "trace_sha256": "21e41a24744d4e78a072cf212be2b4d649a41005f5e3dabbba42ac27ce51ce84"
+    },
+    {
+      "seed": 2019,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 24,
+      "changed_placements": 5,
+      "trace_sha256": "91ec4843e819ad4317ef59b48c610d1402fdea4b8da28909d811e51aeda147ae"
+    },
+    {
+      "seed": 2020,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "changed_placements": 5,
+      "trace_sha256": "f17df1c8e6f0f590ac2cd9dd39bcd65bdfed6955cb1d60713f6ec5ef3fa8452f"
+    },
+    {
+      "seed": 2020,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 14,
+      "changed_placements": 2,
+      "trace_sha256": "d4f271527dc311df8d010ed8fbf241da2c47b51e9b70119db8af437e71644aad"
+    },
+    {
+      "seed": 2021,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "changed_placements": 3,
+      "trace_sha256": "3cc95dfa258ccd4247e79e390c89330cd2e8d3c6a68a6b70d9953d0b80c3b83e"
+    },
+    {
+      "seed": 2021,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 23,
+      "changed_placements": 4,
+      "trace_sha256": "5d571fc44e3f75be527504b60c6fa69a220fe46c39cefa19a0bea939a0101ebe"
+    },
+    {
+      "seed": 2022,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 27,
+      "changed_placements": 5,
+      "trace_sha256": "f36fa379e0264641f8e9c85dd6fab53d493e4c1fee52439cf6a4bbc159d52042"
+    },
+    {
+      "seed": 2022,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "changed_placements": 7,
+      "trace_sha256": "f0e3edca89ddf19bfe836db859e9b396a355500091011d16f1f7aad1d0939d32"
+    },
+    {
+      "seed": 2023,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "changed_placements": 5,
+      "trace_sha256": "59cde52a8d9842704ffcf3c288c53b48b6dbece2b1394c777ea9daba335f74cc"
+    },
+    {
+      "seed": 2023,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 15,
+      "changed_placements": 2,
+      "trace_sha256": "4921d0270a6599615af9d833742e101c122c5f925ee485e176c8bccf83c0b29c"
+    },
+    {
+      "seed": 2024,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 28,
+      "changed_placements": 6,
+      "trace_sha256": "432fc6fbbf87d5cf128e91f48ff048d42df74fa292f37994362ca4ec26eb6bf3"
+    },
+    {
+      "seed": 2024,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "changed_placements": 5,
+      "trace_sha256": "3794fcb0deb5ddb87f762fa56bfb8d4a171d49cfc664976fb2448f95f86f55ba"
+    },
+    {
+      "seed": 2025,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 26,
+      "changed_placements": 8,
+      "trace_sha256": "f456c8f1b3a425e2aa7405457620db309f22aafb1bcd6c6947eaeb6d16ea058c"
+    },
+    {
+      "seed": 2025,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 25,
+      "changed_placements": 4,
+      "trace_sha256": "ac02b11ce0c7e0e06d5b5a719aca964a0c8b78df4f3a3727dde7084dcf0a0fb6"
+    },
+    {
+      "seed": 2026,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 28,
+      "changed_placements": 8,
+      "trace_sha256": "cd745cc4a1a0aae02249e8d86463a4317886615937f0d442e91a6d34c13bfb3b"
+    },
+    {
+      "seed": 2026,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 26,
+      "changed_placements": 3,
+      "trace_sha256": "465c5042c87489deb41dca21f402a3bc8be1674dc967efa37c21a5ac07e37162"
+    },
+    {
+      "seed": 2027,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 24,
+      "changed_placements": 8,
+      "trace_sha256": "1583433965015f10bb3a7f603f2acf8b0242747e0440ba84bf349611cd49a768"
+    },
+    {
+      "seed": 2027,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "changed_placements": 6,
+      "trace_sha256": "41f2063d52e807ca77af336d7c851691fe0b41f07552558ae97bfc023ca587e1"
+    },
+    {
+      "seed": 2028,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 24,
+      "changed_placements": 10,
+      "trace_sha256": "aefcd0902e1c0a24d1ae0342983a91c54b36bcc2b4f68e28f58ad1f66215f86f"
+    },
+    {
+      "seed": 2028,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "changed_placements": 6,
+      "trace_sha256": "79f1f38b72613e28b38362a3692e7de07ede2ba6ce442ed95397b644aa0cc9d6"
+    },
+    {
+      "seed": 2029,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 19,
+      "changed_placements": 6,
+      "trace_sha256": "b964337dc37c4a51b38ed3cf6ccaf2c42d80529aecb6407d2076ed432058fd73"
+    },
+    {
+      "seed": 2029,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 19,
+      "changed_placements": 4,
+      "trace_sha256": "f2e4f02efd054b5d7e654ee33c9511f478b761970a4f97449f7dd6800c9c346a"
+    },
+    {
+      "seed": 2030,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 26,
+      "changed_placements": 8,
+      "trace_sha256": "8c2b93e6a0b29d6fcb9307afea9dee2db2a6ee067091223a53f863facfdef703"
+    },
+    {
+      "seed": 2030,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "changed_placements": 4,
+      "trace_sha256": "a5d2628545b05825ff007cd0919d14d61e0aecc14220f02aaae9e820875e7cb4"
+    },
+    {
+      "seed": 2031,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "changed_placements": 4,
+      "trace_sha256": "5dd0c5d13e211c478e2554912f2c768d3215ad9eb01d6ebfd7994d20341ef725"
+    },
+    {
+      "seed": 2031,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "changed_placements": 5,
+      "trace_sha256": "941de8321efb8c67704a40736f363a2a331ca5e3c439126246505b2e7318e4ef"
+    },
+    {
+      "seed": 2032,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 18,
+      "changed_placements": 5,
+      "trace_sha256": "90586f0e105e557743d0e39c6aae834ed7fbe77c0503f6390c3a47b8ac03eed4"
+    },
+    {
+      "seed": 2032,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "changed_placements": 3,
+      "trace_sha256": "53420f05f3174c9d642464f897bcfda10ebc9a26b7c8056208b87c986ff5b9b8"
+    },
+    {
+      "seed": 2033,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "changed_placements": 5,
+      "trace_sha256": "832683edda59a830237e9080fa9ce4a4cfbca4492579296c6568030b1230f7c0"
+    },
+    {
+      "seed": 2033,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 22,
+      "changed_placements": 6,
+      "trace_sha256": "5a0901f1b6ef1aaab0ba79389e47563f866b0e7b97ee4111a55c6e67d64800e5"
+    },
+    {
+      "seed": 2034,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 26,
+      "changed_placements": 7,
+      "trace_sha256": "9dbfc19f5a961a5982294c384e623a73e3d93fb4243167e96cb39fcceca72a28"
+    },
+    {
+      "seed": 2034,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "changed_placements": 6,
+      "trace_sha256": "f81d49c3dbd66c43f5be783fbca36c56b5a3aa27707fba5be43e1a642c775785"
+    },
+    {
+      "seed": 2035,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 20,
+      "changed_placements": 7,
+      "trace_sha256": "7b2c2eb35b476830d0669a2249350cf20b67b3840b6d67357ee15bf25ae16dcf"
+    },
+    {
+      "seed": 2035,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "changed_placements": 3,
+      "trace_sha256": "0732a28462cfa0fea19047251f84580962e2b05d08198884a38be74162b68fe1"
+    },
+    {
+      "seed": 2036,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 27,
+      "changed_placements": 6,
+      "trace_sha256": "ab3d2856c6435003eae8314e2e36667985443de72e2038109e32d30ee4be076f"
+    },
+    {
+      "seed": 2036,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 14,
+      "changed_placements": 3,
+      "trace_sha256": "4dfb1ee9aa7403f5fae71c677404c5e1a35c0a72c67736221ca0e7b4ef2bcc19"
+    },
+    {
+      "seed": 2037,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "changed_placements": 7,
+      "trace_sha256": "32c836ad0f6ea691db89c76b845e21ebcfed3e7e6fb00ff11d74b96c890dfa37"
+    },
+    {
+      "seed": 2037,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "changed_placements": 4,
+      "trace_sha256": "eaf056ede863018814ae9ef325c1aba7ff948ce5d828c9465146067b6ef5a19e"
+    },
+    {
+      "seed": 2038,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "changed_placements": 9,
+      "trace_sha256": "5a09836ac8abe0347ac2fdcfa9715b3da93cce4d340813c39c8fbb2b52c52bed"
+    },
+    {
+      "seed": 2038,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 18,
+      "changed_placements": 3,
+      "trace_sha256": "c7e81842afe16193cfba35d0ef9b32576d21a38ee024a27241421a79c8cfbc60"
+    },
+    {
+      "seed": 2039,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 17,
+      "changed_placements": 5,
+      "trace_sha256": "b1651b10633ddf4ba0eed9d46f38cfd891f1217764a5b5fc7a2611254eb75a0b"
+    },
+    {
+      "seed": 2039,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 23,
+      "changed_placements": 5,
+      "trace_sha256": "5a401e52c54e6fb8f8f914d12717ef17d6246e6b1f7e714efcfd164c34c13183"
+    },
+    {
+      "seed": 2040,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 14,
+      "changed_placements": 3,
+      "trace_sha256": "a303fb8d6cc0582026b3781feada34a12006c89008723cd8e854006e59a3f716"
+    },
+    {
+      "seed": 2040,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "changed_placements": 3,
+      "trace_sha256": "85680192f5b5e6c3b482d8395a04f21b9badb18ba7b59521d8c0daba18d75df2"
+    },
+    {
+      "seed": 2041,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 14,
+      "changed_placements": 5,
+      "trace_sha256": "ca4f4f0593d76c4e7b270f216a0ad234f996eaee1dc6dfbf279b2fc45a973c3b"
+    },
+    {
+      "seed": 2041,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "changed_placements": 5,
+      "trace_sha256": "ea69ddcaff97a32f4e6e3ef16e37e5ef2e035edef7e8a04243aa4070a46528ac"
+    },
+    {
+      "seed": 2042,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 16,
+      "changed_placements": 5,
+      "trace_sha256": "2492bd06a5c79aae9698a01bd54ee42c771b67ae87f71c65a522af08404d4d52"
+    },
+    {
+      "seed": 2042,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 14,
+      "changed_placements": 1,
+      "trace_sha256": "b8ecff1e2e573cca8bf560270edcf5d5da74435b46cd94f3f6863e61f282fcf2"
+    },
+    {
+      "seed": 2043,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 23,
+      "changed_placements": 9,
+      "trace_sha256": "827ea39ea0c9dd4287fea578f56aed3427a80f75cffb8df41367b7d1b14f15bc"
+    },
+    {
+      "seed": 2043,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 16,
+      "changed_placements": 3,
+      "trace_sha256": "e25e8b1bc1f729aa73f476ea93f834ca9617350688309ca4b823aba753c8a9c9"
+    },
+    {
+      "seed": 2044,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 15,
+      "changed_placements": 2,
+      "trace_sha256": "28e0f5587c8e648d0de88200ea2899616c48a77ce9016b4c4eabf849563e7861"
+    },
+    {
+      "seed": 2044,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 15,
+      "changed_placements": 2,
+      "trace_sha256": "878a0a936bf8f92bcf81579ee67eebd483085e54d891261dd5839e844ebe9157"
+    },
+    {
+      "seed": 2045,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 24,
+      "changed_placements": 7,
+      "trace_sha256": "27034b91b409d2b24a9ea5e5e98cde23c855e9ddb208e8199bbdb7063573cb1a"
+    },
+    {
+      "seed": 2045,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 26,
+      "changed_placements": 4,
+      "trace_sha256": "f3fbe637278979e7199fca3c483dbf6bccc7afebd364b4031712171a7d1a6c3b"
+    },
+    {
+      "seed": 2046,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 26,
+      "changed_placements": 12,
+      "trace_sha256": "219b6f74b79f595e767c9946a77f109fffd45026c18ccf455a521b3025553b50"
+    },
+    {
+      "seed": 2046,
+      "deck": "AZKi",
+      "result": "loss",
+      "turns": 21,
+      "changed_placements": 0,
+      "trace_sha256": "c57479c9f6988161b70cb99051bdf3c596a7b9abaa0224f888c9e07e3cf9cf74"
+    },
+    {
+      "seed": 2047,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 24,
+      "changed_placements": 7,
+      "trace_sha256": "975d21615836134dae1ac48a05aa87b3476a9b4a416775bcd15fc0d261304faa"
+    },
+    {
+      "seed": 2047,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "changed_placements": 5,
+      "trace_sha256": "a2e8528dfefa76f4ab0e24e1998ae4a4fbc2a692d71a462cbeaab59ef9f386c0"
+    },
+    {
+      "seed": 2048,
+      "deck": "Sora",
+      "result": "loss",
+      "turns": 22,
+      "changed_placements": 8,
+      "trace_sha256": "9bf1ba3cd3ffa5f3d89c0c1a2c468494fc85b12ec2086a34e13d197408f39aa7"
+    },
+    {
+      "seed": 2048,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 20,
+      "changed_placements": 3,
+      "trace_sha256": "e4ef0642b4a714b4396f4ec4b7f98dd025637d5da7d2a27bc248ed2aa3597c8f"
+    },
+    {
+      "seed": 2049,
+      "deck": "Sora",
+      "result": "win",
+      "turns": 24,
+      "changed_placements": 6,
+      "trace_sha256": "a6ca8cdf432ea00527266c71df86f6766afe720a63a95167ed6fdeb72d5d325d"
+    },
+    {
+      "seed": 2049,
+      "deck": "AZKi",
+      "result": "win",
+      "turns": 22,
+      "changed_placements": 4,
+      "trace_sha256": "7ca5cf30029b2acefc93f23f9d2c97cbffee2990b63896fb25c04372a18b6395"
+    }
+  ]
+}

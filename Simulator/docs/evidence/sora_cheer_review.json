@@ -1,0 +1,1941 @@
+[
+  {
+    "seed": 1007,
+    "trace_sha256": "eb8900a0a73df0000281bf541dc699ab240d735c00181e53be6162bb8a0bc484",
+    "choices": [
+      {
+        "turn": 1,
+        "cheer": "hY01-001",
+        "proposed": "Center",
+        "reason": "White Cheer \u2192 Center: pays for Art 1.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 0,
+          "Back1": 0,
+          "Back2": 0
+        }
+      },
+      {
+        "turn": 3,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back3",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 40,
+          "Back2": 20,
+          "Back3": 20
+        }
+      },
+      {
+        "turn": 5,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back3",
+        "damage_by_recipient": {
+          "Center": 110,
+          "Back1": 110,
+          "Back2": 110,
+          "Back3": 110,
+          "Back4": 110
+        }
+      },
+      {
+        "turn": 7,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 110,
+          "Back1": 110,
+          "Back2": 50,
+          "Back3": 110,
+          "Back4": 110
+        }
+      },
+      {
+        "turn": 9,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 11,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 13,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 15,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 110,
+          "Back1": 110,
+          "Back2": 110,
+          "Back3": 110,
+          "Back4": 110,
+          "Back5": 110
+        }
+      },
+      {
+        "turn": 17,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 110,
+          "Back1": 110,
+          "Back2": 50,
+          "Back3": 110,
+          "Back4": 110,
+          "Back5": 110
+        }
+      },
+      {
+        "turn": 19,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 21,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 23,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 25,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 27,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 29,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      }
+    ]
+  },
+  {
+    "seed": 1008,
+    "trace_sha256": "476e9a095e80b6b1f440544d310304d6abb593b09010f31d62a5c2b074e8aaea",
+    "choices": [
+      {
+        "turn": 1,
+        "cheer": "hY02-001",
+        "proposed": "Center",
+        "reason": "Green Cheer \u2192 Center: pays for Art 1.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 0,
+          "Back1": 0
+        }
+      },
+      {
+        "turn": 3,
+        "cheer": "hY01-001",
+        "proposed": "Back1",
+        "reason": "White Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20
+        }
+      },
+      {
+        "turn": 5,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20
+        }
+      },
+      {
+        "turn": 7,
+        "cheer": "hY01-001",
+        "proposed": "Back4",
+        "reason": "White Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20
+        }
+      },
+      {
+        "turn": 9,
+        "cheer": "hY01-001",
+        "proposed": "Back4",
+        "reason": "White Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 11,
+        "cheer": "hY01-001",
+        "proposed": "Back5",
+        "reason": "White Cheer \u2192 Back5: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 13,
+        "cheer": "hY01-001",
+        "proposed": "Back4",
+        "reason": "White Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 15,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 17,
+        "cheer": "hY01-001",
+        "proposed": "Back4",
+        "reason": "White Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 19,
+        "cheer": "hY01-001",
+        "proposed": "Back5",
+        "reason": "White Cheer \u2192 Back5: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 21,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 23,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 25,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 27,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 29,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      }
+    ]
+  },
+  {
+    "seed": 1011,
+    "trace_sha256": "a55455bd11816b1058b9ac2ca7aa02e083d66884f98b5ec87487d08b58f21ca3",
+    "choices": [
+      {
+        "turn": 2,
+        "cheer": "hY02-001",
+        "proposed": "Center",
+        "reason": "Green Cheer \u2192 Center: pays for Art 1 this turn.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 40,
+          "Back2": 20,
+          "Back3": 0,
+          "Back4": 0
+        }
+      },
+      {
+        "turn": 4,
+        "cheer": "hY01-001",
+        "proposed": "Back1",
+        "reason": "White Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back5",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 6,
+        "cheer": "hY01-001",
+        "proposed": "Back1",
+        "reason": "White Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back3",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 8,
+        "cheer": "hY02-001",
+        "proposed": "Back3",
+        "reason": "Green Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back3",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 10,
+        "cheer": "hY02-001",
+        "proposed": "Back5",
+        "reason": "Green Cheer \u2192 Back5: pays for Art 1 if it enters Collab.",
+        "chosen": "Back3",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 12,
+        "cheer": "hY02-001",
+        "proposed": "Back3",
+        "reason": "Green Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back3",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 14,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back3",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 16,
+        "cheer": "hY01-001",
+        "proposed": "Back5",
+        "reason": "White Cheer \u2192 Back5: pays for Art 1 if it enters Collab.",
+        "chosen": "Back3",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 18,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back3",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 20,
+        "cheer": "hY01-001",
+        "proposed": "Back5",
+        "reason": "White Cheer \u2192 Back5: pays for Art 1 if it enters Collab.",
+        "chosen": "Back3",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 22,
+        "cheer": "hY01-001",
+        "proposed": "Back5",
+        "reason": "White Cheer \u2192 Back5: pays for Art 1 if it enters Collab.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back2": 0,
+          "Back3": 0,
+          "Back4": 0,
+          "Back5": 0
+        }
+      },
+      {
+        "turn": 24,
+        "cheer": "hY02-001",
+        "proposed": "Back3",
+        "reason": "Green Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 26,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 110,
+          "Back1": 110,
+          "Back2": 110,
+          "Back3": 110,
+          "Back4": 110,
+          "Back5": 110
+        }
+      },
+      {
+        "turn": 28,
+        "cheer": "hY02-001",
+        "proposed": "Back3",
+        "reason": "Green Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back3",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      }
+    ]
+  },
+  {
+    "seed": 1013,
+    "trace_sha256": "f6acb7bbb8066627a57c88c0045ef2509748ebde4a4e99c500c47174acb41b96",
+    "choices": [
+      {
+        "turn": 1,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 0,
+          "Back1": 0,
+          "Back2": 0
+        }
+      },
+      {
+        "turn": 3,
+        "cheer": "hY02-001",
+        "proposed": "Center",
+        "reason": "Green Cheer \u2192 Center: pays for Art 1 this turn.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20
+        }
+      },
+      {
+        "turn": 5,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 7,
+        "cheer": "hY01-001",
+        "proposed": "Back5",
+        "reason": "White Cheer \u2192 Back5: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 9,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 11,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 13,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 15,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 17,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 19,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 21,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 23,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 25,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 27,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 29,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      }
+    ]
+  },
+  {
+    "seed": 1017,
+    "trace_sha256": "5bb8fa11a86acc5709154569247ae9bd041b05d04801a286801db58a4a65e489",
+    "choices": [
+      {
+        "turn": 2,
+        "cheer": "hY02-001",
+        "proposed": "Center",
+        "reason": "Green Cheer \u2192 Center: pays for Art 1 this turn.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 40
+        }
+      },
+      {
+        "turn": 4,
+        "cheer": "hY01-001",
+        "proposed": "Back1",
+        "reason": "White Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20
+        }
+      },
+      {
+        "turn": 6,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20
+        }
+      },
+      {
+        "turn": 8,
+        "cheer": "hY01-001",
+        "proposed": "Center",
+        "reason": "White Cheer \u2192 Center: pays for Art 1 this turn.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back2": 0,
+          "Back3": 30,
+          "Back4": 30,
+          "Back5": 30
+        }
+      },
+      {
+        "turn": 10,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50
+        }
+      },
+      {
+        "turn": 12,
+        "cheer": "hY02-001",
+        "proposed": "Back5",
+        "reason": "Green Cheer \u2192 Back5: pays for Art 1.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 14,
+        "cheer": "hY02-001",
+        "proposed": "Back5",
+        "reason": "Green Cheer \u2192 Back5: pays for Art 1.",
+        "chosen": "Back5",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 16,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back5",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 18,
+        "cheer": "hY01-001",
+        "proposed": "Back1",
+        "reason": "White Cheer \u2192 Back1: pays for Art 1.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 20,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back5",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 22,
+        "cheer": "hY02-001",
+        "proposed": "Back5",
+        "reason": "Green Cheer \u2192 Back5: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 60
+        }
+      },
+      {
+        "turn": 24,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back5",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 80,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 26,
+        "cheer": "hY02-001",
+        "proposed": "Back5",
+        "reason": "Green Cheer \u2192 Back5: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 110
+        }
+      },
+      {
+        "turn": 28,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 2 if it enters Collab.",
+        "chosen": "Back5",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 80,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 30,
+        "cheer": "hY02-001",
+        "proposed": "Back5",
+        "reason": "Green Cheer \u2192 Back5: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 110
+        }
+      }
+    ]
+  },
+  {
+    "seed": 1025,
+    "trace_sha256": "91b11e878c76cfc606bc692dd04f3f88dbf3fb9964d167355f0df7252a5ddb5f",
+    "choices": [
+      {
+        "turn": 1,
+        "cheer": "hY01-001",
+        "proposed": "Back1",
+        "reason": "White Cheer \u2192 Back1: pays for Art 1.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 0,
+          "Back1": 0
+        }
+      },
+      {
+        "turn": 3,
+        "cheer": "hY02-001",
+        "proposed": "Center",
+        "reason": "Green Cheer \u2192 Center: pays for Art 1 this turn.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20
+        }
+      },
+      {
+        "turn": 5,
+        "cheer": "hY01-001",
+        "proposed": "Back1",
+        "reason": "White Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back2",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20
+        }
+      },
+      {
+        "turn": 7,
+        "cheer": "hY01-001",
+        "proposed": "Back4",
+        "reason": "White Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back5",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 9,
+        "cheer": "hY01-001",
+        "proposed": "Back1",
+        "reason": "White Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back4",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 11,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back5",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 13,
+        "cheer": "hY01-001",
+        "proposed": "Back1",
+        "reason": "White Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back5",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 15,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back5",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 17,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 0,
+          "Back1": 0,
+          "Back2": 60,
+          "Back3": 0,
+          "Back4": 0
+        }
+      },
+      {
+        "turn": 19,
+        "cheer": "hY01-001",
+        "proposed": "Center",
+        "reason": "White Cheer \u2192 Center: pays for Art 2 this turn.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 60,
+          "Back1": 50,
+          "Back2": 60,
+          "Back3": 50,
+          "Back4": 60,
+          "Back5": 60
+        }
+      },
+      {
+        "turn": 21,
+        "cheer": "hY01-001",
+        "proposed": "Back5",
+        "reason": "White Cheer \u2192 Back5: pays for Art 1 if it enters Collab.",
+        "chosen": "Back4",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 23,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back4",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 25,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back4",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 27,
+        "cheer": "hY01-001",
+        "proposed": "Back4",
+        "reason": "White Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back4",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      }
+    ]
+  },
+  {
+    "seed": 1038,
+    "trace_sha256": "d17ec6db9acedc7ff10aa42e6739d1d5713fd69e3092217ed4cedf82c3011db6",
+    "choices": [
+      {
+        "turn": 1,
+        "cheer": "hY01-001",
+        "proposed": "Center",
+        "reason": "White Cheer \u2192 Center: pays for Art 1.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 0,
+          "Back1": 0
+        }
+      },
+      {
+        "turn": 3,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20
+        }
+      },
+      {
+        "turn": 5,
+        "cheer": "hY01-001",
+        "proposed": "Back1",
+        "reason": "White Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20
+        }
+      },
+      {
+        "turn": 7,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20
+        }
+      },
+      {
+        "turn": 9,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 11,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 13,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 15,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 17,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 19,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 21,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 23,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 25,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 27,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 20
+        }
+      },
+      {
+        "turn": 29,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 50,
+          "Back3": 20,
+          "Back4": 40,
+          "Back5": 30
+        }
+      }
+    ]
+  },
+  {
+    "seed": 1042,
+    "trace_sha256": "3b71c54636d4cdf021211577c80ca0911435a8aefcf072e35996f5e55cf99463",
+    "choices": [
+      {
+        "turn": 1,
+        "cheer": "hY01-001",
+        "proposed": "Back1",
+        "reason": "White Cheer \u2192 Back1: pays for Art 1.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 0,
+          "Back1": 0
+        }
+      },
+      {
+        "turn": 3,
+        "cheer": "hY01-001",
+        "proposed": "Back1",
+        "reason": "White Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 0,
+          "Back1": 0,
+          "Back2": 0
+        }
+      },
+      {
+        "turn": 5,
+        "cheer": "hY01-001",
+        "proposed": "Back3",
+        "reason": "White Cheer \u2192 Back3: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 0,
+          "Back1": 0,
+          "Back2": 0,
+          "Back3": 0
+        }
+      },
+      {
+        "turn": 7,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 40
+        }
+      },
+      {
+        "turn": 9,
+        "cheer": "hY02-001",
+        "proposed": "Back5",
+        "reason": "Green Cheer \u2192 Back5: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 40
+        }
+      },
+      {
+        "turn": 11,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 40
+        }
+      },
+      {
+        "turn": 13,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 40
+        }
+      },
+      {
+        "turn": 15,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 40
+        }
+      },
+      {
+        "turn": 17,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 40
+        }
+      },
+      {
+        "turn": 19,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 40
+        }
+      },
+      {
+        "turn": 21,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 40
+        }
+      },
+      {
+        "turn": 23,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 40
+        }
+      },
+      {
+        "turn": 25,
+        "cheer": "hY02-001",
+        "proposed": "Back4",
+        "reason": "Green Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 20,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 20,
+          "Back5": 40
+        }
+      },
+      {
+        "turn": 27,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 20,
+          "Back1": 80,
+          "Back2": 20,
+          "Back3": 20,
+          "Back4": 70,
+          "Back5": 60
+        }
+      }
+    ]
+  },
+  {
+    "seed": 1044,
+    "trace_sha256": "55c184bade989fbc269eeb92afcb6e13dca52a122c030ff617e7c8b20f73926a",
+    "choices": [
+      {
+        "turn": 1,
+        "cheer": "hY02-001",
+        "proposed": "Center",
+        "reason": "Green Cheer \u2192 Center: pays for Art 1.",
+        "chosen": "Center",
+        "damage_by_recipient": {
+          "Center": 0,
+          "Back1": 0,
+          "Back2": 0,
+          "Back3": 0
+        }
+      },
+      {
+        "turn": 3,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 30,
+          "Back1": 30,
+          "Back2": 30,
+          "Back3": 30,
+          "Back4": 30
+        }
+      },
+      {
+        "turn": 5,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 7,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 9,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 11,
+        "cheer": "hY01-001",
+        "proposed": "Back2",
+        "reason": "White Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 13,
+        "cheer": "hY01-001",
+        "proposed": "Back4",
+        "reason": "White Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 15,
+        "cheer": "hY01-001",
+        "proposed": "Back4",
+        "reason": "White Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 17,
+        "cheer": "hY01-001",
+        "proposed": "Back4",
+        "reason": "White Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 19,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 21,
+        "cheer": "hY02-001",
+        "proposed": "Back1",
+        "reason": "Green Cheer \u2192 Back1: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 23,
+        "cheer": "hY02-001",
+        "proposed": "Back2",
+        "reason": "Green Cheer \u2192 Back2: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      },
+      {
+        "turn": 25,
+        "cheer": "hY01-001",
+        "proposed": "Back4",
+        "reason": "White Cheer \u2192 Back4: pays for Art 1 if it enters Collab.",
+        "chosen": "Back1",
+        "damage_by_recipient": {
+          "Center": 50,
+          "Back1": 50,
+          "Back2": 50,
+          "Back3": 50,
+          "Back4": 50,
+          "Back5": 50
+        }
+      }
+    ]
+  }
+]

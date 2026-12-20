@@ -1,0 +1,5234 @@
+{
+  "sora": "hold",
+  "azki": "limited",
+  "summary": {
+    "by_first": {
+      "A": {
+        "A": {
+          "wins": 35,
+          "first_life": 83,
+          "first_art_median": 2,
+          "never_had_art": 1,
+          "empty": 10,
+          "performances": 618
+        },
+        "B": {
+          "wins": 65,
+          "first_life": 15,
+          "first_art_median": 1.0,
+          "never_had_art": 0,
+          "empty": 7,
+          "performances": 683
+        }
+      },
+      "B": {
+        "A": {
+          "wins": 24,
+          "first_life": 30,
+          "first_art_median": 1.0,
+          "never_had_art": 0,
+          "empty": 15,
+          "performances": 632
+        },
+        "B": {
+          "wins": 76,
+          "first_life": 69,
+          "first_art_median": 2.0,
+          "never_had_art": 0,
+          "empty": 6,
+          "performances": 608
+        }
+      }
+    },
+    "paired_winners": {
+      "BA": 11,
+      "AA": 13,
+      "BB": 54,
+      "AB": 22
+    },
+    "activations": 0,
+    "branches": 0,
+    "missed_life": 0,
+    "missed_wins": 0
+  },
+  "matches": [
+    {
+      "seed": 9200,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 9,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 10,
+          "empty": 0
+        }
+      },
+      "setup": "e02ffe57438c5820c6308263950173532b7faa9d47c1feca1916877abde74ae4",
+      "trace": "106eba78ca58cb10316e40f948ad657b283d18effa830f1a9e78a4d1436f19b8",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9200,
+      "first": "B",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "e02ffe57438c5820c6308263950173532b7faa9d47c1feca1916877abde74ae4",
+      "trace": "bf60c3d5b61c34580aea5a5206ec56763c9b2fb4f64012304cc306a5bbde5179",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9201,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "bed95e5393c763332b04380cf089db7a563b4ab4b0807f49809029d65d46c852",
+      "trace": "aea690b0dbdda2c66e7cfe44f676daa3b38bd1932cf9e97b816d62ec2fb347a9",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9201,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "bed95e5393c763332b04380cf089db7a563b4ab4b0807f49809029d65d46c852",
+      "trace": "4231087027b9bc51b01aa41f881bfadfdeef24078aadfb5e9e61b39e1674c389",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9202,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "607567782f2fb0f9ee78b27fc63a2c97ce1a715191d0a24e522981cb212f7838",
+      "trace": "a612f1196f77e96aadd268eadd6e9a4f655e9bd3a2e71ff7491c47e386174ead",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9202,
+      "first": "B",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "607567782f2fb0f9ee78b27fc63a2c97ce1a715191d0a24e522981cb212f7838",
+      "trace": "ba0f46c6ffe5403d48c0f425ca4730854daba69359dc404c1fe03393eff5fca8",
+      "transfers": [],
+      "sora_skills": {}
+    },
+    {
+      "seed": 9203,
+      "first": "A",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "c6e594189de092b10fb01f185ae2ce75d34116b6eb10fc6b7b45cd12dbba21f2",
+      "trace": "feffc73ca01c9ce8f6e2b053f8d6817aba679a30f38f5f0e91a9e339dc133a31",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9203,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "c6e594189de092b10fb01f185ae2ce75d34116b6eb10fc6b7b45cd12dbba21f2",
+      "trace": "f8a532c976aae1a85cef0a6a9714ab55d8437794fc3a989aa685778ebe38048e",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9204,
+      "first": "A",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 4,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "e8b7208b32595e6642c02975617fa67ab260c2694be5e2934bb0512fdd927be8",
+      "trace": "11a8b1617a8210411900d65cdff0e2158647118dc5419260cc8eaeb424eb2e62",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9204,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "e8b7208b32595e6642c02975617fa67ab260c2694be5e2934bb0512fdd927be8",
+      "trace": "51f00cbc1db8f219eef70eaf0a5f354bd1c29cfa18acf19c59e8df53abdca8e2",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9205,
+      "first": "A",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "943d620db39181d5cad94d2b9fbb05a727c2f024cc7266087aaca0ab064cfdd8",
+      "trace": "988229d61185544cbca7ac789ac75322407f6a89af4b90edd7e18c5304c1f3e1",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9205,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "943d620db39181d5cad94d2b9fbb05a727c2f024cc7266087aaca0ab064cfdd8",
+      "trace": "91e316dc99fb44aeb1cf8ae9196d575a6fc6a8705aedf34ae141666200cd7a91",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9206,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "14cc1a171a8501d92a7dd56d007f7c3d821990182712d2c066a95a9910f4fe82",
+      "trace": "f78050d26f5e8a25b3faac3e518fe6009c559684ff2003f7b19a7616de56c37b",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9206,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "14cc1a171a8501d92a7dd56d007f7c3d821990182712d2c066a95a9910f4fe82",
+      "trace": "b6ed0d5fd2cb99c5aaa58f6efb45fac2a04f9481f3f98a8e9327f3a9c6af406f",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9207,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 9,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 10,
+          "empty": 0
+        }
+      },
+      "setup": "88ffe9a8511ba8d4648a461b2daa5cb90699afa54937cfff9a03637552c731cb",
+      "trace": "17dd0c5018cba022ff181a097533f9f281a17180b9015fcba9dd5476171396c0",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9207,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "88ffe9a8511ba8d4648a461b2daa5cb90699afa54937cfff9a03637552c731cb",
+      "trace": "0d9d442585c05d2fcbcfedfb027a7aaec94b24ba13b0ca4efeb7d8d84d615efb",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9208,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "6f790d8133215a22a268335508c19be9d650347095897fe941c00defda44238e",
+      "trace": "920d10516166d1965bfa82a7e0e35aeeeeb280e9e6074a6249ed418e61c52616",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9208,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "6f790d8133215a22a268335508c19be9d650347095897fe941c00defda44238e",
+      "trace": "2fbbf03e808cf63c8f2d0d67c50ca4a403f586196c4df719396274da47e15f43",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9209,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "ada2fdc98accc49345491a96f7032adb4ce07f771e20a45dee43c28d10aeee94",
+      "trace": "65d1927d8a47cd29ab06b80fe33a4a6a74d43415ef9b9b56ea4267b06913f510",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9209,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "ada2fdc98accc49345491a96f7032adb4ce07f771e20a45dee43c28d10aeee94",
+      "trace": "aa8ba5d4e64d661566fa0de9949f0a7b20f7c329add6d8e2f01fc0c85ffda084",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9210,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 9,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 9,
+          "empty": 0
+        }
+      },
+      "setup": "00e5e0c448efe950747806dc3cf44438a129f7b17608ed68ef8cd8e1d65f0bd4",
+      "trace": "997e94eeb28e0d846e10ed96a159d3baf2cd7b7d0176b519d787889779a0cf4f",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9210,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "00e5e0c448efe950747806dc3cf44438a129f7b17608ed68ef8cd8e1d65f0bd4",
+      "trace": "b09a4624b7026e589d9fcd2f75934268cbcf72c000b8523f629935e42627cc37",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9211,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "4ab3cda13d996f3877fce0e7664b371bc72b0a9b936ae04345f2b03e36eba2e1",
+      "trace": "fc15fce3d8db83dc681cd687946bf9427db181ccf347c4af66e34b72961e65b1",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9211,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "4ab3cda13d996f3877fce0e7664b371bc72b0a9b936ae04345f2b03e36eba2e1",
+      "trace": "eda47d890ff445d0bc2deb3d69902698efeffc0b87132fce930810de8a3c4787",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9212,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "aeba9cc0439ed402d907648ac6a4f9ce4e4632aa3db3ad7023200cbc1074bd67",
+      "trace": "8656ebb7e3fc97331554995551f4828e354910bc4edef9c9b51367bf6c167e2d",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9212,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "aeba9cc0439ed402d907648ac6a4f9ce4e4632aa3db3ad7023200cbc1074bd67",
+      "trace": "a1c2f8016dc3fc2fdf73c7ea37869c8a91c82ea431561a38fef08dfe8e2a027e",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9213,
+      "first": "A",
+      "winner": "A",
+      "first_life": null,
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 1,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 1,
+          "empty": 0
+        }
+      },
+      "setup": "890eb990a6465be207d18c75b82b0a5bc60dfc2dbca08f97e7fa75b338e0fd8a",
+      "trace": "5e05f48088207bb8b6c4137a469ef29134e2ccbba9494a96b9ac328b2deec9af",
+      "transfers": [],
+      "sora_skills": {}
+    },
+    {
+      "seed": 9213,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "890eb990a6465be207d18c75b82b0a5bc60dfc2dbca08f97e7fa75b338e0fd8a",
+      "trace": "d50ff1db8df2eb3f15d8ba2ec2050e5c6282c25420dac03dab333f496b13d5bb",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9214,
+      "first": "A",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "c1c62b5f812a78bbf31e998f007ec7603231d72d169bf999efce30a361ffa308",
+      "trace": "5b6f3c31c5eb598a1866cfe7e7a88a3bd79816e39051b984d462da6430ab9b6f",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9214,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "c1c62b5f812a78bbf31e998f007ec7603231d72d169bf999efce30a361ffa308",
+      "trace": "2f310112480c79b968c7522fbf56a7fbe3d0cfba6632a4d7fcbf637013d46142",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9215,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "021e93cc5211bd61b9d30891159e7c2acf41b5bccaf8e0ca598ab00f171b0d51",
+      "trace": "9354db67e22de781273573f55fb4550f45ddd0f5adeee90b748fc41b75d4b1a6",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9215,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 4,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 4,
+          "empty": 0
+        }
+      },
+      "setup": "021e93cc5211bd61b9d30891159e7c2acf41b5bccaf8e0ca598ab00f171b0d51",
+      "trace": "adc4d355390825813125e925896775c1ef2919a207463f006ce3a02ed31099e8",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9216,
+      "first": "A",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 3,
+          "first_art_global": 5,
+          "performances": 4,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "68d157bf8ba61f935a86ec881f182aa1142e8570c00384b5db11572d1e05937a",
+      "trace": "543a6d13d714e83cd02fa8f83c407124719af3ca5fde520ed48be62c163f2e0a",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9216,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 4,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 4,
+          "empty": 0
+        }
+      },
+      "setup": "68d157bf8ba61f935a86ec881f182aa1142e8570c00384b5db11572d1e05937a",
+      "trace": "47c584bd06ebf84ade134caad684e0f96dbcb43680bc18718465c39a020f275e",
+      "transfers": [],
+      "sora_skills": {}
+    },
+    {
+      "seed": 9217,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "8243a13bb016e70568c4931bdfe16edf39da9c0e17df2927b1acafa4bf4c4a68",
+      "trace": "8128820bb31c61dc9e5f824370ab900ae01f1846ae6ed8361bd4191c83e23b16",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9217,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "8243a13bb016e70568c4931bdfe16edf39da9c0e17df2927b1acafa4bf4c4a68",
+      "trace": "3a8b9bbd1575e955c22e65d4472531a0bd67225e3797e052e6ed9db7c65bdf69",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9218,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "b0be4f393b3ad81b4f9b086a4adc8df6b6708f20143c1666078cb8ff74054664",
+      "trace": "caa177894418299a50ca8dfbcba5074e5fecb15d76d3fc16dd2dc278ca7b42fa",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9218,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "b0be4f393b3ad81b4f9b086a4adc8df6b6708f20143c1666078cb8ff74054664",
+      "trace": "5dad91ad7396757d601f611164a28291d4fa402b1e4b4509909f174f6692a960",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9219,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "69f95386376f37cb78e83dd02669d4a1aebfee2e629a507c741a962768f0c70f",
+      "trace": "23b777ea34840741c8fee4a8f6898289c3a3a8637188616313f3592d77fbe59d",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9219,
+      "first": "B",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 3,
+          "first_art_global": 5,
+          "performances": 7,
+          "empty": 1
+        }
+      },
+      "setup": "69f95386376f37cb78e83dd02669d4a1aebfee2e629a507c741a962768f0c70f",
+      "trace": "d02566a67a5b7d4c4521c8b16f7290fa217e93cabddd492f722bdc398bbe5869",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9220,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 3,
+          "first_art_global": 6,
+          "performances": 6,
+          "empty": 2
+        }
+      },
+      "setup": "baf6cf6b49ef64e8b859a9bca38f0c85a9d052ad8ba098df1415d6d36ec6dca4",
+      "trace": "ae55ea1f5ec41b67559dd2c7cee6d80da0bc791f73da92ef1efdbf67bfe33d3e",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9220,
+      "first": "B",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 3,
+          "first_art_global": 5,
+          "performances": 5,
+          "empty": 1
+        }
+      },
+      "setup": "baf6cf6b49ef64e8b859a9bca38f0c85a9d052ad8ba098df1415d6d36ec6dca4",
+      "trace": "c972fc594d4a9cbec513d3898414260f65f6d90e837485c6da852ce06538156b",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9221,
+      "first": "A",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "8255a80896443676d1ec33421df08427d97472e2448c36939efd531a282483b2",
+      "trace": "f412599f2f2d262daad6f731585a516a94d5a099e63db4d3676e94a455099d44",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9221,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 2,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 2,
+          "empty": 0
+        }
+      },
+      "setup": "8255a80896443676d1ec33421df08427d97472e2448c36939efd531a282483b2",
+      "trace": "cc0783582e1c2fa8c261198ddd6f8ab094b83af67b3240d855ac4cc1c706bbb8",
+      "transfers": [],
+      "sora_skills": {}
+    },
+    {
+      "seed": 9222,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "d3e80ae829efefd38bf7b652a6b5cd21b0714492b72a0c22eff1796b591d0912",
+      "trace": "4781ca5bbd60566fdf7c1d4901162f562ed76b7d89c15ad97b8c5d2c049f4d45",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9222,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "d3e80ae829efefd38bf7b652a6b5cd21b0714492b72a0c22eff1796b591d0912",
+      "trace": "3020dd7da84a1d07a24868e5a39c723f63710eaff3283921886653319f4df5a0",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9223,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "f142b855ea07cab5e5e6b535df35210c4acff169e7da749c94b6b6dc43736f4e",
+      "trace": "bf7985485f2b8a31ec8168d323d969da7ce589f0b78d2434735afcd3de711001",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9223,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "f142b855ea07cab5e5e6b535df35210c4acff169e7da749c94b6b6dc43736f4e",
+      "trace": "7dbda03e7115a3a059965b0082b7caeac49094508449f362b7d96b82e5a63e3f",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9224,
+      "first": "A",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "a9cb7ad332bbb228396f6d2d4b1614f89435feb1ba1bebac43d8f168cd659644",
+      "trace": "75732fb909e1679f45ef9bca553bf85c3c2efdab3659616ea4b7544bf24fc49e",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9224,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "a9cb7ad332bbb228396f6d2d4b1614f89435feb1ba1bebac43d8f168cd659644",
+      "trace": "f6db781a64de8752f7bbeeabff2331e3e9a9ab287c3625b655a55e8955717375",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9225,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "8305cc7ab305076dad8adc2689c790c0a85f71720fb55d1021162ace6402a163",
+      "trace": "2b294728cdd355004dd146b7a49efe04ec2f152b7ee861899fd584ad1c148df6",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9225,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 10,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 9,
+          "empty": 0
+        }
+      },
+      "setup": "8305cc7ab305076dad8adc2689c790c0a85f71720fb55d1021162ace6402a163",
+      "trace": "78477af59a27762da5f991fd714836c6e186a9663c2a0d5399f75bde9ca5b60e",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9226,
+      "first": "A",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 9,
+          "empty": 0
+        }
+      },
+      "setup": "5afe4ff9d7691ce51ab62819fb11fb010d54ab05446d326db97708fb949afd14",
+      "trace": "4115ca15955ad48b0cae377297faf4b024889de28b2fb7e9c47a092f03a0e836",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9226,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "5afe4ff9d7691ce51ab62819fb11fb010d54ab05446d326db97708fb949afd14",
+      "trace": "154b9210307070a8dba1bc0b55b5e10556956d36eea2ee4f49207ce57d8df3ac",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9227,
+      "first": "A",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "f8d6ef0661c7d7c6cb58f44d81497e2212336608a82d2bf5d0e8b02ee59dfc2e",
+      "trace": "9f96c517311998fae1287178acc5f4d01600f52a6d653959be39d8e78e733f15",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9227,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "f8d6ef0661c7d7c6cb58f44d81497e2212336608a82d2bf5d0e8b02ee59dfc2e",
+      "trace": "cdc6a6b2cd2d141d3cfe1355a3b029a04eaab8eb3b6391ef9e55af005c78fd80",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9228,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 4
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "91aec85855aab2f83eb23bb7d660849eb09640af363849f92fe49078ea716ca6",
+      "trace": "29439c7a963090acfebc56b1091ea12345160c74e221a3de87ffd1e50a2fcc1a",
+      "transfers": [],
+      "sora_skills": {}
+    },
+    {
+      "seed": 9228,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "91aec85855aab2f83eb23bb7d660849eb09640af363849f92fe49078ea716ca6",
+      "trace": "ce8e2878132c62f063611c2e5481d737f1858f8215789aba6e554d2e1bc37b2c",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9229,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "282c1cc4c5df13b0cb481170b29030b4a2440aed414ce6139ad89d4aef6c25ea",
+      "trace": "e25399e3cbf7c7d87b9f0893b380e3151dc4d8a7ecd8b1405785b2150ab278d1",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9229,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "282c1cc4c5df13b0cb481170b29030b4a2440aed414ce6139ad89d4aef6c25ea",
+      "trace": "9d09bbac933173d6c08739b3085dce3792158fbf48da13b88618a7e09ad4f5d7",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9230,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "482516481af3b761df9c2a4d053c69cfed93366ddc9eabfa1c649fbcc0defa5c",
+      "trace": "5ee5735f2b11689a41039f6d116d120189ddd9ddf722d151f78521f750f84a51",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9230,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 9,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "482516481af3b761df9c2a4d053c69cfed93366ddc9eabfa1c649fbcc0defa5c",
+      "trace": "8b3781d5ae65abcb4e7028d9414e504661be4df401779b5501325b86e8a529e6",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9231,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "9f24b3826e1d6a371224425431dae0e78f3db70e8a7f683ba42a966df686ddac",
+      "trace": "15d6a0e250de18754b10e251650e460861757d5f16e4fa5af103c745b7c0c6a6",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9231,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "9f24b3826e1d6a371224425431dae0e78f3db70e8a7f683ba42a966df686ddac",
+      "trace": "7165627af54a21e8dea4bf0c84ffe1c13b3aba49854164d692688da90346c4a3",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9232,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "2a80b72cc4879b174ca1b4826c3ffae29ed9c81b9911bf40d5a5d6e36d3cbe2a",
+      "trace": "d7a96f603a1d75ead281956e4321002d59b68d5b1cd7ee5019ae48308e977900",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9232,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "2a80b72cc4879b174ca1b4826c3ffae29ed9c81b9911bf40d5a5d6e36d3cbe2a",
+      "trace": "1fa94afdf238694e8264653457e6c7c2cf4a2af8ad835dd4cb4901692c7147a8",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9233,
+      "first": "A",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "b69ece9e67a9f0db2eaca1ded530a3a234666d9b9665fafca1d24933d3c0d7a1",
+      "trace": "3f190a4724e5e73b0f4c3d9db40edbbd5f581e5aa237b63ac7d91e7d927896b5",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9233,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 9,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 3,
+          "first_art_global": 5,
+          "performances": 9,
+          "empty": 1
+        }
+      },
+      "setup": "b69ece9e67a9f0db2eaca1ded530a3a234666d9b9665fafca1d24933d3c0d7a1",
+      "trace": "916c21bd97e172c8e2f67eec828a660f909a3d0196a5686e1439a63a7a1a75da",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9234,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "af1bb5a448ac77599d9c9df969351300bcb58c8648a532586de82d4ddac17189",
+      "trace": "410e1145d7fa05bf45d7a40cf6d8d1df3ff0858ce37dcb897817d949a390dca7",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9234,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "af1bb5a448ac77599d9c9df969351300bcb58c8648a532586de82d4ddac17189",
+      "trace": "3f1933e513a11282204f28486de44e3b5f22a32d5819612eb896dc0008e4ad05",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9235,
+      "first": "A",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "b2d68b898f9f50d43481ab313e10c33cd87c56fd6b70acce89fe7a0473ca1019",
+      "trace": "2cc9cefdf4f4616ba6ce1d6313d6c223ff424b3ccdc3086093d018846717f87a",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9235,
+      "first": "B",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "b2d68b898f9f50d43481ab313e10c33cd87c56fd6b70acce89fe7a0473ca1019",
+      "trace": "203ab425ea35190f59f71c0c5a98a115fe13756734993bdedf5d408ae3c26901",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9236,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 9,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 4,
+          "performances": 9,
+          "empty": 1
+        }
+      },
+      "setup": "499c889520f573e03bf070989fa50b1f1105e8ea7fb8c78575297787469a7241",
+      "trace": "096994df02413906ffecb41b58971df771dbfe0f95137feb12e17c5a9b001ce1",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9236,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "499c889520f573e03bf070989fa50b1f1105e8ea7fb8c78575297787469a7241",
+      "trace": "9a87dd63b70b6ba962b9b3635234ba551fcdf9f22dcd31230a0999478dd4750f",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9237,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "0d27daa321f14540032802f566edd257bc58af67f351fe12b0baec43c8252a61",
+      "trace": "a7357d7bedee9c09caa5fae525fed608513139a97efee396585b81d3322758cf",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9237,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "0d27daa321f14540032802f566edd257bc58af67f351fe12b0baec43c8252a61",
+      "trace": "1419565b4692511e512778750ab2a0eaf84842d6e945889a1cf95ab011aa5e7d",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9238,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "9eb1b20eb71d505b0cbdba5f82adaef7419ba87b972390bb156aa9d434f7f4da",
+      "trace": "e7e758c2809f6cedd4bd8cbf7e16c090272b827e426ac7aa525ca8dba796874e",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9238,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "9eb1b20eb71d505b0cbdba5f82adaef7419ba87b972390bb156aa9d434f7f4da",
+      "trace": "394e7f57b039712cc67922aa33cd5732a5caf07dec8ed38979d4dd9743c5a7fb",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9239,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "b283a396cf0eb8a35c5b2f855bd455998e6d0972d6feb4a4b66c75f813349869",
+      "trace": "760890c24810839899e554f739cb2be919887fe7e523a2b4d80e17f156a0686e",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9239,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "b283a396cf0eb8a35c5b2f855bd455998e6d0972d6feb4a4b66c75f813349869",
+      "trace": "ec74b08a5bac4a5c33f4bfec00a55cb13f18dd2b5e320756376935f69f256891",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9240,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 9,
+          "empty": 0
+        }
+      },
+      "setup": "cff265be364f2622353b243708804fe3db092eb233626fbb0e2aaa4389fe5b46",
+      "trace": "17ec35798e98dcbb943dacf2d660bc2cedf8f19a69c909bbdad98adbfa11e959",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9240,
+      "first": "B",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "cff265be364f2622353b243708804fe3db092eb233626fbb0e2aaa4389fe5b46",
+      "trace": "9cb50e8c775dfb2f415d9d88dca839e67258c1f4afe317fb0994669e6c41a8d9",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9241,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "35a3531231b88285df21e9c43ba644c9d0635d7ba18d7c731fd44c215bf3f6d9",
+      "trace": "b4e709d1866f14d88efa868289d6d4ea8604d3d3995381237e1b2846ba40f809",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9241,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "35a3531231b88285df21e9c43ba644c9d0635d7ba18d7c731fd44c215bf3f6d9",
+      "trace": "81a407434aadb4727b7d567ebfb82cfc55ec69233eb26554d061626e51246d7f",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9242,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "02761834b2df229f08366909788e20dec77ab6c7d89a7fe1c324e59aba8ded97",
+      "trace": "89704f501d6e6158cbcf856798f0ab747d4beed0b399fb301e7b5a2555815d98",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9242,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "02761834b2df229f08366909788e20dec77ab6c7d89a7fe1c324e59aba8ded97",
+      "trace": "11eaea4dbb947959165f0a497ec09943e35c43ee4cf328dce7eb1158317e3c55",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9243,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "9aff2cd84e49ed279e5669fdfb7a575b2872750aa78a02940b267790545f15cf",
+      "trace": "0b6699f03c3e71366258cdde4ac04161eaf59cdf23f83336e1f76ca053f7a4ba",
+      "transfers": [],
+      "sora_skills": {}
+    },
+    {
+      "seed": 9243,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "9aff2cd84e49ed279e5669fdfb7a575b2872750aa78a02940b267790545f15cf",
+      "trace": "ab4386e9b7d50041af699e43d37001b5e916670bf5fea85e23f82d4901ce7966",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9244,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 9,
+          "empty": 0
+        }
+      },
+      "setup": "41e9253aadfd7878a06cf8cf72bbe84d4faed01b9422ffc0e9b25f5451ed9e96",
+      "trace": "487496e30a3113ed338c5ec76412d9f732bf66562345fd5058f518254b32c877",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9244,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "41e9253aadfd7878a06cf8cf72bbe84d4faed01b9422ffc0e9b25f5451ed9e96",
+      "trace": "f49cfd31e1818dd808bc56f4a5fcf49cc324a597a08f635b7571cc2024552aae",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9245,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "63ea7f1060f8e0300ba29143e9fe3a01805dd011be93007246f1526ca28e25c3",
+      "trace": "b108aa8c7cefe0f3d995274500a7fa45e3afd6aabec51243e32fc207b8724849",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9245,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "63ea7f1060f8e0300ba29143e9fe3a01805dd011be93007246f1526ca28e25c3",
+      "trace": "4c8f0c3e3d09451a817fdbc8ef16c4fca42d80f95fbea14bdf916c97cd1d5fd1",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9246,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "73a56c3d2a333bab62eb67022cdd37e17bf0096a20538550fa52055ef8efc65a",
+      "trace": "b6970244bce3b1798ca2293a9c2f755ce7ea902a09a36bb433b973cce05dfe42",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9246,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "73a56c3d2a333bab62eb67022cdd37e17bf0096a20538550fa52055ef8efc65a",
+      "trace": "2c6dcfb7021b3a4d0b7b8c5003b15fcdf50b3d5fe2af75137d1ab5ccfc014e03",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9247,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "c61baf4dde175cff783153aa7409c421751ceeb9ea8eb0aa4f3a6db583a0bf7f",
+      "trace": "63fbf7d765c5b9f7f8cbfba0d763fffebc8b676627593e973f674636dfdd590a",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9247,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "c61baf4dde175cff783153aa7409c421751ceeb9ea8eb0aa4f3a6db583a0bf7f",
+      "trace": "fa8b34935fe39ac940eb111a948710ca24dd4c4edfefa9cbab4ba4202ab15316",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9248,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "6a9c1fd3bd6639ba045dfd5131c1048fd7c45370c322f11873c4e83c13e7cfe0",
+      "trace": "6f3ecdcd18e03a52a34d28b26d787a03547ca8748788aa2f4acea16ab34504f6",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9248,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "6a9c1fd3bd6639ba045dfd5131c1048fd7c45370c322f11873c4e83c13e7cfe0",
+      "trace": "77e0093aa4757632b7683e4e7952615840b8b72bba02a515dd2b5724d77f876c",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9249,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "f54eb27c462dbe648d90c53d60773582f8091db768e47c66a14673531db8c310",
+      "trace": "8ea7f2a70a1770e39e5b3a44008edfcb6d83fea19b7f41e2afc8c48aa9c9a4d0",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9249,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 2
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "f54eb27c462dbe648d90c53d60773582f8091db768e47c66a14673531db8c310",
+      "trace": "f81d16dc75c6f2f696f37e190cad804cad483eb360886b59b49d6eedf0fee1a1",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9250,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "a8606c9a16485c805509b2331a9df7aa1649af001383bd278cbbc060de8e6771",
+      "trace": "2fee06d7b4c5df3336210cff852df796cdd3218a0e0ce62f32f5fec5cad301cb",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9250,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 9,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "a8606c9a16485c805509b2331a9df7aa1649af001383bd278cbbc060de8e6771",
+      "trace": "0c53ac9080d33f1e83903579f63a5f3514b7738e90c228b4934f77ce29bb7af2",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9251,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 4,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "6de71d54a875d0c15cff62787f511b19b644cd42fc6e56c801feef240766d862",
+      "trace": "01e851c01963e41b7b28a59587bb30f66a846fe9f0d704aa9e28ddf8bb1afebb",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9251,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "6de71d54a875d0c15cff62787f511b19b644cd42fc6e56c801feef240766d862",
+      "trace": "485fde5ccc4917e700986df31b65f3e21e1ce04722f9cf7859409c7b53f53259",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9252,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "e300a79dca59273d8cc6888e11fd462beeb5590d3fe972f3453f8bcbde3b93d9",
+      "trace": "5fa5fd715bc51e58128f863b3d638f2d58e04c832ccdd464fcfe154d149780d3",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9252,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "e300a79dca59273d8cc6888e11fd462beeb5590d3fe972f3453f8bcbde3b93d9",
+      "trace": "b307b804561ee06143136a199f807f8084ad37f9f7b6f580295b9e611322d2c5",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9253,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "141ff374829fe38342e261b06e6439f1944009903e857e9c6f91f172c1264f3d",
+      "trace": "d897b9177129e2f5647aa3785ff728bb731fd3439012659455ba0addf516d1a6",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9253,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 3,
+          "first_art_global": 5,
+          "performances": 6,
+          "empty": 1
+        }
+      },
+      "setup": "141ff374829fe38342e261b06e6439f1944009903e857e9c6f91f172c1264f3d",
+      "trace": "32c1ee5dfd747e318514dea06ff89e0607fe879313bcf143a6892788e146bd5a",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9254,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "f5beeae59571451910c5e253b91080386ea7d3c71dce65e54ab378307eeb8878",
+      "trace": "403b46678c9c4ab18ec69f181c6c5daf2fa23c39e5f7b147900abbf7c04e7cb6",
+      "transfers": [],
+      "sora_skills": {}
+    },
+    {
+      "seed": 9254,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "f5beeae59571451910c5e253b91080386ea7d3c71dce65e54ab378307eeb8878",
+      "trace": "ac11c22957b14fae085d60c51e2773d078cb17bf206184b6ca9cafab75e7a478",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9255,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 9,
+          "empty": 0
+        }
+      },
+      "setup": "0d917b12f85f4213c49507ab29f331275aaa607d0c9c121405e509eab3ce028d",
+      "trace": "24ace10ee02305ada6b9684ed6b2eeae94ccf668167568d2136bad63f69fa44f",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9255,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "0d917b12f85f4213c49507ab29f331275aaa607d0c9c121405e509eab3ce028d",
+      "trace": "b44ffcc27528e103249d9ebe8322025549278a47f251f4347c690c556262a7d0",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9256,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "06ca8bec8cd7e0dc194c5ef935f75a00169dc787f8d1c74e03b086dd123b268a",
+      "trace": "58a2dffa3c976d61ec3a62bd7cb6a83a4649a42b697e633f54500c96f1d2be83",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9256,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "06ca8bec8cd7e0dc194c5ef935f75a00169dc787f8d1c74e03b086dd123b268a",
+      "trace": "df5bf27cc505077bacf92c560ad961243769c648ad9cdb0a01555e0c967e6a63",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9257,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "17204b6346b5ce657784a32b49bed91ed6f73804ffb3a7affa31fda4471e7436",
+      "trace": "446dbfcea6a463ae089b628efb1faaac22221678cfd15e07fa33db76c175babc",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9257,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "17204b6346b5ce657784a32b49bed91ed6f73804ffb3a7affa31fda4471e7436",
+      "trace": "f32a4bfdbc2c06be9328c59cb5118006ea6e1abd19ff32bceb6c14956db6dcf5",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9258,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "3ebab23a86d6955400b48e357c7ecfbf6c7cfa9ea207f9c56122761d196a3232",
+      "trace": "1c55e740157231166488a128742cf10cd0abaa6832041213aafcebee08b04776",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9258,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "3ebab23a86d6955400b48e357c7ecfbf6c7cfa9ea207f9c56122761d196a3232",
+      "trace": "6bdcf9013c55c0bf20a285074139130c64770cb1436b633bc031388f2b6d701c",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9259,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 9,
+          "empty": 0
+        }
+      },
+      "setup": "974960ef3ab444ee379a4ba9a4fdc77767c9b9b8d0e629dd8d84a2fb57c07977",
+      "trace": "efc34cc3324e4c2123cc875305094cce4aaf4cc579937f4222164aad37e16b23",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9259,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "974960ef3ab444ee379a4ba9a4fdc77767c9b9b8d0e629dd8d84a2fb57c07977",
+      "trace": "3dc6d3d71f3519856b20df4807b85433a46a352d87c02540c311edb458ea10e7",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9260,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "6667a30976c72f952740aa3d0995db17fb134968acb02977f95b7ad45ea65efb",
+      "trace": "fbfe604b595a31a78fd13aa42c09f0a20b437391a4da8444a5e836833792b85e",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9260,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "6667a30976c72f952740aa3d0995db17fb134968acb02977f95b7ad45ea65efb",
+      "trace": "560677dbc31b39ad17cd96486d9dbbd8d0115e28b7833b46a99e65705d078836",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9261,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 4,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 4,
+          "empty": 1
+        }
+      },
+      "setup": "85ecb1584a474ff52c36d4451f939ad0eeefc3c738ce0109a25a31bb2c8380d4",
+      "trace": "6359d6e3d651274c1de252c56df7a6edd8305a235348f02258098e8aa085b221",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9261,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "85ecb1584a474ff52c36d4451f939ad0eeefc3c738ce0109a25a31bb2c8380d4",
+      "trace": "28cee98164120d10a3988415dc3c84cf3fde0ab81e17f0cb11ecfe1b7451517b",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9262,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "4b60c40b03e43190ee23376a2c3e229fd53db1b76a2271cf9cc3920aa7aacea8",
+      "trace": "3ea3bb799473834fa0b572784913b5a8b011d44e2548370c5a0c45ebf7be4391",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9262,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "4b60c40b03e43190ee23376a2c3e229fd53db1b76a2271cf9cc3920aa7aacea8",
+      "trace": "cecece622f4c565aeddddc5451aa60321ef5672ae897c33e9e0adb82db89da55",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9263,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "6dcad5f8028643a24226ba0adbfe59615491351a80556968f0b0d7ddf75f2cb8",
+      "trace": "59c5d395fd28bde3207e274a21b64629ca7f406d52f7e51b23cc8289fb0f8f90",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9263,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 3,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 3,
+          "empty": 0
+        }
+      },
+      "setup": "6dcad5f8028643a24226ba0adbfe59615491351a80556968f0b0d7ddf75f2cb8",
+      "trace": "fb3425f2938dc63fab9613fc83d2a99c941372be76348a6391a5267e50697f08",
+      "transfers": [],
+      "sora_skills": {}
+    },
+    {
+      "seed": 9264,
+      "first": "A",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 4,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "c300a33c99ba299453174dba86feb47f0121d5dd2a2b54732d1a3f0ac6c9aa81",
+      "trace": "99d53b8e2b36b728b2a889a63e6dfd7d3ad6bcf5ac0909fd06d64a8fdac1308f",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9264,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "c300a33c99ba299453174dba86feb47f0121d5dd2a2b54732d1a3f0ac6c9aa81",
+      "trace": "261061adfa9427f46d127bd521652f32a80111dda4673a31949b0f15f505d4bb",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9265,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "4e7e968a66bb122b42a71f7326e32cb26f95c30dc78cafd23fd2fb768f3576b6",
+      "trace": "35441d1cb409ca8d36550c0aa1fc25bbe789d98bc5344ba839a8047c370865dc",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9265,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "4e7e968a66bb122b42a71f7326e32cb26f95c30dc78cafd23fd2fb768f3576b6",
+      "trace": "cb8597af10688cd9586897e696d13cfc997423620206f85920f64de8d8c781d0",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9266,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "0e2dcff3355f3bcec210468b8541a79a73e7f941616767e567bff33b9b42ca4c",
+      "trace": "c2f6360c538918bc78730fbc92311a8af1a0c2338f291251f71d29b4f59d2121",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9266,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "0e2dcff3355f3bcec210468b8541a79a73e7f941616767e567bff33b9b42ca4c",
+      "trace": "2d684f3355c846afda68bd19a9c4567747be94f105a9553486588475c36429de",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9267,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "2d8a29e6c52de84b0ad69a61ad351e47297bcde93c8d20ba9663bf287fb0dd31",
+      "trace": "63d4963b8aab8fde0f4a3877fc9cf8a2850e50ed8f7d377ad6d36bb9fa08bb4d",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9267,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "2d8a29e6c52de84b0ad69a61ad351e47297bcde93c8d20ba9663bf287fb0dd31",
+      "trace": "d62a9aaa89de4181a73e1a9cb5da84887733c0905dbc9b7345ed9089d2f15829",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9268,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "c7d625e98a0bd4541729d66b3a5e93cbf9514364edb128b7c760c337a1eaacb4",
+      "trace": "2b1feb5786d32c79b900ecb4118abbd76c9274a775a2c092233347613c1b1276",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9268,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "c7d625e98a0bd4541729d66b3a5e93cbf9514364edb128b7c760c337a1eaacb4",
+      "trace": "1fbfb08f241dc201b2d239471e391d4c9a4b198e1880a12d3e45d1ea2d4544a8",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9269,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "7f75d7aede3637347c6d125e8d1052d1870d8ab900d13083c81ca11d1e2530dd",
+      "trace": "2682395338422753781a060c949fbef887528433ded7959c1b6a0d9b2ccbb2c6",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9269,
+      "first": "B",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 4,
+          "empty": 0
+        }
+      },
+      "setup": "7f75d7aede3637347c6d125e8d1052d1870d8ab900d13083c81ca11d1e2530dd",
+      "trace": "b7f0f6fb75693edabbf2bbfc790ff34fe326040e96fde2a7c4f9c93cb405900e",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9270,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 9,
+          "empty": 0
+        }
+      },
+      "setup": "20dcc202bf9e47955c811607b0be1acb117adae690d32d443d3c26628df523f9",
+      "trace": "7fa6388e9c5330e028307afa8a9873e00d15c69327b04b412960e59d2e63e7ae",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9270,
+      "first": "B",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 3,
+          "first_art_global": 5,
+          "performances": 7,
+          "empty": 1
+        }
+      },
+      "setup": "20dcc202bf9e47955c811607b0be1acb117adae690d32d443d3c26628df523f9",
+      "trace": "69f62c99a616fc73bbed8a08d2e2281d69d5f70b7c4968cd700e605d817b68c3",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9271,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "7c759cfd064d0db48277f39503757fb48a07e7e56c0041e967960f1bde8df685",
+      "trace": "a00a0caaf03921a6a07200b4b3c8828dfdc6a32b6fc1d3a00c23700e3a7009d3",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9271,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "7c759cfd064d0db48277f39503757fb48a07e7e56c0041e967960f1bde8df685",
+      "trace": "9cfbf44b0adaa9d8fdfca468f57cb895089e3b499ad462facf3bf03a37fabaa0",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9272,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "3fb3eff08344b40f83e7b17b8807cc3ec04295a6c5b303f5a70841d8928f822f",
+      "trace": "0db84091b74b028440313b486481aae3cf1b7ec526c1adfff63ace6605bcaa72",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9272,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 4,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 4,
+          "empty": 0
+        }
+      },
+      "setup": "3fb3eff08344b40f83e7b17b8807cc3ec04295a6c5b303f5a70841d8928f822f",
+      "trace": "ba4b7d36370ab03ff0a3c7e141b61ebb6b01c2ccdea16b9f47d64629aca6fa92",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9273,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "cb4764af636d30845cb0b33c52f09fbccbb386ca4489f251d3424e135d1c82c7",
+      "trace": "e67719b8c8b9c1541dc7662284752465d35cdf861e64afa4531e8aef8bf87db4",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9273,
+      "first": "B",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "cb4764af636d30845cb0b33c52f09fbccbb386ca4489f251d3424e135d1c82c7",
+      "trace": "4f9cb340257c2ca13305152ce31a6ded62c9544cfdb948f64fd4348922aeddd7",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9274,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "6f443d7fa23f5413c59c9743be0901750015d0bf1e9bda5eb99d259f707383ca",
+      "trace": "6e05ae15e2692c4ef9b2f86bb843c1e18845c0b7f005f8e3532f4b890394b2aa",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9274,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 4,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 4,
+          "empty": 0
+        }
+      },
+      "setup": "6f443d7fa23f5413c59c9743be0901750015d0bf1e9bda5eb99d259f707383ca",
+      "trace": "88e8588afa87fae821fb731d36ea30243214de390a72f536675d9db5719073bc",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9275,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "09f11c7ad8c66b3b2b2e5ecefd28c16627977f50305c6c2bd7c63c530311d8f4",
+      "trace": "684f8654ce5710a7380474f46725ca013e38c96fb60539eefdcf567c24e4dd46",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9275,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "09f11c7ad8c66b3b2b2e5ecefd28c16627977f50305c6c2bd7c63c530311d8f4",
+      "trace": "ea30a9bd9e3fa8926e4ebe732ffb19a39c96f0a08eaf65cad204591db6ecf1bb",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9276,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 9,
+          "empty": 1
+        }
+      },
+      "setup": "5926bc14462c9af1b4a1cd8a143127d6c3256f033d4a7bb9ff40b185a5fae757",
+      "trace": "8693a95a55e339299adc98333d37db7997dd4a29e5e929fd1db55e9b488d181a",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9276,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "5926bc14462c9af1b4a1cd8a143127d6c3256f033d4a7bb9ff40b185a5fae757",
+      "trace": "0120db017b10e67bffcccc1ee97d325a731d09f1a9ade4caff7676c3cac346fc",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9277,
+      "first": "A",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "4a1db864c492943d45c7cb036ec8228424495dd93577e2abd62096fc8f2d3118",
+      "trace": "f8aadb958fecb9ebf92ffb7b13679e83beb4b3af4769275f242466ecc790747d",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9277,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 11,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 10,
+          "empty": 0
+        }
+      },
+      "setup": "4a1db864c492943d45c7cb036ec8228424495dd93577e2abd62096fc8f2d3118",
+      "trace": "15eb2db2814fd8493c6f5ad6fc773cc311f54492ccc951b74fd96905d718dc43",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9278,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "49730437fc4defe744e32b9d0b1721aed5d01d19138ee228de08d801b724279f",
+      "trace": "e3791b997469f84d4d43d0e79091dcb38e6389c1e5477fb769ccdb5d49fa42fc",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9278,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "49730437fc4defe744e32b9d0b1721aed5d01d19138ee228de08d801b724279f",
+      "trace": "05c39c370d8942a69f3943b194ea970fe0055f5870b6dd77ed6cff8852f61932",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9279,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "81e2c86c8fc2d75c295d8d0d2271edac6b8ad98e7cf48c5b6c10109078919a17",
+      "trace": "1275be49335b4e7f4f0207447e7fbb67cfe72d11da5a417cb86b9eeb85b140f4",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9279,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "81e2c86c8fc2d75c295d8d0d2271edac6b8ad98e7cf48c5b6c10109078919a17",
+      "trace": "8aec86726b6ea283e2ac04f5967a3595906d056efa6b02ea90c883ef9542f611",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9280,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 1
+        }
+      },
+      "setup": "7d97937c86caee92c30f3eade2d45b834e6166ea1897806b55750fd4adca0254",
+      "trace": "b66388c89a31d7b9fec65ff6afbdf3924e6158b3e5e57a81cb184022ba89cb52",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9280,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "7d97937c86caee92c30f3eade2d45b834e6166ea1897806b55750fd4adca0254",
+      "trace": "a4f172c72eeae9fce953853fec412eee5cc199cc3c7a114ee57fa3dc5b5e38be",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9281,
+      "first": "A",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "5d86b554474aa05f9522b18a26abcc22039606ef5ed1e794af596e94375a4ab1",
+      "trace": "8c43ca15d4ff24b7459af94679e3cef12618ffdcdb061e1b51e4c2c62c8dc954",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9281,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 3
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "5d86b554474aa05f9522b18a26abcc22039606ef5ed1e794af596e94375a4ab1",
+      "trace": "8ac628c9f5351652a832d44694070801c43b149ce923b413baf3b37239dbbe40",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9282,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "e3de2debedddb0e75efc318ca1bd9d050d4696a9d3d605a8d236e8f19a165148",
+      "trace": "5d2322dae500a9961269d15fc9e724872a2467f2f3e5b75657a649a4926c0605",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9282,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "e3de2debedddb0e75efc318ca1bd9d050d4696a9d3d605a8d236e8f19a165148",
+      "trace": "75ad5f3c0ff3ff744da09a6f73bea2b825d0cbab2a8eea4865530f130e213221",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9283,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "d03747ffa774a5dbab111d21aac4637e509442adfce77f11c4cf8ecc067df455",
+      "trace": "cf2a6dd46d607cf827cb15fd6b545ee166e784af1bd5ec07875f305e02afc334",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9283,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "d03747ffa774a5dbab111d21aac4637e509442adfce77f11c4cf8ecc067df455",
+      "trace": "8883cd4d0c8c1db98b6ea0ec4b8e2f08188299c139fd1dbd06b7474506346c05",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9284,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "0a6fecba6866e54af18f4b9a49ec0b0cba45922c87d5187ea445174ab142f6f3",
+      "trace": "588f0a7ab998d254464643ff610b0185ef23c5de346d4bc58e67a0475c157e82",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9284,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "0a6fecba6866e54af18f4b9a49ec0b0cba45922c87d5187ea445174ab142f6f3",
+      "trace": "97f47bc5e4ddc0aeed1fb45259ffe2f2eada2869d5e1ec3b170b09380220e49f",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9285,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 3,
+          "first_art_global": 5,
+          "performances": 7,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "a9cd55859a8616f439c21b5e0070b384bbb1242690aaf5f91c280efa731897a6",
+      "trace": "f1dcad739fd81fd2b32a07b2dadb53f1fa6829945a57bf40c375a681de8ea701",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9285,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 9,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 9,
+          "empty": 0
+        }
+      },
+      "setup": "a9cd55859a8616f439c21b5e0070b384bbb1242690aaf5f91c280efa731897a6",
+      "trace": "fb000b078afa010ffd030b97c77bd1ffdaad526d1857fdfd25ba902b6f0b0b3a",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9286,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "37d355c2d6907832f4cedde3cbd01e3a20354a3cc8bc3a48ba76cf1ea4f1fab1",
+      "trace": "fff92f79119dff6d4447a93f2e7433cbbd120cb10bb53b4bd64964a24b42aa51",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9286,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "37d355c2d6907832f4cedde3cbd01e3a20354a3cc8bc3a48ba76cf1ea4f1fab1",
+      "trace": "92ba29fab0d8add8e68208fb1606943f87c6c4325f53312f9bf49caa645f2c2b",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9287,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "9fb26fff3829b9da44c26e6f0061472b2be152e7ad76f39ec3e9f98743f73f22",
+      "trace": "324d4cffe49e3a11864f0ee93f930c3a173cc10608764aa662f88e99db82d57e",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9287,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "9fb26fff3829b9da44c26e6f0061472b2be152e7ad76f39ec3e9f98743f73f22",
+      "trace": "699386fbee1dfa1f5718a601f4375bffe0e6d31edb2ae1bf993d17e9ced69ac2",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9288,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 10,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 10,
+          "empty": 0
+        }
+      },
+      "setup": "17681cf3851a76e3a0fc2dc1e57ce0e9ac00ad1f63ce6aac394e78c7b94c4974",
+      "trace": "04a98c4adac4f47edfa883f12deb8dd956649975ec0fcda9169aff4c27dede28",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9288,
+      "first": "B",
+      "winner": "A",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "17681cf3851a76e3a0fc2dc1e57ce0e9ac00ad1f63ce6aac394e78c7b94c4974",
+      "trace": "90097c806033d74d9ed211a10de2b3c5d323ae45e15f8c5cb47e406aa9a55691",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9289,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "ec826092f3beca4cc0e9c663eea6a272613361f8ae70e07d1389a29914f7c22d",
+      "trace": "39759bb2999708ecd899e53562102743585be38bb4da9f94bbf2eea5a8567b3e",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9289,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 3,
+          "first_art_global": 5,
+          "performances": 6,
+          "empty": 1
+        }
+      },
+      "setup": "ec826092f3beca4cc0e9c663eea6a272613361f8ae70e07d1389a29914f7c22d",
+      "trace": "92eb566b5536f29289ac32edf3e80b64b719f4b56ebb7b44a830ed953146d224",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9290,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "b9975419d2b9c5237f7854366682647064174c6d2ff4116852429c4feed3a05c",
+      "trace": "d2bb576b0716561219e5c75de4e1d10a0fb2abc614ee0d9528d894afb0d1ea68",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9290,
+      "first": "B",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 7,
+          "empty": 0
+        }
+      },
+      "setup": "b9975419d2b9c5237f7854366682647064174c6d2ff4116852429c4feed3a05c",
+      "trace": "4fdb94d24a97a6be8873e2bdba417e4e245f1562521c51dbb53f68dc86628420",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9291,
+      "first": "A",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "b8998e0e2f739129510d3a8dbf325aaa02f532a573a53395d076e253778efafb",
+      "trace": "080fcc065948589b371f0b5ad7c30bb4eea56315d7912ee956c64a8c3a299178",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9291,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 4,
+          "performances": 6,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "b8998e0e2f739129510d3a8dbf325aaa02f532a573a53395d076e253778efafb",
+      "trace": "cb21cf2b63b915174a201ca443b063e130c76516e3d43d80bc3c5637ceedde5c",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9292,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "eeaea6d29ffb0f7520ba860873813698a0fa422551f8c66b63388c60e4aae1db",
+      "trace": "f05d8ee2e51d3cedeaa20c5f9354d3eff3ed8681fd83c6bf3806534439253bac",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9292,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "eeaea6d29ffb0f7520ba860873813698a0fa422551f8c66b63388c60e4aae1db",
+      "trace": "ad945f56485f44008fb1b0ea863c71aca1cb832d771f26a861af500d9baef9a6",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9293,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "2e7a720e3eddffa1cae07a2e7db38027d33c3543dda0149f682f751cd7d495fb",
+      "trace": "b7a903982503070fc54ac9c0b74fa8d28474edf7a4cee57b35c685c8cab2312e",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9293,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "2e7a720e3eddffa1cae07a2e7db38027d33c3543dda0149f682f751cd7d495fb",
+      "trace": "d0c04526e0e85b35dbab785da0e4ad77b8835b900c1b3e0d2e6fc53feac00b86",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9294,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 4,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "e827fd56b75c429c66962f78154eb21945cfa0a7332f2c4371321c2ecd64086e",
+      "trace": "a575bfb2669af4f8cac1df60ab912e2368bc80f03e3fa6a2961e3983c3ee5748",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9294,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "e827fd56b75c429c66962f78154eb21945cfa0a7332f2c4371321c2ecd64086e",
+      "trace": "0d111e265144f1aae61a7d0dbe1e0029ae4fc7472981436220ff490f359904c0",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9295,
+      "first": "A",
+      "winner": "B",
+      "first_life": null,
+      "stats": {
+        "A": {
+          "first_art": null,
+          "first_art_global": null,
+          "performances": 0,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 1,
+          "empty": 0
+        }
+      },
+      "setup": "dafef5ad95638c7a277016ae6478000a819339bf90e2d074cb731f365474ab7f",
+      "trace": "975a18ebe784ccbfbe079964b20aef26aa4c682981c12f44d5cf71c919a8a347",
+      "transfers": [],
+      "sora_skills": {}
+    },
+    {
+      "seed": 9295,
+      "first": "B",
+      "winner": "B",
+      "first_life": null,
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 1,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 1,
+          "empty": 0
+        }
+      },
+      "setup": "dafef5ad95638c7a277016ae6478000a819339bf90e2d074cb731f365474ab7f",
+      "trace": "67c92bfe7708059b07991aa955634e5c11ce72d23d9d4538a0aee725142424b8",
+      "transfers": [],
+      "sora_skills": {}
+    },
+    {
+      "seed": 9296,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "4a773bf516151423fb44ea51bdb8237233b99c6596c4a5742f7324a6cffb1ce3",
+      "trace": "eb4d249310d4513850709e05595790bc351a1c00afd3781f7901aa237f7c2b99",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9296,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 3,
+          "empty": 1
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 3,
+          "empty": 0
+        }
+      },
+      "setup": "4a773bf516151423fb44ea51bdb8237233b99c6596c4a5742f7324a6cffb1ce3",
+      "trace": "af785be03c0dafa929943a62a45469084c8baf4351681cfbae43e4a20253f7cd",
+      "transfers": [],
+      "sora_skills": {}
+    },
+    {
+      "seed": 9297,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 1
+        }
+      },
+      "setup": "e8fcaf0fc23e64ec4ccffcb134fad5c3b452d1d7a98cd2e6fff8d88223ec0316",
+      "trace": "1f303b9e79873c9a09705bc1555ed6ae2a9c89456175eccbf6243ca42ad92ccd",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9297,
+      "first": "B",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 8,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 8,
+          "empty": 0
+        }
+      },
+      "setup": "e8fcaf0fc23e64ec4ccffcb134fad5c3b452d1d7a98cd2e6fff8d88223ec0316",
+      "trace": "f0674892baeb6295f0c722bf93d949ce85bc165b532d8dbd85b84f2c30267a74",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9298,
+      "first": "A",
+      "winner": "B",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 9,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 10,
+          "empty": 0
+        }
+      },
+      "setup": "ab1ab4f40756922064048ec6e5768a87f8dffe8774e9b8caf4a0e4cf7622b708",
+      "trace": "2cff516d70746ae69ebdfd6fc181b76b8ee4477d99a8385e839648d3606fc00b",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9298,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "ab1ab4f40756922064048ec6e5768a87f8dffe8774e9b8caf4a0e4cf7622b708",
+      "trace": "91c70813ce487c0d2b2e602ae14f33edf91fda84a47088b41a2d867b3157bb74",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9299,
+      "first": "A",
+      "winner": "A",
+      "first_life": "A",
+      "stats": {
+        "A": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 6,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 6,
+          "empty": 0
+        }
+      },
+      "setup": "fbb40789a45c59cf5b95b989bbd12f601f679ceac804c4ab489a5aeaa9d7f85e",
+      "trace": "f8b6284954eaed0b8416ad3ab2b1d749d1b47f57aaec94c57d9b7e5c127ff292",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    },
+    {
+      "seed": 9299,
+      "first": "B",
+      "winner": "B",
+      "first_life": "B",
+      "stats": {
+        "A": {
+          "first_art": 1,
+          "first_art_global": 2,
+          "performances": 5,
+          "empty": 0
+        },
+        "B": {
+          "first_art": 2,
+          "first_art_global": 3,
+          "performances": 5,
+          "empty": 0
+        }
+      },
+      "setup": "fbb40789a45c59cf5b95b989bbd12f601f679ceac804c4ab489a5aeaa9d7f85e",
+      "trace": "65a7582a20cc3bcd1b23cdc88a8ef4a7512dd6cd338a625e6a84300b2cb856e1",
+      "transfers": [],
+      "sora_skills": {
+        "hSD01-001.sp_oshi": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,6157 @@
+[
+  {
+    "seed": 2000,
+    "trace_sha256": "8438fa249aee9c9ec6f0daa42ce76a101f47f15725c8741a09cab3ced9b13f5e",
+    "choices": [
+      {
+        "turn": 1,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-008",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 keeps the previous choice because the projected attacks tie.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-011",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-004",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-011",
+            "arts": [
+              [
+                "Center",
+                2
+              ],
+              [
+                "Collab",
+                1
+              ]
+            ],
+            "damage": 170,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 13,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 15,
+        "chosen": "Back5",
+        "proposed": "Back5",
+        "reason": "Collab from Back5 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-013",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-004",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Collab",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 17,
+        "chosen": "Back3",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 adds 20 to Center\u2019s payable Art.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-013",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 220,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 19,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 21,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-013",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 23,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 25,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "seed": 2001,
+    "trace_sha256": "fdc7017cb92ae486f7b4187d5052e67fc63730a2930573d0f70f81021126c908",
+    "choices": [
+      {
+        "turn": 1,
+        "chosen": "Back5",
+        "proposed": "Back5",
+        "reason": "",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-008",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-009",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-014",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-008",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-009",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "chosen": "Back2",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 adds 20 to Center\u2019s payable Art.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "chosen": "Back5",
+        "proposed": "Back5",
+        "reason": "Collab from Back5 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 adds 20 to Center\u2019s payable Art.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-011",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-011",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 13,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 15,
+        "chosen": "Back5",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 adds 20 to Center\u2019s payable Art.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 80,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 17,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 220,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 19,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 120,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ],
+              [
+                "Collab",
+                1
+              ]
+            ],
+            "damage": 150,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 21,
+        "chosen": "Back2",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 adds 20 to Center\u2019s payable Art.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-006",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 23,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "seed": 2002,
+    "trace_sha256": "2ed940d4232d3f00a59d12f7b653079e00a09c242e3c12e64329e8889363a48a",
+    "choices": [
+      {
+        "turn": 1,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-004",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "chosen": "Back2",
+        "proposed": "Back5",
+        "reason": "Collab from Back5 \u00b7 adds 20 to Center\u2019s payable Art.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ],
+              [
+                "Collab",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-011",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 13,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 130,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 15,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-011",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 130,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 17,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-011",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 130,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 19,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 130,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 21,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-011",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 130,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 23,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 130,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "seed": 2003,
+    "trace_sha256": "8ead5761f686e2b19301f2d7e0dc3ebd4a55698928af4108ad81ac34b001da22",
+    "choices": [
+      {
+        "turn": 1,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-008",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 keeps the previous choice because the projected attacks tie.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 13,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 15,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 17,
+        "chosen": "Back4",
+        "proposed": "Back5",
+        "reason": "Collab from Back5 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 19,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "seed": 2004,
+    "trace_sha256": "6f49f63bcf6a2598081df8a6a751a152df67382ce6bd43a77dacbabb05a35d18",
+    "choices": [
+      {
+        "turn": 1,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-008",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-008",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-003",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 keeps the previous choice because the projected attacks tie.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-006",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 keeps the previous choice because the projected attacks tie.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 13,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 15,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 17,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 keeps the previous choice because the projected attacks tie.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 19,
+        "chosen": "Back2",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 adds 20 to Center\u2019s payable Art.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 21,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-013",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 30,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 23,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-013",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-004",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "seed": 2005,
+    "trace_sha256": "a806a361d75871a2708c431d3c8d3b58e6e5d7527d557fa29748fa325c775827",
+    "choices": [
+      {
+        "turn": 1,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-009",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-009",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ],
+              [
+                "Collab",
+                1
+              ]
+            ],
+            "damage": 160,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 150,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 150,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 150,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "chosen": "Back4",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 150,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-006",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 13,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-009",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-008",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 15,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "seed": 2006,
+    "trace_sha256": "f7f0b54b54f5194c9f200ff682a08fb7155df71cef8852ccb1525af663b7695e",
+    "choices": [
+      {
+        "turn": 1,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-009",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "chosen": "Back2",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 20,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 20,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 20,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 20,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 40,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 20,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 20,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 20,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 40,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 150,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 150,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 150,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 150,
+            "knockouts": 1,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "chosen": "Back5",
+        "proposed": "Back5",
+        "reason": "Collab from Back5 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 13,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-008",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 15,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 130,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 17,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 19,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 220,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 21,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 220,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "seed": 2007,
+    "trace_sha256": "787b729900eb44416d84abb93d1267cd0161b5d039f49e8ebff6f30d7d3d57e3",
+    "choices": [
+      {
+        "turn": 1,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-008",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-011",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 1,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 adds 20 to Center\u2019s payable Art.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-011",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-004",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 13,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-011",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-006",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 15,
+        "chosen": "Back5",
+        "proposed": "Back5",
+        "reason": "Collab from Back5 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-009",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ],
+              [
+                "Collab",
+                1
+              ]
+            ],
+            "damage": 80,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "seed": 2008,
+    "trace_sha256": "56d937988f11b5136f0142ca74e183e8157b82983774e5a274c2ba07f1047ef7",
+    "choices": [
+      {
+        "turn": 1,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-008",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-008",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 20,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 20,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 20,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 40,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 120,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-006",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 120,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 200,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 220,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 13,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 80,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 15,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 80,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 17,
+        "chosen": "Back4",
+        "proposed": "Back5",
+        "reason": "Collab from Back5 \u00b7 adds 20 to Center\u2019s payable Art.",
+        "branches": {
+          "Back2": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 19,
+        "chosen": "Back5",
+        "proposed": "Back5",
+        "reason": "Collab from Back5 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-013",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          }
+        }
+      },
+      {
+        "turn": 21,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "Collab from Back1 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-014",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back2": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back4": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 110,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "seed": 2009,
+    "trace_sha256": "37ee403735a70a2840b6b7240a3969fd9633ea4f54253021922d8b182cb37cee",
+    "choices": [
+      {
+        "turn": 1,
+        "chosen": "Back1",
+        "proposed": "Back1",
+        "reason": "",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-007",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-004",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-009",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-009.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 adds 20 to Center\u2019s payable Art.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-010",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 50,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 70,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-011",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 80,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 80,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-007",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-007.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 80,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 120,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 13,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                1
+              ]
+            ],
+            "damage": 60,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 120,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 15,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 keeps the previous choice because the projected attacks tie.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 120,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 17,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 150,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 150,
+            "knockouts": 1,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 150,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 170,
+            "knockouts": 1,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 19,
+        "chosen": "Back4",
+        "proposed": "Back4",
+        "reason": "Collab from Back4 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-005",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-012",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 100,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [
+              [
+                "Center",
+                2
+              ]
+            ],
+            "damage": 120,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 21,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 has the best projected attacks on the opposing front row.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 23,
+        "chosen": "Back2",
+        "proposed": "Back2",
+        "reason": "Collab from Back2 \u00b7 keeps the previous choice because the projected attacks tie.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back2": {
+            "card": "hSD01-003",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-012",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      },
+      {
+        "turn": 25,
+        "chosen": "Back3",
+        "proposed": "Back3",
+        "reason": "Collab from Back3 \u00b7 keeps the previous choice because the projected attacks tie.",
+        "branches": {
+          "Back1": {
+            "card": "hSD01-015",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-015.collab"
+            ]
+          },
+          "Back3": {
+            "card": "hSD01-003",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": []
+          },
+          "Back4": {
+            "card": "hSD01-012",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-012.collab"
+            ]
+          },
+          "Back5": {
+            "card": "hSD01-004",
+            "arts": [],
+            "damage": 0,
+            "knockouts": 0,
+            "effects": [
+              "hSD01-004.collab"
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

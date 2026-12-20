@@ -1,0 +1,33 @@
+{
+  "bindings": {
+    "hSD01-001.oshi": "start01.hSD01-001.oshi",
+    "hSD01-001.sp_oshi": "start01.hSD01-001.sp_oshi",
+    "hSD01-002.oshi": "start01.hSD01-002.oshi",
+    "hSD01-002.sp_oshi": "start01.hSD01-002.sp_oshi",
+    "hSD01-004.collab": "start01.hSD01-004.collab",
+    "hSD01-006.art.2": "start01.hSD01-006.art.2",
+    "hSD01-006.extra.1": "core.buzz_life",
+    "hSD01-007.collab": "start01.hSD01-007.collab",
+    "hSD01-009.collab": "start01.hSD01-009.collab",
+    "hSD01-011.art.1": "start01.hSD01-011.art.1",
+    "hSD01-011.art.2": "start01.hSD01-011.art.2",
+    "hSD01-012.collab": "start01.hSD01-012.collab",
+    "hSD01-013.art.1": "start01.hSD01-013.art.1",
+    "hSD01-013.extra.1": "core.aliases",
+    "hSD01-014.extra.1": "core.spot_bloom",
+    "hSD01-015.collab": "start01.hSD01-015.collab",
+    "hSD01-015.extra.1": "core.spot_bloom",
+    "hSD01-016.ability.1": "start01.hSD01-016.ability.1",
+    "hSD01-017.ability.1": "start01.hSD01-017.ability.1",
+    "hSD01-018.ability.1": "start01.hSD01-018.ability.1",
+    "hSD01-019.ability.1": "start01.hSD01-019.ability.1",
+    "hSD01-020.ability.1": "start01.hSD01-020.ability.1",
+    "hSD01-021.ability.1": "start01.hSD01-021.ability.1",
+    "hY01-001.ability.1": "core.cheer_attachment",
+    "hY02-001.ability.1": "core.cheer_attachment"
+  },
+  "data_sha256": {
+    "cards.json": "e8abe25b1ef4d9efa4b0210d93ef10448223b72a8f8fb354bc677d1d2877ed58",
+    "effects.json": "c41ab15a8639b1610959651083d2222a7858b771d86b91dec64d8d1f85a17776"
+  }
+}

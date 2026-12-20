@@ -1,0 +1,48 @@
+HOLOBOT | START01 DATA INTEGRATION | SETUP PREVIEW ONLY
+Exact decks: 34 Holomem + 16 Support + 20 Cheer + 1 Oshi per player.
+Card effects are NOT implemented. This preview stops before turn play.
+{
+  "rules_mode": "setup_preview",
+  "seed": 42,
+  "setup_complete": true,
+  "full_match_played": false,
+  "full_gameplay_ready": false,
+  "phase": "first_turn_pending",
+  "winner": null,
+  "end_reason": null,
+  "actions": 14,
+  "checks_passed": 360,
+  "card_definitions": 23,
+  "effect_text_entries": 25,
+  "implemented_effects": 0,
+  "decks": {
+    "A": {
+      "oshi": "hSD01-001",
+      "main_count": 50,
+      "main_types": {
+        "Holomem": 34,
+        "Support": 16
+      },
+      "cheer_count": 20,
+      "life_count_after_setup": 5
+    },
+    "B": {
+      "oshi": "hSD01-002",
+      "main_count": 50,
+      "main_types": {
+        "Holomem": 34,
+        "Support": 16
+      },
+      "cheer_count": 20,
+      "life_count_after_setup": 6
+    }
+  },
+  "action_sha256": "732d0695bfc56526973fda098b4cd6f2ff3580c8da5b577b804a7cacb157a61c",
+  "data_sha256": {
+    "cards.json": "e9ed5ae71ddf51eb1b6597753709bb3278c9725b7c81741690297ec2a08565e5",
+    "effects.json": "6c881af3366435233dcb70ec4e33f7104f082e7c62ce4de41e9423a1251856d7",
+    "decks/start01_sora.json": "019f7deaf51eee6b64fb3813d3df2e38adec3faf658a6b148e93b3614b2fd71e",
+    "decks/start01_azki.json": "23a3c169a20f890a9239fbaa351e95420aedb94e7a83e96acd8c3e377f2967ee"
+  },
+  "next_requirement": "Implement and test effect handlers before enabling turn play for these decks."
+}

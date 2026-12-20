@@ -1,0 +1,243 @@
+"""Unit and integration tests for HolobotNet-v2, whole-hOCG card encoder, and PFSP league."""
+from importlib.util import find_spec
+from pathlib import Path
+import tempfile
+import unittest
+
+if find_spec('torch') is None:
+    raise unittest.SkipTest('Install PyTorch in .venv-rl to run rl_v2 tests.')
+
+import numpy as np
+import torch
+
+from engine.validation import check_invariants, inventory
+from examples.demo_start01_setup import make_game
+from rl_v2.card_encoder import D_CARD_STATIC, get_card_feature_db
+from rl_v2.encoding import D_ENTITY, DecisionSession
+from rl_v2.heuristic_bot import GenericHeuristicPolicy
+from rl_v2.league_train import DeckRegistry, play_episode_v2, train_league
+from rl_v2.network import FrozenV2Bot, HolobotNetV2, PPOTrainerV2
+
+
+class HolobotNetV2Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.registry = DeckRegistry()
+        cls.db = get_card_feature_db()
+
+    def test_whole_hocg_card_pool_and_new_hbp10_cards_keep_exact_same_network_shape(self):
+        net = HolobotNetV2()
+        params_before = net.count_parameters()
+        # Encode ALL 1,322+ existing hOCG cards in cardData.json
+        self.assertGreater(len(self.db._raw), 1300)
+        for cid in list(self.db._raw.keys()):
+            vec = self.db.static_features(cid)
+            self.assertEqual(len(vec), D_CARD_STATIC)
+            self.assertTrue(all(0.0 <= x <= 1.0 for x in vec), f'Out-of-range feature on {cid}')
+
+        # Dynamically register brand-new unseen hBP10 cards (Oshi w/ stageSkill, Bloom Holomem, Tool Support)
+        self.db.register_raw_card('hBP10-001', {
+            'cardType': 'Oshi', 'color': ['Blue'], 'life': 5, 'name': ['Suisei'],
+            'skills': [{'cost': 1, 'sp': False, 'stageSkill': True}, {'cost': 3, 'sp': True, 'stageSkill': False}],
+        })
+        self.db.register_raw_card('hBP10-025', {
+            'cardType': 'Holomem', 'color': ['Blue', 'Red'], 'level': 2, 'buzz': False,
+            'hp': 210, 'batonPassCost': 2, 'name': ['Suisei'], 'effect': 'Bloom Effect',
+            'arts': [{'artIndex': 0, 'cost': 'BRN', 'damage': 140, 'hasEffect': True}],
+        })
+        self.db.register_raw_card('hBP10-088', {
+            'cardType': 'Support', 'supportType': 'Tool', 'limited': False, 'color': [], 'name': ['Mic'],
+        })
+        for new_id in ('hBP10-001', 'hBP10-025', 'hBP10-088'):
+            v = self.db.static_features(new_id)
+            b = self.db.bucket(new_id)
+            self.assertEqual(len(v), D_CARD_STATIC)
+            self.assertGreater(sum(v), 0.0)
+            self.assertTrue(1 <= b < 4096)
+            # Zero-initialized hash residual guarantees 0 noise on day-1 unseen cards!
+            self.assertEqual(float(net.hash_emb.weight[b].abs().sum().item()), 0.0)
+        self.assertEqual(net.count_parameters(), params_before)
+
+    def test_hidden_deck_and_opponent_hand_permutations_preserve_entity_encoding(self):
+        game, _ = make_game(42, rules_mode='start01')
+        game.start()
+        game.apply_action(game.current_player_id, {'type': 'choose_first', 'first_player_id': 'A'})
+        view1 = game.observation_for('A')
+        legal1 = game.legal_actions('A')
+        s1 = DecisionSession(view1, legal1, db=self.db).current_encoded
+
+        # Permute opponent's hand/deck and own hidden deck
+        opp = game.players['B']
+        opp.hand[0], opp.deck[0] = opp.deck[0], opp.hand[0]
+        opp.deck.reverse()
+        game.players['A'].deck.reverse()
+
+        view2 = game.observation_for('A')
+        legal2 = game.legal_actions('A')
+        s2 = DecisionSession(view2, legal2, db=self.db).current_encoded
+
+        np.testing.assert_array_equal(s1.entity_feats, s2.entity_feats)
+        np.testing.assert_array_equal(s1.entity_buckets, s2.entity_buckets)
+        np.testing.assert_array_equal(s1.cand_kinds, s2.cand_kinds)
+        np.testing.assert_array_equal(s1.cand_ctxs, s2.cand_ctxs)
+
+    def test_compound_look_and_order_and_mixed_baton_pass_compile_to_valid_actions(self):
+        game, _ = make_game(42, rules_mode='start01')
+        game.start()
+        game.apply_action(game.current_player_id, {'type': 'choose_first', 'first_player_id': 'A'})
+        view = game.observation_for('A')
+
+        # 1) look_and_order with 3 distinct cards
+        looked = [{'card_id': 70 + i, 'card_number': f'hSD01-00{3+i}'} for i in range(3)]
+        desc = [{'type': 'effect_choice', 'step': 'look_and_order', 'looked': looked, 'eligible': [70, 72], 'max_take': 2}]
+        sess = DecisionSession(view, desc, db=self.db)
+        steps = 0
+        while sess.final_action is None:
+            self.assertEqual(sess.current_encoded.entity_feats.shape[1], D_ENTITY)
+            sess.choose_candidate(0)
+            steps += 1
+        act = sess.final_action
+        self.assertEqual(act['step'], 'look_and_order')
+        self.assertEqual(sorted(act['take'] + act['bottom']), [70, 71, 72])
+        self.assertGreaterEqual(steps, 2)
+
+        # 2) mixed-color baton_pass
+        view['players']['A']['zones']['Center'] = {
+            'card_number': 'hSD01-006', 'hp': 240, 'damage': 0,
+            'attached': [
+                {'card_id': 501, 'card_number': 'hY01-001', 'card_type': 'Cheer'},
+                {'card_id': 502, 'card_number': 'hY02-001', 'card_type': 'Cheer'},
+            ],
+        }
+        b_desc = [
+            {'type': 'end_main'},
+            {'type': 'baton_pass', 'zone': 'Back1', 'cost': 1, 'candidate_cheer_ids': [501, 502]},
+        ]
+        bsess = DecisionSession(view, b_desc, db=self.db)
+        bsess.choose_candidate(1)  # pick baton_pass
+        self.assertIsNone(bsess.final_action)  # must ask whether to archive White or Green Cheer!
+        bsess.choose_candidate(1)  # pick second Cheer colour
+        self.assertEqual(bsess.final_action, {'type': 'baton_pass', 'zone': 'Back1', 'cheer_ids': [502]})
+
+    def test_generic_heuristic_policy_completes_audited_matches(self):
+        for seed in (42, 46):
+            game = self.registry.make_match_game(seed, 'start01_sora', 'start01_azki')
+            bot = GenericHeuristicPolicy()
+            orig = inventory(game)
+            game.start()
+            while not game.game_over:
+                pid = game.current_player_id
+                act, _ = bot.choose(game.observation_for(pid), game.legal_actions(pid))
+                game.apply_action(pid, act)
+            check_invariants(game, orig)
+            self.assertIn(game.winner, ('A', 'B'))
+
+    def test_ppo_v2_episode_gradients_and_checkpoint_roundtrip(self):
+        trainer = PPOTrainerV2(lr=3e-4, seed=7)
+        opp = self.registry.anchor_bot_for('start01_azki')
+        trans, info = play_episode_v2(
+            self.registry, trainer.model,
+            {'seed': 42, 'deck_a': 'start01_sora', 'deck_b': 'start01_azki', 'seat': 'A', 'first': 'A', 'rng_seed': 99},
+            opp, greedy_learner=False, audit=True,
+        )
+        self.assertGreater(len(trans), 5)
+        self.assertIn(info['winner'], ('A', 'B'))
+        stats = trainer.update(trans, epochs=2, minibatch_size=32)
+        self.assertTrue(np.isfinite(stats['loss']))
+        # Hash embedding must now receive non-zero gradient updates on seen Start01 cards!
+        self.assertGreater(float(trainer.model.hash_emb.weight.abs().sum().item()), 0.0)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ckpt = Path(tmp) / 'v2_test.pt'
+            trainer.matches = 16
+            trainer.save(ckpt)
+            loaded = PPOTrainerV2.load(ckpt)
+            self.assertEqual(loaded.matches, 16)
+            bot1 = FrozenV2Bot(trainer.model, db=self.db, greedy=True)
+            bot2 = FrozenV2Bot.from_checkpoint(ckpt, greedy=True)
+            game = self.registry.make_match_game(42, 'start01_sora', 'start01_azki')
+            game.start()
+            game.apply_action(game.current_player_id, {'type': 'choose_first', 'first_player_id': 'A'})
+            v = game.observation_for('A')
+            leg = game.legal_actions('A')
+            self.assertEqual(bot1.choose(v, leg), bot2.choose(v, leg))
+
+    def test_league_trainer_smoke_run_with_resume(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = Path(tmp) / 'smoke_v2'
+            t1 = train_league(target_matches=8, run_dir=run_dir, workers=1, batch_matches=4, eval_every=0, league_every=4)
+            self.assertEqual(t1.matches, 8)
+            self.assertTrue((run_dir / 'league' / 'league_0000004.pt').is_file())
+            t2 = train_league(target_matches=12, run_dir=run_dir, workers=1, batch_matches=4, eval_every=0, league_every=4, resume=True)
+            self.assertEqual(t2.matches, 12)
+
+    def test_stdlib_ppo_v2_policy_matches_pytorch_transformer_across_full_match(self):
+        from examples.ppo_v2_policy import DEFAULT_V2_NPZ, PPOV2Policy
+        from rl_v2.export_npz import export_v2_to_npz
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pt_file = Path(tmp) / 'check.pt'
+            npz_file = Path(tmp) / 'check.npz'
+            # Use the deployed 58k snapshot weights via FrozenV2Bot vs stdlib PPOV2Policy
+            trainer = PPOTrainerV2(seed=123)
+            trainer.save(pt_file)
+            export_v2_to_npz(pt_file, npz_file)
+
+            pt_bot = FrozenV2Bot.from_checkpoint(pt_file, greedy=True)
+            cat_sora, _ = self.registry.decks['start01_sora']
+            stdlib_bot = PPOV2Policy(cat_sora, checkpoint=npz_file, force_stdlib=True)
+
+            game = self.registry.make_match_game(42, 'start01_sora', 'start01_azki')
+            game.start()
+            while not game.game_over:
+                pid = game.current_player_id
+                legal = game.legal_actions(pid)
+                if legal[0]['type'] == 'choose_first':
+                    act = next(a for a in legal if a['first_player_id'] == 'A')
+                else:
+                    view = game.observation_for(pid)
+                    sess = DecisionSession(view, legal, db=self.db)
+                    if sess.current_encoded is not None:
+                        step = sess.current_encoded
+                        s_logits = stdlib_bot.greedy_candidate_logits(step)
+                        with torch.no_grad():
+                            ef = torch.from_numpy(step.entity_feats).unsqueeze(0)
+                            eb = torch.from_numpy(step.entity_buckets).unsqueeze(0)
+                            epad = torch.zeros((1, step.entity_feats.shape[0]), dtype=torch.bool)
+                            ck = torch.from_numpy(step.cand_kinds).unsqueeze(0)
+                            cs = torch.from_numpy(step.cand_srcs).unsqueeze(0)
+                            cd = torch.from_numpy(step.cand_dsts).unsqueeze(0)
+                            cc = torch.from_numpy(step.cand_ctxs).unsqueeze(0)
+                            cval = torch.ones((1, step.cand_kinds.shape[0]), dtype=torch.bool)
+                            t_logits, _ = pt_bot.model(ef, eb, epad, ck, cs, cd, cc, cval)
+                        np.testing.assert_allclose(s_logits, t_logits[0].numpy(), atol=1e-4)
+                    act_pt, _ = pt_bot.choose(view, legal)
+                    act_std, _ = stdlib_bot.choose(view, legal)
+                    self.assertEqual(act_std, act_pt)
+                    act = act_std
+                game.apply_action(pid, act)
+            self.assertTrue(DEFAULT_V2_NPZ.is_file())
+
+    def test_distill_v1_into_v2_smoke(self):
+        from rl_v2.distill_from_v1 import distill_v1_into_v2
+        trainer, metrics = distill_v1_into_v2(episodes=8, epochs=2, lr=5e-4)
+        self.assertEqual(metrics['episodes'], 8)
+        self.assertGreater(metrics['transitions'], 50)
+        self.assertTrue(np.isfinite(metrics['ce_loss']))
+        self.assertGreater(trainer.updates, 0)
+
+    def test_deck_importer_and_4_gate_promotion_audit(self):
+        from engine.catalog import DEFAULT_DATA_DIR
+        from rl_v2.deck_importer import audit_deck_promotion, import_deck_into_dataset
+        src = DEFAULT_DATA_DIR / 'reference' / 'start01_sora.source.json'
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / 'expansion_pack'
+            rep = import_deck_into_dataset(src, target, deck_slug='imported_sora', dataset_id='test_hbp10')
+            self.assertEqual(rep['unbound_effects'], [])
+            audit = audit_deck_promotion(target, 'imported_sora', fuzz_seeds=3)
+            self.assertTrue(audit['ready_for_training'])
+            self.assertEqual(audit['fuzz_matches_passed'], 3)
+
+
+if __name__ == '__main__':
+    unittest.main()

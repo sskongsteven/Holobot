@@ -1,0 +1,2646 @@
+{
+  "summary": {
+    "seed": 42,
+    "winner": "B",
+    "reason": "Life depleted (No cards remaining in Life Area)",
+    "turns": 20,
+    "actions": 286,
+    "checks": 14095,
+    "action_sha256": "0efe0411a9f699012aafb33a23214ae84b8b6a4f810d5b489e13136c55b77187",
+    "activated": {
+      "hSD01-001.oshi": 10,
+      "hSD01-002.oshi": 1,
+      "hSD01-002.sp_oshi": 1,
+      "hSD01-004.collab": 2,
+      "hSD01-006.art.2": 1,
+      "hSD01-011.art.1": 4,
+      "hSD01-011.art.2": 3,
+      "hSD01-012.collab": 3,
+      "hSD01-013.art.1": 3,
+      "hSD01-016.ability.1": 4,
+      "hSD01-017.ability.1": 4,
+      "hSD01-018.ability.1": 4,
+      "hSD01-019.ability.1": 3,
+      "hSD01-020.ability.1": 1,
+      "hSD01-021.ability.1": 1
+    }
+  },
+  "public_events": [
+    {
+      "type": "rules_profile",
+      "mode": "start01",
+      "card_text_effects": true,
+      "support_and_oshi_skills": true
+    },
+    {
+      "type": "choose_first_player",
+      "chooser_id": "B"
+    },
+    {
+      "type": "first_player_selected",
+      "first_player_id": "A"
+    },
+    {
+      "type": "voluntary_mulligan_decision",
+      "player_id": "A",
+      "redraw": false
+    },
+    {
+      "type": "voluntary_mulligan_decision",
+      "player_id": "B",
+      "redraw": false
+    },
+    {
+      "type": "center_decision",
+      "player_id": "A",
+      "placed": true
+    },
+    {
+      "type": "mulligan_penalty",
+      "player_id": "A",
+      "count": 0
+    },
+    {
+      "type": "back_placement",
+      "player_id": "A",
+      "zone": "Back1"
+    },
+    {
+      "type": "back_placement",
+      "player_id": "A",
+      "zone": "Back2"
+    },
+    {
+      "type": "center_decision",
+      "player_id": "B",
+      "placed": true
+    },
+    {
+      "type": "mulligan_penalty",
+      "player_id": "B",
+      "count": 0
+    },
+    {
+      "type": "back_placement",
+      "player_id": "B",
+      "zone": "Back1"
+    },
+    {
+      "type": "back_placement",
+      "player_id": "B",
+      "zone": "Back2"
+    },
+    {
+      "type": "back_placement",
+      "player_id": "B",
+      "zone": "Back3"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "A",
+      "zone": "Center",
+      "card_number": "hSD01-012"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "A",
+      "zone": "Back1",
+      "card_number": "hSD01-004"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "A",
+      "zone": "Back2",
+      "card_number": "hSD01-009"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "B",
+      "zone": "Center",
+      "card_number": "hSD01-003"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "B",
+      "zone": "Back1",
+      "card_number": "hSD01-008"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "B",
+      "zone": "Back2",
+      "card_number": "hSD01-004"
+    },
+    {
+      "type": "setup_member_revealed",
+      "player_id": "B",
+      "zone": "Back3",
+      "card_number": "hSD01-009"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "A",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "A",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "A",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    },
+    {
+      "type": "collab",
+      "player_id": "A",
+      "source": "Back1",
+      "card_number": "hSD01-004",
+      "holopower_added": 1
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-004.collab"
+    },
+    {
+      "type": "arts_bonus",
+      "player_id": "A",
+      "card_number": "hSD01-012",
+      "amount": 20
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-004.collab"
+    },
+    {
+      "type": "oshi_skill_used",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi",
+      "archived": [
+        "hSD01-013"
+      ]
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "A",
+      "performance_skipped": true
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "A",
+      "turn": 1
+    },
+    {
+      "type": "turn_started",
+      "player_id": "B",
+      "turn": 2,
+      "reset_skipped": true
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "B",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "B",
+      "card_number": "hY02-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-017.ability.1"
+    },
+    {
+      "type": "effect_draw",
+      "player_id": "B",
+      "count": 5
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-017.ability.1"
+    },
+    {
+      "type": "member_deployed",
+      "player_id": "B",
+      "zone": "Back4",
+      "card_number": "hSD01-012"
+    },
+    {
+      "type": "member_deployed",
+      "player_id": "B",
+      "zone": "Back5",
+      "card_number": "hSD01-004"
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-018.ability.1"
+    },
+    {
+      "type": "revealed_to_hand",
+      "player_id": "B",
+      "card_number": "hSD01-016"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-018.ability.1"
+    },
+    {
+      "type": "collab",
+      "player_id": "B",
+      "source": "Back1",
+      "card_number": "hSD01-008",
+      "holopower_added": 1
+    },
+    {
+      "type": "main_completed",
+      "player_id": "B",
+      "performance_skipped": false
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Center",
+      "attacker": "hSD01-003",
+      "art_index": 0,
+      "target_player": "A",
+      "target": "Center",
+      "target_card": "hSD01-012",
+      "damage": 30,
+      "total_damage": 30,
+      "hp": 70
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "B",
+      "turn": 2
+    },
+    {
+      "type": "turn_started",
+      "player_id": "A",
+      "turn": 3,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "A",
+      "zone": "Back1"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "A",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "A",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "A",
+      "card_number": "hY02-001",
+      "zone": "Back1"
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "A",
+      "zone": "Back1",
+      "previous_card": "hSD01-004",
+      "card_number": "hSD01-006",
+      "damage": 0
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "A",
+      "zone": "Back2",
+      "previous_card": "hSD01-009",
+      "card_number": "hSD01-010",
+      "damage": 0
+    },
+    {
+      "type": "member_deployed",
+      "player_id": "A",
+      "zone": "Back3",
+      "card_number": "hSD01-008"
+    },
+    {
+      "type": "support_cost",
+      "player_id": "A",
+      "zone": "Center",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-019.ability.1"
+    },
+    {
+      "type": "revealed_to_hand",
+      "player_id": "A",
+      "card_number": "hSD01-011"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-019.ability.1"
+    },
+    {
+      "type": "collab",
+      "player_id": "A",
+      "source": "Back2",
+      "card_number": "hSD01-010",
+      "holopower_added": 1
+    },
+    {
+      "type": "oshi_skill_used",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi",
+      "archived": [
+        "hSD01-020"
+      ]
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "A",
+      "card_number": "hY02-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "A",
+      "performance_skipped": false
+    },
+    {
+      "type": "attack",
+      "player_id": "A",
+      "source": "Center",
+      "attacker": "hSD01-012",
+      "art_index": 0,
+      "target_player": "B",
+      "target": "Center",
+      "target_card": "hSD01-003",
+      "damage": 20,
+      "total_damage": 20,
+      "hp": 60
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "A",
+      "turn": 3
+    },
+    {
+      "type": "turn_started",
+      "player_id": "B",
+      "turn": 4,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "B",
+      "zone": "Back1"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "B",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "B",
+      "card_number": "hY01-001",
+      "zone": "Back1"
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "B",
+      "zone": "Center",
+      "previous_card": "hSD01-003",
+      "card_number": "hSD01-013",
+      "damage": 20
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-016.ability.1"
+    },
+    {
+      "type": "effect_draw",
+      "player_id": "B",
+      "count": 3
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-016.ability.1"
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "B",
+      "zone": "Back1",
+      "previous_card": "hSD01-008",
+      "card_number": "hSD01-010",
+      "damage": 0
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-018.ability.1"
+    },
+    {
+      "type": "revealed_to_hand",
+      "player_id": "B",
+      "card_number": "hSD01-016"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-018.ability.1"
+    },
+    {
+      "type": "collab",
+      "player_id": "B",
+      "source": "Back4",
+      "card_number": "hSD01-012",
+      "holopower_added": 1
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-012.collab"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-012.collab"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "B",
+      "performance_skipped": false
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-013.art.1"
+    },
+    {
+      "type": "die_roll",
+      "player_id": "B",
+      "effect_id": "hSD01-013.art.1",
+      "rolled": 2,
+      "result": 2,
+      "declared": null
+    },
+    {
+      "type": "effect_draw",
+      "player_id": "B",
+      "count": 1
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-013.art.1"
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Center",
+      "attacker": "hSD01-013",
+      "art_index": 0,
+      "target_player": "A",
+      "target": "Center",
+      "target_card": "hSD01-012",
+      "damage": 50,
+      "total_damage": 80,
+      "hp": 70
+    },
+    {
+      "type": "member_down",
+      "player_id": "A",
+      "zone": "Center",
+      "card_number": "hSD01-012",
+      "archived": [
+        "hSD01-012",
+        "hY02-001"
+      ],
+      "life_damage": 1
+    },
+    {
+      "type": "life_revealed",
+      "player_id": "A",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "life_attached",
+      "player_id": "A",
+      "zone": "Back1",
+      "card_number": "hY01-001",
+      "life_remaining": 4
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "B",
+      "turn": 4
+    },
+    {
+      "type": "turn_started",
+      "player_id": "A",
+      "turn": 5,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "A",
+      "zone": "Back2"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "center_promoted",
+      "player_id": "A",
+      "source": "Back1",
+      "card_number": "hSD01-006",
+      "rested": false
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "A",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "A",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "A",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "A",
+      "zone": "Back2",
+      "previous_card": "hSD01-010",
+      "card_number": "hSD01-011",
+      "damage": 0
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "A",
+      "zone": "Center",
+      "previous_card": "hSD01-006",
+      "card_number": "hSD01-005",
+      "damage": 0
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-016.ability.1"
+    },
+    {
+      "type": "effect_draw",
+      "player_id": "A",
+      "count": 3
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-016.ability.1"
+    },
+    {
+      "type": "member_deployed",
+      "player_id": "A",
+      "zone": "Back1",
+      "card_number": "hSD01-008"
+    },
+    {
+      "type": "member_deployed",
+      "player_id": "A",
+      "zone": "Back4",
+      "card_number": "hSD01-007"
+    },
+    {
+      "type": "member_deployed",
+      "player_id": "A",
+      "zone": "Back5",
+      "card_number": "hSD01-004"
+    },
+    {
+      "type": "collab",
+      "player_id": "A",
+      "source": "Back1",
+      "card_number": "hSD01-008",
+      "holopower_added": 1
+    },
+    {
+      "type": "oshi_skill_used",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi",
+      "archived": [
+        "hSD01-015"
+      ]
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "A",
+      "performance_skipped": false
+    },
+    {
+      "type": "attack",
+      "player_id": "A",
+      "source": "Center",
+      "attacker": "hSD01-005",
+      "art_index": 1,
+      "target_player": "B",
+      "target": "Center",
+      "target_card": "hSD01-013",
+      "damage": 50,
+      "total_damage": 70,
+      "hp": 130
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "A",
+      "turn": 5
+    },
+    {
+      "type": "turn_started",
+      "player_id": "B",
+      "turn": 6,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "B",
+      "zone": "Back4"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "B",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "B",
+      "card_number": "hY01-001",
+      "zone": "Back4"
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-016.ability.1"
+    },
+    {
+      "type": "effect_draw",
+      "player_id": "B",
+      "count": 3
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-016.ability.1"
+    },
+    {
+      "type": "collab",
+      "player_id": "B",
+      "source": "Back1",
+      "card_number": "hSD01-010",
+      "holopower_added": 1
+    },
+    {
+      "type": "oshi_skill_used",
+      "player_id": "B",
+      "effect_id": "hSD01-002.sp_oshi",
+      "archived": [
+        "hSD01-018",
+        "hSD01-013",
+        "hSD01-009"
+      ]
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-002.sp_oshi"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-002.sp_oshi"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "B",
+      "performance_skipped": false
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-013.art.1"
+    },
+    {
+      "type": "die_roll",
+      "player_id": "B",
+      "effect_id": "hSD01-013.art.1",
+      "rolled": 1,
+      "result": 1,
+      "declared": null
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "B",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-013.art.1"
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Center",
+      "attacker": "hSD01-013",
+      "art_index": 0,
+      "target_player": "A",
+      "target": "Center",
+      "target_card": "hSD01-005",
+      "damage": 50,
+      "total_damage": 50,
+      "hp": 150
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "B",
+      "turn": 6
+    },
+    {
+      "type": "turn_started",
+      "player_id": "A",
+      "turn": 7,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "A",
+      "zone": "Back1"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "A",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "A",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "A",
+      "card_number": "hY01-001",
+      "zone": "Back2"
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "A",
+      "zone": "Back2",
+      "previous_card": "hSD01-011",
+      "card_number": "hSD01-011",
+      "damage": 0
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-018.ability.1"
+    },
+    {
+      "type": "revealed_to_hand",
+      "player_id": "A",
+      "card_number": "hSD01-017"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-018.ability.1"
+    },
+    {
+      "type": "collab",
+      "player_id": "A",
+      "source": "Back2",
+      "card_number": "hSD01-011",
+      "holopower_added": 1
+    },
+    {
+      "type": "oshi_skill_used",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi",
+      "archived": [
+        "hSD01-010"
+      ]
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "A",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "A",
+      "performance_skipped": false
+    },
+    {
+      "type": "attack",
+      "player_id": "A",
+      "source": "Center",
+      "attacker": "hSD01-005",
+      "art_index": 1,
+      "target_player": "B",
+      "target": "Center",
+      "target_card": "hSD01-013",
+      "damage": 50,
+      "total_damage": 120,
+      "hp": 130
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "A",
+      "turn": 7
+    },
+    {
+      "type": "turn_started",
+      "player_id": "B",
+      "turn": 8,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "B",
+      "zone": "Back1"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "B",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "B",
+      "card_number": "hY02-001",
+      "zone": "Back2"
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "B",
+      "zone": "Center",
+      "previous_card": "hSD01-013",
+      "card_number": "hSD01-006",
+      "damage": 120
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-017.ability.1"
+    },
+    {
+      "type": "effect_draw",
+      "player_id": "B",
+      "count": 5
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-017.ability.1"
+    },
+    {
+      "type": "collab",
+      "player_id": "B",
+      "source": "Back4",
+      "card_number": "hSD01-012",
+      "holopower_added": 1
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-012.collab"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-012.collab"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "B",
+      "performance_skipped": false
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Center",
+      "attacker": "hSD01-006",
+      "art_index": 0,
+      "target_player": "A",
+      "target": "Center",
+      "target_card": "hSD01-005",
+      "damage": 50,
+      "total_damage": 100,
+      "hp": 150
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "B",
+      "turn": 8
+    },
+    {
+      "type": "turn_started",
+      "player_id": "A",
+      "turn": 9,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "A",
+      "zone": "Back2"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "A",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "A",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "A",
+      "card_number": "hY02-001",
+      "zone": "Back2"
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-017.ability.1"
+    },
+    {
+      "type": "effect_draw",
+      "player_id": "A",
+      "count": 5
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-017.ability.1"
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-018.ability.1"
+    },
+    {
+      "type": "revealed_to_hand",
+      "player_id": "A",
+      "card_number": "hSD01-019"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-018.ability.1"
+    },
+    {
+      "type": "collab",
+      "player_id": "A",
+      "source": "Back1",
+      "card_number": "hSD01-008",
+      "holopower_added": 1
+    },
+    {
+      "type": "oshi_skill_used",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi",
+      "archived": [
+        "hSD01-005"
+      ]
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "A",
+      "card_number": "hY02-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "A",
+      "performance_skipped": false
+    },
+    {
+      "type": "attack",
+      "player_id": "A",
+      "source": "Center",
+      "attacker": "hSD01-005",
+      "art_index": 1,
+      "target_player": "B",
+      "target": "Center",
+      "target_card": "hSD01-006",
+      "damage": 50,
+      "total_damage": 170,
+      "hp": 240
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "A",
+      "turn": 9
+    },
+    {
+      "type": "turn_started",
+      "player_id": "B",
+      "turn": 10,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "B",
+      "zone": "Back4"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "B",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "B",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    },
+    {
+      "type": "support_cost",
+      "player_id": "B",
+      "zone": "Center",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-019.ability.1"
+    },
+    {
+      "type": "revealed_to_hand",
+      "player_id": "B",
+      "card_number": "hSD01-011"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-019.ability.1"
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "B",
+      "zone": "Back1",
+      "previous_card": "hSD01-010",
+      "card_number": "hSD01-011",
+      "damage": 0
+    },
+    {
+      "type": "collab",
+      "player_id": "B",
+      "source": "Back1",
+      "card_number": "hSD01-011",
+      "holopower_added": 1
+    },
+    {
+      "type": "main_completed",
+      "player_id": "B",
+      "performance_skipped": false
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Center",
+      "attacker": "hSD01-006",
+      "art_index": 0,
+      "target_player": "A",
+      "target": "Center",
+      "target_card": "hSD01-005",
+      "damage": 50,
+      "total_damage": 150,
+      "hp": 150
+    },
+    {
+      "type": "member_down",
+      "player_id": "A",
+      "zone": "Center",
+      "card_number": "hSD01-005",
+      "archived": [
+        "hSD01-005",
+        "hSD01-006",
+        "hSD01-004",
+        "hY01-001",
+        "hY01-001",
+        "hY01-001",
+        "hY02-001"
+      ],
+      "life_damage": 1
+    },
+    {
+      "type": "life_revealed",
+      "player_id": "A",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "life_attached",
+      "player_id": "A",
+      "zone": "Back2",
+      "card_number": "hY01-001",
+      "life_remaining": 3
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "B",
+      "turn": 10
+    },
+    {
+      "type": "turn_started",
+      "player_id": "A",
+      "turn": 11,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "A",
+      "zone": "Back1"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "center_promoted",
+      "player_id": "A",
+      "source": "Back2",
+      "card_number": "hSD01-011",
+      "rested": false
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "A",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "A",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "A",
+      "card_number": "hY02-001",
+      "zone": "Center"
+    },
+    {
+      "type": "member_deployed",
+      "player_id": "A",
+      "zone": "Back2",
+      "card_number": "hSD01-003"
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-017.ability.1"
+    },
+    {
+      "type": "effect_draw",
+      "player_id": "A",
+      "count": 5
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-017.ability.1"
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "A",
+      "zone": "Back5",
+      "previous_card": "hSD01-004",
+      "card_number": "hSD01-006",
+      "damage": 0
+    },
+    {
+      "type": "collab",
+      "player_id": "A",
+      "source": "Back5",
+      "card_number": "hSD01-006",
+      "holopower_added": 1
+    },
+    {
+      "type": "oshi_skill_used",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi",
+      "archived": [
+        "hSD01-021"
+      ]
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "A",
+      "performance_skipped": false
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-011.art.1"
+    },
+    {
+      "type": "effect_cheer_revealed",
+      "player_id": "A",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "A",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-011.art.1"
+    },
+    {
+      "type": "attack",
+      "player_id": "A",
+      "source": "Center",
+      "attacker": "hSD01-011",
+      "art_index": 0,
+      "target_player": "B",
+      "target": "Center",
+      "target_card": "hSD01-006",
+      "damage": 60,
+      "total_damage": 230,
+      "hp": 240
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "A",
+      "turn": 11
+    },
+    {
+      "type": "turn_started",
+      "player_id": "B",
+      "turn": 12,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "B",
+      "zone": "Back1"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "B",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "B",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    },
+    {
+      "type": "collab",
+      "player_id": "B",
+      "source": "Back4",
+      "card_number": "hSD01-012",
+      "holopower_added": 1
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-012.collab"
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "B",
+      "card_number": "hY02-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-012.collab"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "B",
+      "performance_skipped": false
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-006.art.2"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-006.art.2"
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Center",
+      "attacker": "hSD01-006",
+      "art_index": 1,
+      "target_player": "A",
+      "target": "Center",
+      "target_card": "hSD01-011",
+      "damage": 110,
+      "total_damage": 110,
+      "hp": 190
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "B",
+      "turn": 12
+    },
+    {
+      "type": "turn_started",
+      "player_id": "A",
+      "turn": 13,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "A",
+      "zone": "Back5"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "A",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "A",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "A",
+      "card_number": "hY02-001",
+      "zone": "Back5"
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-021.ability.1"
+    },
+    {
+      "type": "revealed_to_hand",
+      "player_id": "A",
+      "card_number": "hSD01-003"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-021.ability.1"
+    },
+    {
+      "type": "collab",
+      "player_id": "A",
+      "source": "Back2",
+      "card_number": "hSD01-003",
+      "holopower_added": 1
+    },
+    {
+      "type": "oshi_skill_used",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi",
+      "archived": [
+        "hSD01-012"
+      ]
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "A",
+      "card_number": "hY02-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "A",
+      "performance_skipped": false
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-011.art.2"
+    },
+    {
+      "type": "die_roll",
+      "player_id": "A",
+      "effect_id": "hSD01-011.art.2",
+      "rolled": 3,
+      "result": 3,
+      "declared": null
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-011.art.2"
+    },
+    {
+      "type": "attack",
+      "player_id": "A",
+      "source": "Center",
+      "attacker": "hSD01-011",
+      "art_index": 1,
+      "target_player": "B",
+      "target": "Center",
+      "target_card": "hSD01-006",
+      "damage": 150,
+      "total_damage": 380,
+      "hp": 240
+    },
+    {
+      "type": "member_down",
+      "player_id": "B",
+      "zone": "Center",
+      "card_number": "hSD01-006",
+      "archived": [
+        "hSD01-006",
+        "hSD01-013",
+        "hSD01-003",
+        "hY01-001",
+        "hY01-001",
+        "hY01-001",
+        "hY02-001"
+      ],
+      "life_damage": 2
+    },
+    {
+      "type": "life_revealed",
+      "player_id": "B",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "life_attached",
+      "player_id": "B",
+      "zone": "Back5",
+      "card_number": "hY01-001",
+      "life_remaining": 5
+    },
+    {
+      "type": "life_revealed",
+      "player_id": "B",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "life_attached",
+      "player_id": "B",
+      "zone": "Back3",
+      "card_number": "hY02-001",
+      "life_remaining": 4
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "A",
+      "turn": 13
+    },
+    {
+      "type": "turn_started",
+      "player_id": "B",
+      "turn": 14,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "B",
+      "zone": "Back4"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "center_promoted",
+      "player_id": "B",
+      "source": "Back1",
+      "card_number": "hSD01-011",
+      "rested": false
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "B",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "B",
+      "card_number": "hY02-001",
+      "zone": "Center"
+    },
+    {
+      "type": "member_deployed",
+      "player_id": "B",
+      "zone": "Back1",
+      "card_number": "hSD01-014"
+    },
+    {
+      "type": "collab",
+      "player_id": "B",
+      "source": "Back2",
+      "card_number": "hSD01-004",
+      "holopower_added": 1
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-004.collab"
+    },
+    {
+      "type": "arts_bonus",
+      "player_id": "B",
+      "card_number": "hSD01-011",
+      "amount": 20
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-004.collab"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "B",
+      "performance_skipped": false
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-011.art.1"
+    },
+    {
+      "type": "effect_cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "B",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-011.art.1"
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Center",
+      "attacker": "hSD01-011",
+      "art_index": 0,
+      "target_player": "A",
+      "target": "Collab",
+      "target_card": "hSD01-003",
+      "damage": 80,
+      "total_damage": 80,
+      "hp": 60
+    },
+    {
+      "type": "member_down",
+      "player_id": "A",
+      "zone": "Collab",
+      "card_number": "hSD01-003",
+      "archived": [
+        "hSD01-003"
+      ],
+      "life_damage": 1
+    },
+    {
+      "type": "life_revealed",
+      "player_id": "A",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "life_attached",
+      "player_id": "A",
+      "zone": "Back5",
+      "card_number": "hY02-001",
+      "life_remaining": 2
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Collab",
+      "attacker": "hSD01-004",
+      "art_index": 0,
+      "target_player": "A",
+      "target": "Center",
+      "target_card": "hSD01-011",
+      "damage": 20,
+      "total_damage": 130,
+      "hp": 190
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "B",
+      "turn": 14
+    },
+    {
+      "type": "turn_started",
+      "player_id": "A",
+      "turn": 15,
+      "reset_skipped": false
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "A",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "A",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "A",
+      "card_number": "hY02-001",
+      "zone": "Back1"
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "A",
+      "zone": "Back5",
+      "previous_card": "hSD01-006",
+      "card_number": "hSD01-005",
+      "damage": 0
+    },
+    {
+      "type": "member_deployed",
+      "player_id": "A",
+      "zone": "Back2",
+      "card_number": "hSD01-014"
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-016.ability.1"
+    },
+    {
+      "type": "effect_draw",
+      "player_id": "A",
+      "count": 3
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-016.ability.1"
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "A",
+      "zone": "Back1",
+      "previous_card": "hSD01-008",
+      "card_number": "hSD01-010",
+      "damage": 0
+    },
+    {
+      "type": "collab",
+      "player_id": "A",
+      "source": "Back1",
+      "card_number": "hSD01-010",
+      "holopower_added": 1
+    },
+    {
+      "type": "oshi_skill_used",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi",
+      "archived": [
+        "hSD01-009"
+      ]
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "A",
+      "card_number": "hY02-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "A",
+      "performance_skipped": false
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-011.art.2"
+    },
+    {
+      "type": "die_roll",
+      "player_id": "A",
+      "effect_id": "hSD01-011.art.2",
+      "rolled": 2,
+      "result": 2,
+      "declared": null
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-011.art.2"
+    },
+    {
+      "type": "attack",
+      "player_id": "A",
+      "source": "Center",
+      "attacker": "hSD01-011",
+      "art_index": 1,
+      "target_player": "B",
+      "target": "Collab",
+      "target_card": "hSD01-004",
+      "damage": 100,
+      "total_damage": 100,
+      "hp": 50
+    },
+    {
+      "type": "member_down",
+      "player_id": "B",
+      "zone": "Collab",
+      "card_number": "hSD01-004",
+      "archived": [
+        "hSD01-004",
+        "hY02-001"
+      ],
+      "life_damage": 1
+    },
+    {
+      "type": "life_revealed",
+      "player_id": "B",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "life_attached",
+      "player_id": "B",
+      "zone": "Back1",
+      "card_number": "hY02-001",
+      "life_remaining": 3
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "A",
+      "turn": 15
+    },
+    {
+      "type": "turn_started",
+      "player_id": "B",
+      "turn": 16,
+      "reset_skipped": false
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "B",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "B",
+      "card_number": "hY01-001",
+      "zone": "Back1"
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "B",
+      "zone": "Back5",
+      "previous_card": "hSD01-004",
+      "card_number": "hSD01-005",
+      "damage": 0
+    },
+    {
+      "type": "member_deployed",
+      "player_id": "B",
+      "zone": "Back2",
+      "card_number": "hSD01-014"
+    },
+    {
+      "type": "collab",
+      "player_id": "B",
+      "source": "Back1",
+      "card_number": "hSD01-014",
+      "holopower_added": 1
+    },
+    {
+      "type": "main_completed",
+      "player_id": "B",
+      "performance_skipped": false
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-011.art.1"
+    },
+    {
+      "type": "effect_cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "B",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-011.art.1"
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Center",
+      "attacker": "hSD01-011",
+      "art_index": 0,
+      "target_player": "A",
+      "target": "Center",
+      "target_card": "hSD01-011",
+      "damage": 60,
+      "total_damage": 190,
+      "hp": 190
+    },
+    {
+      "type": "member_down",
+      "player_id": "A",
+      "zone": "Center",
+      "card_number": "hSD01-011",
+      "archived": [
+        "hSD01-011",
+        "hSD01-011",
+        "hSD01-010",
+        "hSD01-009",
+        "hY01-001",
+        "hY02-001",
+        "hY01-001",
+        "hY02-001",
+        "hY02-001"
+      ],
+      "life_damage": 1
+    },
+    {
+      "type": "life_revealed",
+      "player_id": "A",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "life_attached",
+      "player_id": "A",
+      "zone": "Collab",
+      "card_number": "hY01-001",
+      "life_remaining": 1
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Collab",
+      "attacker": "hSD01-014",
+      "art_index": 0,
+      "target_player": "A",
+      "target": "Collab",
+      "target_card": "hSD01-010",
+      "damage": 30,
+      "total_damage": 30,
+      "hp": 160
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "B",
+      "turn": 16
+    },
+    {
+      "type": "turn_started",
+      "player_id": "A",
+      "turn": 17,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "A",
+      "zone": "Back1"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "center_promoted",
+      "player_id": "A",
+      "source": "Back5",
+      "card_number": "hSD01-005",
+      "rested": false
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "A",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "A",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "A",
+      "card_number": "hY02-001",
+      "zone": "Center"
+    },
+    {
+      "type": "member_deployed",
+      "player_id": "A",
+      "zone": "Back5",
+      "card_number": "hSD01-003"
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-020.ability.1"
+    },
+    {
+      "type": "die_roll",
+      "player_id": "A",
+      "effect_id": "hSD01-020.ability.1",
+      "rolled": 6,
+      "result": 6,
+      "declared": null
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "A",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-020.ability.1"
+    },
+    {
+      "type": "collab",
+      "player_id": "A",
+      "source": "Back2",
+      "card_number": "hSD01-014",
+      "holopower_added": 1
+    },
+    {
+      "type": "oshi_skill_used",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi",
+      "archived": [
+        "hSD01-009"
+      ]
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "A",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "A",
+      "performance_skipped": false
+    },
+    {
+      "type": "attack",
+      "player_id": "A",
+      "source": "Center",
+      "attacker": "hSD01-005",
+      "art_index": 1,
+      "target_player": "B",
+      "target": "Center",
+      "target_card": "hSD01-011",
+      "damage": 50,
+      "total_damage": 50,
+      "hp": 190
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "A",
+      "turn": 17
+    },
+    {
+      "type": "turn_started",
+      "player_id": "B",
+      "turn": 18,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "B",
+      "zone": "Back1"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "B",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "B",
+      "card_number": "hY02-001",
+      "zone": "Back2"
+    },
+    {
+      "type": "collab",
+      "player_id": "B",
+      "source": "Back5",
+      "card_number": "hSD01-005",
+      "holopower_added": 1
+    },
+    {
+      "type": "main_completed",
+      "player_id": "B",
+      "performance_skipped": false
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-011.art.1"
+    },
+    {
+      "type": "effect_cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "B",
+      "card_number": "hY02-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-011.art.1"
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Center",
+      "attacker": "hSD01-011",
+      "art_index": 0,
+      "target_player": "A",
+      "target": "Center",
+      "target_card": "hSD01-005",
+      "damage": 60,
+      "total_damage": 60,
+      "hp": 150
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Collab",
+      "attacker": "hSD01-005",
+      "art_index": 0,
+      "target_player": "A",
+      "target": "Center",
+      "target_card": "hSD01-005",
+      "damage": 30,
+      "total_damage": 90,
+      "hp": 150
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "B",
+      "turn": 18
+    },
+    {
+      "type": "turn_started",
+      "player_id": "A",
+      "turn": 19,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "A",
+      "zone": "Back2"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "A",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "A",
+      "card_number": "hY01-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "A",
+      "card_number": "hY01-001",
+      "zone": "Back1"
+    },
+    {
+      "type": "support_cost",
+      "player_id": "A",
+      "zone": "Center",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-019.ability.1"
+    },
+    {
+      "type": "revealed_to_hand",
+      "player_id": "A",
+      "card_number": "hSD01-013"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-019.ability.1"
+    },
+    {
+      "type": "member_bloomed",
+      "player_id": "A",
+      "zone": "Center",
+      "previous_card": "hSD01-005",
+      "card_number": "hSD01-013",
+      "damage": 90
+    },
+    {
+      "type": "collab",
+      "player_id": "A",
+      "source": "Back1",
+      "card_number": "hSD01-010",
+      "holopower_added": 1
+    },
+    {
+      "type": "oshi_skill_used",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi",
+      "archived": [
+        "hSD01-004"
+      ]
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "effect_cheer",
+      "player_id": "A",
+      "card_number": "hY01-001",
+      "zone": "Center"
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-001.oshi"
+    },
+    {
+      "type": "main_completed",
+      "player_id": "A",
+      "performance_skipped": false
+    },
+    {
+      "type": "effect_started",
+      "player_id": "A",
+      "effect_id": "hSD01-013.art.1"
+    },
+    {
+      "type": "die_roll",
+      "player_id": "A",
+      "effect_id": "hSD01-013.art.1",
+      "rolled": 4,
+      "result": 4,
+      "declared": null
+    },
+    {
+      "type": "effect_draw",
+      "player_id": "A",
+      "count": 1
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "A",
+      "effect_id": "hSD01-013.art.1"
+    },
+    {
+      "type": "attack",
+      "player_id": "A",
+      "source": "Center",
+      "attacker": "hSD01-013",
+      "art_index": 0,
+      "target_player": "B",
+      "target": "Center",
+      "target_card": "hSD01-011",
+      "damage": 50,
+      "total_damage": 100,
+      "hp": 190
+    },
+    {
+      "type": "performance_completed",
+      "player_id": "A"
+    },
+    {
+      "type": "turn_ended",
+      "player_id": "A",
+      "turn": 19
+    },
+    {
+      "type": "turn_started",
+      "player_id": "B",
+      "turn": 20,
+      "reset_skipped": false
+    },
+    {
+      "type": "collab_returned_rested",
+      "player_id": "B",
+      "zone": "Back5"
+    },
+    {
+      "type": "reset_completed",
+      "player_id": "B"
+    },
+    {
+      "type": "hand_step_draw",
+      "player_id": "B",
+      "count": 1
+    },
+    {
+      "type": "cheer_revealed",
+      "player_id": "B",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "cheer_attached",
+      "player_id": "B",
+      "card_number": "hY02-001",
+      "zone": "Back5"
+    },
+    {
+      "type": "collab",
+      "player_id": "B",
+      "source": "Back1",
+      "card_number": "hSD01-014",
+      "holopower_added": 1
+    },
+    {
+      "type": "main_completed",
+      "player_id": "B",
+      "performance_skipped": false
+    },
+    {
+      "type": "effect_started",
+      "player_id": "B",
+      "effect_id": "hSD01-011.art.2"
+    },
+    {
+      "type": "oshi_skill_used",
+      "player_id": "B",
+      "effect_id": "hSD01-002.oshi",
+      "archived": [
+        "hSD01-007",
+        "hSD01-010",
+        "hSD01-021"
+      ]
+    },
+    {
+      "type": "die_roll",
+      "player_id": "B",
+      "effect_id": "hSD01-011.art.2",
+      "rolled": 3,
+      "result": 1,
+      "declared": 1
+    },
+    {
+      "type": "effect_resolved",
+      "player_id": "B",
+      "effect_id": "hSD01-011.art.2"
+    },
+    {
+      "type": "attack",
+      "player_id": "B",
+      "source": "Center",
+      "attacker": "hSD01-011",
+      "art_index": 1,
+      "target_player": "A",
+      "target": "Center",
+      "target_card": "hSD01-013",
+      "damage": 200,
+      "total_damage": 290,
+      "hp": 130
+    },
+    {
+      "type": "member_down",
+      "player_id": "A",
+      "zone": "Center",
+      "card_number": "hSD01-013",
+      "archived": [
+        "hSD01-013",
+        "hSD01-005",
+        "hSD01-006",
+        "hSD01-004",
+        "hY02-001",
+        "hY01-001",
+        "hY01-001",
+        "hY01-001"
+      ],
+      "life_damage": 1
+    },
+    {
+      "type": "life_revealed",
+      "player_id": "A",
+      "card_number": "hY02-001"
+    },
+    {
+      "type": "life_attached",
+      "player_id": "A",
+      "zone": "Collab",
+      "card_number": "hY02-001",
+      "life_remaining": 0
+    },
+    {
+      "type": "game_over",
+      "winner": "B",
+      "reason": "Life depleted (No cards remaining in Life Area)"
+    }
+  ]
+}
