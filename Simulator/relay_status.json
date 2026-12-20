@@ -1,0 +1,18 @@
+{
+  "matches": 522464,
+  "updates": 549187,
+  "active_decks": [
+    "start01_sora",
+    "start01_azki"
+  ],
+  "latest_sha256": "05201ffd8973b0370c42a585c50b2e5110ae10fc293d0ec617ad7f47dd9df602",
+  "league_count": 107,
+  "latest_validation": {
+    "file": "validation_0520000.json",
+    "matches": 520000,
+    "vs_rules_wins": 53,
+    "vs_ppo_v1_5480k_wins": 52
+  },
+  "hostname": "StevenKong",
+  "timestamp_utc": "2026-12-20T04:12:21+00:00"
+}
