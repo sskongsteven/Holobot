@@ -25,6 +25,7 @@ import torch
 
 from engine.catalog import CardCatalog, DEFAULT_DATA_DIR
 from engine.deck_validator import validate_and_prepare_deck
+import engine.expansion_effects  # noqa: F401
 from engine.game import Game
 from engine.player_side import PlayerSide
 from engine.validation import check_invariants, inventory
@@ -222,7 +223,7 @@ def _worker_run_chunk(payload: tuple[dict[str, Any], list[dict[str, Any]], bool,
             if cpath not in _W_HIST_CACHE:
                 if len(_W_HIST_CACHE) >= 12:
                     _W_HIST_CACHE.pop(next(iter(_W_HIST_CACHE)))
-                _W_HIST_CACHE[cpath] = FrozenV2Bot.from_checkpoint(cpath, greedy=True)
+                _W_HIST_CACHE[cpath] = FrozenV2Bot.from_checkpoint(cpath, greedy=True, db=_W_REG.db)
             opp_bot = _W_HIST_CACHE[cpath]
         else:
             raise ValueError(f'Unknown opponent kind: {opp_kind}')
@@ -234,19 +235,67 @@ def _worker_run_chunk(payload: tuple[dict[str, Any], list[dict[str, Any]], bool,
 
 
 class PFSPLeagueScheduler:
-    """Samples multi-deck deals and opponents with PFSP + new-deck warmup."""
+    """Samples tier-matched multi-deck deals (including mirrors) and PFSP opponents."""
 
-    def __init__(self, deck_names: tuple[str, ...], rng: np.random.Generator):
+    def __init__(
+        self,
+        deck_names: tuple[str, ...],
+        rng: np.random.Generator,
+        start01_ratio: float | None = None,
+        mirror_prob: float = 0.25,
+    ):
         self.deck_names = deck_names
         self.rng = rng
+        self.start01_decks: tuple[str, ...] = tuple(d for d in deck_names if d.startswith('start01_'))
+        self.constructed_decks: tuple[str, ...] = tuple(d for d in deck_names if not d.startswith('start01_'))
+
+        if self.start01_decks and self.constructed_decks:
+            self.start01_ratio = 0.20 if start01_ratio is None else max(0.0, min(1.0, float(start01_ratio)))
+        elif self.start01_decks:
+            self.start01_ratio = 1.0
+        else:
+            self.start01_ratio = 0.0
+        self.mirror_prob = max(0.0, min(1.0, float(mirror_prob)))
+
         self.deck_play_counts: dict[str, int] = {d: 0 for d in deck_names}
         self.history_ckpts: list[str] = []
+        self.constructed_history_ckpts: list[str] = []
         self.ema_winrate: dict[str, float] = {}
+        self.phase1_start_matches: int | None = None
 
-    def register_history(self, ckpt_path: Path) -> None:
+    def state_dict(self) -> dict[str, Any]:
+        return dict(
+            deck_play_counts=dict(self.deck_play_counts),
+            ema_winrate=dict(self.ema_winrate),
+            phase1_start_matches=self.phase1_start_matches,
+        )
+
+    def load_state_dict(
+        self,
+        state: dict[str, Any] | None,
+        legacy_matches: int = 0,
+        legacy_decks: tuple[str, ...] = (),
+    ) -> None:
+        if state:
+            for d, cnt in (state.get('deck_play_counts') or {}).items():
+                self.deck_play_counts[d] = int(cnt)
+            for k, wr in (state.get('ema_winrate') or {}).items():
+                self.ema_winrate[k] = float(wr)
+            if state.get('phase1_start_matches') is not None:
+                self.phase1_start_matches = int(state['phase1_start_matches'])
+        elif legacy_matches > 0 and legacy_decks:
+            per_deck = int(legacy_matches) // max(1, len(legacy_decks))
+            for d in legacy_decks:
+                self.deck_play_counts[d] = per_deck
+        for d in self.deck_names:
+            self.deck_play_counts.setdefault(d, 0)
+
+    def register_history(self, ckpt_path: Path, is_constructed: bool = False) -> None:
         p = str(ckpt_path.resolve())
         if p not in self.history_ckpts:
             self.history_ckpts.append(p)
+        if is_constructed and p not in self.constructed_history_ckpts:
+            self.constructed_history_ckpts.append(p)
 
     def record_outcomes(self, infos: list[dict[str, Any]]) -> None:
         for inf in infos:
@@ -257,53 +306,121 @@ class PFSPLeagueScheduler:
             old = self.ema_winrate.get(key, 0.5)
             self.ema_winrate[key] = 0.95 * old + 0.05 * win
 
+    def constructed_anchor_prob(self, d_a: str, d_b: str) -> float:
+        """Anneal anchor-bot sparring on constructed decks from 50% -> 15% as winrate climbs."""
+        min_plays = min(self.deck_play_counts.get(d_a, 0), self.deck_play_counts.get(d_b, 0))
+        if min_plays < 10_000:
+            return 0.50
+        wr = float(np.mean([
+            self.ema_winrate.get(f'{d_a}|anchor', 0.5),
+            self.ema_winrate.get(f'{d_b}|anchor', 0.5),
+        ]))
+        if wr <= 0.65:
+            return 0.50
+        if wr >= 0.80:
+            return 0.15
+        frac = (wr - 0.65) / 0.15
+        return 0.50 - 0.35 * frac
+
+    def _active_pfsp_pool(self, is_constructed: bool) -> list[str]:
+        if is_constructed:
+            if self.constructed_history_ckpts:
+                return self.constructed_history_ckpts[-24:]
+            return [self.history_ckpts[-1]] if self.history_ckpts else []
+        if len(self.history_ckpts) <= 24:
+            return list(self.history_ckpts)
+        # Keep the 20 most recent + 4 evenly spaced older anchors so PFSP stays sharp & fast
+        older = self.history_ckpts[:-20]
+        step = max(1, len(older) // 4)
+        anchors = [older[i] for i in range(0, len(older), step)][:4]
+        return anchors + self.history_ckpts[-20:]
+
+    def _sample_pfsp_checkpoint(self, pool: list[str], d_a: str, d_b: str) -> tuple[str, str]:
+        pfsp_w = []
+        for hp in pool:
+            tag = f'history:{Path(hp).stem}'
+            wr = float(np.mean([self.ema_winrate.get(f'{d}|{tag}', 0.5) for d in (d_a, d_b)]))
+            pfsp_w.append((1.0 - wr) ** 2 + 0.05)
+        pfsp_arr = np.asarray(pfsp_w, dtype=np.float64)
+        pfsp_arr /= pfsp_arr.sum()
+        chosen_hp = pool[int(self.rng.choice(len(pool), p=pfsp_arr))]
+        return chosen_hp, f'history:{Path(chosen_hp).stem}'
+
     def sample_rollout_specs(self, start_match: int, batch_matches: int) -> list[dict[str, Any]]:
         assert batch_matches % 4 == 0, 'batch_matches must be a multiple of 4 paired conditions'
         specs = []
-        decks = list(self.deck_names)
-        # 2x warmup weight on newly promoted decks (< 50k games)
-        weights = np.asarray([2.0 if self.deck_play_counts.get(d, 0) < 50_000 else 1.0 for d in decks], dtype=np.float64)
-        weights /= weights.sum()
 
         for g in range(batch_matches // 4):
             deal_seed = TRAIN_BASE + (start_match + g * 4) // 4
-            if len(decks) == 2 and set(decks) == {'start01_sora', 'start01_azki'}:
-                d_a, d_b = 'start01_sora', 'start01_azki'
-            else:
-                idx_a = int(self.rng.choice(len(decks), p=weights))
-                rem = [i for i in range(len(decks)) if i != idx_a] or [idx_a]
-                idx_b = int(self.rng.choice(rem))
-                d_a, d_b = decks[idx_a], decks[idx_b]
+            use_start01 = (
+                bool(self.start01_decks)
+                and (not self.constructed_decks or float(self.rng.random()) < self.start01_ratio)
+            )
 
-            # Curriculum mix:
-            # On Start01 deals, include 15% sparring directly against the 5.48M PPO-v1 neural baseline!
-            is_start01_pair = ({d_a, d_b} == {'start01_sora', 'start01_azki'})
-            r = float(self.rng.random())
-            if not self.history_ckpts:
-                if is_start01_pair and r < 0.15:
-                    opp_kind, opp_ckpt, opp_tag = 'ppo_v1', '', 'ppo_v1'
-                elif r < 0.65:
-                    opp_kind, opp_ckpt, opp_tag = 'anchor', '', 'anchor'
+            if use_start01:
+                if {'start01_sora', 'start01_azki'}.issubset(self.start01_decks):
+                    d_a, d_b = 'start01_sora', 'start01_azki'
                 else:
-                    opp_kind, opp_ckpt, opp_tag = 'self', '', 'self'
+                    d_a = self.start01_decks[int(self.rng.integers(0, len(self.start01_decks)))]
+                    d_b = self.start01_decks[int(self.rng.integers(0, len(self.start01_decks)))]
+                is_constructed_match = False
             else:
-                if is_start01_pair and r < 0.15:
-                    opp_kind, opp_ckpt, opp_tag = 'ppo_v1', '', 'ppo_v1'
-                elif r < 0.50:
-                    opp_kind, opp_ckpt, opp_tag = 'anchor', '', 'anchor'
-                elif r < 0.78:
-                    opp_kind, opp_ckpt, opp_tag = 'self', '', 'self'
+                c_decks = list(self.constructed_decks)
+                c_weights = np.asarray(
+                    [2.0 if self.deck_play_counts.get(d, 0) < 50_000 else 1.0 for d in c_decks],
+                    dtype=np.float64,
+                )
+                c_weights /= c_weights.sum()
+                idx_a = int(self.rng.choice(len(c_decks), p=c_weights))
+                d_a = c_decks[idx_a]
+                if len(c_decks) == 1 or float(self.rng.random()) < self.mirror_prob:
+                    d_b = d_a
                 else:
-                    # PFSP weighting: prioritize historical checkpoints where learner winrate is lowest
-                    pfsp_w = []
-                    for hp in self.history_ckpts:
-                        tag = f'history:{Path(hp).stem}'
-                        wr = np.mean([self.ema_winrate.get(f'{d}|{tag}', 0.5) for d in (d_a, d_b)])
-                        pfsp_w.append((1.0 - wr) ** 2 + 0.05)
-                    pfsp_arr = np.asarray(pfsp_w, dtype=np.float64)
-                    pfsp_arr /= pfsp_arr.sum()
-                    chosen_hp = self.history_ckpts[int(self.rng.choice(len(self.history_ckpts), p=pfsp_arr))]
-                    opp_kind, opp_ckpt, opp_tag = 'history', chosen_hp, f'history:{Path(chosen_hp).stem}'
+                    rem_idx = [i for i in range(len(c_decks)) if i != idx_a]
+                    rem_w = np.asarray([c_weights[i] for i in rem_idx], dtype=np.float64)
+                    rem_w /= rem_w.sum()
+                    d_b = c_decks[rem_idx[int(self.rng.choice(len(rem_idx), p=rem_w))]]
+                is_constructed_match = True
+
+            is_start01_pair = ({d_a, d_b} == {'start01_sora', 'start01_azki'})
+            pfsp_pool = self._active_pfsp_pool(is_constructed_match)
+            r = float(self.rng.random())
+
+            if not is_constructed_match:
+                if not pfsp_pool:
+                    if is_start01_pair and r < 0.15:
+                        opp_kind, opp_ckpt, opp_tag = 'ppo_v1', '', 'ppo_v1'
+                    elif r < 0.65:
+                        opp_kind, opp_ckpt, opp_tag = 'anchor', '', 'anchor'
+                    else:
+                        opp_kind, opp_ckpt, opp_tag = 'self', '', 'self'
+                else:
+                    if is_start01_pair and r < 0.15:
+                        opp_kind, opp_ckpt, opp_tag = 'ppo_v1', '', 'ppo_v1'
+                    elif r < 0.50:
+                        opp_kind, opp_ckpt, opp_tag = 'anchor', '', 'anchor'
+                    elif r < 0.78:
+                        opp_kind, opp_ckpt, opp_tag = 'self', '', 'self'
+                    else:
+                        chosen_hp, opp_tag = self._sample_pfsp_checkpoint(pfsp_pool, d_a, d_b)
+                        opp_kind, opp_ckpt = 'history', chosen_hp
+            else:
+                anchor_p = self.constructed_anchor_prob(d_a, d_b)
+                rem_p = 1.0 - anchor_p
+                if not pfsp_pool:
+                    if r < anchor_p:
+                        opp_kind, opp_ckpt, opp_tag = 'anchor', '', 'anchor'
+                    else:
+                        opp_kind, opp_ckpt, opp_tag = 'self', '', 'self'
+                else:
+                    self_cutoff = anchor_p + rem_p * 0.58
+                    if r < anchor_p:
+                        opp_kind, opp_ckpt, opp_tag = 'anchor', '', 'anchor'
+                    elif r < self_cutoff:
+                        opp_kind, opp_ckpt, opp_tag = 'self', '', 'self'
+                    else:
+                        chosen_hp, opp_tag = self._sample_pfsp_checkpoint(pfsp_pool, d_a, d_b)
+                        opp_kind, opp_ckpt = 'history', chosen_hp
 
             for cond_i, (seat, first) in enumerate((('A', 'A'), ('A', 'B'), ('B', 'A'), ('B', 'B'))):
                 specs.append(dict(
@@ -380,6 +497,102 @@ def evaluate_start01_v2(
     )
 
 
+def evaluate_expansion_v2(
+    model: HolobotNetV2,
+    registry: DeckRegistry,
+    total_games: int = 80,
+    opponent: str = 'anchor',
+    baseline_ckpt: Path | None = None,
+    executor: ProcessPoolExecutor | None = None,
+    workers: int = 1,
+) -> dict[str, Any]:
+    """Evaluate HolobotNetV2 greedily on paired Constructed matchups vs Heuristic or Frozen Baseline."""
+    c_decks = [d for d in registry.deck_names if not d.startswith('start01_')]
+    if not c_decks:
+        return dict(opponent=opponent, games=0, total_wins=0, winrate=0.0, per_deck={}, summary={})
+
+    pairs: list[tuple[str, str]] = []
+    if len(c_decks) == 1:
+        pairs.append((c_decks[0], c_decks[0]))
+    else:
+        for i in range(len(c_decks)):
+            for j in range(i + 1, len(c_decks)):
+                pairs.append((c_decks[i], c_decks[j]))
+
+    games_per_pair = max(4, (total_games // len(pairs)) // 4 * 4)
+    base_seed = 200_000 if opponent == 'anchor' else 300_000
+    opp_ckpt_str = str(baseline_ckpt.resolve()) if (opponent == 'history' and baseline_ckpt is not None) else ''
+    opp_tag = f'history:{baseline_ckpt.stem}' if (opponent == 'history' and baseline_ckpt is not None) else opponent
+
+    specs = []
+    deal_cursor = base_seed
+    for d_a, d_b in pairs:
+        for i in range(games_per_pair):
+            deal = deal_cursor + i // 4
+            seat = ('A', 'B')[(i // 2) % 2]
+            first = ('A', 'B')[i % 2]
+            specs.append(dict(
+                seed=deal,
+                deck_a=d_a,
+                deck_b=d_b,
+                seat=seat,
+                first=first,
+                opp_kind=opponent,
+                opp_ckpt=opp_ckpt_str,
+                opp_tag=opp_tag,
+                rng_seed=deal * 29 + i,
+            ))
+        deal_cursor += games_per_pair // 4 + 100
+
+    state_cpu = {k: v.cpu() for k, v in model.state_dict().items()}
+    if executor is not None and workers > 1:
+        chunks = [list(c) for c in np.array_split(specs, min(workers, len(specs))) if len(c)]
+        futures = [executor.submit(_worker_run_chunk, (state_cpu, ch, True, True)) for ch in chunks]
+        infos = []
+        for fut in futures:
+            _, inf = fut.result()
+            infos.extend(inf)
+    else:
+        infos = []
+        base_bot = (
+            FrozenV2Bot.from_checkpoint(opp_ckpt_str, greedy=True, db=registry.db)
+            if opponent == 'history' and opp_ckpt_str else None
+        )
+        for sp in specs:
+            opp_deck = sp['deck_b'] if sp['seat'] == 'A' else sp['deck_a']
+            opp_bot = base_bot if base_bot is not None else registry.anchor_bot_for(opp_deck)
+            _, inf = play_episode_v2(registry, model, sp, opp_bot, greedy_learner=True, audit=True)
+            infos.append(inf)
+
+    per_deck: dict[str, dict[str, Any]] = {}
+    for d in c_decks:
+        d_games = [inf for inf in infos if (inf['deck_a'] if inf['seat'] == 'A' else inf['deck_b']) == d]
+        d_wins = sum(1 for inf in d_games if inf['reward'] > 0)
+        per_deck[d] = dict(
+            wins=d_wins,
+            games=len(d_games),
+            winrate=round(d_wins / max(1, len(d_games)), 4),
+        )
+
+    total_wins = sum(1 for inf in infos if inf['reward'] > 0)
+    return dict(
+        opponent=opp_tag,
+        base_seed=base_seed,
+        games=len(infos),
+        total_wins=total_wins,
+        winrate=round(total_wins / max(1, len(infos)), 4),
+        per_deck=per_deck,
+        summary=summarize(infos),
+    )
+
+
+def _league_match_num(path: Path) -> int:
+    try:
+        return int(path.stem.split('_')[-1])
+    except ValueError:
+        return 0
+
+
 def train_league(
     target_matches: int,
     run_dir: Path,
@@ -392,6 +605,9 @@ def train_league(
     lr_horizon: int = 2_000_000,
     resume: bool = False,
     seed: int = 42,
+    add_matches: int | None = None,
+    start01_ratio: float | None = None,
+    mirror_prob: float = 0.25,
 ) -> PPOTrainerV2:
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -405,15 +621,42 @@ def train_league(
         torch.set_num_threads(max(1, min(8, (os.cpu_count() or 4) // 2)))
         registry = DeckRegistry(data_dirs)
         latest_path = run_dir / 'latest.pt'
+        prev_active_decks: tuple[str, ...] = ()
         if resume and latest_path.is_file():
             trainer = PPOTrainerV2.load(latest_path)
+            prev_active_decks = tuple(trainer.active_decks)
         else:
             trainer = PPOTrainerV2(lr=lr, seed=seed)
+        if add_matches is not None and add_matches > 0:
+            target_matches = trainer.matches + int(add_matches)
         trainer.active_decks = list(registry.deck_names)
 
-        scheduler = PFSPLeagueScheduler(registry.deck_names, trainer.rng)
+        scheduler = PFSPLeagueScheduler(
+            registry.deck_names,
+            trainer.rng,
+            start01_ratio=start01_ratio,
+            mirror_prob=mirror_prob,
+        )
+        scheduler.load_state_dict(
+            trainer.scheduler_state,
+            legacy_matches=trainer.matches,
+            legacy_decks=prev_active_decks,
+        )
+
+        has_start01 = {'start01_sora', 'start01_azki'}.issubset(registry.decks)
+        has_constructed = bool(scheduler.constructed_decks)
+        baseline_exp_path = run_dir / 'baseline_expansion_zero_shot.pt'
+        if has_constructed:
+            if scheduler.phase1_start_matches is None:
+                scheduler.phase1_start_matches = trainer.matches
+            if not baseline_exp_path.is_file():
+                trainer.scheduler_state = scheduler.state_dict()
+                trainer.save(baseline_exp_path)
+
+        p1_cut = scheduler.phase1_start_matches
         for existing_h in sorted(league_dir.glob('league_*.pt')):
-            scheduler.register_history(existing_h)
+            is_c = (p1_cut is not None and _league_match_num(existing_h) > p1_cut)
+            scheduler.register_history(existing_h, is_constructed=is_c)
 
         data_dirs_str = [str(Path(d).resolve()) for d in data_dirs]
         executor = (
@@ -450,20 +693,20 @@ def train_league(
                         infos.extend(inf)
                 else:
                     transitions, infos = [], []
-                    cat_sora, _ = registry.decks['start01_sora']
+                    cat_sora = registry.decks['start01_sora'][0] if 'start01_sora' in registry.decks else None
                     local_v1 = None
                     for sp in specs:
                         opp_deck = sp['deck_b'] if sp['seat'] == 'A' else sp['deck_a']
                         if sp['opp_kind'] == 'anchor':
                             opp_bot = registry.anchor_bot_for(opp_deck)
                         elif sp['opp_kind'] == 'ppo_v1':
-                            if local_v1 is None:
+                            if local_v1 is None and cat_sora is not None:
                                 local_v1 = PPOPolicy(cat_sora)
                             opp_bot = local_v1
                         elif sp['opp_kind'] == 'self':
                             opp_bot = FrozenV2Bot(trainer.model, db=registry.db, greedy=False)
                         else:
-                            opp_bot = FrozenV2Bot.from_checkpoint(sp['opp_ckpt'], greedy=True)
+                            opp_bot = FrozenV2Bot.from_checkpoint(sp['opp_ckpt'], greedy=True, db=registry.db)
                         tr, inf = play_episode_v2(registry, trainer.model, sp, opp_bot, greedy_learner=False)
                         transitions.extend(tr)
                         infos.append(inf)
@@ -471,6 +714,7 @@ def train_league(
                 scheduler.record_outcomes(infos)
                 stats = trainer.update(transitions, epochs=4, minibatch_size=256)
                 trainer.matches += len(infos)
+                trainer.scheduler_state = scheduler.state_dict()
                 trainer.save(latest_path)
 
                 wins = sum(1 for inf in infos if inf['reward'] > 0)
@@ -487,40 +731,93 @@ def train_league(
                 if league_every and trainer.matches % league_every == 0:
                     l_path = league_dir / f'league_{trainer.matches:07d}.pt'
                     trainer.save(l_path)
-                    scheduler.register_history(l_path)
+                    scheduler.register_history(l_path, is_constructed=has_constructed)
 
                 if eval_every and (trainer.matches % eval_every == 0 or trainer.matches >= target_matches):
                     snap_path = run_dir / f'match_{trainer.matches:07d}.pt'
                     trainer.save(snap_path)
-                    rep_rules = evaluate_start01_v2(
-                        trainer.model, registry, games=100, opponent='anchor',
-                        executor=executor, workers=workers,
-                    )
-                    rep_v1 = evaluate_start01_v2(
-                        trainer.model, registry, games=100, opponent='ppo_v1',
-                        executor=executor, workers=workers,
-                    )
-                    report = dict(
+                    report: dict[str, Any] = dict(
                         matches=trainer.matches,
                         elapsed_sec=round(time.time() - t_start, 1),
                         parameters=trainer.model.count_parameters(),
                         active_decks=list(registry.deck_names),
-                        vs_rules=rep_rules['summary'],
-                        vs_rules_wins=rep_rules['total_wins'],
-                        vs_ppo_v1_5480k=rep_v1['summary'],
-                        vs_ppo_v1_5480k_wins=rep_v1['total_wins'],
+                        deck_play_counts=dict(scheduler.deck_play_counts),
                     )
+                    log_parts: list[str] = []
+
+                    rep_rules = None
+                    if has_start01:
+                        rep_rules = evaluate_start01_v2(
+                            trainer.model, registry, games=100, opponent='anchor',
+                            executor=executor, workers=workers,
+                        )
+                        rep_v1 = evaluate_start01_v2(
+                            trainer.model, registry, games=100, opponent='ppo_v1',
+                            executor=executor, workers=workers,
+                        )
+                        report['vs_rules'] = rep_rules['summary']
+                        report['vs_rules_wins'] = rep_rules['total_wins']
+                        report['vs_ppo_v1_5480k'] = rep_v1['summary']
+                        report['vs_ppo_v1_5480k_wins'] = rep_v1['total_wins']
+                        log_parts.append(f"Start01 Rules: {rep_rules['total_wins']}/100")
+                        log_parts.append(f"PPO-v1: {rep_v1['total_wins']}/100")
+
+                    rep_exp_h = None
+                    rep_exp_b = None
+                    if has_constructed:
+                        rep_exp_h = evaluate_expansion_v2(
+                            trainer.model, registry, total_games=80, opponent='anchor',
+                            executor=executor, workers=workers,
+                        )
+                        report['expansion_vs_heuristic'] = rep_exp_h['per_deck']
+                        report['expansion_vs_heuristic_wins'] = rep_exp_h['total_wins']
+                        report['expansion_vs_heuristic_games'] = rep_exp_h['games']
+                        log_parts.append(f"Exp vs Heur: {rep_exp_h['total_wins']}/{rep_exp_h['games']}")
+
+                        if baseline_exp_path.is_file():
+                            rep_exp_b = evaluate_expansion_v2(
+                                trainer.model, registry, total_games=80, opponent='history',
+                                baseline_ckpt=baseline_exp_path,
+                                executor=executor, workers=workers,
+                            )
+                            report['expansion_vs_baseline'] = rep_exp_b['per_deck']
+                            report['expansion_vs_baseline_wins'] = rep_exp_b['total_wins']
+                            report['expansion_vs_baseline_games'] = rep_exp_b['games']
+                            log_parts.append(f"Exp vs ZeroShot: {rep_exp_b['total_wins']}/{rep_exp_b['games']}")
+
+                    if has_constructed:
+                        h_wr = rep_exp_h['winrate'] if rep_exp_h else 0.0
+                        b_wr = rep_exp_b['winrate'] if rep_exp_b else h_wr
+                        if has_start01 and rep_rules is not None:
+                            promo = round(0.35 * (rep_rules['total_wins'] / 100.0) + 0.35 * h_wr + 0.30 * b_wr, 4)
+                        else:
+                            promo = round(0.40 * h_wr + 0.60 * b_wr, 4)
+                        report['combined_score'] = promo
+                        log_parts.append(f"Combined: {promo:.3f}")
+
                     out_file = run_dir / f'validation_{trainer.matches:07d}.json'
                     out_file.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
-                    print(f"[Eval @ {trainer.matches:,}] vs Rules: {rep_rules['total_wins']}/100 | "
-                          f"vs PPO-v1 (5.48M): {rep_v1['total_wins']}/100", flush=True)
+                    print(f"[Eval @ {trainer.matches:,}] " + ' | '.join(log_parts), flush=True)
+
                     # Auto-refresh Unity's exported ppo_v2_latest.npz when setting a new validation record
-                    prev_best = max(
-                        (json.loads(vf.read_text(encoding='utf-8')).get('vs_rules_wins', -1)
-                         for vf in run_dir.glob('validation_*.json') if vf != out_file),
-                        default=-1,
-                    )
-                    if rep_rules['total_wins'] >= prev_best:
+                    should_export = False
+                    if has_constructed:
+                        prev_best_c = max(
+                            (json.loads(vf.read_text(encoding='utf-8')).get('combined_score', -1.0)
+                             for vf in run_dir.glob('validation_*.json') if vf != out_file),
+                            default=-1.0,
+                        )
+                        start01_ok = (not has_start01) or (rep_rules is not None and rep_rules['total_wins'] >= 45)
+                        should_export = start01_ok and (report['combined_score'] >= prev_best_c)
+                    elif rep_rules is not None:
+                        prev_best = max(
+                            (json.loads(vf.read_text(encoding='utf-8')).get('vs_rules_wins', -1)
+                             for vf in run_dir.glob('validation_*.json') if vf != out_file),
+                            default=-1,
+                        )
+                        should_export = rep_rules['total_wins'] >= prev_best
+
+                    if should_export:
                         from rl_v2.export_npz import export_v2_to_npz
                         export_v2_to_npz(snap_path)
         finally:
@@ -533,19 +830,28 @@ def train_league(
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--matches', type=int, default=4000)
+    p.add_argument('--add-matches', type=int, default=None,
+                   help='If set, train N additional matches beyond current checkpoint matches')
     p.add_argument('--run', type=Path, default=Path('runs/league_v2'))
     p.add_argument('--workers', type=int, default=6)
     p.add_argument('--batch-matches', type=int, default=32)
-    p.add_argument('--eval-every', type=int, default=2000)
-    p.add_argument('--league-every', type=int, default=4000)
+    p.add_argument('--eval-every', type=int, default=4000)
+    p.add_argument('--league-every', type=int, default=8000)
     p.add_argument('--lr', type=float, default=3e-4)
     p.add_argument('--lr-horizon', type=int, default=2_000_000)
+    p.add_argument('--data-dirs', type=Path, nargs='+', default=[DEFAULT_DATA_DIR],
+                   help='One or more dataset directories (e.g. data/start01 data/expansion)')
+    p.add_argument('--start01-ratio', type=float, default=None,
+                   help='Fraction of Start01 matches when both tiers are loaded (default 0.20; 0.0 to cut off Start01)')
+    p.add_argument('--mirror-prob', type=float, default=0.25,
+                   help='Mirror-match probability on constructed decks (default 0.25)')
     p.add_argument('--resume', action='store_true')
     p.add_argument('--seed', type=int, default=42)
     args = p.parse_args()
     train_league(
         target_matches=args.matches,
         run_dir=args.run,
+        data_dirs=tuple(args.data_dirs),
         workers=args.workers,
         batch_matches=args.batch_matches,
         eval_every=args.eval_every,
@@ -554,6 +860,9 @@ def main():
         lr_horizon=args.lr_horizon,
         resume=args.resume,
         seed=args.seed,
+        add_matches=args.add_matches,
+        start01_ratio=args.start01_ratio,
+        mirror_prob=args.mirror_prob,
     )
 
 

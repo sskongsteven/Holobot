@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "holobot_expansion",
+  "name": "IRyS",
+  "oshi": {
+    "card_id": "hBP08-001",
+    "source_selector": 0
+  },
+  "main_deck": [
+    {
+      "card_id": "hBP01-028",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP08-009",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP08-008",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP08-011",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP01-030",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP01-092",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP01-094",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP07-055",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP08-014",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP10-018",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP08-010",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP08-012",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP07-097",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP07-094",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP06-090",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP07-091",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP05-074",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP01-104",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-016",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP08-105",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP08-106",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP01-108",
+      "quantity": 1,
+      "source_selector": 0
+    }
+  ],
+  "cheer_deck": [
+    {
+      "card_id": "hY01-001",
+      "quantity": 5,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hY05-001",
+      "quantity": 15,
+      "source_selector": 0
+    }
+  ]
+}

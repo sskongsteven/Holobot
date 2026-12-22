@@ -50,6 +50,12 @@ namespace Holobot
 
             ButtonPrimaryFill    = Hex("#0EA5E9"),
             ButtonPrimaryHover   = Hex("#0284C7"),
+            ButtonWarmFill       = Hex("#F59E0B"),
+            ButtonWarmHover      = Hex("#D97706"),
+            ButtonWarmBorder     = new Color(1f, 0.94f, 0.72f, 0.78f),
+            ButtonConfirmFill    = Hex("#EA580C"),
+            ButtonConfirmHover   = Hex("#C2410C"),
+            ButtonConfirmBorder  = new Color(1f, 0.90f, 0.75f, 0.96f),
 
             CardStatCapsule      = new Color(0.045f, 0.145f, 0.255f, 0.88f),
             CardZonePill         = new Color(0.06f, 0.20f, 0.34f, 0.80f),
@@ -71,6 +77,10 @@ namespace Holobot
         public Sprite RoundedOutline { get; private set; }
         public Sprite Pill { get; private set; }
         public Sprite PillOutline { get; private set; }
+        public Sprite ButtonCapsule { get; private set; }
+        public Sprite ButtonCapsuleRim { get; private set; }
+        public Sprite RoundMedallion { get; private set; }
+        public Sprite RoundMedallionRim { get; private set; }
         public Sprite CardAura { get; private set; }
         public Sprite CrystalPip { get; private set; }
         public Sprite LogoMark { get; private set; }
@@ -165,16 +175,309 @@ namespace Holobot
 
         void BuildSprites()
         {
-            PanelGlass     = MakeRoundedSprite("PanelGlass", 64, 64, 14f, 1.6f, new Color(0.965f, 0.985f, 1f, 1f), Color.white, 18);
-            PanelShadow    = MakeShadowSprite("PanelShadow", 72, 72, 18f, 12f, 26);
-            PlaymatWell    = MakeRoundedSprite("PlaymatWell", 64, 64, 16f, 1.8f, new Color(0.90f, 0.96f, 1f, 1f), Color.white, 20);
-            RoundedBox     = MakeRoundedSprite("RoundedBox", 48, 48, 9f, 0f, Color.white, Color.white, 12);
-            RoundedOutline = MakeRoundedSprite("RoundedOutline", 48, 48, 9f, 1.6f, new Color(1f, 1f, 1f, 0.24f), Color.white, 12);
-            Pill           = MakeRoundedSprite("Pill", 36, 36, 17f, 0f, Color.white, Color.white, 17);
-            PillOutline    = MakeRoundedSprite("PillOutline", 36, 36, 17f, 1.5f, new Color(1f, 1f, 1f, 0.85f), new Color(0.75f, 0.90f, 1f, 1f), 17);
-            CardAura       = MakeAuraSprite("CardAuraFrame", 84, 84, 14f, 28);
-            CrystalPip     = MakeCrystalPipSprite("CrystalPip", 36);
-            LogoMark       = MakeLogoTriangleSprite("HoloLogoMark", 40);
+            PanelGlass        = MakeFrostedPanelSprite("PanelGlass", 96, 96, 16f, 1.8f, 22);
+            PanelShadow       = MakeShadowSprite("PanelShadow", 72, 72, 18f, 12f, 26);
+            PlaymatWell       = MakePlaymatWellSprite("PlaymatWell", 192, 192, 18f, 2.0f, 26);
+            RoundedBox        = MakeRoundedSprite("RoundedBox", 48, 48, 9f, 0f, Color.white, Color.white, 12);
+            RoundedOutline    = MakeRoundedSprite("RoundedOutline", 48, 48, 9f, 1.6f, new Color(1f, 1f, 1f, 0.24f), Color.white, 12);
+            Pill              = MakeRoundedSprite("Pill", 36, 36, 17f, 0f, Color.white, Color.white, 17);
+            PillOutline       = MakeRoundedSprite("PillOutline", 36, 36, 17f, 1.5f, new Color(1f, 1f, 1f, 0.85f), new Color(0.75f, 0.90f, 1f, 1f), 17);
+            ButtonCapsule     = MakeTactileCapsuleSprite("ButtonCapsule", 88, 44, 21f, 22);
+            ButtonCapsuleRim  = MakeTactileRimSprite("ButtonCapsuleRim", 88, 44, 21f, 1.7f, 22);
+            RoundMedallion    = MakeTactileMedallionSprite("RoundMedallion", 96);
+            RoundMedallionRim = MakeCircleRimSprite("RoundMedallionRim", 96, 2.4f);
+            CardAura          = MakeAuraSprite("CardAuraFrame", 84, 84, 14f, 28);
+            CrystalPip        = MakeCrystalPipSprite("CrystalPip", 36);
+            LogoMark          = MakeLogoTriangleSprite("HoloLogoMark", 40);
+        }
+
+        static float MicroGrain(int x, int y)
+        {
+            int n = (x * 374761393) ^ (y * 668265263);
+            n = (n ^ (n >> 13)) * 1274126177;
+            n = n ^ (n >> 16);
+            return ((n & 1023) / 1023f) - 0.5f;
+        }
+
+        Sprite MakeFrostedPanelSprite(string name, int w, int h, float radius, float borderThickness, int slice)
+        {
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false)
+            {
+                name = name,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            var pixels = new Color[w * h];
+            Vector2 center = new Vector2((w - 1) * 0.5f, (h - 1) * 0.5f);
+            Vector2 half = new Vector2(w * 0.5f - 1f, h * 0.5f - 1f);
+
+            for (int y = 0; y < h; y++)
+            {
+                float ny = y / (float)(h - 1);
+                for (int x = 0; x < w; x++)
+                {
+                    float nx = x / (float)(w - 1);
+                    float dist = SdfRoundedBox(new Vector2(x, y) - center, half, radius);
+                    float outerAlpha = Mathf.Clamp01(0.5f - dist);
+                    if (outerAlpha <= 0f)
+                    {
+                        pixels[y * w + x] = Color.clear;
+                        continue;
+                    }
+
+                    // Pearl-ice vertical depth + subtle diagonal satin reflection + micro crystal frost
+                    float vertGrad = Mathf.Lerp(0.92f, 1.00f, ny);
+                    float diagBand = Mathf.Exp(-Mathf.Pow((nx * 0.65f + (1f - ny) * 0.85f) - 0.55f, 2f) * 14f) * 0.045f;
+                    float grain = MicroGrain(x, y) * 0.022f;
+                    float lum = Mathf.Clamp01(vertGrad + diagBand + grain);
+                    Color c = new Color(Mathf.Clamp01(lum * 0.975f), Mathf.Clamp01(lum * 0.992f), Mathf.Clamp01(lum * 1.01f), 1f);
+
+                    float rimMask = Mathf.Clamp01(1f - Mathf.Max(0f, -dist - borderThickness));
+                    float topRimBoost = Mathf.Lerp(0.86f, 1.0f, ny);
+                    Color rimCol = new Color(topRimBoost, Mathf.Min(1f, topRimBoost + 0.04f), 1f, 1f);
+                    c = Color.Lerp(c, rimCol, rimMask);
+                    c.a *= outerAlpha;
+                    pixels[y * w + x] = c;
+                }
+            }
+
+            tex.SetPixels(pixels);
+            tex.Apply(false, false);
+            ownedObjects.Add(tex);
+
+            var sp = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f, 0,
+                SpriteMeshType.FullRect, new Vector4(slice, slice, slice, slice));
+            sp.name = name;
+            ownedObjects.Add(sp);
+            return sp;
+        }
+
+        Sprite MakePlaymatWellSprite(string name, int w, int h, float radius, float borderThickness, int slice)
+        {
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false)
+            {
+                name = name,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            var pixels = new Color[w * h];
+            Vector2 center = new Vector2((w - 1) * 0.5f, (h - 1) * 0.5f);
+            Vector2 half = new Vector2(w * 0.5f - 1f, h * 0.5f - 1f);
+
+            for (int y = 0; y < h; y++)
+            {
+                float ny = (y / (float)(h - 1)) * 2f - 1f;
+                for (int x = 0; x < w; x++)
+                {
+                    float nx = (x / (float)(w - 1)) * 2f - 1f;
+                    float dist = SdfRoundedBox(new Vector2(x, y) - center, half, radius);
+                    float outerAlpha = Mathf.Clamp01(0.5f - dist);
+                    if (outerAlpha <= 0f)
+                    {
+                        pixels[y * w + x] = Color.clear;
+                        continue;
+                    }
+
+                    // Soft radial spotlight + delicate diagonal diamond weave texture
+                    float radial = Mathf.Clamp01(1f - (nx * nx * 0.35f + ny * ny * 0.45f) * 0.42f);
+                    float weave = (Mathf.Sin((x + y) * 0.42f) * Mathf.Sin((x - y) * 0.42f)) * 0.025f;
+                    float grain = MicroGrain(x, y) * 0.018f;
+                    float lum = Mathf.Clamp01(0.84f + radial * 0.14f + weave + grain);
+                    Color c = new Color(lum * 0.90f, lum * 0.96f, lum, 1f);
+
+                    float rimMask = Mathf.Clamp01(1f - Mathf.Max(0f, -dist - borderThickness));
+                    c = Color.Lerp(c, new Color(0.86f, 0.96f, 1f, 1f), rimMask * 0.85f);
+                    c.a *= outerAlpha;
+                    pixels[y * w + x] = c;
+                }
+            }
+
+            tex.SetPixels(pixels);
+            tex.Apply(false, false);
+            ownedObjects.Add(tex);
+
+            var sp = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f, 0,
+                SpriteMeshType.FullRect, new Vector4(slice, slice, slice, slice));
+            sp.name = name;
+            ownedObjects.Add(sp);
+            return sp;
+        }
+
+        Sprite MakeTactileCapsuleSprite(string name, int w, int h, float radius, int slice)
+        {
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false)
+            {
+                name = name,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            var pixels = new Color[w * h];
+            Vector2 center = new Vector2((w - 1) * 0.5f, (h - 1) * 0.5f);
+            Vector2 half = new Vector2(w * 0.5f - 1f, h * 0.5f - 1f);
+
+            for (int y = 0; y < h; y++)
+            {
+                float ny = y / (float)(h - 1);
+                for (int x = 0; x < w; x++)
+                {
+                    float dist = SdfRoundedBox(new Vector2(x, y) - center, half, radius);
+                    float outerAlpha = Mathf.Clamp01(0.5f - dist);
+                    if (outerAlpha <= 0f)
+                    {
+                        pixels[y * w + x] = Color.clear;
+                        continue;
+                    }
+
+                    // Sculpted acrylic capsule shading: bright top glass dome + soft sculpted bottom bevel + micro frost
+                    float baseGrad = Mathf.Lerp(0.84f, 1.00f, Mathf.SmoothStep(0f, 1f, ny));
+                    float gloss = Mathf.SmoothStep(0.50f, 0.94f, ny) * 0.12f;
+                    float topSpec = Mathf.Exp(-Mathf.Pow(Mathf.Max(0f, -dist - 1.5f), 2f) * 0.35f) * Mathf.Clamp01((ny - 0.55f) * 2.4f) * 0.16f;
+                    float bottomShade = Mathf.Clamp01((0.22f - ny) * 4.5f) * 0.08f;
+                    float grain = MicroGrain(x, y) * 0.024f;
+                    float lum = Mathf.Clamp01(baseGrad + gloss + topSpec - bottomShade + grain);
+
+                    pixels[y * w + x] = new Color(lum, lum, Mathf.Min(1f, lum + 0.01f), outerAlpha);
+                }
+            }
+
+            tex.SetPixels(pixels);
+            tex.Apply(false, false);
+            ownedObjects.Add(tex);
+
+            var sp = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f, 0,
+                SpriteMeshType.FullRect, new Vector4(slice, slice, slice, slice));
+            sp.name = name;
+            ownedObjects.Add(sp);
+            return sp;
+        }
+
+        Sprite MakeTactileRimSprite(string name, int w, int h, float radius, float thickness, int slice)
+        {
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false)
+            {
+                name = name,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            var pixels = new Color[w * h];
+            Vector2 center = new Vector2((w - 1) * 0.5f, (h - 1) * 0.5f);
+            Vector2 half = new Vector2(w * 0.5f - 1f, h * 0.5f - 1f);
+
+            for (int y = 0; y < h; y++)
+            {
+                float ny = y / (float)(h - 1);
+                for (int x = 0; x < w; x++)
+                {
+                    float dist = SdfRoundedBox(new Vector2(x, y) - center, half, radius);
+                    float outerAlpha = Mathf.Clamp01(0.5f - dist);
+                    float innerAlpha = Mathf.Clamp01(dist + thickness + 0.5f);
+                    float ring = outerAlpha * innerAlpha;
+                    if (ring <= 0.001f)
+                    {
+                        pixels[y * w + x] = Color.clear;
+                        continue;
+                    }
+                    float topLight = Mathf.Lerp(0.72f, 1.0f, ny);
+                    pixels[y * w + x] = new Color(1f, 1f, 1f, ring * topLight);
+                }
+            }
+
+            tex.SetPixels(pixels);
+            tex.Apply(false, false);
+            ownedObjects.Add(tex);
+
+            var sp = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f, 0,
+                SpriteMeshType.FullRect, new Vector4(slice, slice, slice, slice));
+            sp.name = name;
+            ownedObjects.Add(sp);
+            return sp;
+        }
+
+        Sprite MakeTactileMedallionSprite(string name, int size)
+        {
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                name = name,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            var pixels = new Color[size * size];
+            Vector2 center = new Vector2((size - 1) * 0.5f, (size - 1) * 0.5f);
+            float r = size * 0.47f;
+
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    Vector2 p = new Vector2(x, y) - center;
+                    float d = p.magnitude - r;
+                    float alpha = Mathf.Clamp01(0.6f - d);
+                    if (alpha <= 0f)
+                    {
+                        pixels[y * size + x] = Color.clear;
+                        continue;
+                    }
+
+                    Vector2 n = p / r;
+                    float dome = Mathf.Clamp01(1f - (n.x * n.x + (n.y - 0.35f) * (n.y - 0.35f)) * 0.52f);
+                    float crescentGloss = Mathf.Clamp01(1f - Mathf.Sqrt(n.x * n.x * 1.1f + Mathf.Pow((n.y - 0.42f) * 1.65f, 2f))) * 0.24f;
+                    float innerRing = Mathf.Exp(-Mathf.Pow((-d - 4.2f), 2f) * 0.6f) * 0.14f;
+                    float grain = MicroGrain(x, y) * 0.022f;
+                    float lum = Mathf.Clamp01(0.76f + dome * 0.22f + crescentGloss + innerRing + grain);
+
+                    pixels[y * size + x] = new Color(lum, lum, Mathf.Min(1f, lum + 0.015f), alpha);
+                }
+            }
+
+            tex.SetPixels(pixels);
+            tex.Apply(false, false);
+            ownedObjects.Add(tex);
+
+            var sp = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
+            sp.name = name;
+            ownedObjects.Add(sp);
+            return sp;
+        }
+
+        Sprite MakeCircleRimSprite(string name, int size, float thickness)
+        {
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                name = name,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            var pixels = new Color[size * size];
+            Vector2 center = new Vector2((size - 1) * 0.5f, (size - 1) * 0.5f);
+            float r = size * 0.47f;
+
+            for (int y = 0; y < size; y++)
+            {
+                float ny = y / (float)(size - 1);
+                for (int x = 0; x < size; x++)
+                {
+                    float d = (new Vector2(x, y) - center).magnitude - r;
+                    float outer = Mathf.Clamp01(0.6f - d);
+                    float inner = Mathf.Clamp01(d + thickness + 0.6f);
+                    float ring = outer * inner;
+                    if (ring <= 0.001f)
+                    {
+                        pixels[y * size + x] = Color.clear;
+                        continue;
+                    }
+                    float topLight = Mathf.Lerp(0.70f, 1.0f, ny);
+                    pixels[y * size + x] = new Color(1f, 1f, 1f, ring * topLight);
+                }
+            }
+
+            tex.SetPixels(pixels);
+            tex.Apply(false, false);
+            ownedObjects.Add(tex);
+
+            var sp = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
+            sp.name = name;
+            ownedObjects.Add(sp);
+            return sp;
         }
 
         static float SdfRoundedBox(Vector2 p, Vector2 halfSize, float radius)
@@ -463,14 +766,16 @@ namespace Holobot
         {
             var root = CreateRect(name, parent);
 
-            // Soft cerulean elevation drop-shadow behind the frosted panel
+            // Soft cerulean elevation drop-shadow behind the frosted panel (ignoreLayout so LayoutGroups never displace it!)
             var shadow = CreateImage("Shadow", root, PanelShadow, GlassShadowColor, true, false);
             Stretch(shadow.rectTransform, -10f, -13f, -10f, -7f);
+            shadow.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
 
             // Frosted blur panel body
             var body = CreateImage("GlassSurface", root, PanelGlass, tint, true, raycast,
                 modal ? FrostedModalMaterial : FrostedMaterial);
             Stretch(body.rectTransform);
+            body.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
 
             return root;
         }

@@ -17,6 +17,7 @@ from typing import Any
 from engine.basic_rules import COLORS
 from engine.catalog import CardCatalog, DEFAULT_DATA_DIR
 from engine.effect_registry import EFFECT_REGISTRY
+import engine.expansion_effects  # noqa: F401
 from engine.validation import check_invariants, inventory
 from rl_v2.card_encoder import DEFAULT_CARD_DATA_PATH, get_card_feature_db
 from rl_v2.heuristic_bot import GenericHeuristicPolicy
@@ -128,7 +129,10 @@ def synthesize_catalog_entry(
             is_stage = bool(sk.get('stageSkill'))
             is_sp = bool(sk.get('sp'))
             if is_stage:
-                ekind, suffix, ulim = 'stage_skill', 'stage_skill', 'once_per_turn'
+                cost_val_preview = int(sk.get('cost', 0) or 0)
+                ekind = 'stage_skill'
+                suffix = 'stage_skill'
+                ulim = sk.get('usage_limit') if 'usage_limit' in sk else ('once_per_turn' if cost_val_preview > 0 else None)
             elif is_sp:
                 ekind, suffix, ulim = 'sp_oshi_skill', 'sp_oshi', 'once_per_game'
             else:
@@ -220,11 +224,12 @@ def synthesize_catalog_entry(
     if raw_stype not in ('staff', 'item', 'event', 'tool', 'mascot', 'fan'):
         raw_stype = 'event'
 
-    copy_limit = int(raw_cd.get('cardLimit', 4) or 4)
-    if copy_limit < 1 or ctype == 'oshi':
-        copy_limit = 4
-    if copy_limit == -1:  # unlimited Debut exception in cardData.json
+    raw_limit = raw_cd.get('cardLimit', 4)
+    copy_limit = int(raw_limit) if raw_limit is not None else 4
+    if copy_limit == -1 and ctype != 'oshi':  # unlimited Debut exception in cardData.json (2.11.2.1 / 6.1.5)
         copy_limit = 50
+    elif copy_limit < 1 or ctype == 'oshi':
+        copy_limit = 4
 
     card_entry = {
         'card_id': card_id,

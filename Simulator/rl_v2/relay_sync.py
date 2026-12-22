@@ -134,6 +134,12 @@ def latest_validation_summary(run_dir: Path) -> dict[str, Any] | None:
                 'vs_rules_wins': doc.get('vs_rules_wins'),
                 'vs_ppo_v1_5480k_wins': doc.get('vs_ppo_v1_5480k_wins'),
             }
+            if 'expansion_vs_heuristic_wins' in doc:
+                best_doc['expansion_vs_heuristic_wins'] = doc.get('expansion_vs_heuristic_wins')
+                best_doc['expansion_vs_heuristic_games'] = doc.get('expansion_vs_heuristic_games')
+            if 'expansion_vs_baseline_wins' in doc:
+                best_doc['expansion_vs_baseline_wins'] = doc.get('expansion_vs_baseline_wins')
+                best_doc['expansion_vs_baseline_games'] = doc.get('expansion_vs_baseline_games')
             break
         except (OSError, json.JSONDecodeError):
             continue
@@ -336,6 +342,12 @@ def relay_push(
         val_files = sorted(run_dir.glob('validation_*.json'))
         val_copied, val_skipped = _sync_incremental_files(val_files, sync_dir / 'validations')
 
+        baseline_pt = run_dir / 'baseline_expansion_zero_shot.pt'
+        if baseline_pt.is_file():
+            dst_base = sync_dir / baseline_pt.name
+            if not (dst_base.is_file() and dst_base.stat().st_size == baseline_pt.stat().st_size):
+                atomic_copy(baseline_pt, dst_base)
+
         now = _utc_now_iso()
         host = socket.gethostname()
         val_summary = latest_validation_summary(run_dir)
@@ -450,6 +462,12 @@ def relay_pull(
         remote_val_dir = sync_dir / 'validations'
         val_files = sorted(remote_val_dir.glob('validation_*.json')) if remote_val_dir.is_dir() else []
         val_copied, val_skipped = _sync_incremental_files(val_files, run_dir)
+
+        remote_base = sync_dir / 'baseline_expansion_zero_shot.pt'
+        if remote_base.is_file():
+            dst_base = run_dir / remote_base.name
+            if not (dst_base.is_file() and dst_base.stat().st_size == remote_base.stat().st_size):
+                atomic_copy(remote_base, dst_base)
 
     result: dict[str, Any] = {
         'action': 'pull',

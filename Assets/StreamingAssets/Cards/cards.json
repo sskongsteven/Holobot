@@ -666,6 +666,1137 @@
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553286680_gka0nt.jpg",
       "width": 400,
       "height": 559
+    },
+    {
+      "card_id": "hBP08-003",
+      "name_ja": "FUWAMOCO",
+      "display_name_en": "FUWAMOCO",
+      "summary_en": "Stage Skill (Passive): All Red Cheer on your Fuwawa or Mococo also count as Blue Cheer. Oshi Skill (2 HP, 1/turn): If you have Red Cheer on stage, return 1 #Advent holomem from Archive to hand. If you have Blue Cheer on stage, attach 1 Cheer from Archive to an #Advent holomem.",
+      "limited": false,
+      "card_type": "oshi",
+      "hp": 0,
+      "life": 5,
+      "bloom_level": null,
+      "colors": [
+        "red"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hBP08-003.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-003_OSR.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hSD12-014",
+      "name_ja": "フワワ・アビスガード",
+      "display_name_en": "Fuwawa Abyssgard",
+      "summary_en": "On Collab: If all your stage holomem are #Advent, you may return 1 Back Debut holomem to the bottom of your deck (its attached cards are archived) to attach the top card of your Cheer deck to a holomem.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 100,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "blue"
+      ],
+      "baton_pass_cost": 0,
+      "arts": [
+        {
+          "name_ja": "ほんまにほんまだよ！",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "30",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD12-014.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hSD12/hSD12-014_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP07-094",
+      "name_ja": "ギリわるロボ",
+      "display_name_en": "Barely-Bad Robot",
+      "summary_en": "LIMITED. Shuffle your hand into your deck and draw 4. If your Life is 3 or less, instead both players shuffle their hands into their decks and draw 4.",
+      "limited": true,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hBP07-094.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-094_U.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hSD12-015",
+      "name_ja": "脱獄を果たした共犯者たち",
+      "display_name_en": "Jailbreak Accomplices",
+      "summary_en": "1/turn by name. Usable only if all your stage holomem are #Advent. Deal 20 special damage to the opposing Center, then attach 1 Cheer from Archive to one of your holomem.",
+      "limited": false,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hSD12-015.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hSD12/hSD12-015_U.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP03-038",
+      "name_ja": "モココ・アビスガード",
+      "display_name_en": "Mococo Abyssgard",
+      "summary_en": "On Bloom from Debut: Search your deck for 1 1st Fuwawa Abyssgard, reveal it, and add it to hand.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 130,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "red"
+      ],
+      "baton_pass_cost": 0,
+      "arts": [
+        {
+          "name_ja": "モココとドーナツクッキング",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "30",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP03-038.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP03/hBP03-038_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP01-108",
+      "name_ja": "じゃあ敵だね",
+      "display_name_en": "So, That Makes You My Enemy",
+      "summary_en": "LIMITED. Swap the opposing Center holomem with one of their Back holomem.",
+      "limited": true,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hBP01-108.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP01/hBP01-108_U.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-039",
+      "name_ja": "モココ・アビスガード",
+      "display_name_en": "Mococo Abyssgard",
+      "summary_en": "On Bloom: If you have 6+ Blue Cheer on stage, unrest 1 rested Fuwawa Abyssgard. Art (90+, Purple +50): +20 per Blue Cheer on this holomem, then move any number of its Blue Cheer to 1 of your Fuwawa Abyssgard.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 200,
+      "life": 0,
+      "bloom_level": "2nd",
+      "colors": [
+        "red"
+      ],
+      "baton_pass_cost": 2,
+      "arts": [
+        {
+          "name_ja": "もこもこバウンティハンター",
+          "cost": [
+            {
+              "color": "red",
+              "amount": 3
+            }
+          ],
+          "printed_damage": "90+",
+          "color_bonus": {
+            "target_color": "purple",
+            "damage": 50
+          }
+        }
+      ],
+      "image": "Images/ja/hBP08-039.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-039_RR.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP03-050",
+      "name_ja": "FUWAMOCO",
+      "display_name_en": "FUWAMOCO",
+      "summary_en": "Also treated as Fuwawa Abyssgard and Mococo Abyssgard. Art 1 (40): Search your Cheer deck for 1 Red or Blue Cheer and attach it to an #Advent holomem.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 150,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "blue",
+        "red"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "魔界乃番犬シスターズ",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 2
+            }
+          ],
+          "printed_damage": "40+",
+          "color_bonus": null
+        },
+        {
+          "name_ja": "2人揃ってFUWAMOCOです！",
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            },
+            {
+              "color": "red",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "60",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP03-050.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hEB01/hBP03-050_R_02.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-037",
+      "name_ja": "モココ・アビスガード",
+      "display_name_en": "Mococo Abyssgard",
+      "summary_en": "On Bloom: If Fuwawa Abyssgard is on your stage, deal 20 special damage to opposing Center or Collab. Art (30): If this holomem has 2+ Blue Cheer, attach the top card of your Cheer deck to a Fuwawa Abyssgard.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 170,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "red"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "がんBAUるねー！",
+          "cost": [
+            {
+              "color": "red",
+              "amount": 2
+            }
+          ],
+          "printed_damage": "30+",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP08-037.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-037_R.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP03-037",
+      "name_ja": "モココ・アビスガード",
+      "display_name_en": "Mococo Abyssgard",
+      "summary_en": "Unlimited copies in deck. Art (20): Costs 0 Cheer if your Center is Fuwawa Abyssgard.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 80,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "red"
+      ],
+      "baton_pass_cost": 0,
+      "arts": [
+        {
+          "name_ja": "フワワじゃないよ、モココだよ",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "20+",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP03-037.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP03-037_C_02.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hSD12-013",
+      "name_ja": "モココ・アビスガード",
+      "display_name_en": "Mococo Abyssgard",
+      "summary_en": "On Collab: If all your stage holomem are #Advent, you may return 1 Back Debut holomem to the bottom of your deck (its attached cards are archived) to draw 2.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 130,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "red"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "ほんまにほんま～！！",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "30",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hSD12-013.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hSD12/hSD12-013_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-034",
+      "name_ja": "モココ・アビスガード",
+      "display_name_en": "Mococo Abyssgard",
+      "summary_en": "On Collab: If you went second and it is your first turn, search your deck for 1 Debut Fuwawa Abyssgard and 1 Debut Mococo Abyssgard and deploy them to your stage.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 120,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "red"
+      ],
+      "baton_pass_cost": 0,
+      "arts": [
+        {
+          "name_ja": "あなたのもこもこなモココ",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "30",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP08-034.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-034_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-055",
+      "name_ja": "フワワ・アビスガード",
+      "display_name_en": "Fuwawa Abyssgard",
+      "summary_en": "On Collab: Attach 1 Cheer from Archive to an #Advent holomem. Art (20): If this holomem has Red Cheer attached, draw 1.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 110,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "blue"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "あなたのふわふわなフワワ",
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "20+",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP08-055.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-055_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP03-040",
+      "name_ja": "フワワ・アビスガード",
+      "display_name_en": "Fuwawa Abyssgard",
+      "summary_en": "Unlimited copies in deck. Debut holomem with a single 30-damage Art.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 100,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "blue"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "チワワじゃないよ、フワワだよ",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "30",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP03-040.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP03-040_C_02.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-059",
+      "name_ja": "フワワ・アビスガード",
+      "display_name_en": "Fuwawa Abyssgard",
+      "summary_en": "Gift: While you have 6+ Red Cheer on stage, this holomem's Arts can also target opposing non-Debut Back holomem. Art (80+, White +50): +50 if your Mococo Abyssgard used an Art this turn, then move any number of its Red Cheer to 1 of your Mococo Abyssgard.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 210,
+      "life": 0,
+      "bloom_level": "2nd",
+      "colors": [
+        "blue"
+      ],
+      "baton_pass_cost": 2,
+      "arts": [
+        {
+          "name_ja": "ふわふわバウンダリースパナー",
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 3
+            }
+          ],
+          "printed_damage": "80+",
+          "color_bonus": {
+            "target_color": "white",
+            "damage": 50
+          }
+        }
+      ],
+      "image": "Images/ja/hBP08-059.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-059_RR.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP01-104",
+      "name_ja": "ふつうのパソコン",
+      "display_name_en": "Normal PC",
+      "summary_en": "Search your deck for 1 Debut holomem and deploy it to your stage.",
+      "limited": false,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hBP01-104.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hSD19/hBP01-104_07_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP05-074",
+      "name_ja": "フレンドリーパソコン",
+      "display_name_en": "Friendly PC",
+      "summary_en": "Search your deck for 1–2 unlimited-copy Debut holomem and deploy them to your stage. If you deployed 2, put 1 card from your hand on the bottom of your deck.",
+      "limited": false,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hBP05-074.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hEB01/hBP05-074_C_04.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-057",
+      "name_ja": "フワワ・アビスガード",
+      "display_name_en": "Fuwawa Abyssgard",
+      "summary_en": "On Collab: Move any number of Cheer on your stage to 1 of your Mococo Abyssgard; then if you have 8+ Cheer on stage, this holomem gets +40 Arts this turn. Art (30+): +20 if this holomem has Red Cheer attached.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 180,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "blue"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "寄り添うふたり",
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "30+",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP08-057.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-057_R.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-092",
+      "name_ja": "思い出のドーナツショップ",
+      "display_name_en": "Memories Donut Shop",
+      "summary_en": "LIMITED. Search your deck for 1 Fuwawa Abyssgard and 1 Mococo Abyssgard and add them to hand. Then if your Life is lower than your opponent's, deal 20 special damage to 1 opposing holomem.",
+      "limited": true,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hBP08-092.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-092_U.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP06-090",
+      "name_ja": "ブルームステージ",
+      "display_name_en": "Bloom Stage",
+      "summary_en": "LIMITED. Draw 2. Then if your Life is 4 or less (and not turn 1), you may Bloom 1 of your 1st holomem that Bloomed from Debut this turn again using a holomem from hand.",
+      "limited": true,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hBP06-090.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP06/hBP06-090_U.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hY03-001",
+      "name_ja": "赤エール",
+      "display_name_en": "Red Cheer",
+      "summary_en": "Provides Red Cheer for Arts and Baton Pass. Archived when its host leaves the stage.",
+      "limited": false,
+      "card_type": "cheer",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "red"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hY03-001.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/COMMON/hY03-001_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-001",
+      "name_ja": "IRyS",
+      "display_name_en": "IRyS",
+      "summary_en": "Oshi Skill (2 HP, 1/turn): Choose 1 of your holomem; +20 Arts this turn (+50 instead if it has Purple Cheer). SP Oshi Skill (2 HP, 1/game): Draw 1 per Cheer on all your IRyS, then put top 1 card of deck into Holo Power per Purple Cheer on all your IRyS.",
+      "limited": false,
+      "card_type": "oshi",
+      "hp": 0,
+      "life": 5,
+      "bloom_level": null,
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hBP08-001.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-001_OSR.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP01-028",
+      "name_ja": "IRyS",
+      "display_name_en": "IRyS",
+      "summary_en": "Unlimited copies in deck. Debut holomem with a single 30-damage Art.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 100,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "ハイRyS！",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "30",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP01-028.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP01-028_C_02.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-009",
+      "name_ja": "IRyS",
+      "display_name_en": "IRyS",
+      "summary_en": "On Collab: Look at your Holo Power, add 1 Support card to hand, shuffle Holo Power, and if you took one put the top card of your deck into Holo Power.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 110,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "あたしはもっと深いところを見てるの",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "20",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP08-009.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-009_U.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-008",
+      "name_ja": "IRyS",
+      "display_name_en": "IRyS",
+      "summary_en": "On Collab: If you went second and it is your first turn, choose 1 #Promise holomem for +30 Arts this turn; if you have Purple Cheer on stage, also draw 1.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 130,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "芽吹く春",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "30",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP08-008.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-008_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-011",
+      "name_ja": "IRyS",
+      "display_name_en": "IRyS",
+      "summary_en": "On Collab: If this holomem has White Cheer, draw 1. Art (30): If this holomem has Purple Cheer, draw 1.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 170,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "Hot Ending",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "30+",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP08-011.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-011_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP01-030",
+      "name_ja": "IRyS",
+      "display_name_en": "IRyS",
+      "summary_en": "On Bloom: This turn, your #Promise Center and Collab holomem get +30 Arts.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 110,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "一生懸命歌うから見ててね！",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "40",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP01-030.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP01/hBP01-030_U.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP01-092",
+      "name_ja": "オーロ・クロニー",
+      "display_name_en": "Ouro Kronii",
+      "summary_en": "Unlimited copies in deck. Art (10): You may move 1 Cheer on this holomem to another #Promise holomem.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 70,
+      "life": 0,
+      "bloom_level": "debut",
+      "colors": [
+        "blue"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "クロにちは～",
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "10+",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP01-092.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP01-092_02_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP01-094",
+      "name_ja": "オーロ・クロニー",
+      "display_name_en": "Ouro Kronii",
+      "summary_en": "On Bloom: Choose 1 #Promise holomem on your stage, then search your Cheer deck for 1 Cheer of its color and attach it to any #Promise holomem.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 120,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "blue"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "忘れられないfesにしよう！",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "40",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP01-094.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hEB01/hBP01-094_U_02.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP07-055",
+      "name_ja": "オーロ・クロニー",
+      "display_name_en": "Ouro Kronii",
+      "summary_en": "On Bloom: Choose 1 #Promise holomem on your stage; it gets +50 Arts this turn. Art (90, White +50).",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 190,
+      "life": 0,
+      "bloom_level": "2nd",
+      "colors": [
+        "blue"
+      ],
+      "baton_pass_cost": 2,
+      "arts": [
+        {
+          "name_ja": "Life Goes On",
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "90",
+          "color_bonus": {
+            "target_color": "white",
+            "damage": 50
+          }
+        }
+      ],
+      "image": "Images/ja/hBP07-055.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-055_U.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-014",
+      "name_ja": "IRyS",
+      "display_name_en": "IRyS",
+      "summary_en": "On Bloom: Deal 30 special damage to opposing Center; if this holomem has Purple Cheer, also deal 30 special damage to opposing Collab. Art (130+, Red +50): This turn, all your stage holomem get +20 Arts per Purple Cheer on this holomem.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 200,
+      "life": 0,
+      "bloom_level": "2nd",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 2,
+      "arts": [
+        {
+          "name_ja": "プリズマティック・アンセム",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 2
+            }
+          ],
+          "printed_damage": "130+",
+          "color_bonus": {
+            "target_color": "red",
+            "damage": 50
+          }
+        }
+      ],
+      "image": "Images/ja/hBP08-014.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-014_RR.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP10-018",
+      "name_ja": "IRyS",
+      "display_name_en": "IRyS",
+      "summary_en": "On Collab: If your Oshi is IRyS, put top 2 cards of deck into Holo Power, then look at Holo Power and add 2 cards to hand. Art (60, Purple +50): Attach up to 2 Mascot/Fan cards from Archive to your IRyS.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 210,
+      "life": 0,
+      "bloom_level": "2nd",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 2,
+      "arts": [
+        {
+          "name_ja": "天使の加護、悪魔の気まぐれ",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "60+",
+          "color_bonus": {
+            "target_color": "purple",
+            "damage": 50
+          }
+        }
+      ],
+      "image": "Images/ja/hBP10-018.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-018_R.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-010",
+      "name_ja": "IRyS",
+      "display_name_en": "IRyS",
+      "summary_en": "On Bloom: Search your deck for 1 Bloom&Gloom or GuyRyS and add it to hand.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 130,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "I am Lightning Speed",
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "40",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP08-010.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-010_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-012",
+      "name_ja": "IRyS",
+      "display_name_en": "IRyS",
+      "summary_en": "On Bloom: You may return 1 Cheer on your stage to the bottom of your Cheer deck to attach the top card of your Cheer deck to an IRyS. Art (50): If this holomem has Purple Cheer, deal 20 special damage to opposing Center.",
+      "limited": false,
+      "card_type": "holomem",
+      "hp": 160,
+      "life": 0,
+      "bloom_level": "1st",
+      "colors": [
+        "white"
+      ],
+      "baton_pass_cost": 1,
+      "arts": [
+        {
+          "name_ja": "片や天使 片や悪魔",
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "printed_damage": "50+",
+          "color_bonus": null
+        }
+      ],
+      "image": "Images/ja/hBP08-012.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-012_R.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP07-097",
+      "name_ja": "時の支配者 -Promise-",
+      "display_name_en": "Ruler of Time -Promise-",
+      "summary_en": "LIMITED. Usable only if all your stage holomem are #Promise. Search your deck for 2 #Promise holomem to hand; then if your Life is lower than your opponent's, give 1 of your holomem +20 Arts this turn.",
+      "limited": true,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hBP07-097.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-097_U.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP07-091",
+      "name_ja": "ライブスタッフ",
+      "display_name_en": "Live Staff",
+      "summary_en": "Cost: Archive 1 Cheer from your stage. Attach 1 Fan from Archive to a holomem; if you did, return 1 holomem from Archive to hand.",
+      "limited": false,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hBP07-091.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-091_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-105",
+      "name_ja": "Bloom＆Gloom",
+      "display_name_en": "Bloom&Gloom",
+      "summary_en": "Mascot (max 1 per holomem). Attached holomem gets +20 HP. If attached to IRyS with both White and Purple Cheer, +20 Arts.",
+      "limited": false,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hBP08-105.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-105_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hBP08-106",
+      "name_ja": "GuyRyS",
+      "display_name_en": "GuyRyS",
+      "summary_en": "Fan (IRyS only, stackable). During opponent's turn, when attached holomem is Downed, move 1 of its Cheer to another of your holomem.",
+      "limited": false,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hBP08-106.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-106_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hY05-001",
+      "name_ja": "紫エール",
+      "display_name_en": "Purple Cheer",
+      "summary_en": "Provides Purple Cheer for Arts and Baton Pass. Archived when its host leaves the stage.",
+      "limited": false,
+      "card_type": "cheer",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "purple"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hY05-001.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/COMMON/hY05-001_C.png",
+      "width": 400,
+      "height": 559
+    },
+    {
+      "card_id": "hSD14-010",
+      "name_ja": "holoAN",
+      "display_name_en": "holoAN",
+      "summary_en": "LIMITED. Draw 3 cards.",
+      "limited": true,
+      "card_type": "support",
+      "hp": 0,
+      "life": 0,
+      "bloom_level": null,
+      "colors": [
+        "colorless"
+      ],
+      "baton_pass_cost": null,
+      "arts": [],
+      "image": "Images/ja/hSD14-010.png",
+      "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hSD14-010_C_02.png",
+      "width": 400,
+      "height": 559
     }
   ]
 }

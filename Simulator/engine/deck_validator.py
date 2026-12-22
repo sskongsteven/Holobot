@@ -44,8 +44,14 @@ def validate_and_prepare_deck(deck_list: dict, *, catalog=None) -> tuple:
             return None, [], [], False, f"Main deck cannot contain Oshi or Cheer cards: {num}"
 
     for num, count in card_counts.items():
-        if count > 4:
-            return None, [], [], False, f"Card {num} exceeds the 4-copy limit (Found: {count})"
+        raw_info = lookup(num)
+        limit = raw_info.get("copy_limit", raw_info.get("cardLimit", 4))
+        if limit == -1:
+            limit = 50
+        if type(limit) is not int or limit < 1:
+            limit = 4
+        if count > limit:
+            return None, [], [], False, f"Card {num} exceeds the {limit}-copy limit (Found: {count})"
 
     for num in cheer_numbers:
         raw_info = lookup(num)

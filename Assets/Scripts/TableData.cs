@@ -13,7 +13,7 @@ namespace Holobot
     }
     [Serializable] public class ArtInfo { public string printed_damage; public CostInfo[] cost; }
     [Serializable] public class CostInfo { public string color; public int amount; }
-    [Serializable] public class Choice { public string label, number, phaseEnd; public bool inspect; public bool spSkill, cancelSelection; public int art; public string[] cards; }
+    [Serializable] public class Choice { public string label, number, phaseEnd, actionKind; public bool inspect; public bool spSkill, cancelSelection; public int art; public string[] cards; }
     [Serializable] public class Slot
     {
         public string zone, number;
@@ -34,6 +34,13 @@ namespace Holobot
         public int damage, art;
     }
     [Serializable] public class HandDrop { public string hand, zone; }
+    [Serializable] public class DeckEntry { public string card_id; public int quantity; }
+    [Serializable] public class DeckInfo
+    {
+        public string slug, name, fullName, oshi;
+        public string[] cheerColors;
+        public DeckEntry[] main, cheer;
+    }
     [Serializable] public class TableState
     {
         public int version, seed, turn, botSteps;
@@ -41,6 +48,8 @@ namespace Holobot
         public string phase, active, result, reason, prompt, error;
         public bool gameOver, botPending;
         public string botMessage, humanName, botName, revealedCheer;
+        public string humanDeck, botDeck;
+        public DeckInfo[] decks;
         public Choice[] options;
         public BoardEvent[] boardEvents;
         public string[] log, inspected, draftSelected;

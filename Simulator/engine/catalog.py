@@ -132,7 +132,13 @@ class CardCatalog:
                 require(integer(card.get('hp'), 1), f'{cid}: invalid hp')
                 require(isinstance(card.get('bloom_level'), str) and card['bloom_level'] in LEVELS,
                         f'{cid}: invalid bloom_level')
-                require(integer(card.get('baton_pass_cost')), f'{cid}: invalid baton_pass_cost')
+                bp = card.get('baton_pass_cost')
+                bp_ok = integer(bp) or (
+                    isinstance(bp, str) and all(ch in ('W', 'G', 'B', 'R', 'Y', 'P', 'N') for ch in bp)
+                )
+                require(bp_ok, f'{cid}: invalid baton_pass_cost')
+                if 'cannot_bloom' in card:
+                    require(type(card['cannot_bloom']) is bool, f'{cid}: invalid cannot_bloom')
             if kind == 'oshi':
                 require(integer(card.get('life'), 1) and card['life'] <= 20, f'{cid}: invalid life')
                 for ekind in ('oshi_skill', 'sp_oshi_skill', 'stage_skill'):
@@ -195,8 +201,11 @@ class CardCatalog:
         c = self.definition(card_id)
         es = [self.effect(e) for e in c['effect_ids']]
         raw = {'cardType': TYPES[c['card_type']], 'name': [c['name_ja']],
-               'color': [COLORS[x] for x in c['colors']], 'tags': c['tags_ja'],
+               'extraNames': list(c.get('extra_names', [])),
+               # Rule 2.4.2.1-2.4.2.3: Colorless ("無色") is not a color; keep card.color == [].
+               'color': [COLORS[x] for x in c['colors'] if x != 'colorless'], 'tags': c['tags_ja'],
                'effect_ids': c['effect_ids'], 'effect_definitions': es,
+               'copy_limit': c.get('copy_limit', 4),
                'dataset_id': self.dataset_id, 'bindings_verified': self.bindings_verified}
         if c['card_type'] == 'oshi':
             raw.update(life=c['life'], skills=[{
@@ -207,7 +216,9 @@ class CardCatalog:
             } for e in es if e['kind'] in ('oshi_skill', 'sp_oshi_skill', 'stage_skill')])
         elif c['card_type'] == 'holomem':
             raw.update(level=LEVELS[c['bloom_level']], hp=c['hp'], buzz=c['is_buzz'],
-                       batonPassCost=c['baton_pass_cost'], effects=es, arts=[])
+                       batonPassCost=c['baton_pass_cost'],
+                       cannot_bloom=bool(c.get('cannot_bloom', False)),
+                       effects=es, arts=[])
             for index, a in enumerate(c['arts']):
                 bonus = a.get('color_bonus')
                 raw['arts'].append({'artIndex': index, 'art_id': a['art_id'], 'name': a['name_ja'],

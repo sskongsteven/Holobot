@@ -18,22 +18,80 @@ from examples.azki_policy import AzkiPolicy
 from examples.ppo_policy import PPOPolicy
 from examples.ppo_v2_policy import PPOV2Policy
 from examples.demo_start01_setup import make_game
+from engine.catalog import CardCatalog, DEFAULT_DATA_DIR
+from engine.deck_validator import validate_and_prepare_deck
+import engine.expansion_effects  # noqa: F401
+from engine.game import Game
+from engine.player_side import PlayerSide
+from rl_v2.heuristic_bot import GenericHeuristicPolicy
 
+EXPANSION_DATA_DIR = ROOT / 'data' / 'expansion'
 DECK_NAMES = {'A': 'Sora', 'B': 'AZKi'}
+SHORT_DECK_NAMES = {'start01_sora': 'Sora', 'start01_azki': 'AZKi', 'fuwamoco': 'FUWAMOCO', 'irys': 'IRyS'}
 LABELS = {
     'end_main': 'Finish Main', 'end_performance': 'Finish Performance',
     'finish_back': 'Finish placing Back holomem', 'choose_first': 'Go first',
     'choose_center': 'Set Center', 'place_back': 'Set', 'deploy': 'Deploy',
     'bloom': 'Bloom', 'promote_center': 'Promote to Center', 'collab': 'Collab',
     'attach_life': 'Attach Life Cheer', 'attach_cheer': 'Attach Cheer',
-    'play_support': 'Play', 'oshi_skill': 'Use Oshi skill', 'sp_oshi_skill': 'Use SP Oshi skill',
-    'baton_pass': 'Baton Pass', 'roll': 'Roll the die', 'green_target': 'Choose green holomem',
-    'search': 'Search', 'look_power': 'Take from Holo Power', 'replace_power': 'Put in Holo Power',
-    'recover_cheer': 'Recover Cheer', 'green_cheer': 'Recover Cheer', 'paint': 'Recover Cheer',
-    'send_top': 'Send Cheer', 'reattach': 'Move Cheer', 'swap': 'Swap opposing Center',
+    'attach_support': 'Attach', 'play_support': 'Play',
+    'oshi_skill': 'Use Oshi skill', 'sp_oshi_skill': 'Use SP Oshi skill', 'stage_skill': 'Use Stage skill',
+    'baton_pass': 'Baton Pass', 'roll': 'Roll the die', 'green_target': 'Choose holomem',
+    'search': 'Search', 'look_power': 'Take from Holo Power', 'replace_power': 'Choose card',
+    'recover_cheer': 'Choose card', 'green_cheer': 'Recover Cheer', 'paint': 'Choose from Archive',
+    'send_top': 'Send Cheer', 'reattach': 'Move Cheer', 'swap': 'Choose opposing target',
     'move_back': 'Move to Back', 'look_and_order': 'Inspect cards and choose their order',
     'choose_penalty': 'Choose cards to return', 'attack': 'Attack',
 }
+
+_DECK_CACHE = None
+
+
+def load_all_decks():
+    """Load all validated decks from Start01 and Expansion datasets for Unity."""
+    global _DECK_CACHE
+    if _DECK_CACHE is not None:
+        return _DECK_CACHE
+    s01_cat = CardCatalog.load(DEFAULT_DATA_DIR, effects_enabled=True)
+    catalogs = [s01_cat]
+    decks = {}
+    for slug in ('start01_sora', 'start01_azki'):
+        dpath = DEFAULT_DATA_DIR / 'decks' / f'{slug}.json'
+        if dpath.is_file():
+            decks[slug] = (s01_cat, s01_cat.load_deck(dpath))
+    if (EXPANSION_DATA_DIR / 'cards.json').is_file():
+        exp_cat = CardCatalog.load(EXPANSION_DATA_DIR, effects_enabled=False)
+        catalogs.append(exp_cat)
+        d_folder = EXPANSION_DATA_DIR / 'decks'
+        if d_folder.is_dir():
+            for dpath in sorted(d_folder.glob('*.json')):
+                decks[dpath.stem] = (exp_cat, exp_cat.load_deck(dpath))
+    _DECK_CACHE = (s01_cat, catalogs, decks)
+    return _DECK_CACHE
+
+
+def serialize_deck_summaries(names):
+    """Build Unity-friendly deck list summaries for the Deck List Viewer."""
+    _, _, decks = load_all_decks()
+    out = []
+    for slug, (cat, doc) in decks.items():
+        oshi_id = doc['oshi']['card_id']
+        cheer_colors = []
+        for row in doc['cheer_deck']:
+            cdef = cat.definition(row['card_id'])
+            for col in cdef.get('colors') or ():
+                if col not in cheer_colors:
+                    cheer_colors.append(col)
+        out.append(dict(
+            slug=slug,
+            name=SHORT_DECK_NAMES.get(slug, doc.get('name', slug)),
+            fullName=doc.get('name', slug),
+            oshi=oshi_id,
+            cheerColors=cheer_colors,
+            main=[dict(card_id=r['card_id'], quantity=int(r['quantity'])) for r in doc['main_deck']],
+            cheer=[dict(card_id=r['card_id'], quantity=int(r['quantity'])) for r in doc['cheer_deck']],
+        ))
+    return out
 def words(value):
     return str(value or '').replace('_', ' ').strip().capitalize()
 
@@ -50,9 +108,9 @@ def side_view(side):
                 count=side['hand_count'], deck=side['deck_count'], cheer=side['cheer_deck_count'],
                 life=side['life_count'], power=side['holopower_count'], archive=side['archive'], slots=slots)
 
-def event_line(e, names):
+def event_line(e, names, deck_names=DECK_NAMES):
     kind=e['type']
-    who=DECK_NAMES.get(e.get('player_id'),'')
+    who=deck_names.get(e.get('player_id'),'')
     number=e.get('card_number') or e.get('attacker') or ''
     card=names.get(number,number)
     zone=e.get('zone') or e.get('target') or ''
@@ -61,7 +119,7 @@ def event_line(e, names):
     if kind=='attack':
         return f"{who} attacked {zone} with {card} for {e['damage']} damage."
     if kind=='first_player_selected':
-        first=DECK_NAMES[e['first_player_id']]
+        first=deck_names[e['first_player_id']]
         return f'{first} will play first.'
     if kind=='voluntary_mulligan_decision':
         return who+(' redrew the opening hand.' if e['redraw'] else ' kept the opening hand.')
@@ -82,44 +140,109 @@ def event_line(e, names):
     return ' '.join(filter(None,(who,words(kind),details)))
 
 class Match:
-    def __init__(self, seed, names, paced=False, human='A', policy='cheer'):
+    def __init__(self, seed, names, paced=False, human='A', policy='cheer', human_deck=None, bot_deck=None):
         if human not in DECK_NAMES:
-            raise ValueError('Choose Sora (A) or AZKi (B).')
+            raise ValueError('Choose seat A or seat B.')
         self.human=human
-        self.bot='B' if human=='A' else 'A' 
+        self.bot='B' if human=='A' else 'A'
         self.paced=paced
         self.bot_message=""
         self.board_events = []
         self.names=names
         self.seed=seed
-        self.game,catalog=make_game(seed, rules_mode='start01')
-        policies={'cheer': CheerPolicy, 'collab': CollabPolicy, 'coordinated': CoordinatedPolicy, 'life': LifePolicy, 'defense': DefensivePolicy, 'bloom': BloomPolicy, 'limited': LimitedPolicy, 'transfer': SoraTransferPolicy, 'sp': SPPolicy, 'azki': AzkiPolicy, 'ppo': PPOPolicy, 'ppo_v2': PPOV2Policy}
+
+        s01_cat, all_cats, all_decks = load_all_decks()
+        extra_cats = [c for c in all_cats if c is not s01_cat]
+        if human_deck is None and bot_deck is None:
+            deck_a = 'start01_sora'
+            deck_b = 'start01_azki'
+            self.human_deck = deck_a if human == 'A' else deck_b
+            self.bot_deck = deck_b if human == 'A' else deck_a
+            self.game, catalog = make_game(seed, rules_mode='start01')
+            self.deck_names = dict(DECK_NAMES)
+            is_start01_pair = True
+        else:
+            self.human_deck = human_deck or ('start01_sora' if human == 'A' else 'start01_azki')
+            self.bot_deck = bot_deck or ('start01_azki' if human == 'A' else 'start01_sora')
+            if self.human_deck not in all_decks:
+                raise ValueError(f'Unknown human deck: {self.human_deck}')
+            if self.bot_deck not in all_decks:
+                raise ValueError(f'Unknown bot deck: {self.bot_deck}')
+            deck_a = self.human_deck if human == 'A' else self.bot_deck
+            deck_b = self.bot_deck if human == 'A' else self.human_deck
+            is_start01_pair = (deck_a == 'start01_sora' and deck_b == 'start01_azki')
+            if is_start01_pair:
+                self.game, catalog = make_game(seed, rules_mode='start01')
+                self.deck_names = dict(DECK_NAMES)
+            else:
+                def _build_side(pid, slug):
+                    cat, doc = all_decks[slug]
+                    oshi, main, cheers, valid, errs = validate_and_prepare_deck(doc, catalog=cat)
+                    if not valid:
+                        raise ValueError(f'Invalid deck {slug}: {errs}')
+                    return PlayerSide(pid, SHORT_DECK_NAMES.get(slug, doc.get('name', slug)), oshi, main, cheers)
+                side_a = _build_side('A', deck_a)
+                side_b = _build_side('B', deck_b)
+                name_a = side_a.name
+                name_b = side_b.name
+                if name_a == name_b:
+                    name_a = f'{name_a} (You)' if human == 'A' else f'{name_a} (Bot)'
+                    name_b = f'{name_b} (You)' if human == 'B' else f'{name_b} (Bot)'
+                self.deck_names = {'A': name_a, 'B': name_b}
+                rules_mode = 'start01' if (deck_a.startswith('start01_') and deck_b.startswith('start01_')) else 'full'
+                self.game = Game(side_a, side_b, seed=seed, rules_mode=rules_mode)
+                catalog = s01_cat
+
+        policies = {
+            'cheer': CheerPolicy, 'collab': CollabPolicy, 'coordinated': CoordinatedPolicy,
+            'life': LifePolicy, 'defense': DefensivePolicy, 'bloom': BloomPolicy,
+            'limited': LimitedPolicy, 'transfer': SoraTransferPolicy, 'sp': SPPolicy,
+            'azki': AzkiPolicy, 'ppo': PPOPolicy, 'ppo_v2': PPOV2Policy, 'heuristic': GenericHeuristicPolicy,
+        }
         if policy not in policies:
             raise ValueError('Unknown bot policy')
-        self.policy=policies[policy](catalog)
-        self.scores=self.policy.scores
-        self.bot_reasons={}
-        self.version=0
-        self.draft=None
-        self.bot_steps=0
+        if policy == 'ppo_v2':
+            self.policy = PPOV2Policy(catalog, extra_catalogs=extra_cats)
+        elif policy == 'heuristic' or not is_start01_pair:
+            # Non-Start01 decks use either HolobotNet-v2 Transformer (above) or GenericHeuristicPolicy
+            self.policy = GenericHeuristicPolicy(catalog, extra_catalogs=extra_cats)
+        else:
+            self.policy = policies[policy](catalog)
+        self.scores = getattr(self.policy, 'scores', {})
+        self.bot_reasons = {}
+        self.version = 0
+        self.draft = None
+        self.bot_steps = 0
         self.game.start()
         self.advance()
 
     def apply_table_action(self, pid, action):
         start = len(self.game.public_events)
+        # Capture pre-action card numbers for smooth movement animations (public stage cards only)
+        pre_zones = {
+            p_id: {z: (c.number if c else '') for z, c in side.zones.items()}
+            for p_id, side in self.game.players.items()
+        }
+        played_support_num = ''
+        if action.get('type') == 'play_support' and action.get('card_id') is not None:
+            s_card = next((c for c in self.game.players[pid].hand if c.id == action['card_id']), None)
+            if s_card is not None:
+                played_support_num = s_card.number
+
         self.game.apply_action(pid, action)
         if not self.paced:
             return
         for event in self.game.public_events[start:]:
             kind = event['type']
-            if kind not in ('attack', 'life_attached', 'cheer_attached', 'effect_cheer'):
-                continue
-            actor = 'own/' if event['player_id'] == self.human else 'opponent/'
+            actor_id = event.get('player_id', pid)
+            actor = 'own/' if actor_id == self.human else 'opponent/'
+            opp = 'opponent/' if actor_id == self.human else 'own/'
+
             if kind == 'attack':
                 defender = 'own/' if event['target_player'] == self.human else 'opponent/'
                 self.board_events.append(dict(kind='attack', source=actor + event['source'],
                     target=defender + event['target'], damage=event['damage'], art=event['art_index'] + 1))
-            else:
+            elif kind in ('life_attached', 'cheer_attached', 'effect_cheer'):
                 origin = 'Life' if kind == 'life_attached' else 'Cheer'
                 if kind == 'effect_cheer':
                     step = action.get('step')
@@ -129,6 +252,66 @@ class Match:
                         origin = 'Archive'
                 self.board_events.append(dict(kind='cheer', source=actor + origin,
                     target=actor + event['zone'], number=event['card_number']))
+            elif kind in ('hand_step_draw', 'effect_draw'):
+                cnt = int(event.get('count', 1) or 1)
+                if cnt > 0:
+                    num = ''
+                    if actor_id == self.human:
+                        h_cards = self.game.players[self.human].hand
+                        if h_cards:
+                            num = h_cards[-1].number
+                    self.board_events.append(dict(kind='draw', source=actor + 'Deck',
+                        target=actor + 'Hand', number=num, damage=cnt))
+            elif kind == 'member_deployed':
+                self.board_events.append(dict(kind='deploy', source=actor + 'Hand',
+                    target=actor + event['zone'], number=event.get('card_number', '')))
+            elif kind == 'member_bloomed':
+                self.board_events.append(dict(kind='bloom', source=actor + 'Hand',
+                    target=actor + event['zone'], number=event.get('card_number', '')))
+            elif kind == 'support_attached':
+                self.board_events.append(dict(kind='deploy', source=actor + 'Hand',
+                    target=actor + event['zone'], number=event.get('card_number', '')))
+            elif kind == 'effect_started' and action.get('type') == 'play_support':
+                num = played_support_num or str(event.get('effect_id', '')).split('.')[0]
+                self.board_events.append(dict(kind='support', source=actor + 'Hand',
+                    target=actor + 'Archive', number=num))
+            elif kind == 'collab':
+                src_z = event.get('source', '')
+                num = event.get('card_number') or pre_zones.get(actor_id, {}).get(src_z, '')
+                if src_z:
+                    self.board_events.append(dict(kind='move', source=actor + src_z,
+                        target=actor + 'Collab', number=num))
+            elif kind in ('collab_returned_rested', 'collab_moved_back'):
+                dst_z = event.get('zone', '')
+                num = pre_zones.get(actor_id, {}).get('Collab', '')
+                if dst_z:
+                    self.board_events.append(dict(kind='move', source=actor + 'Collab',
+                        target=actor + dst_z, number=num))
+            elif kind == 'center_promoted':
+                src_z = event.get('source', '')
+                num = event.get('card_number') or pre_zones.get(actor_id, {}).get(src_z, '')
+                if src_z:
+                    self.board_events.append(dict(kind='move', source=actor + src_z,
+                        target=actor + 'Center', number=num))
+            elif kind == 'baton_pass':
+                dst_z = event.get('zone', '')
+                num = pre_zones.get(actor_id, {}).get(dst_z, '')
+                if dst_z:
+                    self.board_events.append(dict(kind='swap', source=actor + dst_z,
+                        target=actor + 'Center', number=num))
+            elif kind == 'oshi_swap':
+                back_z = event.get('back', '')
+                opp_id = 'B' if actor_id == 'A' else 'A'
+                num = pre_zones.get(opp_id, {}).get(back_z, '')
+                if back_z:
+                    self.board_events.append(dict(kind='swap', source=opp + back_z,
+                        target=opp + 'Center', number=num))
+            elif kind == 'member_down':
+                down_z = event.get('zone', '')
+                num = event.get('card_number') or pre_zones.get(actor_id, {}).get(down_z, '')
+                if down_z:
+                    self.board_events.append(dict(kind='down', source=actor + down_z,
+                        target=actor + 'Archive', number=num))
 
     def apply_bot_choice(self, options):
         action, reason = self.policy.choose(self.game.observation_for(self.bot), options)
@@ -149,7 +332,7 @@ class Match:
         lines = []
         for i in range(start, len(events)):
             if events[i]['type'] != 'effect_resolved':
-                lines.append(event_line(events[i], self.names))
+                lines.append(event_line(events[i], self.names, self.deck_names))
                 if i in self.bot_reasons:
                     lines.append(self.bot_reasons[i])
         return lines
@@ -180,7 +363,7 @@ class Match:
         self.apply_bot_choice(options)
         # Only describe public events. Private card numbers and private selections stay in Python.
         lines=self.public_lines(self.game.public_events, start)
-        self.bot_message='  •  '.join(lines) or f'{DECK_NAMES[self.bot]} is resolving a choice.'
+        self.bot_message='  •  '.join(lines) or f'{self.deck_names[self.bot]} is resolving a choice.'
         self.advance()
         self.version+=1
         return self.snapshot()
@@ -215,12 +398,17 @@ class Match:
         if kind == 'attack':
             return ['own/' + action['source'], 'opponent/' + action['target']]
         if kind == 'reattach':
-            return list(dict.fromkeys(['own/' + action['source'], 'own/' + zone]))
+            out_k = []
+            if action.get('source'):
+                out_k.append('own/' + action['source'])
+            if zone:
+                out_k.append('own/' + zone)
+            return list(dict.fromkeys(out_k))
         if kind == 'baton_pass':
             return ['own/Center', 'own/' + zone]
         if kind == 'swap':
-            return ['opponent/' + zone]
-        if kind in ('oshi_skill', 'sp_oshi_skill'):
+            return ['opponent/' + zone] if zone else []
+        if kind in ('oshi_skill', 'sp_oshi_skill', 'stage_skill'):
             return ['own/Oshi']
         if kind == 'move_back':
             return ['own/Collab']
@@ -235,7 +423,8 @@ class Match:
         return keys
 
     def button(self,label,cmd,number='',cards=()):
-        option = dict(label=label, number=number, cards=list(cards))
+        akind = cmd[1].get('step', cmd[1]['type']) if cmd[0] == 'action' else cmd[0]
+        option = dict(label=label, number=number, cards=list(cards), actionKind=akind)
         if cmd[0] == "cancel":
             option["cancelSelection"] = True
         if cmd[0] == 'action' and cmd[1]['type'] == 'sp_oshi_skill':
@@ -256,7 +445,7 @@ class Match:
         number=a.get('card_number') or self.ids.get(a.get('card_id'),'')
         name=self.names.get(number,number)
         if kind=='choose_first':
-            return ('Play first' if a['first_player_id']==self.human else f'Let {DECK_NAMES[self.bot]} play first'),''
+            return ('Play first' if a['first_player_id']==self.human else f'Let {self.deck_names[self.bot]} play first'),''
         if kind=='voluntary_mulligan':
             return ('Redraw opening hand' if a['redraw'] else 'Keep opening hand'),''
         if kind=='choose_center' and not number:
@@ -370,12 +559,16 @@ class Match:
         drops=[]
         if not self.draft:
             for action in self.legal:
-                if action['type'] not in ('choose_center','place_back','deploy','bloom'):
-                    continue
-                hand=self.hand_keys.get(action.get('card_id'))
-                if hand:
-                    drops.append(dict(hand=hand,zone='own/'+action.get('zone','Center')))
-                    self.drop_actions.append(action)
+                if action['type'] in ('choose_center','place_back','deploy','bloom','attach_support'):
+                    hand=self.hand_keys.get(action.get('card_id'))
+                    if hand:
+                        drops.append(dict(hand=hand,zone='own/'+action.get('zone','Center')))
+                        self.drop_actions.append(action)
+                elif action['type'] == 'play_support' and 'cheer_id' not in action:
+                    hand=self.hand_keys.get(action.get('card_id'))
+                    if hand:
+                        drops.append(dict(hand=hand,zone='own/Playmat'))
+                        self.drop_actions.append(action)
         mode=self.draft['mode'] if self.draft else pending.get('step','')
         picker=mode if mode in ('take','bottom','search','look_power','replace_power','paint','green_cheer') and self.legal else ''
         title=self.names.get(pending.get('effect_id','').split('.')[0],'Choose a card')
@@ -383,9 +576,11 @@ class Match:
         if picker=='bottom':
             ids=[card['card_id'] for card in self.draft['action']['looked']]
             ordered=[ids.index(cid) for cid in self.draft['bottom']]
-        return dict(drops=drops,picker=picker,pickerTitle=title,pickOrder=ordered,humanName=DECK_NAMES[self.human],botName=DECK_NAMES[self.bot],botPending=not v['game_over'] and v['current_player_id']==self.bot,botMessage=self.bot_message,inspected=inspected,draftSelected=draft_selected,version=self.version,seed=self.seed,turn=v['current_turn'],phase=words(v['turn_phase'] or v['phase']),
-                    active=DECK_NAMES.get(v['active_player_id'],'Setup'),gameOver=v['game_over'],
-                    result={'A':'Sora wins','B':'AZKi wins','Draw':'Draw'}.get(v['winner'],''),
+        winner = v['winner']
+        result_str = 'Draw' if winner == 'Draw' else (f'{self.deck_names[winner]} wins' if winner in self.deck_names else '')
+        return dict(drops=drops,picker=picker,pickerTitle=title,pickOrder=ordered,humanName=self.deck_names[self.human],botName=self.deck_names[self.bot],humanDeck=self.human_deck,botDeck=self.bot_deck,decks=serialize_deck_summaries(self.names),botPending=not v['game_over'] and v['current_player_id']==self.bot,botMessage=self.bot_message,inspected=inspected,draftSelected=draft_selected,version=self.version,seed=self.seed,turn=v['current_turn'],phase=words(v['turn_phase'] or v['phase']),
+                    active=self.deck_names.get(v['active_player_id'],'Setup'),gameOver=v['game_over'],
+                    result=result_str,
                     reason=v['end_reason'] or '',botSteps=self.bot_steps,prompt=prompt,options=self.buttons,
                     boardEvents=list(self.board_events),revealedCheer=revealed_cheer,
                     human=side_view(v['players'][self.human]),bot=side_view(v['players'][self.bot]),
@@ -438,12 +633,24 @@ def serve():
     assets=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT.parent/'Assets/StreamingAssets/Cards/cards.json'
     names={c['card_id']:c['display_name_en'] for c in json.loads(assets.read_text(encoding='utf8'))['cards']}
     match=None
-    for line in sys.stdin:
+    while True:
+        line = sys.stdin.readline()
+        if not line:
+            break
         try:
             req=json.loads(line.lstrip("\ufeff"))
             if req['cmd']=='start':
-                match=Match(int(req['seed']),names,paced=req.get("paced",False),human=req.get("human","A"),policy=req.get("policy","cheer"))
+                match=Match(
+                    int(req['seed']), names,
+                    paced=req.get("paced", False),
+                    human=req.get("human", "A"),
+                    policy=req.get("policy", "cheer"),
+                    human_deck=req.get("humanDeck"),
+                    bot_deck=req.get("botDeck"),
+                )
                 reply=match.snapshot()
+            elif req['cmd']=='decks':
+                reply=dict(decks=serialize_deck_summaries(names))
             elif req['cmd']=='tick' and match and match.paced:
                 reply=match.tick(req['version'])
             elif req['cmd']=='drop' and match:

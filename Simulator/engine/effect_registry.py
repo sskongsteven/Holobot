@@ -57,10 +57,17 @@ class EffectSpec:
     build_actions: Callable[[Any, Any, Any], list[dict[str, Any]]] | None = None
     resolve: Callable[[Any, Any], None] | None = None
     choose: Callable[[Any, Any, dict[str, Any]], None] | None = None
-    # Continuous [Gift] / attached Support (Tool, Mascot, Fan) modifiers:
+    # Continuous [Gift] / attached Support (Tool, Mascot, Fan) / passive Oshi Stage Skill modifiers:
     art_damage_mod: Callable[[Any, Any, str, Any, str, int, Any], int] | None = None
     damage_taken_mod: Callable[[Any, Any, str, Any, str, int, Any], int] | None = None
     hp_mod: Callable[[Any, str, Any, Any], int] | None = None
+    # hOCG ver. 1.10.0 / 1.10.1 modular hooks (do NOT change TRIGGER_KINDS or MECHANIC_TAGS lengths):
+    active_zones: tuple[str, ...] | None = None  # Rule 13.5 ([領域限定], e.g. ('Center',) or ('Back',))
+    baton_cost_mod: Callable[[Any, Any, str, Any, Any], int] | None = None  # Rule 8.7.2 / 10.5.2
+    on_down: Callable[[Any, Any, Any, str, Any], None] | None = None  # Rule 11.3.1.1 pre-archive hook
+    on_ko: Callable[[Any, Any, Any, str, Any], None] | None = None  # Opponent Downed trigger hook
+    pre_game: Callable[[Any, Any, Any], None] | None = None  # Rule 6.2.1.12 pre-game setup hook
+    can_stay_attached: Callable[[Any, Any, str, Any, Any], bool] | None = None  # Rule 11.4.2 Check Timing
 
     def __post_init__(self):
         if self.trigger not in TRIGGER_INDEX:
@@ -68,6 +75,17 @@ class EffectSpec:
         unknown = [t for t in self.tags if t not in MECHANIC_INDEX]
         if unknown:
             raise ValueError(f'Unknown mechanic tags {unknown!r} for {self.effect_id}')
+
+
+def zone_matches(active_zones: tuple[str, ...] | None, zone: str) -> bool:
+    """Evaluate Rule 13.5 [領域限定] zone restrictions ('Back' matches Back1..Back6)."""
+    if not active_zones:
+        return True
+    if zone in active_zones:
+        return True
+    if 'Back' in active_zones and zone.startswith('Back'):
+        return True
+    return False
 
 
 EFFECT_REGISTRY: dict[str, EffectSpec] = {}

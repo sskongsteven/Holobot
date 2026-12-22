@@ -32,7 +32,7 @@ class Card:
         if str(card_number).strip().lower() == "cheer":
             self.cardType = "Cheer"
             self.name = ["Cheer"]
-            self.color = ["COLORLESS"]
+            self.color = []
             self.cheer_color = "COLORLESS"
             return
 
@@ -51,12 +51,14 @@ class Card:
         self.name = raw_info.get("name", ["Unnamed"])
         self.tags = raw_info.get("tags", [])
         self.extraNames = raw_info.get("extraNames", [])
+        self.copy_limit = raw_info.get("copy_limit", raw_info.get("cardLimit", 4))
 
-        # Parse color data (handles both list ["White"] and string "White")
+        # Parse color data (handles both list ["White"] and string "White").
+        # Rule 2.4.2.1-2.4.2.3: Colorless ("無色") is NOT a color; strip sentinel values.
         color_data = raw_info.get("color", [])
         if isinstance(color_data, list):
-            self.color = color_data
-        elif color_data:
+            self.color = [c for c in color_data if isinstance(c, str) and c.upper() != "COLORLESS"]
+        elif isinstance(color_data, str) and color_data and color_data.upper() != "COLORLESS":
             self.color = [color_data]
         else:
             self.color = []
@@ -78,6 +80,7 @@ class Card:
             self.bloomed_this_turn = False
             self.level = raw_info.get("level", 0)  # 0: Debut, 1: 1st, 2: 2nd, -1: Spot
             self.buzz = bool(raw_info.get("buzz", False))
+            self.cannot_bloom = bool(raw_info.get("cannot_bloom", False))
             self.hp = raw_info.get("hp", 100)
             self.damage = 0
             self.offered_damage = 0
@@ -117,8 +120,12 @@ class Card:
     def is_colorless(self) -> bool:
         return len(self.color) == 0
 
+    def shares_color(self, other_card) -> bool:
+        """Rule 2.4.2.1 / 2.4.4: Colorless cards never share a color with any card."""
+        return bool(set(self.color) & set(other_card.color))
+
     def has_name(self, name_check: str) -> bool:
-        return name_check in self.name
+        return name_check in self.name or name_check in self.extraNames
 
     def has_tag(self, tag_check: str) -> bool:
         return tag_check in self.tags
@@ -152,14 +159,16 @@ class Card:
                 card.unrest()
 
     def has_name_in_common(self, other_card) -> bool:
-        for n in self.name:
+        for n in (*self.name, *self.extraNames):
             if other_card.has_name(n):
                 return True
         return False
 
     def can_bloom(self, other_card) -> BloomCode:
+        # Rule 2.11.2.4: Spot (level == -1) and non-Spot Holomem with cannot_bloom cannot be Bloomed onto.
         if (self.cardType == "Holomem" and self.level > 0 and
                 other_card.cardType == "Holomem" and other_card.level >= 0 and
+                not getattr(other_card, "cannot_bloom", False) and
                 self.has_name_in_common(other_card) and other_card.damage < self.hp):
 
             if other_card.level <= self.level:

@@ -4,8 +4,8 @@ Game owns timing and pending choices. Start01 cards execute identically to M3b,
 while expansion cards (hBP01..hBP10+) dispatch through engine.effect_registry.
 """
 from dataclasses import dataclass, field
-from .basic_rules import same_action
-from .effect_registry import EFFECT_REGISTRY, register_effect
+from .basic_rules import can_pay_art, can_pay_art_colors, same_action
+from .effect_registry import EFFECT_REGISTRY, register_effect, zone_matches
 
 SORA, AZKI = ('ときのそら', 'AZKi')
 
@@ -84,11 +84,72 @@ class Effects:
     answers: list = field(default_factory=list)
     trigger_queue: list = field(default_factory=list)
     deferred_life: list = field(default_factory=list)
+    _managed_extra_hp: dict = field(default_factory=dict)
+    art_used_names: set = field(default_factory=set)
+    debut_to_1st_this_turn: set = field(default_factory=set)
+    used_card_names_this_turn: set = field(default_factory=set)
+    _down_hooks_fired: set = field(default_factory=set)
 
     def reset_turn(self):
         self.limited = self.normal_used = self.stage_skill_used = False
         self.bonuses.clear()
+        self.art_used_names.clear()
+        self.debut_to_1st_this_turn.clear()
+        self.used_card_names_this_turn.clear()
         # Expire shields that lasted until the start/end of this active player's turn.
+
+    @staticmethod
+    def effective_cheer_colors(side, host, cheer_card) -> set[str]:
+        """Return effective Cheer colors on host (accounts for FUWAMOCO Oshi Stage Skill hBP08-003)."""
+        if cheer_card.cardType != 'Cheer':
+            return set()
+        col = getattr(cheer_card, 'cheer_color', 'COLORLESS')
+        if not col or col == 'COLORLESS':
+            return set()
+        cols = {col}
+        if (
+            col == 'Red'
+            and side is not None
+            and getattr(side.oshi, 'number', None) == 'hBP08-003'
+            and host is not None
+            and (host.has_name('フワワ・アビスガード') or host.has_name('モココ・アビスガード'))
+        ):
+            cols.add('Blue')
+        return cols
+
+    def can_pay_art(self, game, side, zone: str, art_index: int) -> bool:
+        card = side.zones.get(zone)
+        if card is None or art_index not in card.arts:
+            return False
+        art = card.arts[art_index]
+        cost = art.get('cost', '')
+        # hBP03-037 Mococo Debut Art 1: costs 0 Cheer if Center is <Fuwawa Abyssgard>
+        if card.number == 'hBP03-037' and art_index == 0:
+            center = side.zones.get('Center')
+            if center is not None and center.has_name('フワワ・アビスガード'):
+                return True
+        if getattr(side.oshi, 'number', None) == 'hBP08-003':
+            csets = [self.effective_cheer_colors(side, card, c) for c in card.attached if c.cardType == 'Cheer']
+            return can_pay_art_colors(cost, csets)
+        return can_pay_art(card, cost)
+
+    def extra_attack_targets(self, game, side, source_zone: str) -> list[str]:
+        """Return extra opposing zones targetable by Arts (e.g. hBP08-059 Fuwawa 2nd Gift)."""
+        card = side.zones.get(source_zone)
+        if card is None:
+            return []
+        if card.number == 'hBP08-059':
+            red_count = sum(
+                1 for z, h in members(side).items()
+                for c in h.attached if c.cardType == 'Cheer' and 'Red' in self.effective_cheer_colors(side, h, c)
+            )
+            if red_count >= 6:
+                opp = game.passive_player
+                return [
+                    z for z, m in opp.zones.items()
+                    if z.startswith('Back') and m is not None and getattr(m, 'level', 0) != 0
+                ]
+        return []
 
     def reset_shields_for(self, player_id: str):
         self.shields.pop(player_id, None)
@@ -119,6 +180,8 @@ class Effects:
                         continue
                     spec = EFFECT_REGISTRY.get(card.effect_ids[0]) if card.effect_ids else None
                     if spec and spec.can_activate and not spec.can_activate(self, game, card):
+                        continue
+                    if spec and spec.can_stay_attached and not spec.can_stay_attached(game, side, zone, host, card):
                         continue
                     actions.append({'type': 'attach_support', 'card_id': card.id, 'zone': zone})
                 continue
@@ -161,58 +224,225 @@ class Effects:
                 actions.append({'type': 'oshi_skill'})
         return actions
 
-    def sync_stage_hp(self, game):
-        """Recompute dynamic extra_hp from attached Tools/Mascots/Fans and [Gift] passives."""
+    def _recompute_stage_hp(self, game):
+        """Recompute dynamic extra_hp delta from attached Supports, [Gift] passives, and passive Oshi Stage Skills."""
+        active_ids = set()
         for side in game.players.values():
             gift_specs = [
                 (z, m, EFFECT_REGISTRY[eid])
                 for z, m in members(side).items()
                 for eid in m.effect_ids
-                if eid in EFFECT_REGISTRY and EFFECT_REGISTRY[eid].trigger == 'gift' and EFFECT_REGISTRY[eid].hp_mod
+                if eid in EFFECT_REGISTRY
+                and EFFECT_REGISTRY[eid].trigger == 'gift'
+                and EFFECT_REGISTRY[eid].hp_mod
+                and zone_matches(EFFECT_REGISTRY[eid].active_zones, z)
+            ]
+            oshi_hp_specs = [
+                EFFECT_REGISTRY[eid]
+                for eid in getattr(side.oshi, 'effect_ids', ())
+                if eid in EFFECT_REGISTRY
+                and EFFECT_REGISTRY[eid].trigger == 'stage_skill'
+                and EFFECT_REGISTRY[eid].hp_mod
             ]
             for zone, host in members(side).items():
+                active_ids.add(host.id)
                 bonus_hp = 0
                 for att in host.attached:
                     if att.cardType == 'Support':
                         for eid in getattr(att, 'effect_ids', ()):
                             spec = EFFECT_REGISTRY.get(eid)
-                            if spec and spec.hp_mod:
+                            if spec and spec.hp_mod and zone_matches(spec.active_zones, zone):
                                 bonus_hp += spec.hp_mod(game, zone, host, att)
                 for g_zone, g_host, g_spec in gift_specs:
                     bonus_hp += g_spec.hp_mod(game, zone, host, g_host)
-                host.extra_hp = max(0, bonus_hp)
+                for o_spec in oshi_hp_specs:
+                    bonus_hp += o_spec.hp_mod(game, zone, host, side.oshi)
+                new_bonus = max(0, bonus_hp)
+                prev_bonus = self._managed_extra_hp.get(host.id, 0)
+                delta = new_bonus - prev_bonus
+                if delta != 0:
+                    host.extra_hp = max(0, host.extra_hp + delta)
+                self._managed_extra_hp[host.id] = new_bonus
+        for cid in list(self._managed_extra_hp):
+            if cid not in active_ids:
+                del self._managed_extra_hp[cid]
+
+    def sync_stage_hp(self, game, *, check_downs: bool = True):
+        """Recompute dynamic extra_hp and enforce Check-Timing Downs on HP-buff loss (4.4.5.3 / 11.3.1)."""
+        self._recompute_stage_hp(game)
+        if check_downs and not self.frame and not game.game_over:
+            self.check_timing(game)
+            if not game.pending_choice:
+                self._flush_deferred_life(game)
+
+    def _fire_down_hooks(self, game, owner_side, zone: str, host):
+        """Invoke pre-archive on_down / on_ko hooks before a Downed Holomem leaves stage (11.3.1.1)."""
+        for eid in getattr(host, 'effect_ids', ()):
+            spec = EFFECT_REGISTRY.get(eid)
+            if spec and spec.on_down and zone_matches(spec.active_zones, zone):
+                spec.on_down(self, game, owner_side, zone, host)
+        for att in list(host.attached):
+            if att.cardType == 'Support':
+                for eid in getattr(att, 'effect_ids', ()):
+                    spec = EFFECT_REGISTRY.get(eid)
+                    if spec and spec.on_down and zone_matches(spec.active_zones, zone):
+                        spec.on_down(self, game, owner_side, zone, host)
+        for gz, gm in list(members(owner_side).items()):
+            if gm is host:
+                continue
+            for eid in getattr(gm, 'effect_ids', ()):
+                spec = EFFECT_REGISTRY.get(eid)
+                if spec and spec.trigger == 'gift' and spec.on_down and zone_matches(spec.active_zones, gz):
+                    spec.on_down(self, game, owner_side, zone, host)
+        for eid in getattr(owner_side.oshi, 'effect_ids', ()):
+            spec = EFFECT_REGISTRY.get(eid)
+            if spec and spec.on_down:
+                spec.on_down(self, game, owner_side, zone, host)
+        other_side = next((p for p in game.players.values() if p is not owner_side), None)
+        if other_side is not None:
+            for gz, gm in list(members(other_side).items()):
+                for eid in getattr(gm, 'effect_ids', ()):
+                    spec = EFFECT_REGISTRY.get(eid)
+                    if spec and spec.on_ko and zone_matches(spec.active_zones, gz):
+                        spec.on_ko(self, game, owner_side, zone, host)
+            for eid in getattr(other_side.oshi, 'effect_ids', ()):
+                spec = EFFECT_REGISTRY.get(eid)
+                if spec and spec.on_ko:
+                    spec.on_ko(self, game, owner_side, zone, host)
+
+    def check_timing(self, game):
+        """Execute hOCG Check Timing: illegal attachment cleanup (11.4.2), HP sync, simultaneous Downs (11.1.2/11.3.1)."""
+        if game.game_over:
+            return
+        sides = (
+            [game.active_player, game.passive_player]
+            if (game.active_player is not None and game.passive_player is not None)
+            else list(game.players.values())
+        )
+        for _ in range(20):
+            self._recompute_stage_hp(game)
+            detached_any = False
+            # Rule 11.4.2: Remove attached Supports that can no longer stay attached.
+            for side in sides:
+                for zone, host in list(members(side).items()):
+                    for att in list(host.attached):
+                        if att.cardType != 'Support':
+                            continue
+                        illegal = False
+                        for eid in getattr(att, 'effect_ids', ()):
+                            spec = EFFECT_REGISTRY.get(eid)
+                            if spec and spec.can_stay_attached and not spec.can_stay_attached(game, side, zone, host, att):
+                                illegal = True
+                                break
+                        if illegal:
+                            host.attached.remove(att)
+                            side.archive_cards([att])
+                            detached_any = True
+                            game._event('support_unattached', player_id=side.player_id,
+                                        zone=zone, card_number=att.number)
+            if detached_any:
+                self._recompute_stage_hp(game)
+
+            downed = []
+            for side in sides:
+                for zone, host in list(members(side).items()):
+                    if host.damage >= host.hp + host.extra_hp:
+                        downed.append((side, zone, host))
+            if not downed:
+                if not detached_any:
+                    break
+                continue
+
+            # Rule 11.3.1.1: Fire pre-archive hooks while all Downed Holomems and attachments are still on stage.
+            for side, zone, host in downed:
+                if host.id in self._down_hooks_fired:
+                    continue
+                self._down_hooks_fired.add(host.id)
+                self._fire_down_hooks(game, side, zone, host)
+                if self.frame:
+                    return
+            for side, zone, host in downed:
+                if side.zones.get(zone) is not host:
+                    continue
+                self._down_hooks_fired.discard(host.id)
+                life_damage = 2 if host.buzz else 1
+                archived = side.down_member(zone)
+                game._event('member_down', player_id=side.player_id, zone=zone,
+                            card_number=host.number, archived=[c.number for c in archived],
+                            life_damage=life_damage)
+                self.deferred_life.append((side.player_id, life_damage))
+        game._check_basic_defeat()
+
+    def on_pre_game(self, game):
+        """Invoke Rule 6.2.1.12 pre-game setup hooks (between Life placement and flipping setup Holomems face-up)."""
+        for side in game._ordered_players():
+            for eid in getattr(side.oshi, 'effect_ids', ()):
+                spec = EFFECT_REGISTRY.get(eid)
+                if spec and spec.pre_game:
+                    spec.pre_game(self, game, side)
+
+    def compute_baton_cost_mod(self, game, side, zone: str) -> int:
+        """Sum Baton Pass cost modifiers from attached Supports, [Gift] auras, and Oshi Stage Skills (8.7.2/10.5.2)."""
+        host = side.zones.get(zone)
+        if host is None:
+            return 0
+        mod = 0
+        for att in host.attached:
+            if att.cardType == 'Support':
+                for eid in getattr(att, 'effect_ids', ()):
+                    spec = EFFECT_REGISTRY.get(eid)
+                    if spec and spec.baton_cost_mod and zone_matches(spec.active_zones, zone):
+                        mod += spec.baton_cost_mod(game, side, zone, host, att)
+        for z, member in members(side).items():
+            for eid in getattr(member, 'effect_ids', ()):
+                spec = EFFECT_REGISTRY.get(eid)
+                if spec and spec.trigger == 'gift' and spec.baton_cost_mod and zone_matches(spec.active_zones, z):
+                    mod += spec.baton_cost_mod(game, side, zone, host, member)
+        for eid in getattr(side.oshi, 'effect_ids', ()):
+            spec = EFFECT_REGISTRY.get(eid)
+            if spec and spec.trigger == 'stage_skill' and spec.baton_cost_mod:
+                mod += spec.baton_cost_mod(game, side, zone, host, side.oshi)
+        return mod
 
     def compute_attack_modifier(self, game, attacker_side, source_zone, defender_side, target_zone, art_index) -> int:
-        """Sum temporary bonuses, attached Support modifiers, [Gift] auras, and target shields."""
+        """Sum temporary bonuses, attached Support modifiers, [Gift] auras, Oshi Stage Skills, and target shields."""
         attacker = attacker_side.zones[source_zone]
         target = defender_side.zones[target_zone]
         mod = self.bonuses.get(attacker.id, 0)
-        # Outgoing attached Support & [Gift] modifiers
+        # Outgoing attached Support, [Gift], and passive Oshi Stage Skill modifiers
         for att in attacker.attached:
             if att.cardType == 'Support':
                 for eid in getattr(att, 'effect_ids', ()):
                     spec = EFFECT_REGISTRY.get(eid)
-                    if spec and spec.art_damage_mod:
+                    if spec and spec.art_damage_mod and zone_matches(spec.active_zones, source_zone):
                         mod += spec.art_damage_mod(game, attacker_side, source_zone, defender_side, target_zone, art_index, att)
         for z, host in members(attacker_side).items():
             for eid in host.effect_ids:
                 spec = EFFECT_REGISTRY.get(eid)
-                if spec and spec.trigger == 'gift' and spec.art_damage_mod:
+                if spec and spec.trigger == 'gift' and spec.art_damage_mod and zone_matches(spec.active_zones, z):
                     mod += spec.art_damage_mod(game, attacker_side, source_zone, defender_side, target_zone, art_index, host)
-        # Incoming target shields & [Gift] damage reduction
+        for eid in getattr(attacker_side.oshi, 'effect_ids', ()):
+            spec = EFFECT_REGISTRY.get(eid)
+            if spec and spec.trigger == 'stage_skill' and spec.art_damage_mod:
+                mod += spec.art_damage_mod(game, attacker_side, source_zone, defender_side, target_zone, art_index, attacker_side.oshi)
+        # Incoming target shields, attached Support, [Gift], and passive Oshi Stage Skill damage reduction
         shield_map = self.shields.get(defender_side.player_id, {})
         mod -= shield_map.get(target.id, 0) + shield_map.get('*', 0)
         for att in target.attached:
             if att.cardType == 'Support':
                 for eid in getattr(att, 'effect_ids', ()):
                     spec = EFFECT_REGISTRY.get(eid)
-                    if spec and spec.damage_taken_mod:
+                    if spec and spec.damage_taken_mod and zone_matches(spec.active_zones, target_zone):
                         mod += spec.damage_taken_mod(game, attacker_side, source_zone, defender_side, target_zone, art_index, att)
         for z, host in members(defender_side).items():
             for eid in host.effect_ids:
                 spec = EFFECT_REGISTRY.get(eid)
-                if spec and spec.trigger == 'gift' and spec.damage_taken_mod:
+                if spec and spec.trigger == 'gift' and spec.damage_taken_mod and zone_matches(spec.active_zones, z):
                     mod += spec.damage_taken_mod(game, attacker_side, source_zone, defender_side, target_zone, art_index, host)
+        for eid in getattr(defender_side.oshi, 'effect_ids', ()):
+            spec = EFFECT_REGISTRY.get(eid)
+            if spec and spec.trigger == 'stage_skill' and spec.damage_taken_mod:
+                mod += spec.damage_taken_mod(game, attacker_side, source_zone, defender_side, target_zone, art_index, defender_side.oshi)
         return mod
 
     def add_shield(self, player_id: str, amount: int, member_id: int | str = '*'):
@@ -220,28 +450,39 @@ class Effects:
         bucket[member_id] = bucket.get(member_id, 0) + amount
 
     def deal_effect_damage(self, game, target_side, zone: str, amount: int):
-        """Apply non-Art effect damage (including bench snipes) and queue Down / Life transfer."""
+        """Apply special/effect damage (with damage reduction per Official Rule Book p.36) and defer Down to Check Timing."""
         target = target_side.zones.get(zone)
         if target is None or amount <= 0:
             return
-        self.sync_stage_hp(game)
+        self._recompute_stage_hp(game)
         shield_map = self.shields.get(target_side.player_id, {})
         reduction = shield_map.get(target.id, 0) + shield_map.get('*', 0)
-        dealt = max(0, amount - reduction)
+        mod_delta = 0
+        for att in target.attached:
+            if att.cardType == 'Support':
+                for eid in getattr(att, 'effect_ids', ()):
+                    spec = EFFECT_REGISTRY.get(eid)
+                    if spec and spec.damage_taken_mod and zone_matches(spec.active_zones, zone):
+                        mod_delta += spec.damage_taken_mod(game, game.active_player, '', target_side, zone, -1, att)
+        for z, host in members(target_side).items():
+            for eid in host.effect_ids:
+                spec = EFFECT_REGISTRY.get(eid)
+                if spec and spec.trigger == 'gift' and spec.damage_taken_mod and zone_matches(spec.active_zones, z):
+                    mod_delta += spec.damage_taken_mod(game, game.active_player, '', target_side, zone, -1, host)
+        for eid in getattr(target_side.oshi, 'effect_ids', ()):
+            spec = EFFECT_REGISTRY.get(eid)
+            if spec and spec.trigger == 'stage_skill' and spec.damage_taken_mod:
+                mod_delta += spec.damage_taken_mod(game, game.active_player, '', target_side, zone, -1, target_side.oshi)
+        dealt = max(0, amount - reduction + mod_delta)
         target.add_damage(dealt)
         game._event('effect_damage', player_id=game.active_player.player_id,
                     target_player=target_side.player_id, zone=zone,
                     target_card=target.number, damage=dealt, total_damage=target.damage,
                     hp=target.hp + target.extra_hp)
-        if target.damage >= target.hp + target.extra_hp:
-            life_damage = 2 if target.buzz else 1
-            archived = target_side.down_member(zone)
-            game._event('member_down', player_id=target_side.player_id, zone=zone,
-                        card_number=target.number, archived=[c.number for c in archived],
-                        life_damage=life_damage)
-            self.sync_stage_hp(game)
-            if not game._check_basic_defeat():
-                self.deferred_life.append((target_side.player_id, life_damage))
+        if not self.frame:
+            self.check_timing(game)
+            if not game.pending_choice:
+                self._flush_deferred_life(game)
 
     def _queue_card_triggers(self, game, card, trigger_kind: str, **context):
         for eid in getattr(card, 'effect_ids', ()):
@@ -262,6 +503,9 @@ class Effects:
         self._queue_card_triggers(game, card, 'debut', zone=zone)
 
     def on_bloom(self, game, zone: str, card, previous_card):
+        # Card.bloom() copies previous_card.extra_hp onto card; transfer tracked managed delta so it isn't double-counted.
+        if previous_card.id in self._managed_extra_hp:
+            self._managed_extra_hp[card.id] = self._managed_extra_hp.pop(previous_card.id)
         self.sync_stage_hp(game)
         self._queue_card_triggers(game, card, 'bloom', zone=zone, previous_card=previous_card.number)
 
@@ -275,15 +519,17 @@ class Effects:
 
     def begin(self, game, eid, **context):
         self.frame = dict(eid=eid, **context)
-        game._event('effect_started', player_id=game.active_player.player_id, effect_id=eid)
+        actor_id = context.get('owner_id', game.active_player.player_id)
+        game._event('effect_started', player_id=actor_id, effect_id=eid)
         self.resolve(game)
 
-    def ask(self, game, step, choices):
+    def ask(self, game, step, choices, player_id=None):
         self.frame['step'] = step
         self.answers = [dict(type='effect_choice', step=step, **card) for card in choices]
         if not self.answers:
             raise RuntimeError(f'No answers for {step}')
-        game.pending_choice = dict(kind='effect',player_id=game.active_player.player_id,
+        owner = player_id or self.frame.get('owner_id') or game.active_player.player_id
+        game.pending_choice = dict(kind='effect', player_id=owner,
                                 effect_id=self.frame['eid'], step=step)
 
     def pay_skill(self, game, eid):
@@ -302,20 +548,37 @@ class Effects:
         if game.game_over or not self.deferred_life:
             return
         if game.pending_choice and game.pending_choice.get('kind') == 'attach_life':
+            remaining = []
             for pid, count in self.deferred_life:
                 if pid == game.pending_choice['player_id']:
                     game.pending_choice['remaining'] += count
-            self.deferred_life.clear()
+                else:
+                    remaining.append((pid, count))
+            self.deferred_life = remaining
             return
-        pid, count = self.deferred_life.pop(0)
-        while self.deferred_life and self.deferred_life[0][0] == pid:
-            count += self.deferred_life.pop(0)[1]
-        if not game._check_basic_defeat():
-            game.pending_choice = {'kind': 'attach_life', 'player_id': pid, 'remaining': count}
+        # Rule 11.5.1.1: Resolve Turn Player's Life damage before Non-Turn Player's Life damage.
+        active_pid = game.active_player.player_id if game.active_player else None
+        if active_pid is not None and any(pid == active_pid for pid, _ in self.deferred_life):
+            target_pid = active_pid
+        else:
+            target_pid = self.deferred_life[0][0]
+        count = sum(c for pid, c in self.deferred_life if pid == target_pid)
+        self.deferred_life = [(pid, c) for pid, c in self.deferred_life if pid != target_pid]
+        if count > 0 and not game._check_basic_defeat():
+            game.pending_choice = {'kind': 'attach_life', 'player_id': target_pid, 'remaining': count}
             game._reveal_life()
 
+    @staticmethod
+    def _find_member_zone(side, member_id: int | None, fallback_zone: str) -> str | None:
+        if member_id is not None:
+            for z, c in side.zones.items():
+                if c is not None and c.id == member_id:
+                    return z
+            return None
+        return fallback_zone if side.zones.get(fallback_zone) is not None else None
+
     def finish(self, game):
-        side = game.active_player
+        side = game.players[self.frame['owner_id']] if 'owner_id' in self.frame else game.active_player
         frame = self.frame
         self.frame = {}
         self.answers = []
@@ -326,16 +589,26 @@ class Effects:
         if 'support' in frame:
             side.finish_support(frame['support'])
         game._event('effect_resolved', player_id=side.player_id, effect_id=frame['eid'])
+        if not frame.get('skip_check_timing'):
+            self.check_timing(game)
+            if self.frame:
+                return
         if 'attack' in frame and not game.game_over:
-            if game.passive_player.zones.get(frame['attack']['target']) is not None:
-                self.damage(game, frame['attack'], frame.get('extra_damage', 0))
+            atk_zone = self._find_member_zone(side, frame.get('attacker_id'), frame['attack']['source'])
+            tgt_zone = self._find_member_zone(game.passive_player, frame.get('target_id'), frame['attack']['target'])
+            if atk_zone is not None and tgt_zone is not None:
+                resolved_attack = dict(frame['attack'], source=atk_zone, target=tgt_zone)
+                self.damage(game, resolved_attack, frame.get('extra_damage', 0))
             else:
                 attacker = side.zones.get(frame['attack']['source'])
                 game.attacked_zones.add(frame['attack']['source'])
-                if attacker is not None:
+                if frame.get('attacker_id') is not None:
+                    game.attacked_members.add(frame['attacker_id'])
+                elif attacker is not None:
                     game.attacked_members.add(attacker.id)
-        self._flush_deferred_life(game)
-        if not game.pending_choice and self.trigger_queue:
+        if not self.frame:
+            self._flush_deferred_life(game)
+        if not self.frame and not game.pending_choice and self.trigger_queue:
             self._pump_triggers(game)
 
     def damage(self, game, attack, extra=0):
@@ -406,6 +679,8 @@ class Effects:
             if center and center.has_name(SORA):
                 self.draw(game, 1)
             if center and center.has_name(AZKI) and side.cheer_deck:
+                # Rule 5.21.2: Reveal Cheer from Cheer Deck publicly before attaching.
+                game._event('effect_cheer_revealed', player_id=side.player_id, card_number=side.cheer_deck[0].number)
                 self.send(game, side.cheer_deck, side.cheer_deck[0], 'Center')
         elif eid in (MAP, DESTINY, FUTURE):
             choices = [{'roll': True}, {'roll': False}]
@@ -490,6 +765,8 @@ class Effects:
         if eid == FUTURE:
             if face % 2:
                 if side.cheer_deck:
+                    # Rule 5.21.2: Reveal Cheer from Cheer Deck publicly before attaching.
+                    game._event('effect_cheer_revealed', player_id=side.player_id, card_number=side.cheer_deck[0].number)
                     self.send(game, side.cheer_deck, side.cheer_deck[0], self.frame['attack']['source'])
             else:
                 self.draw(game, 1)
@@ -497,6 +774,9 @@ class Effects:
 
     def choose(self, game, action):
         self.validate(action)  # includes all partitions before moving any card
+        eid = self.frame.get('eid')
+        if eid not in ACTIVE and eid in EFFECT_REGISTRY and EFFECT_REGISTRY[eid].choose is not None:
+            return EFFECT_REGISTRY[eid].choose(self, game, action)
         side = game.active_player
         step = action['step']
         def selected_card(cards):

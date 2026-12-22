@@ -278,6 +278,7 @@ class PPOTrainerV2:
         self.matches = 0
         self.updates = 0
         self.active_decks: list[str] = []
+        self.scheduler_state: dict[str, Any] = {}
 
     def set_lr(self, lr: float) -> None:
         for pg in self.optimizer.param_groups:
@@ -368,6 +369,7 @@ class PPOTrainerV2:
             updates=self.updates,
             rng_state=self.rng.bit_generator.state,
             active_decks=list(self.active_decks),
+            scheduler_state=dict(self.scheduler_state),
             extra_meta=extra_meta or {},
         )
         with NamedTemporaryFile(dir=path.parent, delete=False, suffix='.tmp') as tmp:
@@ -393,6 +395,7 @@ class PPOTrainerV2:
         if 'rng_state' in ckpt:
             trainer.rng.bit_generator.state = ckpt['rng_state']
         trainer.active_decks = list(ckpt.get('active_decks', []))
+        trainer.scheduler_state = dict(ckpt.get('scheduler_state') or {})
         return trainer
 
 
@@ -406,14 +409,20 @@ class FrozenV2Bot:
         self.greedy = greedy
 
     @classmethod
-    def from_checkpoint(cls, path: Path | str, catalog=None, greedy: bool = True) -> 'FrozenV2Bot':
+    def from_checkpoint(
+        cls,
+        path: Path | str,
+        catalog=None,
+        greedy: bool = True,
+        db: CardFeatureDB | None = None,
+    ) -> 'FrozenV2Bot':
         ckpt = torch.load(Path(path), map_location='cpu', weights_only=False)
         if ckpt.get('schema') != SCHEMA_V2:
             raise ValueError(f"Expected {SCHEMA_V2}, got {ckpt.get('schema')!r}")
         net = HolobotNetV2(**ckpt['config'])
         net.load_state_dict(ckpt['model_state'])
         net.eval()
-        return cls(net, db=get_card_feature_db(catalog), greedy=greedy)
+        return cls(net, db=(db if db is not None else get_card_feature_db(catalog)), greedy=greedy)
 
     def choose(self, view: dict[str, Any], actions: list[dict[str, Any]]) -> tuple[dict[str, Any], str]:
         first = actions[0]

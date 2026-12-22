@@ -55,7 +55,11 @@ def _encode_raw_entry(card_number: str, raw: dict[str, Any]) -> tuple[float, ...
     # Core scalar stats (3)
     hp = max(0.0, float(raw.get('hp', 0) or 0)) if ctype == 'Holomem' else 0.0
     life = max(0.0, float(raw.get('life', 0) or 0)) if ctype == 'Oshi' else 0.0
-    baton = max(0.0, float(raw.get('batonPassCost', 0) or 0)) if ctype == 'Holomem' else 0.0
+    raw_baton = raw.get('batonPassCost', 0) if ctype == 'Holomem' else 0
+    if isinstance(raw_baton, str):
+        baton = float(len(raw_baton.strip()))
+    else:
+        baton = max(0.0, float(raw_baton or 0))
     vec.extend((min(hp / 500.0, 1.0), min(life / 10.0, 1.0), min(baton / 5.0, 1.0)))
 
     # Card colours + colorless (7)

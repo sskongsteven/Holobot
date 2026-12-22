@@ -134,9 +134,11 @@ def _load_v2_npz(npz_path_str: str) -> dict:
 class PPOV2Policy:
     """Offline Unity policy backed by an exported HolobotNet-v2 Entity-Transformer (.npz)."""
 
-    def __init__(self, catalog, checkpoint=DEFAULT_V2_NPZ, force_stdlib: bool = False):
+    def __init__(self, catalog, checkpoint=DEFAULT_V2_NPZ, force_stdlib: bool = False, extra_catalogs=()):
         self.scores = CheerPolicy(catalog).scores
         self.db = get_card_feature_db(catalog)
+        for extra in extra_catalogs:
+            self.db.register_catalog(extra)
         self.checkpoint = Path(checkpoint).resolve()
         self.force_stdlib = force_stdlib
         self.w = _load_v2_npz(str(self.checkpoint))

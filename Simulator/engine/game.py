@@ -7,7 +7,10 @@ from enum import Enum
 from typing import Any
 
 from engine.enums import TurnPhase, BloomCode
-from engine.basic_rules import COLORS, can_pay_art, art_damage, same_action
+from engine.basic_rules import (
+    COLORS, can_pay_art, art_damage, same_action,
+    parse_baton_cost, can_pay_baton, valid_baton_payment,
+)
 from engine.player_side import PlayerSide
 from engine.start01_effects import Effects, ALIASES, SORA, AZKI, BOUND, POOL
 
@@ -216,6 +219,7 @@ class Game:
                         or set(card.effect_ids) != expected or not getattr(card, 'bindings_verified', False)):
                         raise ValueError(f'Unverified Start01 definition: {card.number}')
             else:
+                import engine.expansion_effects  # noqa: F401 - register modular expansion handlers
                 from engine.effect_registry import EFFECT_REGISTRY
                 for card in cards:
                     for eid in getattr(card, 'effect_ids', ()):
@@ -582,6 +586,10 @@ class Game:
             if not side.setup_life_cards():
                 raise RuntimeError("Life setup was rejected.")
 
+        # Rule 6.2.1.12: Pre-game setup hooks execute after Life placement and before revealing stage Holomem.
+        if self.effects:
+            self.effects.on_pre_game(self)
+
         # Rule 6.2.1.12: reveal the face-down setup Holomem.
         for side in (first, second):
             for zone, card in side.zones.items():
@@ -595,6 +603,9 @@ class Game:
                     })
 
             side.preliminary_phase = False
+
+        if self.effects:
+            self.effects._recompute_stage_hp(self)
 
         # These conditions are checked once setup is complete.
         # In particular, deliberately placing no stage member is not
@@ -827,8 +838,10 @@ class Game:
                     continue
                 if card.level not in (-1, 0, 1, 2) or type(card.hp) is not int or card.hp <= 0:
                     raise ValueError(f"Unsupported BASIC character stats: {card.number}")
-                if type(card.baton_pass_cost) is not int or card.baton_pass_cost < 0:
-                    raise ValueError(f"Unsupported baton cost: {card.number}")
+                try:
+                    parse_baton_cost(card.baton_pass_cost)
+                except ValueError as exc:
+                    raise ValueError(f"Unsupported baton cost: {card.number}") from exc
                 for index, art in card.arts.items():
                     cost = art.get("cost")
                     if (type(index) is not int or type(art.get("damage")) is not int
@@ -875,9 +888,13 @@ class Game:
             center = side.zones["Center"]
             if center is not None and not center.rested and not self.baton_used:
                 cheers = [c.id for c in center.attached if c.cardType == "Cheer"]
-                if len(cheers) >= center.baton_pass_cost:
-                    actions.extend({"type": "baton_pass", "zone": z, "cost": center.baton_pass_cost,
-                                    "candidate_cheer_ids": cheers} for z, c in self._backs(side) if not c.rested)
+                bp_mod = self.effects.compute_baton_cost_mod(self, side, "Center") if self.effects else 0
+                if can_pay_baton(center, center.baton_pass_cost, bp_mod):
+                    total_bp, req_bp = parse_baton_cost(center.baton_pass_cost, bp_mod)
+                    extra_bp = {"color_cost": dict(req_bp)} if req_bp else {}
+                    actions.extend({"type": "baton_pass", "zone": z, "cost": total_bp,
+                                    "candidate_cheer_ids": cheers, **extra_bp}
+                                   for z, c in self._backs(side) if not c.rested)
             if self.effects:
                 actions.extend(self.effects.main_actions(self))
             return actions
@@ -889,10 +906,18 @@ class Game:
                         or card.id in self.attacked_members):
                     continue
                 for index, art in card.arts.items():
-                    if can_pay_art(card, art.get("cost")):
+                    can_pay = (
+                        self.effects.can_pay_art(self, side, source, index)
+                        if self.effects else can_pay_art(card, art.get("cost"))
+                    )
+                    if can_pay:
+                        targets = [t for t in ("Center", "Collab") if self.passive_player.zones[t] is not None]
+                        if self.effects:
+                            for t in self.effects.extra_attack_targets(self, side, source):
+                                if t not in targets and self.passive_player.zones.get(t) is not None:
+                                    targets.append(t)
                         actions.extend({"type": "attack", "source": source, "art_index": index, "target": target}
-                                       for target in ("Center", "Collab")
-                                       if self.passive_player.zones[target] is not None)
+                                       for target in targets)
             return actions
         return []
 
@@ -903,9 +928,12 @@ class Game:
                 raise ValueError("Submit baton_pass with zone and cheer_ids.")
             ids = action["cheer_ids"]
             desc = next((a for a in actions if a["type"] == "baton_pass" and a["zone"] == action["zone"]), None)
-            if (desc is None or type(ids) is not list or any(type(i) is not int for i in ids)
+            center = self.active_player.zones["Center"]
+            bp_mod = self.effects.compute_baton_cost_mod(self, self.active_player, "Center") if self.effects else 0
+            if (desc is None or center is None or type(ids) is not list or any(type(i) is not int for i in ids)
                     or len(set(ids)) != len(ids) or len(ids) != desc["cost"]
-                    or not set(ids).issubset(desc["candidate_cheer_ids"])):
+                    or not set(ids).issubset(desc["candidate_cheer_ids"])
+                    or not valid_baton_payment(center, ids, center.baton_pass_cost, bp_mod)):
                 raise ValueError("Invalid baton target or Cheer payment.")
         elif not any(same_action(action, candidate) for candidate in actions):
             raise ValueError("Illegal action for the current step or pending choice.")
@@ -967,6 +995,8 @@ class Game:
             side.bloom_member(card, action["zone"])
             if self.effects and old.id in self.effects.bonuses:
                 self.effects.bonuses[card.id] = self.effects.bonuses.pop(old.id)
+            if self.effects and old.level == 0 and card.level == 1:
+                self.effects.debut_to_1st_this_turn.add(card.id)
             self._event("member_bloomed", player_id=side.player_id, zone=action["zone"],
                         previous_card=old.number, card_number=card.number, damage=card.damage)
             if self.effects:
@@ -1039,12 +1069,19 @@ class Game:
             self._event("performance_completed", player_id=side.player_id)
         elif kind == "attack":
             attacker = side.zones[action["source"]]
+            target = self.passive_player.zones[action["target"]]
+            # Rules 9.2.1.3-9.2.1.5 / 12.3.3.2: Lock attacker & target identity at Art declaration.
+            self.attacked_zones.add(action["source"])
+            self.attacked_members.add(attacker.id)
             if self.effects:
+                self.effects.art_used_names.update(attacker.name)
+                self.effects.art_used_names.update(getattr(attacker, "extraNames", ()))
                 effect_ids = attacker.arts[action['art_index']]['effect_ids']
                 if effect_ids:
-                    self.effects.begin(self, effect_ids[0], attack=dict(action))
+                    self.effects.begin(self, effect_ids[0], attack=dict(action),
+                                       attacker_id=attacker.id, target_id=target.id)
                 else:
-                    self.effects.damage(self,action)
+                    self.effects.damage(self, action)
             else:
                 self._deal_attack(action)
 
@@ -1064,17 +1101,20 @@ class Game:
                     hp=target.hp + target.extra_hp)
         # No attack text can produce additional targets in BASIC.
         if target.damage >= target.hp + target.extra_hp:
-            life_damage = 2 if target.buzz else 1
-            archived = defender.down_member(action["target"])
             if self.effects:
-                self.effects.sync_stage_hp(self)
-            self._event("member_down", player_id=defender.player_id, zone=action["target"],
-                        card_number=target.number, archived=[c.number for c in archived], life_damage=life_damage)
-            # Defeat and orphan cleanup precede Life transfer (11.2-11.5).
-            if not self._check_basic_defeat():
-                self.pending_choice = {"kind": "attach_life", "player_id": defender.player_id,
-                                       "remaining": life_damage}
-                self._reveal_life()
+                self.effects.check_timing(self)
+                if not self.effects.frame and not self.pending_choice:
+                    self.effects._flush_deferred_life(self)
+            else:
+                life_damage = 2 if target.buzz else 1
+                archived = defender.down_member(action["target"])
+                self._event("member_down", player_id=defender.player_id, zone=action["target"],
+                            card_number=target.number, archived=[c.number for c in archived], life_damage=life_damage)
+                # Defeat and orphan cleanup precede Life transfer (11.2-11.5).
+                if not self._check_basic_defeat():
+                    self.pending_choice = {"kind": "attach_life", "player_id": defender.player_id,
+                                           "remaining": life_damage}
+                    self._reveal_life()
 
     def _check_basic_defeat(self):
         losers = [(p, p.check_defeat_conditions()[1]) for p in self.players.values()
@@ -1126,5 +1166,8 @@ class Game:
             self._reveal_life()
         else:
             self.pending_choice = None
-            if self.effects and self.effects.trigger_queue:
-                self.effects._pump_triggers(self)
+            if self.effects:
+                self.effects.check_timing(self)
+                self.effects._flush_deferred_life(self)
+                if not self.pending_choice and self.effects.trigger_queue:
+                    self.effects._pump_triggers(self)

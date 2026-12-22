@@ -36,8 +36,11 @@ def _art_gap_and_damage(member: dict[str, Any], cheer_counts: Counter) -> list[t
 class GenericHeuristicPolicy:
     """Universal rule-based policy operating on printed stats and board tactics."""
 
-    def __init__(self, catalog=None):
+    def __init__(self, catalog=None, extra_catalogs=()):
+        self.scores = {}
         self.db = get_card_feature_db(catalog)
+        for extra in extra_catalogs:
+            self.db.register_catalog(extra)
 
     def _card_value(self, card_number: str | None) -> float:
         if not card_number:

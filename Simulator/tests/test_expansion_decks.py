@@ -1,0 +1,241 @@
+"""Comprehensive tests for FUWAMOCO & IRyS expansion decks, effects, RL v2, and Unity desktop bridge."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+SIM_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = SIM_ROOT.parent
+EXP_DIR = SIM_ROOT / 'data' / 'expansion'
+UNITY_CARDS_DIR = REPO_ROOT / 'Assets' / 'StreamingAssets' / 'Cards'
+
+from engine.catalog import CardCatalog, DEFAULT_DATA_DIR
+from engine.deck_validator import validate_and_prepare_deck
+import engine.expansion_effects  # noqa: F401
+from engine.game import Game
+from engine.player_side import PlayerSide
+from engine.validation import check_invariants, inventory
+from rl_v2.heuristic_bot import GenericHeuristicPolicy
+
+
+class ExpansionDeckTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.exp_cat = CardCatalog.load(EXP_DIR, effects_enabled=False)
+        cls.s01_cat = CardCatalog.load(DEFAULT_DATA_DIR, effects_enabled=True)
+        cls.fwmc_doc = cls.exp_cat.load_deck(EXP_DIR / 'decks' / 'fuwamoco.json')
+        cls.irys_doc = cls.exp_cat.load_deck(EXP_DIR / 'decks' / 'irys.json')
+
+    def _make_full_game(self, seed=42, deck_a=None, deck_b=None):
+        doc_a = deck_a or self.fwmc_doc
+        doc_b = deck_b or self.irys_doc
+        oa, ma, ca, oka, erra = validate_and_prepare_deck(doc_a, catalog=self.exp_cat)
+        ob, mb, cb, okb, errb = validate_and_prepare_deck(doc_b, catalog=self.exp_cat)
+        self.assertTrue(oka, erra)
+        self.assertTrue(okb, errb)
+        sa = PlayerSide('A', doc_a['name'], oa, ma, ca)
+        sb = PlayerSide('B', doc_b['name'], ob, mb, cb)
+        return Game(sa, sb, seed=seed, rules_mode='full')
+
+    def test_unity_assets_cover_all_four_decks(self):
+        unity_doc = json.loads((UNITY_CARDS_DIR / 'cards.json').read_text(encoding='utf-8'))
+        by_id = {c['card_id']: c for c in unity_doc['cards']}
+        for cat, dpath in (
+            (self.s01_cat, DEFAULT_DATA_DIR / 'decks' / 'start01_sora.json'),
+            (self.s01_cat, DEFAULT_DATA_DIR / 'decks' / 'start01_azki.json'),
+            (self.exp_cat, EXP_DIR / 'decks' / 'fuwamoco.json'),
+            (self.exp_cat, EXP_DIR / 'decks' / 'irys.json'),
+        ):
+            exp = cat.expand_deck(cat.load_deck(dpath))
+            for cid in {exp['oshi'], *exp['deck'], *exp['cheer']}:
+                self.assertIn(cid, by_id, f'Missing {cid} in Unity cards.json')
+                img_path = UNITY_CARDS_DIR / by_id[cid]['image']
+                self.assertTrue(img_path.is_file(), f'Missing Unity card image: {img_path}')
+
+    def test_fuwamoco_stage_skill_red_as_blue_only_on_twins(self):
+        game = self._make_full_game(seed=7)
+        game.start()
+        side = game.player_a  # FUWAMOCO Oshi hBP08-003
+        fuwawa = next(c for c in side.deck if c.number == 'hBP08-059')
+        non_twin = next(c for c in game.player_b.deck if c.number == 'hBP01-092')
+        red_cheers = side.cheer_deck[:3]
+        for ch in red_cheers:
+            fuwawa.attach(ch)
+        side.zones['Center'] = fuwawa
+        # hBP08-059 Art 1 requires BBB; 3 Red Cheers on Fuwawa satisfy BBB via hBP08-003 Stage Skill!
+        self.assertTrue(game.effects.can_pay_art(game, side, 'Center', 0))
+        # On a non-Fuwawa/Mococo holomem, Red Cheer does NOT count as Blue (Q640)
+        self.assertEqual(game.effects.effective_cheer_colors(side, non_twin, red_cheers[0]), {'Red'})
+        self.assertEqual(game.effects.effective_cheer_colors(side, fuwawa, red_cheers[0]), {'Red', 'Blue'})
+
+    def test_fuwamoco_uses_hsd14_010_holoan_not_hsd04_010(self):
+        main_ids = {r['card_id']: r['quantity'] for r in self.fwmc_doc['main_deck']}
+        self.assertNotIn('hSD04-010', main_ids)
+        self.assertEqual(main_ids.get('hSD14-010'), 2)
+        game = self._make_full_game(seed=13)
+        game.start()
+        side = game.player_a
+        holoan = next(c for c in side.deck if c.number == 'hSD14-010')
+        self.assertTrue(holoan.limited)
+        self.assertEqual(holoan.supportType, 'Staff')
+        # Put holoAN into hand and verify resolving it draws 3 cards
+        side.deck.remove(holoan)
+        side.hand.append(holoan)
+        game.active_player = side
+        game.passive_player = game.player_b
+        before_hand = len(side.hand)
+        side.begin_support(holoan)
+        game.effects.begin(game, holoan.effect_ids[0], support=holoan.id)
+        self.assertEqual(len(side.hand), before_hand - 1 + 3)
+
+    def test_fuwamoco_hbp03_050_dual_aliases_and_free_mococo_art(self):
+        game = self._make_full_game(seed=9)
+        game.start()
+        side = game.player_a
+        fwmc_1st = next(c for c in side.deck if c.number == 'hBP03-050')
+        self.assertTrue(fwmc_1st.has_name('フワワ・アビスガード'))
+        self.assertTrue(fwmc_1st.has_name('モココ・アビスガード'))
+        self.assertTrue(fwmc_1st.has_name('FUWAMOCO'))
+        mococo_free = next(c for c in side.deck if c.number == 'hBP03-037')
+        side.zones['Center'] = fwmc_1st  # counts as Fuwawa!
+        side.zones['Collab'] = mococo_free
+        # 0 Cheer attached, yet hBP03-037 Art 1 is playable because Center is Fuwawa
+        self.assertTrue(game.effects.can_pay_art(game, side, 'Collab', 0))
+
+    def test_bloom_gloom_and_guyrys_attachment_rules(self):
+        game = self._make_full_game(seed=11)
+        game.start()
+        side = game.player_b  # IRyS
+        irys = next(c for c in side.deck if c.number == 'hBP08-014')
+        kronii = next(c for c in side.deck if c.number == 'hBP01-092')
+        mascot = next(c for c in side.deck if c.number == 'hBP08-105')
+        fan = next(c for c in side.deck if c.number == 'hBP08-106')
+        side.zones['Center'] = irys
+        side.zones['Back1'] = kronii
+        # Bloom&Gloom gives +20 HP and +20 Arts when on IRyS with White + Purple Cheer
+        irys.attach(mascot)
+        game.effects.sync_stage_hp(game, check_downs=False)
+        self.assertEqual(irys.hp + irys.extra_hp, 220)
+        white = next(c for c in side.cheer_deck if c.cheer_color == 'White')
+        purple = next(c for c in side.cheer_deck if c.cheer_color == 'Purple')
+        irys.attach(white)
+        irys.attach(purple)
+        game.player_a.zones['Center'] = next(c for c in game.player_a.deck if c.number == 'hBP08-034')
+        mod = game.effects.compute_attack_modifier(game, side, 'Center', game.player_a, 'Center', 0)
+        self.assertEqual(mod, 20)
+        # GuyRyS can attach to IRyS, NOT Kronii
+        from engine.effect_registry import EFFECT_REGISTRY
+        spec = EFFECT_REGISTRY['hBP08-106.ability.1']
+        self.assertTrue(spec.can_stay_attached(game, side, 'Center', irys, fan))
+        self.assertFalse(spec.can_stay_attached(game, side, 'Back1', kronii, fan))
+
+    def test_fuwamoco_vs_irys_full_matches_invariants(self):
+        bot = GenericHeuristicPolicy(self.s01_cat, extra_catalogs=(self.exp_cat,))
+        for seed in range(5):
+            game = self._make_full_game(seed=500 + seed)
+            orig = inventory(game)
+            game.start()
+            steps = 0
+            while not game.game_over:
+                pid = game.current_player_id
+                act, _ = bot.choose(game.observation_for(pid), game.legal_actions(pid))
+                game.apply_action(pid, act)
+                steps += 1
+                self.assertLess(steps, 4000)
+            check_invariants(game, orig)
+
+    def test_desktop_bridge_stdlib_multi_deck_and_decklist_payload(self):
+        # Test with Unity's bundled stdlib Python if available, else current sys.executable
+        bundled = REPO_ROOT / 'Tools' / 'Python' / 'python.exe'
+        py = str(bundled) if bundled.is_file() else sys.executable
+        payload = '\n'.join([
+            json.dumps({
+                'cmd': 'start',
+                'paced': True,
+                'human': 'A',
+                'humanDeck': 'fuwamoco',
+                'botDeck': 'irys',
+                'policy': 'ppo_v2',
+                'seed': 42,
+            }),
+            json.dumps({'cmd': 'tick', 'version': 0}),
+        ]) + '\n'
+        res = subprocess.run(
+            [py, '-B', '-u', str(SIM_ROOT / 'desktop_bridge.py'), str(UNITY_CARDS_DIR / 'cards.json')],
+            cwd=str(SIM_ROOT),
+            input=payload,
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            timeout=20,
+            check=True,
+        )
+        lines = [ln for ln in res.stdout.splitlines() if ln.strip()]
+        self.assertEqual(len(lines), 2, f'Unexpected output: {res.stdout}\nStderr: {res.stderr}')
+        snap = json.loads(lines[0])
+        self.assertNotIn('error', snap)
+        self.assertEqual(snap['humanDeck'], 'fuwamoco')
+        self.assertEqual(snap['botDeck'], 'irys')
+        self.assertEqual(snap['human']['oshi'], 'hBP08-003')
+        self.assertEqual(snap['bot']['oshi'], 'hBP08-001')
+        slugs = [d['slug'] for d in snap['decks']]
+        self.assertEqual(slugs, ['start01_sora', 'start01_azki', 'fuwamoco', 'irys'])
+        for d in snap['decks']:
+            self.assertEqual(sum(r['quantity'] for r in d['main']), 50)
+            self.assertEqual(sum(r['quantity'] for r in d['cheer']), 20)
+        snap2 = json.loads(lines[1])
+        self.assertNotIn('error', snap2)
+        self.assertEqual(snap2['version'], 1)
+
+    def test_phase1_scheduler_tier_matching_mirrors_and_annealing(self):
+        import numpy as np
+        from rl_v2.league_train import PFSPLeagueScheduler
+
+        rng = np.random.default_rng(123)
+        decks = ('start01_sora', 'start01_azki', 'fuwamoco', 'irys')
+        sched = PFSPLeagueScheduler(decks, rng, start01_ratio=0.20, mirror_prob=0.25)
+        sched.load_state_dict({}, legacy_matches=991_072, legacy_decks=('start01_sora', 'start01_azki'))
+        self.assertEqual(sched.deck_play_counts['start01_sora'], 495_536)
+        self.assertEqual(sched.deck_play_counts['fuwamoco'], 0)
+        self.assertEqual(sched.deck_play_counts['irys'], 0)
+
+        # Sample 200 deals (800 matches): verify zero cross-tier matches and presence of mirrors & both tiers
+        specs = sched.sample_rollout_specs(991_072, 800)
+        start01_deals = 0
+        mirror_deals = 0
+        cross_c_deals = 0
+        for sp in specs[::4]:
+            a_s01 = sp['deck_a'].startswith('start01_')
+            b_s01 = sp['deck_b'].startswith('start01_')
+            self.assertEqual(a_s01, b_s01, f'Cross-tier pairing disallowed: {sp["deck_a"]} vs {sp["deck_b"]}')
+            if a_s01:
+                start01_deals += 1
+            elif sp['deck_a'] == sp['deck_b']:
+                mirror_deals += 1
+            else:
+                cross_c_deals += 1
+        self.assertGreater(start01_deals, 15)
+        self.assertGreater(mirror_deals, 15)
+        self.assertGreater(cross_c_deals, 80)
+
+        # Anchor ratio annealing: 0.50 early -> 0.15 when well-trained and beating anchor >= 80%
+        self.assertAlmostEqual(sched.constructed_anchor_prob('fuwamoco', 'irys'), 0.50)
+        sched.deck_play_counts['fuwamoco'] = 25_000
+        sched.deck_play_counts['irys'] = 25_000
+        sched.ema_winrate['fuwamoco|anchor'] = 0.82
+        sched.ema_winrate['irys|anchor'] = 0.80
+        self.assertAlmostEqual(sched.constructed_anchor_prob('fuwamoco', 'irys'), 0.15)
+
+        # State round-trip
+        saved = sched.state_dict()
+        sched2 = PFSPLeagueScheduler(decks, np.random.default_rng(7))
+        sched2.load_state_dict(saved)
+        self.assertEqual(sched2.deck_play_counts['fuwamoco'], 25_000)
+        self.assertAlmostEqual(sched2.ema_winrate['irys|anchor'], 0.80)
+
+
+if __name__ == '__main__':
+    unittest.main()

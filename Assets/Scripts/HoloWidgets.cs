@@ -8,14 +8,15 @@ using UnityEngine.UI;
 namespace Holobot
 {
     public enum CardFocusState { None, Eligible, Selected }
-    public enum HoloButtonKind { Neutral, PrimarySky, SelectedSky, Subtle }
+    public enum HoloButtonKind { Neutral, PrimarySky, SelectedSky, Subtle, WarmAction, ConfirmDanger }
 
     /// <summary>
-    /// Smooth animated frosted-glass / sky-accent uGUI button with hover preview callback.
+    /// Smooth animated tactile frosted-acrylic round/capsule uGUI button with hover preview callback.
     /// </summary>
     public sealed class HoloButton : MonoBehaviour,
         IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
     {
+        public Image shadow;
         public Image background;
         public Image border;
         public Image iconImage;
@@ -32,18 +33,24 @@ namespace Holobot
             HoloButtonKind buttonKind = HoloButtonKind.Neutral, float fontSize = 14f, Sprite icon = null)
         {
             var rt = HoloTheme.CreateRect(name, parent);
-            bool pill = buttonKind == HoloButtonKind.PrimarySky;
+
+            // Tactile cerulean soft drop shadow behind every rounded button
+            var shadowImg = theme.CreateImage("Shadow", rt, theme.PanelShadow,
+                new Color(0.03f, 0.22f, 0.42f, 0.18f), true, false);
+            HoloTheme.Stretch(shadowImg.rectTransform, -6f, -8f, -6f, -3f);
+
+            // Full-round textured glass capsule body
             var bg = rt.gameObject.AddComponent<Image>();
-            bg.sprite = pill ? theme.Pill : theme.RoundedBox;
+            bg.sprite = theme.ButtonCapsule;
             bg.type = Image.Type.Sliced;
             bg.raycastTarget = true;
 
-            var outlineImg = theme.CreateImage("Border", rt, pill ? theme.PillOutline : theme.RoundedOutline,
+            var outlineImg = theme.CreateImage("Border", rt, theme.ButtonCapsuleRim,
                 HoloTheme.ButtonNeutralBorder, true, false);
             HoloTheme.Stretch(outlineImg.rectTransform);
 
             Image iconImg = null;
-            float leftInset = 10f;
+            float leftInset = 14f;
             if (icon != null)
             {
                 iconImg = theme.CreateImage("Icon", rt, icon, Color.white, false, false);
@@ -51,19 +58,53 @@ namespace Holobot
                 iconImg.rectTransform.anchorMin = new Vector2(0f, 0.5f);
                 iconImg.rectTransform.anchorMax = new Vector2(0f, 0.5f);
                 iconImg.rectTransform.pivot = new Vector2(0f, 0.5f);
-                iconImg.rectTransform.anchoredPosition = new Vector2(8f, 0f);
-                iconImg.rectTransform.sizeDelta = new Vector2(36f, 24f);
-                leftInset = 48f;
+                iconImg.rectTransform.anchoredPosition = new Vector2(10f, 0f);
+                iconImg.rectTransform.sizeDelta = new Vector2(32f, 22f);
+                leftInset = 46f;
             }
 
             var txt = theme.CreateText("Label", rt, text, fontSize, HoloTheme.InkPrimary,
                 FontStyles.Bold, TextAlignmentOptions.Center, true);
-            HoloTheme.Stretch(txt.rectTransform, leftInset, 4f, 10f, 4f);
+            HoloTheme.Stretch(txt.rectTransform, leftInset, 3f, 14f, 3f);
 
             var btn = rt.gameObject.AddComponent<HoloButton>();
+            btn.shadow = shadowImg;
             btn.background = bg;
             btn.border = outlineImg;
             btn.iconImage = iconImg;
+            btn.label = txt;
+            btn.SetKind(buttonKind);
+            return btn;
+        }
+
+        public static HoloButton CreateRound(HoloTheme theme, string name, Transform parent, string text,
+            HoloButtonKind buttonKind = HoloButtonKind.PrimarySky, float fontSize = 13f)
+        {
+            var rt = HoloTheme.CreateRect(name, parent);
+
+            var shadowImg = theme.CreateImage("Shadow", rt, theme.PanelShadow,
+                new Color(0.02f, 0.18f, 0.36f, 0.30f), true, false);
+            HoloTheme.Stretch(shadowImg.rectTransform, -8f, -10f, -8f, -5f);
+
+            var bg = rt.gameObject.AddComponent<Image>();
+            bg.sprite = theme.RoundMedallion;
+            bg.type = Image.Type.Simple;
+            bg.preserveAspect = true;
+            bg.raycastTarget = true;
+
+            var outlineImg = theme.CreateImage("Border", rt, theme.RoundMedallionRim,
+                HoloTheme.ButtonWarmBorder, false, false);
+            outlineImg.preserveAspect = true;
+            HoloTheme.Stretch(outlineImg.rectTransform);
+
+            var txt = theme.CreateText("Label", rt, text, fontSize, Color.white,
+                FontStyles.Bold, TextAlignmentOptions.Center, true);
+            HoloTheme.Stretch(txt.rectTransform, 8f, 6f, 8f, 6f);
+
+            var btn = rt.gameObject.AddComponent<HoloButton>();
+            btn.shadow = shadowImg;
+            btn.background = bg;
+            btn.border = outlineImg;
             btn.label = txt;
             btn.SetKind(buttonKind);
             return btn;
@@ -82,8 +123,8 @@ namespace Holobot
 
         void Update()
         {
-            float targetScale = !interactable ? 1f : (pressed ? 0.975f : (hovered ? 1.018f : 1f));
-            currentScale = Mathf.Lerp(currentScale, targetScale, Mathf.Clamp01(Time.unscaledDeltaTime * 18f));
+            float targetScale = !interactable ? 1f : (pressed ? 0.962f : (hovered ? 1.032f : 1f));
+            currentScale = Mathf.Lerp(currentScale, targetScale, Mathf.Clamp01(Time.unscaledDeltaTime * 20f));
             transform.localScale = new Vector3(currentScale, currentScale, 1f);
             ApplyVisuals(false);
         }
@@ -102,6 +143,16 @@ namespace Holobot
                     targetBg = HoloTheme.SkyCardSelectedFill;
                     targetBorder = HoloTheme.SkyPrimary;
                     targetText = HoloTheme.SkyDeep;
+                    break;
+                case HoloButtonKind.WarmAction:
+                    targetBg = hovered ? HoloTheme.ButtonWarmHover : HoloTheme.ButtonWarmFill;
+                    targetBorder = HoloTheme.ButtonWarmBorder;
+                    targetText = Color.white;
+                    break;
+                case HoloButtonKind.ConfirmDanger:
+                    targetBg = hovered ? HoloTheme.ButtonConfirmHover : HoloTheme.ButtonConfirmFill;
+                    targetBorder = HoloTheme.ButtonConfirmBorder;
+                    targetText = Color.white;
                     break;
                 case HoloButtonKind.Subtle:
                     targetBg = hovered ? HoloTheme.SkyBadgeFill : new Color(1f, 1f, 1f, 0.45f);
@@ -201,7 +252,8 @@ namespace Holobot
         public TextMeshProUGUI hpLabel;
 
         public Action<string> onHoverSlot;
-        public Action<string> onClickSlot;
+        public Action<string, PointerEventData> onClickSlot;
+        public Action<string, PointerEventData> onRightClickSlot;
 
         bool occupied;
         bool rested;
@@ -504,28 +556,35 @@ namespace Holobot
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (eventData.button == PointerEventData.InputButton.Left && clickable && onClickSlot != null)
-                onClickSlot(slotKey);
+            if (eventData.button == PointerEventData.InputButton.Left && (clickable || occupied) && onClickSlot != null)
+                onClickSlot(slotKey, eventData);
+            else if (eventData.button == PointerEventData.InputButton.Right && occupied && onRightClickSlot != null)
+                onRightClickSlot(slotKey, eventData);
         }
     }
 
     /// <summary>
-    /// Side resource zone (Deck, Power, Archive, Cheer, or Life with 6 glowing Crystal Life Pips).
+    /// Side resource zone (Deck, Power, Archive, Cheer, or official hOCG staggered face-down Cheer Life Zone supporting 1-10+ Life).
     /// Always renders a clean translucent slot frame even when count == 0.
     /// </summary>
     public sealed class HoloPileView : MonoBehaviour,
         IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
+        public const int MaxLifeStackCards = 12;
+
         public string pileKey;
         public string title;
         public bool ownSide;
+        public bool isLifeStack;
         public RectTransform root;
         public Image slotGuide;
         public Image auraImage;
         public Image stackUnder;
         public Image topFace;
+        public Image captionBg;
         public TextMeshProUGUI countLabel;
-        public readonly List<Image> lifePips = new List<Image>();
+        public readonly List<RectTransform> lifeCardSlots = new List<RectTransform>();
+        public readonly List<Image> lifeCardFaces = new List<Image>();
 
         public Action<string> onClickPile;
         public Action<string> onHoverCard;
@@ -537,14 +596,14 @@ namespace Holobot
         float animScale = 1f;
 
         public static HoloPileView Create(HoloTheme theme, Transform parent, string key, string pileTitle,
-            bool own, float centerX, float centerY, bool withLifePips = false)
+            bool own, float centerX, float centerY, bool isLifeZone = false)
         {
             var rt = HoloTheme.CreateRect("Pile_" + key.Replace('/', '_'), parent);
             rt.anchorMin = new Vector2(0f, 1f);
             rt.anchorMax = new Vector2(0f, 1f);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = new Vector2(centerX, -centerY);
-            rt.sizeDelta = new Vector2(withLifePips ? 86f : 64f, withLifePips ? 104f : 86f);
+            rt.sizeDelta = isLifeZone ? new Vector2(76f, 206f) : new Vector2(64f, 86f);
 
             var hit = rt.gameObject.AddComponent<Image>();
             hit.color = Color.clear;
@@ -555,14 +614,15 @@ namespace Holobot
             view.pileKey = key;
             view.title = pileTitle;
             view.ownSide = own;
+            view.isLifeStack = isLifeZone;
 
-            // Card frame area
+            // Card frame area (tall vertical Life column for official hOCG Life zone; single card footprint for other piles)
             var cardArea = HoloTheme.CreateRect("CardArea", rt);
-            cardArea.anchorMin = new Vector2(0f, 0.5f);
-            cardArea.anchorMax = new Vector2(0f, 0.5f);
-            cardArea.pivot = new Vector2(0f, 0.5f);
-            cardArea.anchoredPosition = new Vector2(withLifePips ? 2f : 4f, 4f);
-            cardArea.sizeDelta = new Vector2(56f, 78f);
+            cardArea.anchorMin = new Vector2(0.5f, 0.5f);
+            cardArea.anchorMax = new Vector2(0.5f, 0.5f);
+            cardArea.pivot = new Vector2(0.5f, 0.5f);
+            cardArea.anchoredPosition = isLifeZone ? new Vector2(0f, 11f) : new Vector2(0f, 4f);
+            cardArea.sizeDelta = isLifeZone ? new Vector2(62f, 180f) : new Vector2(56f, 78f);
 
             view.slotGuide = theme.CreateImage("Guide", cardArea, theme.RoundedOutline, HoloTheme.SlotIdleColor, true, false);
             HoloTheme.Stretch(view.slotGuide.rectTransform);
@@ -571,87 +631,111 @@ namespace Holobot
             HoloTheme.Stretch(view.auraImage.rectTransform, -11f, -11f, -11f, -11f);
             view.auraImage.gameObject.SetActive(false);
 
-            view.stackUnder = theme.CreateImage("StackUnder", cardArea, null, new Color(0.88f, 0.94f, 1f, 0.85f), false, false);
-            view.stackUnder.preserveAspect = true;
-            HoloTheme.Stretch(view.stackUnder.rectTransform);
-            view.stackUnder.rectTransform.anchoredPosition = new Vector2(own ? 3f : -3f, own ? 3f : -3f);
-
-            view.topFace = theme.CreateImage("TopFace", cardArea, null, Color.white, false, false);
-            view.topFace.preserveAspect = true;
-            HoloTheme.Stretch(view.topFace.rectTransform);
-            if (!own)
+            if (isLifeZone)
             {
-                view.stackUnder.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
-                view.topFace.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
+                // Official hOCG Life Zone: face-down Cheer cards (BackA) cascaded vertically so every Life card is countable (1..10+).
+                for (int i = 0; i < MaxLifeStackCards; i++)
+                {
+                    var cardSlot = HoloTheme.CreateRect("LifeCard_" + i, cardArea);
+                    cardSlot.anchorMin = new Vector2(0.5f, 0.5f);
+                    cardSlot.anchorMax = new Vector2(0.5f, 0.5f);
+                    cardSlot.pivot = new Vector2(0.5f, 0.5f);
+                    cardSlot.sizeDelta = new Vector2(56f, 78f);
+
+                    var shadow = theme.CreateImage("Shadow", cardSlot, theme.PanelShadow,
+                        new Color(0.02f, 0.09f, 0.20f, 0.52f), true, false);
+                    HoloTheme.Stretch(shadow.rectTransform, -5f, -6f, -5f, -4f);
+
+                    var face = theme.CreateImage("Face", cardSlot, null, Color.white, false, false);
+                    face.preserveAspect = true;
+                    HoloTheme.Stretch(face.rectTransform);
+                    if (!own) face.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
+
+                    cardSlot.gameObject.SetActive(false);
+                    view.lifeCardSlots.Add(cardSlot);
+                    view.lifeCardFaces.Add(face);
+                }
+            }
+            else
+            {
+                view.stackUnder = theme.CreateImage("StackUnder", cardArea, null, new Color(0.88f, 0.94f, 1f, 0.85f), false, false);
+                view.stackUnder.preserveAspect = true;
+                HoloTheme.Stretch(view.stackUnder.rectTransform);
+                view.stackUnder.rectTransform.anchoredPosition = new Vector2(own ? 3f : -3f, own ? 3f : -3f);
+
+                view.topFace = theme.CreateImage("TopFace", cardArea, null, Color.white, false, false);
+                view.topFace.preserveAspect = true;
+                HoloTheme.Stretch(view.topFace.rectTransform);
+                if (!own)
+                {
+                    view.stackUnder.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
+                    view.topFace.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
+                }
             }
 
             // Frosted dark-ice label capsule underneath
-            var badge = theme.CreateImage("CaptionBg", rt, theme.Pill, HoloTheme.CardZonePill, true, false);
-            badge.rectTransform.anchorMin = new Vector2(0.5f, 0f);
-            badge.rectTransform.anchorMax = new Vector2(0.5f, 0f);
-            badge.rectTransform.pivot = new Vector2(0.5f, 0f);
-            badge.rectTransform.anchoredPosition = new Vector2(0f, -2f);
-            badge.rectTransform.sizeDelta = new Vector2(withLifePips ? 84f : 76f, 19f);
+            view.captionBg = theme.CreateImage("CaptionBg", rt, theme.Pill, HoloTheme.CardZonePill, true, false);
+            view.captionBg.rectTransform.anchorMin = new Vector2(0.5f, 0f);
+            view.captionBg.rectTransform.anchorMax = new Vector2(0.5f, 0f);
+            view.captionBg.rectTransform.pivot = new Vector2(0.5f, 0f);
+            view.captionBg.rectTransform.anchoredPosition = new Vector2(0f, isLifeZone ? 0f : -2f);
+            view.captionBg.rectTransform.sizeDelta = new Vector2(76f, 19f);
 
-            view.countLabel = theme.CreateText("Caption", badge.transform, pileTitle + " 0", 11.5f,
+            view.countLabel = theme.CreateText("Caption", view.captionBg.transform, pileTitle + " 0", 11.5f,
                 HoloTheme.InkOnDark, FontStyles.Bold, TextAlignmentOptions.Center, false);
             HoloTheme.Stretch(view.countLabel.rectTransform, 4f, 0f, 4f, 0f);
-
-            // 6 Crystal Life Pips vertical column alongside the Life stack!
-            if (withLifePips)
-            {
-                var pipCol = HoloTheme.CreateRect("LifePips", rt);
-                pipCol.anchorMin = new Vector2(1f, 0.5f);
-                pipCol.anchorMax = new Vector2(1f, 0.5f);
-                pipCol.pivot = new Vector2(1f, 0.5f);
-                pipCol.anchoredPosition = new Vector2(-1f, 4f);
-                pipCol.sizeDelta = new Vector2(22f, 84f);
-
-                var vlg = pipCol.gameObject.AddComponent<VerticalLayoutGroup>();
-                vlg.childAlignment = TextAnchor.MiddleCenter;
-                vlg.spacing = 1.5f;
-                vlg.childControlWidth = false;
-                vlg.childControlHeight = false;
-
-                for (int i = 0; i < 6; i++)
-                {
-                    var pip = theme.CreateImage("Pip_" + i, pipCol, theme.CrystalPip, HoloTheme.PipActive, false, false);
-                    pip.rectTransform.sizeDelta = new Vector2(12.5f, 12.5f);
-                    view.lifePips.Add(pip);
-                }
-            }
 
             return view;
         }
 
         public void Bind(int count, Sprite cardSprite, string publicTopCardId, CardFocusState focusState,
-            bool canClick, int maxLifePips = 6)
+            bool canClick, int maxLife = 6)
         {
             focus = count > 0 ? focusState : CardFocusState.None;
             clickable = canClick;
             hoverCardId = publicTopCardId;
 
             countLabel.text = title + " " + count;
+
+            if (isLifeStack)
+            {
+                if (captionBg != null)
+                {
+                    captionBg.color = (count > 0 && count <= 1)
+                        ? new Color(0.72f, 0.14f, 0.18f, 0.92f)
+                        : HoloTheme.CardZonePill;
+                }
+
+                int visible = (cardSprite != null && count > 0) ? Mathf.Min(count, lifeCardSlots.Count) : 0;
+                // 180px Life column - 4px inset - 78px card height = 98px cascade span.
+                // 1..6 Life uses generous 19px step; 7..10+ Life dynamically compresses to fit crisply inside the zone.
+                float step = visible <= 1 ? 0f : Mathf.Min(19f, 98f / (visible - 1));
+                float halfSpan = step * Mathf.Max(0, visible - 1) * 0.5f;
+
+                for (int i = 0; i < lifeCardSlots.Count; i++)
+                {
+                    bool show = i < visible;
+                    lifeCardSlots[i].gameObject.SetActive(show);
+                    if (!show) continue;
+
+                    // Sibling order i=0 is back-most, i=visible-1 is front-most (next Life card to reveal).
+                    // Own side cascades downward toward own Cheer Deck; Opponent mirrors 180 deg upward toward opponent Cheer Deck.
+                    float y = ownSide ? (halfSpan - i * step) : (-halfSpan + i * step);
+                    lifeCardSlots[i].anchoredPosition = new Vector2(0f, y);
+
+                    float shade = visible <= 1 ? 1f : Mathf.Lerp(0.84f, 1f, i / (float)(visible - 1));
+                    lifeCardFaces[i].sprite = cardSprite;
+                    lifeCardFaces[i].color = new Color(shade, Mathf.Min(1f, shade + 0.02f), Mathf.Min(1f, shade + 0.04f), 1f);
+                }
+                return;
+            }
+
             topFace.gameObject.SetActive(count > 0 && cardSprite != null);
             stackUnder.gameObject.SetActive(count > 1 && cardSprite != null && string.IsNullOrEmpty(publicTopCardId));
             if (count > 0 && cardSprite != null)
             {
                 topFace.sprite = cardSprite;
                 stackUnder.sprite = cardSprite;
-            }
-
-            if (lifePips.Count > 0)
-            {
-                int totalSlots = Mathf.Clamp(Mathf.Max(maxLifePips, count), 5, 6);
-                for (int i = 0; i < lifePips.Count; i++)
-                {
-                    lifePips[i].gameObject.SetActive(i < totalSlots);
-                    if (i < totalSlots)
-                    {
-                        bool active = (totalSlots - 1 - i) < count;
-                        lifePips[i].color = active ? HoloTheme.PipActive : HoloTheme.PipInactive;
-                    }
-                }
             }
         }
 
@@ -694,17 +778,21 @@ namespace Holobot
     }
 
     /// <summary>
-    /// Interactive card in the bottom frosted Hand Tray supporting hover magnification,
-    /// selection lift, and smooth Drag-and-Drop onto playmat drop zones.
+    /// Frameless bottom-edge peek hand card supporting 3.2x hover magnification over the board,
+    /// neighbor spread physics, left/right-click action menu, and smooth Drag-and-Drop onto playmat slots.
     /// </summary>
     public sealed class HoloHandCardView : MonoBehaviour,
         IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler,
         IBeginDragHandler, IDragHandler, IEndDragHandler
     {
+        public const float HoverZoomScale = 3.2f;
+
+        public int handIndex;
         public string handKey;
         public string cardId;
         public bool canSelect;
         public bool canDrag;
+        public bool keepElevated;
 
         public RectTransform slotRoot;
         public RectTransform visualPivot;
@@ -713,7 +801,9 @@ namespace Holobot
         public Image cardImage;
 
         public Action<string> onHoverCard;
-        public Action<string> onClickHandCard;
+        public Action<int, bool> onHoverIndexChanged;
+        public Action<string, PointerEventData> onClickHandCard;
+        public Action<string, PointerEventData> onRightClickHandCard;
         public Action<string, PointerEventData> onBeginDragCard;
         public Action<PointerEventData> onDragCard;
         public Action<string, PointerEventData> onEndDragCard;
@@ -722,10 +812,16 @@ namespace Holobot
         bool hovered;
         bool beingDragged;
         float baseTilt;
+        float baseX;
+        float baseY;
+        float neighborPushX;
+        float animX;
+        float animY;
         float animLift;
         float animScale = 1f;
+        bool initializedPos;
 
-        public static HoloHandCardView Create(HoloTheme theme, Transform parent, float width = 76f, float height = 106f)
+        public static HoloHandCardView Create(HoloTheme theme, Transform parent, float width = 58f, float height = 81f)
         {
             var rt = HoloTheme.CreateRect("HandCard", parent);
             rt.sizeDelta = new Vector2(width, height);
@@ -741,23 +837,26 @@ namespace Holobot
             view.visualPivot.sizeDelta = new Vector2(width, height);
 
             view.auraImage = theme.CreateImage("Aura", view.visualPivot, theme.CardAura, Color.clear, true, false);
-            HoloTheme.Stretch(view.auraImage.rectTransform, -13f, -13f, -13f, -13f);
+            HoloTheme.Stretch(view.auraImage.rectTransform, -10f, -10f, -10f, -10f);
             view.auraImage.gameObject.SetActive(false);
 
             view.shadowImage = theme.CreateImage("Shadow", view.visualPivot, theme.PanelShadow,
-                new Color(0.03f, 0.16f, 0.30f, 0.28f), true, false);
-            HoloTheme.Stretch(view.shadowImage.rectTransform, -7f, -9f, -7f, -5f);
+                new Color(0.02f, 0.14f, 0.28f, 0.36f), true, false);
+            HoloTheme.Stretch(view.shadowImage.rectTransform, -6f, -8f, -6f, -4f);
 
-            view.cardImage = theme.CreateImage("Face", view.visualPivot, null, Color.white, false, false);
+            // Raycast enabled on Face so hovering/clicking anywhere on the 3.2x enlarged card stays locked without flicker!
+            view.cardImage = theme.CreateImage("Face", view.visualPivot, null, Color.white, false, true);
             view.cardImage.preserveAspect = true;
             HoloTheme.Stretch(view.cardImage.rectTransform);
 
             return view;
         }
 
-        public void Bind(string key, string number, Sprite faceSprite, CardFocusState focusState,
-            bool selectable, bool draggable, float fanTiltDegrees)
+        public void Bind(int index, string key, string number, Sprite faceSprite, CardFocusState focusState,
+            bool selectable, bool draggable, float fanTiltDegrees, float targetX, float targetY,
+            bool isDraggingThis = false, bool menuLocked = false)
         {
+            handIndex = index;
             handKey = key;
             cardId = number;
             cardImage.sprite = faceSprite;
@@ -765,26 +864,56 @@ namespace Holobot
             canSelect = selectable;
             canDrag = draggable;
             baseTilt = fanTiltDegrees;
-            beingDragged = false;
-            cardImage.color = Color.white;
+            baseX = targetX;
+            baseY = targetY;
+            keepElevated = menuLocked;
+            if (!initializedPos)
+            {
+                animX = targetX;
+                animY = targetY;
+                slotRoot.anchoredPosition = new Vector2(animX, animY);
+                initializedPos = true;
+            }
+            SetDraggingVisual(isDraggingThis);
+        }
+
+        public void SetNeighborPush(float offsetX)
+        {
+            neighborPushX = offsetX;
         }
 
         public void SetDraggingVisual(bool draggingNow)
         {
             beingDragged = draggingNow;
-            cardImage.color = draggingNow ? new Color(1f, 1f, 1f, 0.38f) : Color.white;
+            cardImage.color = draggingNow ? new Color(1f, 1f, 1f, 0.35f) : Color.white;
+        }
+
+        public void ResetHoverState()
+        {
+            hovered = false;
+            neighborPushX = 0f;
+            initializedPos = false;
         }
 
         void Update()
         {
-            float dt = Mathf.Clamp01(Time.unscaledDeltaTime * 16f);
-            float targetLift = focus == CardFocusState.Selected ? 14f :
-                               (focus == CardFocusState.Eligible ? 6f : 0f);
-            if (hovered && !beingDragged) targetLift += 10f;
+            float dt = Mathf.Clamp01(Time.unscaledDeltaTime * 15f);
+            bool zoomed = (hovered && !beingDragged) || (keepElevated && !beingDragged);
 
-            float targetScale = (hovered && !beingDragged) ? 1.10f :
-                                (focus == CardFocusState.Selected ? 1.04f : 1f);
-            float targetTilt = (hovered || focus == CardFocusState.Selected) ? 0f : baseTilt;
+            float targetX = baseX + (zoomed ? 0f : neighborPushX);
+            float targetY = baseY;
+            animX = Mathf.Lerp(animX, targetX, dt);
+            animY = Mathf.Lerp(animY, targetY, dt);
+            slotRoot.anchoredPosition = new Vector2(animX, animY);
+
+            // At 3.2x zoom (58x81 -> 186x259), lift +114px so the enlarged card rises cleanly above the bottom edge over Back row
+            float targetLift = zoomed ? 114f :
+                               (focus == CardFocusState.Selected ? 18f :
+                               (focus == CardFocusState.Eligible ? 8f : 0f));
+
+            float targetScale = zoomed ? HoverZoomScale :
+                                (focus == CardFocusState.Selected ? 1.12f : 1f);
+            float targetTilt = (zoomed || focus == CardFocusState.Selected) ? 0f : baseTilt;
 
             animLift = Mathf.Lerp(animLift, targetLift, dt);
             animScale = Mathf.Lerp(animScale, targetScale, dt);
@@ -812,23 +941,29 @@ namespace Holobot
         {
             hovered = true;
             if (!string.IsNullOrEmpty(cardId) && onHoverCard != null) onHoverCard(cardId);
+            if (onHoverIndexChanged != null) onHoverIndexChanged(handIndex, true);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
             hovered = false;
+            if (onHoverIndexChanged != null) onHoverIndexChanged(handIndex, false);
         }
 
         public void OnPointerClick(PointerEventData eventData)
         {
             if (beingDragged || eventData.dragging) return;
-            if (eventData.button == PointerEventData.InputButton.Left && canSelect && onClickHandCard != null)
-                onClickHandCard(handKey);
+            if (eventData.button == PointerEventData.InputButton.Left && onClickHandCard != null)
+                onClickHandCard(handKey, eventData);
+            else if (eventData.button == PointerEventData.InputButton.Right && !string.IsNullOrEmpty(cardId) && onRightClickHandCard != null)
+                onRightClickHandCard(handKey, eventData);
         }
 
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if (!canDrag || eventData.button != PointerEventData.InputButton.Left) return;
+            if (eventData.button != PointerEventData.InputButton.Left || !canDrag) return;
+            hovered = false;
+            if (onHoverIndexChanged != null) onHoverIndexChanged(handIndex, false);
             SetDraggingVisual(true);
             if (onBeginDragCard != null) onBeginDragCard(handKey, eventData);
         }

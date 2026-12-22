@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import random
 from engine.card import Card
+from engine.enums import BloomCode
 
 
 class PlayerSide:
@@ -392,11 +393,143 @@ class PlayerSide:
         card.unrest()
         card.flipUp()
 
-    def bloom_member(self, card, zone):
+    def can_bloom_on_stage(
+            self,
+            card: Card,
+            zone: str,
+            *,
+            entered_this_turn=(),
+            allow_skip: bool = False,
+            allow_instant: bool = False,
+    ) -> bool:
+        """Validate official Bloom legality (Rules 5.14.1, 5.28.1, 2.11.2.4).
+
+        Even 'Bloom one more time' (5.28.1 / allow_instant) cannot bypass first_turn (5.14.1.1).
+        """
+        if self.first_turn:
+            return False
+        old = self.zones.get(zone)
+        if old is None or old.cardType != "Holomem":
+            return False
+        if not allow_instant and old.id in entered_this_turn:
+            return False
+        code = card.can_bloom(old)
+        if code == BloomCode.OK:
+            return True
+        if code == BloomCode.Instant:
+            return bool(allow_instant)
+        if code == BloomCode.Skip:
+            return bool(allow_skip)
+        return False
+
+    def bloom_member(
+            self,
+            card,
+            zone,
+            *,
+            entered_this_turn=(),
+            allow_skip: bool = False,
+            allow_instant: bool = False,
+            validate: bool = False,
+    ):
+        if validate and not self.can_bloom_on_stage(
+                card, zone, entered_this_turn=entered_this_turn,
+                allow_skip=allow_skip, allow_instant=allow_instant,
+        ):
+            raise ValueError(f"Illegal Bloom onto {zone}: {card.number}")
         self.hand.remove(card)
         card.bloom(self.zones[zone])
         card.flipUp()
         self.zones[zone] = card
+
+    def leave_stage_to(self, zone: str, destination: str = "hand") -> list[Card]:
+        """Remove a stage Holomem to hand/deck; archive all stacked/attached cards (Rule 4.4.7)."""
+        card = self.zones.get(zone)
+        if card is None:
+            return []
+        self.zones[zone] = None
+        archived = [*card.onTopOf, *card.attached]
+        card.onTopOf = []
+        card.attached = []
+        card.onstage = False
+        card.unrest()
+        card.attachedTo = card.id
+        if card.cardType == "Holomem":
+            card.clear_damage()
+            card.clear_extra_hp()
+            card.bloomed_this_turn = False
+        if destination == "hand":
+            card.flipUp()
+            self.hand.append(card)
+        elif destination == "deck_top":
+            card.flipDown()
+            self.deck.insert(0, card)
+        elif destination == "deck_bottom":
+            card.flipDown()
+            self.deck.append(card)
+        elif destination == "archive":
+            self.archive_cards([card])
+        else:
+            raise ValueError(f"Unknown leave_stage destination: {destination!r}")
+        if archived:
+            self.archive_cards(archived)
+        return archived
+
+    def return_to_debut(self, zone: str, destination: str = "hand") -> list[Card]:
+        """Return a Bloomed Holomem to its underlying Debut card (Rule 5.15 / Debutに戻す)."""
+        card = self.zones.get(zone)
+        if card is None or not card.onTopOf:
+            return []
+        debut_idx = None
+        for i in range(len(card.onTopOf) - 1, -1, -1):
+            if card.onTopOf[i].cardType == "Holomem" and card.onTopOf[i].level == 0:
+                debut_idx = i
+                break
+        if debut_idx is None:
+            return []
+        debut = card.onTopOf[debut_idx]
+        removed = [card, *card.onTopOf[:debut_idx]]
+        remaining_under = card.onTopOf[debut_idx + 1:]
+        was_rested = card.rested
+        debut.onTopOf = remaining_under
+        debut.attached = []
+        for att in card.attached:
+            debut.attach(att)
+        card.attached = []
+        card.onTopOf = []
+        debut.damage = card.damage
+        debut.extra_hp = card.extra_hp
+        debut.onstage = True
+        debut.flipUp()
+        if was_rested:
+            debut.rest()
+        else:
+            debut.unrest()
+        self.zones[zone] = debut
+        if destination == "archive":
+            self.archive_cards(removed)
+        else:
+            for c in removed:
+                c.onstage = False
+                c.unrest()
+                c.attachedTo = c.id
+                if c.cardType == "Holomem":
+                    c.clear_damage()
+                    c.clear_extra_hp()
+                    c.bloomed_this_turn = False
+                if destination == "hand":
+                    c.flipUp()
+                elif destination in ("deck_top", "deck_bottom"):
+                    c.flipDown()
+                else:
+                    raise ValueError(f"Unknown return_to_debut destination: {destination!r}")
+            if destination == "hand":
+                self.hand.extend(removed)
+            elif destination == "deck_top":
+                self.deck[:0] = removed
+            elif destination == "deck_bottom":
+                self.deck.extend(removed)
+        return removed
 
     def move_member(self, source, target):
         self.zones[source], self.zones[target] = self.zones[target], self.zones[source]
