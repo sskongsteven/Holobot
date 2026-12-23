@@ -72,12 +72,49 @@ namespace Holobot
         RectTransform searchGridContent;
         RectTransform searchFooterRoot;
 
+        // Item 4: Single-Window Batch Cheer Transfer Modal (Mococo / Fuwawa / Sora / etc.)
+        GameObject cheerTransferBackdrop;
+        Image cheerTransferTriggerThumb;
+        TextMeshProUGUI cheerTransferTitle;
+        TextMeshProUGUI cheerTransferSubtitle;
+        RectTransform cheerTransferTargetsRow;
+        TextMeshProUGUI cheerTransferSummaryLabel;
+        HoloButton cheerTransferMoveAllBtn;
+        HoloButton cheerTransferResetBtn;
+        RectTransform cheerTransferSourcesRoot;
+        HoloButton cheerTransferSkipBtn;
+        HoloButton cheerTransferConfirmBtn;
+        string cheerTransferSelectedTarget = "";
+        int cheerTransferBoundVersion = -1;
+        readonly Dictionary<string, int> cheerTransferCounts = new Dictionary<string, int>();
+
         bool PickerOpen
         {
             get
             {
                 return state != null && !state.botPending && !state.gameOver && !string.IsNullOrEmpty(state.picker);
             }
+        }
+
+        bool CheerTransferOpen
+        {
+            get
+            {
+                return state != null && !state.botPending && !state.gameOver && !PickerOpen &&
+                       state.cheerTransfer != null && state.cheerTransfer.targets != null &&
+                       state.cheerTransfer.targets.Length > 0;
+            }
+        }
+
+        bool IsForcedBoardTargetSelection()
+        {
+            if (state == null || busy || state.botPending || state.gameOver || PickerOpen || CheerTransferOpen ||
+                confirmReset || deckModalOpen || !string.IsNullOrEmpty(archive))
+                return false;
+            if (TargetModeActive) return true;
+            if (state.options == null || state.options.Length == 0) return false;
+            bool hasPhaseEnd = Array.Exists(state.options, o => !string.IsNullOrEmpty(o.phaseEnd));
+            return !hasPhaseEnd && availableCards.Any(k => k.StartsWith("own/") || k.StartsWith("opponent/"));
         }
 
         BoardEvent CurrentEvent { get { return pendingBoard.boardEvents[eventIndex]; } }
@@ -372,9 +409,33 @@ namespace Holobot
                 case "oshi_skill": return "Oshi Skill";
                 case "sp_oshi_skill": return "SP Skill";
                 case "stage_skill": return "Stage Skill";
-                case "reattach": return "Move Cheer";
+                case "reattach":
+                {
+                    string pr = state != null ? (state.prompt ?? "") : "";
+                    if (pr.IndexOf("hBP08-012", StringComparison.OrdinalIgnoreCase) >= 0)
+                        return "Return Cheer";
+                    return "Move Cheer";
+                }
+                case "recover_cheer":
+                {
+                    CardInfo cInfo;
+                    string cname = (!string.IsNullOrEmpty(opt.number) && catalog.TryGetValue(opt.number, out cInfo))
+                        ? cInfo.display_name_en : "Card";
+                    return "Attach " + cname;
+                }
                 case "move_back": return "To Back";
-                case "swap": return "Swap Center";
+                case "swap":
+                {
+                    string pr = state != null ? (state.prompt ?? "") : "";
+                    if (pr.IndexOf("hBP08-037", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        pr.IndexOf("hBP08-092", StringComparison.OrdinalIgnoreCase) >= 0)
+                        return "Deal 20 Dmg";
+                    if (pr.IndexOf("hSD01-001", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        pr.IndexOf("hBP01-108", StringComparison.OrdinalIgnoreCase) >= 0)
+                        return "Swap Center";
+                    return "Select Target";
+                }
+                case "green_target": return "Select Target";
                 case "attach_cheer":
                 case "attach_life":
                 case "send_top": return "Attach Cheer";
@@ -408,7 +469,8 @@ namespace Holobot
                 if (opt.art > 0 && opt.cards.Length > 0 && opt.cards[0] != key) continue;
 
                 string akind = InferActionKind(opt);
-                string gKey = opt.art > 0 ? ("attack_" + opt.art) : akind;
+                string gKey = opt.art > 0 ? ("attack_" + opt.art)
+                    : (akind == "recover_cheer" && !string.IsNullOrEmpty(opt.number) ? ("recover_" + opt.number) : akind);
                 CardActionGroup g;
                 if (!byKey.TryGetValue(gKey, out g))
                 {
@@ -424,7 +486,81 @@ namespace Holobot
                 }
                 g.optionIndices.Add(i);
             }
+
+            // Enrich Art group labels with live pre-attack buffed damage preview (Tools, Effects, Art self-buffs, Weakness!)
+            foreach (var g in groups)
+            {
+                if (g.art <= 0 || g.optionIndices.Count == 0) continue;
+                int minDmg = int.MaxValue, maxDmg = int.MinValue, baseDmg = 0;
+                bool anyRand = false;
+                foreach (int oi in g.optionIndices)
+                {
+                    var o = state.options[oi];
+                    int pd = o.previewDamage > 0 || o.baseDamage > 0 ? o.previewDamage : 0;
+                    if (o.baseDamage > 0) baseDmg = o.baseDamage;
+                    if (pd < minDmg) minDmg = pd;
+                    if (pd > maxDmg) maxDmg = pd;
+                    if (o.hasRandomBonus) anyRand = true;
+                }
+                if (minDmg <= maxDmg && (maxDmg > 0 || baseDmg > 0))
+                {
+                    bool buffed = maxDmg > baseDmg;
+                    bool debuffed = maxDmg < baseDmg;
+                    string numStr = minDmg == maxDmg ? minDmg.ToString() : (minDmg + "–" + maxDmg);
+                    if (anyRand) numStr += "~";
+                    string arrow = buffed ? " ↑" : (debuffed ? " ↓" : "");
+                    g.shortLabel = "Art " + g.art + " · " + numStr + arrow;
+                }
+            }
             return groups;
+        }
+
+        bool TryGetArtDamagePreviewForTarget(string targetKey, int targetRemainingHp, out string badgeText, out bool lethal)
+        {
+            badgeText = null;
+            lethal = false;
+            if (!TargetModeActive || state == null || state.options == null) return false;
+            int optIdx;
+            if (!targetModeTargets.TryGetValue(targetKey, out optIdx) || optIdx < 0 || optIdx >= state.options.Length)
+                return false;
+            var opt = state.options[optIdx];
+            if (opt.art <= 0) return false;
+
+            int dmg = opt.previewDamage;
+            lethal = targetRemainingHp > 0 && dmg >= targetRemainingHp;
+            string suffix = opt.hasRandomBonus ? "~" : "";
+            if (lethal)
+                badgeText = "−" + dmg + suffix + " · KO!";
+            else if (opt.weaknessBonus > 0)
+                badgeText = "−" + dmg + suffix + " (+" + opt.weaknessBonus + ")";
+            else
+                badgeText = "−" + dmg + suffix + " HP";
+            return true;
+        }
+
+        string GetTargetModeMidlineText()
+        {
+            if (!TargetModeActive || state == null || state.options == null) return null;
+            // If hovering a legal Art target (or if all legal Art targets share a breakdown), show exact damage formula!
+            if (hoveredSlot != null)
+            {
+                string hovKey = "opponent/" + hoveredSlot.zone;
+                int oi;
+                if (targetModeTargets.TryGetValue(hovKey, out oi) && oi >= 0 && oi < state.options.Length)
+                {
+                    var o = state.options[oi];
+                    if (o.art > 0 && !string.IsNullOrEmpty(o.damageBreakdown))
+                        return "Art " + o.art + " → " + hoveredSlot.zone + "  |  " + o.damageBreakdown;
+                }
+            }
+            foreach (var kv in targetModeTargets)
+            {
+                var o = state.options[kv.Value];
+                if (o.art > 0 && !string.IsNullOrEmpty(o.damageBreakdown))
+                    return targetModeLabel + " · " + o.damageBreakdown;
+                break;
+            }
+            return targetModeLabel + " · Click a glowing target";
         }
 
         void OpenCardContextMenu(string key, PointerEventData eventData)
@@ -1164,14 +1300,29 @@ namespace Holobot
                 CancelTargetMode();
             }
 
-            // 2) Revealed Cheer recipient: direct 1-click attach!
-            if (!string.IsNullOrEmpty(state.revealedCheer) && state.options != null)
+            // 2) Revealed Cheer recipient OR forced single-target effect choice (e.g. 1st Mococo 20-dmg Bloom,
+            //    Donut Shop 20-dmg ping, Mococo 2nd unrest, Enemy swap, Promote Center): direct 1-click execution!
+            if (state.options != null)
             {
-                int recipient = Array.FindIndex(state.options, o => o.cards != null && o.cards.Length == 1 && o.cards[0] == key);
-                if (recipient >= 0)
+                bool hasPhaseEnd = Array.Exists(state.options, o => !string.IsNullOrEmpty(o.phaseEnd));
+                if (!string.IsNullOrEmpty(state.revealedCheer) || !hasPhaseEnd)
                 {
-                    SubmitChoice(recipient);
-                    return;
+                    int matchCount = 0;
+                    int matchIdx = -1;
+                    for (int i = 0; i < state.options.Length; i++)
+                    {
+                        var o = state.options[i];
+                        if (o.cards != null && o.cards.Length == 1 && o.cards[0] == key)
+                        {
+                            matchCount++;
+                            matchIdx = i;
+                        }
+                    }
+                    if (matchCount == 1 && matchIdx >= 0)
+                    {
+                        SubmitChoice(matchIdx);
+                        return;
+                    }
                 }
             }
 
@@ -1330,7 +1481,7 @@ namespace Holobot
                 ? Array.FindIndex(state.options, o => !string.IsNullOrEmpty(o.phaseEnd))
                 : -1;
             bool showEndBtn = phaseEndIdx >= 0 && !busy && !state.botPending && !state.gameOver &&
-                              !PickerOpen && !confirmReset && !deckModalOpen && string.IsNullOrEmpty(archive);
+                              !PickerOpen && !CheerTransferOpen && !confirmReset && !deckModalOpen && string.IsNullOrEmpty(archive);
             if (endPhaseButton != null)
             {
                 endPhaseButton.gameObject.SetActive(showEndBtn);
@@ -1363,7 +1514,7 @@ namespace Holobot
                 }
             }
 
-            bool blocked = busy || state.botPending || PickerOpen || confirmReset || deckModalOpen || !string.IsNullOrEmpty(archive);
+            bool blocked = busy || state.botPending || PickerOpen || CheerTransferOpen || confirmReset || deckModalOpen || !string.IsNullOrEmpty(archive);
             if (blocked)
             {
                 midlineActionBar.gameObject.SetActive(false);
@@ -1466,7 +1617,8 @@ namespace Holobot
             searchTitleLabel.text = string.IsNullOrEmpty(state.pickerTitle) ? "Choose a card" : state.pickerTitle;
             searchPromptLabel.text = draft
                 ? (bottom ? "Choose the bottom cards in order, nearest the top first." : state.prompt)
-                : (state.picker == "replace_power" ? "Choose a card to put into Holo Power." : state.prompt);
+                : (!string.IsNullOrEmpty(state.effectBannerText) ? state.effectBannerText
+                   : (state.picker == "replace_power" ? "Choose a card to put into Holo Power." : state.prompt));
 
             for (int i = searchGridContent.childCount - 1; i >= 0; i--)
                 Destroy(searchGridContent.GetChild(i).gameObject);
@@ -1513,8 +1665,11 @@ namespace Holobot
                 string hoverId = cards[i];
                 var trigger = frame.gameObject.AddComponent<EventTrigger>();
                 var enterEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
-                enterEntry.callback.AddListener(_ => { hoveredCardId = hoverId; hoveredSlot = null; });
+                enterEntry.callback.AddListener(_ => MarkCardHoverEnter(hoverId));
                 trigger.triggers.Add(enterEntry);
+                var exitEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+                exitEntry.callback.AddListener(_ => MarkCardHoverExit());
+                trigger.triggers.Add(exitEntry);
 
                 if (optionIdx >= 0)
                 {
@@ -1543,6 +1698,385 @@ namespace Holobot
                 int captured = ctrlIdx;
                 btn.onClick = () => SubmitChoice(captured);
             }
+        }
+
+        // =========================================================================
+        // Item 4: Single-Window Batch Cheer Transfer Modal (Mococo / Fuwawa / Sora)
+        // =========================================================================
+        void BuildCheerTransferModal()
+        {
+            var backdrop = theme.CreateImage("CheerTransferBackdrop", tableFrame, null,
+                new Color(0.03f, 0.14f, 0.28f, 0.44f), false, true);
+            HoloTheme.PlaceTopLeft(backdrop.rectTransform, 260f, 62f, 1328f, 826f);
+            cheerTransferBackdrop = backdrop.gameObject;
+
+            var dialog = theme.CreateFrostedPanel("CheerTransferDialog", cheerTransferBackdrop.transform,
+                HoloTheme.GlassModalTint, true, true);
+            dialog.anchorMin = new Vector2(0.5f, 0.5f);
+            dialog.anchorMax = new Vector2(0.5f, 0.5f);
+            dialog.pivot = new Vector2(0.5f, 0.5f);
+            dialog.sizeDelta = new Vector2(730f, 628f);
+
+            var topBar = theme.CreateImage("SkyAccentTop", dialog, theme.Pill, HoloTheme.SkyPrimary, true, false);
+            HoloTheme.PlaceTopLeft(topBar.rectTransform, 22f, 12f, 72f, 5f);
+
+            cheerTransferTriggerThumb = theme.CreateImage("TriggerCard", dialog, null, Color.white, false, false);
+            cheerTransferTriggerThumb.preserveAspect = true;
+            HoloTheme.PlaceTopLeft(cheerTransferTriggerThumb.rectTransform, 22f, 24f, 42f, 58f);
+
+            cheerTransferTitle = theme.CreateText("TransferTitle", dialog, "Transfer Cheer", 19.5f, HoloTheme.InkPrimary,
+                FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
+            HoloTheme.PlaceTopLeft(cheerTransferTitle.rectTransform, 76f, 24f, 630f, 28f);
+
+            cheerTransferSubtitle = theme.CreateText("TransferSub", dialog,
+                "1. Pick a destination Holomem   ·   2. Choose how many Cheers to move", 12.5f, HoloTheme.InkSecondary,
+                FontStyles.Normal, TextAlignmentOptions.MidlineLeft, false);
+            HoloTheme.PlaceTopLeft(cheerTransferSubtitle.rectTransform, 76f, 54f, 630f, 22f);
+
+            // Step 1: Recipient Holomem horizontal card row
+            var destLbl = theme.CreateText("DestLabel", dialog, "DESTINATION HOLOMEM", 11f, HoloTheme.SkyDeep,
+                FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
+            HoloTheme.PlaceTopLeft(destLbl.rectTransform, 22f, 90f, 300f, 18f);
+
+            cheerTransferTargetsRow = HoloTheme.CreateRect("TargetsRow", dialog);
+            HoloTheme.PlaceTopLeft(cheerTransferTargetsRow, 22f, 110f, 686f, 134f);
+            var thlg = cheerTransferTargetsRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            thlg.spacing = 12f;
+            thlg.childAlignment = TextAnchor.MiddleLeft;
+            thlg.childControlWidth = false;
+            thlg.childControlHeight = false;
+            thlg.childForceExpandWidth = false;
+
+            // Step 2: Source Cheer toolbar + summary
+            var srcLbl = theme.CreateText("SrcLabel", dialog, "CHEER TO TRANSFER", 11f, HoloTheme.SkyDeep,
+                FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
+            HoloTheme.PlaceTopLeft(srcLbl.rectTransform, 22f, 256f, 200f, 24f);
+
+            cheerTransferSummaryLabel = theme.CreateText("TransferSummary", dialog, "Selected: 0 Cheer", 13f,
+                HoloTheme.InkPrimary, FontStyles.Bold, TextAlignmentOptions.MidlineRight, false);
+            HoloTheme.PlaceTopLeft(cheerTransferSummaryLabel.rectTransform, 220f, 254f, 280f, 28f);
+
+            cheerTransferMoveAllBtn = HoloButton.Create(theme, "MoveAllBtn", dialog, "Move All", HoloButtonKind.SelectedSky, 12.5f);
+            HoloTheme.PlaceTopLeft(cheerTransferMoveAllBtn.GetComponent<RectTransform>(), 512f, 252f, 98f, 30f);
+            cheerTransferMoveAllBtn.onClick = SelectAllCheerTransfer;
+
+            cheerTransferResetBtn = HoloButton.Create(theme, "ResetBtn", dialog, "Reset", HoloButtonKind.Neutral, 12.5f);
+            HoloTheme.PlaceTopLeft(cheerTransferResetBtn.GetComponent<RectTransform>(), 618f, 252f, 90f, 30f);
+            cheerTransferResetBtn.onClick = ResetCheerTransferCounts;
+
+            // Scrollable source Cheer stepper list
+            var viewport = HoloTheme.CreateRect("SourcesViewport", dialog);
+            HoloTheme.PlaceTopLeft(viewport, 22f, 290f, 686f, 260f);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            viewport.gameObject.AddComponent<Image>().color = Color.clear;
+
+            cheerTransferSourcesRoot = HoloTheme.CreateRect("SourcesContent", viewport);
+            cheerTransferSourcesRoot.anchorMin = new Vector2(0f, 1f);
+            cheerTransferSourcesRoot.anchorMax = new Vector2(1f, 1f);
+            cheerTransferSourcesRoot.pivot = new Vector2(0.5f, 1f);
+            cheerTransferSourcesRoot.sizeDelta = Vector2.zero;
+
+            var svlg = cheerTransferSourcesRoot.gameObject.AddComponent<VerticalLayoutGroup>();
+            svlg.spacing = 8f;
+            svlg.padding = new RectOffset(2, 4, 4, 8);
+            svlg.childControlWidth = true;
+            svlg.childControlHeight = false;
+            svlg.childForceExpandWidth = true;
+
+            var scsf = cheerTransferSourcesRoot.gameObject.AddComponent<ContentSizeFitter>();
+            scsf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var sr = viewport.gameObject.AddComponent<ScrollRect>();
+            sr.viewport = viewport;
+            sr.content = cheerTransferSourcesRoot;
+            sr.horizontal = false;
+            sr.vertical = true;
+            sr.scrollSensitivity = 24f;
+
+            // Footer controls
+            cheerTransferSkipBtn = HoloButton.Create(theme, "SkipTransferBtn", dialog, "Skip (Move 0)", HoloButtonKind.Neutral, 14f);
+            HoloTheme.PlaceTopLeft(cheerTransferSkipBtn.GetComponent<RectTransform>(), 22f, 566f, 180f, 44f);
+            cheerTransferSkipBtn.onClick = () => SubmitBatchCheerTransfer(true);
+
+            cheerTransferConfirmBtn = HoloButton.Create(theme, "ConfirmTransferBtn", dialog, "Confirm Transfer (0)", HoloButtonKind.PrimarySky, 14.5f);
+            HoloTheme.PlaceTopLeft(cheerTransferConfirmBtn.GetComponent<RectTransform>(), 438f, 566f, 270f, 44f);
+            cheerTransferConfirmBtn.onClick = () => SubmitBatchCheerTransfer(false);
+
+            cheerTransferBackdrop.SetActive(false);
+        }
+
+        static string TransferRowKey(CheerTransferSource src)
+        {
+            return src.sourceZone + "|" + src.cheerNumber;
+        }
+
+        int TotalSelectedCheerTransfers()
+        {
+            int sum = 0;
+            foreach (var v in cheerTransferCounts.Values) sum += v;
+            return sum;
+        }
+
+        void ResetCheerTransferCounts()
+        {
+            cheerTransferCounts.Clear();
+            RebuildCheerTransferRows();
+        }
+
+        void SelectAllCheerTransfer()
+        {
+            if (state == null || state.cheerTransfer == null || state.cheerTransfer.sources == null) return;
+            cheerTransferCounts.Clear();
+            int cap = state.cheerTransfer.maxTotal;
+            int used = 0;
+            foreach (var src in state.cheerTransfer.sources)
+            {
+                if (src.allowedTargets == null || Array.IndexOf(src.allowedTargets, cheerTransferSelectedTarget) < 0)
+                    continue;
+                int take = src.available;
+                if (cap > 0) take = Mathf.Min(take, Mathf.Max(0, cap - used));
+                if (take > 0)
+                {
+                    cheerTransferCounts[TransferRowKey(src)] = take;
+                    used += take;
+                }
+            }
+            RebuildCheerTransferRows();
+        }
+
+        void SubmitBatchCheerTransfer(bool forceSkip)
+        {
+            if (busy || state == null || state.cheerTransfer == null) return;
+            if (forceSkip)
+            {
+                Send("{\"cmd\":\"batch_reattach\",\"version\":" + state.version + ",\"target\":\"\",\"moves\":[]}");
+                return;
+            }
+            int total = TotalSelectedCheerTransfers();
+            if (total == 0 && !state.cheerTransfer.canSkip) return;
+
+            var parts = new List<string>();
+            if (state.cheerTransfer.sources != null)
+            {
+                foreach (var src in state.cheerTransfer.sources)
+                {
+                    int cnt;
+                    if (cheerTransferCounts.TryGetValue(TransferRowKey(src), out cnt) && cnt > 0)
+                    {
+                        parts.Add("{\"source\":\"" + src.sourceZone + "\",\"cheerNumber\":\"" + src.cheerNumber + "\",\"count\":" + cnt + "}");
+                    }
+                }
+            }
+            string movesJson = "[" + string.Join(",", parts.ToArray()) + "]";
+            Send("{\"cmd\":\"batch_reattach\",\"version\":" + state.version + ",\"target\":\"" + cheerTransferSelectedTarget + "\",\"moves\":" + movesJson + "}");
+        }
+
+        void RefreshCheerTransferModal()
+        {
+            if (cheerTransferBackdrop == null) return;
+            bool open = CheerTransferOpen && !confirmReset && !deckModalOpen;
+            cheerTransferBackdrop.SetActive(open);
+            if (!open)
+            {
+                cheerTransferBoundVersion = -1;
+                return;
+            }
+
+            var ct = state.cheerTransfer;
+            if (cheerTransferBoundVersion != state.version)
+            {
+                cheerTransferBoundVersion = state.version;
+                cheerTransferCounts.Clear();
+                if (ct.targets != null && ct.targets.Length > 0)
+                {
+                    bool stillValid = Array.Exists(ct.targets, t => t.zone == cheerTransferSelectedTarget);
+                    if (!stillValid) cheerTransferSelectedTarget = ct.targets[0].zone;
+                }
+            }
+
+            cheerTransferTitle.text = string.IsNullOrEmpty(ct.title) ? "Transfer Cheer" : ct.title;
+            Sprite trigSp = !string.IsNullOrEmpty(ct.triggerCard) ? CardSprite(ct.triggerCard) : null;
+            cheerTransferTriggerThumb.gameObject.SetActive(trigSp != null);
+            if (trigSp != null) cheerTransferTriggerThumb.sprite = trigSp;
+
+            cheerTransferMoveAllBtn.gameObject.SetActive(ct.maxTotal == 0);
+            cheerTransferSkipBtn.gameObject.SetActive(ct.canSkip);
+
+            RebuildCheerTransferRows();
+        }
+
+        void RebuildCheerTransferRows()
+        {
+            if (state == null || state.cheerTransfer == null) return;
+            var ct = state.cheerTransfer;
+            int totalSel = TotalSelectedCheerTransfers();
+
+            // 1) Rebuild recipient target tiles with live "+N Cheer" preview
+            for (int i = cheerTransferTargetsRow.childCount - 1; i >= 0; i--)
+                Destroy(cheerTransferTargetsRow.GetChild(i).gameObject);
+
+            if (ct.targets != null)
+            {
+                foreach (var t in ct.targets)
+                {
+                    var tgt = t;
+                    bool isSelected = tgt.zone == cheerTransferSelectedTarget;
+                    var tile = HoloTheme.CreateRect("Target_" + tgt.zone, cheerTransferTargetsRow);
+                    tile.sizeDelta = new Vector2(128f, 128f);
+
+                    var bg = theme.CreateImage("Bg", tile, theme.RoundedBox,
+                        isSelected ? HoloTheme.SkyCardSelectedFill : new Color(1f, 1f, 1f, 0.85f), true, true);
+                    HoloTheme.Stretch(bg.rectTransform);
+                    var rim = theme.CreateImage("Rim", tile, theme.RoundedOutline,
+                        isSelected ? HoloTheme.SkyPrimary : HoloTheme.ButtonNeutralBorder, true, false);
+                    HoloTheme.Stretch(rim.rectTransform);
+
+                    var art = theme.CreateImage("Art", tile, CardSprite(tgt.number), Color.white, false, false);
+                    art.preserveAspect = true;
+                    HoloTheme.PlaceTopLeft(art.rectTransform, 32f, 6f, 64f, 86f);
+
+                    var zPill = theme.CreateImage("ZonePill", tile, theme.ButtonCapsule,
+                        isSelected ? HoloTheme.SkyPrimary : HoloTheme.CardZonePill, true, false);
+                    HoloTheme.PlaceTopLeft(zPill.rectTransform, 6f, 6f, 52f, 18f);
+                    var zTxt = theme.CreateText("Z", zPill.transform, tgt.zone, 9.8f, Color.white,
+                        FontStyles.Bold, TextAlignmentOptions.Center, false);
+                    HoloTheme.Stretch(zTxt.rectTransform, 2f, 0f, 2f, 0f);
+
+                    string cheerStr = (isSelected && totalSel > 0)
+                        ? (tgt.currentCheer + " → " + (tgt.currentCheer + totalSel) + " Cheer")
+                        : (tgt.currentCheer + " Cheer");
+                    var cLbl = theme.CreateText("CheerCnt", tile, cheerStr, 11f,
+                        (isSelected && totalSel > 0) ? HoloTheme.SkyDeep : HoloTheme.InkPrimary,
+                        FontStyles.Bold, TextAlignmentOptions.Center, false);
+                    HoloTheme.PlaceTopLeft(cLbl.rectTransform, 4f, 96f, 120f, 24f);
+
+                    string hoverCid = tgt.number;
+                    var trig = bg.gameObject.AddComponent<EventTrigger>();
+                    var ent = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+                    ent.callback.AddListener(_ => MarkCardHoverEnter(hoverCid));
+                    trig.triggers.Add(ent);
+                    var ex = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+                    ex.callback.AddListener(_ => MarkCardHoverExit());
+                    trig.triggers.Add(ex);
+                    var clk = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
+                    clk.callback.AddListener(_ =>
+                    {
+                        if (cheerTransferSelectedTarget != tgt.zone)
+                        {
+                            cheerTransferSelectedTarget = tgt.zone;
+                            cheerTransferCounts.Clear();
+                            RebuildCheerTransferRows();
+                        }
+                    });
+                    trig.triggers.Add(clk);
+                }
+            }
+
+            // 2) Rebuild grouped source Cheer stepper rows for the selected destination
+            for (int i = cheerTransferSourcesRoot.childCount - 1; i >= 0; i--)
+                Destroy(cheerTransferSourcesRoot.GetChild(i).gameObject);
+
+            int eligibleRows = 0;
+            if (ct.sources != null)
+            {
+                foreach (var s in ct.sources)
+                {
+                    var src = s;
+                    if (src.allowedTargets == null || Array.IndexOf(src.allowedTargets, cheerTransferSelectedTarget) < 0)
+                        continue;
+                    eligibleRows++;
+
+                    string rKey = TransferRowKey(src);
+                    int curCount;
+                    cheerTransferCounts.TryGetValue(rKey, out curCount);
+
+                    var row = HoloTheme.CreateRect("SrcRow_" + rKey, cheerTransferSourcesRoot);
+                    row.sizeDelta = new Vector2(0f, 58f);
+
+                    var rowBg = theme.CreateImage("RowBg", row, theme.ButtonCapsule,
+                        curCount > 0 ? new Color(0.86f, 0.96f, 1f, 0.96f) : new Color(1f, 1f, 1f, 0.88f), true, false);
+                    HoloTheme.Stretch(rowBg.rectTransform);
+                    var rowRim = theme.CreateImage("RowRim", row, theme.ButtonCapsuleRim,
+                        curCount > 0 ? HoloTheme.SkyPrimary : HoloTheme.ButtonNeutralBorder, true, false);
+                    HoloTheme.Stretch(rowRim.rectTransform);
+
+                    var miniArt = theme.CreateImage("SrcArt", row, CardSprite(src.sourceNumber), Color.white, false, false);
+                    miniArt.preserveAspect = true;
+                    HoloTheme.PlaceTopLeft(miniArt.rectTransform, 14f, 6f, 34f, 46f);
+
+                    var srcTitle = theme.CreateText("SrcName", row, src.sourceName + "  <color=#0284C7>(" + src.sourceZone + ")</color>",
+                        13.5f, HoloTheme.InkPrimary, FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
+                    HoloTheme.PlaceTopLeft(srcTitle.rectTransform, 58f, 6f, 250f, 24f);
+
+                    var medal = theme.CreateImage("ColorMedal", row, ColourIconSprite(src.color), Color.white, false, false);
+                    medal.preserveAspect = true;
+                    HoloTheme.PlaceTopLeft(medal.rectTransform, 58f, 31f, 17f, 21f);
+
+                    var availTxt = theme.CreateText("Avail", row, Title(src.color) + " Cheer  ·  " + src.available + " available",
+                        12f, HoloTheme.InkSecondary, FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
+                    HoloTheme.PlaceTopLeft(availTxt.rectTransform, 80f, 30f, 220f, 22f);
+
+                    bool canDec = curCount > 0;
+                    bool canInc = curCount < src.available && (ct.maxTotal == 0 || totalSel < ct.maxTotal);
+
+                    var minusBtn = HoloButton.CreateRound(theme, "Minus", row, "−", HoloButtonKind.Neutral, 17f);
+                    HoloTheme.PlaceTopLeft(minusBtn.GetComponent<RectTransform>(), 432f, 11f, 36f, 36f);
+                    minusBtn.interactable = canDec;
+                    minusBtn.onClick = () =>
+                    {
+                        int v;
+                        if (cheerTransferCounts.TryGetValue(rKey, out v) && v > 0)
+                        {
+                            cheerTransferCounts[rKey] = v - 1;
+                            RebuildCheerTransferRows();
+                        }
+                    };
+
+                    var cntLbl = theme.CreateText("Qty", row, curCount + " / " + src.available, 14f,
+                        curCount > 0 ? HoloTheme.SkyDeep : HoloTheme.InkPrimary,
+                        FontStyles.Bold, TextAlignmentOptions.Center, false);
+                    HoloTheme.PlaceTopLeft(cntLbl.rectTransform, 474f, 11f, 66f, 36f);
+
+                    var plusBtn = HoloButton.CreateRound(theme, "Plus", row, "+", HoloButtonKind.PrimarySky, 17f);
+                    HoloTheme.PlaceTopLeft(plusBtn.GetComponent<RectTransform>(), 546f, 11f, 36f, 36f);
+                    plusBtn.interactable = canInc;
+                    plusBtn.onClick = () =>
+                    {
+                        int v;
+                        cheerTransferCounts.TryGetValue(rKey, out v);
+                        cheerTransferCounts[rKey] = v + 1;
+                        RebuildCheerTransferRows();
+                    };
+
+                    var maxBtn = HoloButton.Create(theme, "MaxBtn", row, "Max", HoloButtonKind.Subtle, 12f);
+                    HoloTheme.PlaceTopLeft(maxBtn.GetComponent<RectTransform>(), 592f, 13f, 68f, 32f);
+                    maxBtn.interactable = canInc;
+                    maxBtn.onClick = () =>
+                    {
+                        int addable = src.available - curCount;
+                        if (ct.maxTotal > 0) addable = Mathf.Min(addable, ct.maxTotal - totalSel);
+                        if (addable > 0)
+                        {
+                            cheerTransferCounts[rKey] = curCount + addable;
+                            RebuildCheerTransferRows();
+                        }
+                    };
+                }
+            }
+
+            if (eligibleRows == 0)
+            {
+                var noneLbl = theme.CreateText("NoSrc", cheerTransferSourcesRoot,
+                    "No eligible Cheer on other Holomems to transfer to this recipient.", 13f,
+                    HoloTheme.InkSecondary, FontStyles.Italic, TextAlignmentOptions.Center, true);
+                noneLbl.rectTransform.sizeDelta = new Vector2(0f, 44f);
+            }
+
+            cheerTransferSummaryLabel.text = ct.maxTotal > 0
+                ? ("Selected: " + totalSel + " / " + ct.maxTotal + " Cheer")
+                : ("Selected: " + totalSel + " Cheer");
+            cheerTransferConfirmBtn.SetText("Confirm Transfer (" + totalSel + ")");
+            cheerTransferConfirmBtn.interactable = !busy && (totalSel > 0 || ct.canSkip);
         }
     }
 }

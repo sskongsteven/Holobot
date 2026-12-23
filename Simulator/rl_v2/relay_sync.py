@@ -342,8 +342,7 @@ def relay_push(
         val_files = sorted(run_dir.glob('validation_*.json'))
         val_copied, val_skipped = _sync_incremental_files(val_files, sync_dir / 'validations')
 
-        baseline_pt = run_dir / 'baseline_expansion_zero_shot.pt'
-        if baseline_pt.is_file():
+        for baseline_pt in sorted(run_dir.glob('baseline_*.pt')):
             dst_base = sync_dir / baseline_pt.name
             if not (dst_base.is_file() and dst_base.stat().st_size == baseline_pt.stat().st_size):
                 atomic_copy(baseline_pt, dst_base)
@@ -463,8 +462,7 @@ def relay_pull(
         val_files = sorted(remote_val_dir.glob('validation_*.json')) if remote_val_dir.is_dir() else []
         val_copied, val_skipped = _sync_incremental_files(val_files, run_dir)
 
-        remote_base = sync_dir / 'baseline_expansion_zero_shot.pt'
-        if remote_base.is_file():
+        for remote_base in sorted(sync_dir.glob('baseline_*.pt')):
             dst_base = run_dir / remote_base.name
             if not (dst_base.is_file() and dst_base.stat().st_size == remote_base.stat().st_size):
                 atomic_copy(remote_base, dst_base)

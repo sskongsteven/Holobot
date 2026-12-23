@@ -233,14 +233,25 @@ namespace Holobot
 
         public RectTransform cardPivot;
         public Image auraImage;
+        public readonly List<Image> auraOrbitOrbs = new List<Image>();
         public readonly List<Image> cheerPeeks = new List<Image>();
+        public readonly List<Image> supportPeeks = new List<Image>();
         public Image cardShadow;
         public Image cardFace;
+        public Action<string> onHoverExitSlot;
 
         public Image topZoneTagBg;
         public TextMeshProUGUI topZoneTagText;
         public Image restedBadgeBg;
         public TextMeshProUGUI restedBadgeText;
+
+        // Compact Top-Right Tool / Mascot / Fan Micro-Badges (T / M / F)
+        public readonly List<Image> supportBadgeBgs = new List<Image>();
+        public readonly List<TextMeshProUGUI> supportBadgeLabels = new List<TextMeshProUGUI>();
+
+        // Pre-Attack Live Damage Preview Pill (shown on glowing opponent targets when aiming an Art!)
+        public Image damagePreviewBg;
+        public TextMeshProUGUI damagePreviewLabel;
 
         public RectTransform statCapsule;
         public RectTransform cheerChipRow;
@@ -302,8 +313,19 @@ namespace Holobot
             view.cardPivot.sizeDelta = new Vector2(cardW, cardH);
 
             view.auraImage = theme.CreateImage("Aura", view.cardPivot, theme.CardAura, Color.clear, true, false);
-            HoloTheme.Stretch(view.auraImage.rectTransform, -15f, -15f, -15f, -15f);
+            HoloTheme.Stretch(view.auraImage.rectTransform, -24f, -24f, -24f, -24f);
             view.auraImage.gameObject.SetActive(false);
+
+            // Two orbiting glowing light orbs with soft comet trails gliding around the card perimeter!
+            for (int i = 0; i < 6; i++)
+            {
+                var orb = theme.CreateImage("AuraOrb_" + i, view.cardPivot, theme.GlowOrb, Color.clear, false, false);
+                int trailIdx = i % 3;
+                float orbSz = trailIdx == 0 ? 24f : (trailIdx == 1 ? 16f : 11f);
+                orb.rectTransform.sizeDelta = new Vector2(orbSz, orbSz);
+                orb.gameObject.SetActive(false);
+                view.auraOrbitOrbs.Add(orb);
+            }
 
             for (int i = 0; i < 3; i++)
             {
@@ -314,6 +336,18 @@ namespace Holobot
                 peek.rectTransform.anchoredPosition = new Vector2(5f + depth * 4f, -3f - depth * 2.5f);
                 peek.gameObject.SetActive(false);
                 view.cheerPeeks.Add(peek);
+            }
+
+            // Left-edge tucked peeks for attached Tools / Mascots / Fans (mirrors real tabletop layout!)
+            for (int i = 0; i < 3; i++)
+            {
+                int depth = 2 - i;
+                var speek = theme.CreateImage("SupportPeek_" + i, view.cardPivot, null, new Color(1f, 1f, 1f, 0.94f), false, false);
+                speek.preserveAspect = true;
+                speek.rectTransform.sizeDelta = new Vector2(cardW, cardH);
+                speek.rectTransform.anchoredPosition = new Vector2(-5f - depth * 4f, -3f - depth * 2.5f);
+                speek.gameObject.SetActive(false);
+                view.supportPeeks.Add(speek);
             }
 
             view.cardShadow = theme.CreateImage("CardShadow", view.cardPivot, theme.PanelShadow,
@@ -416,12 +450,56 @@ namespace Holobot
                 FontStyles.Bold, TextAlignmentOptions.Center, false);
             HoloTheme.Stretch(view.hpLabel.rectTransform);
 
+            // Top-right compact Tool / Mascot / Fan count micro-badges (upright, only shown when count > 0!)
+            var supCol = HoloTheme.CreateRect("SupportBadgeCol", rt);
+            supCol.anchorMin = new Vector2(1f, 1f);
+            supCol.anchorMax = new Vector2(1f, 1f);
+            supCol.pivot = new Vector2(1f, 1f);
+            supCol.anchoredPosition = new Vector2(6f, -14f);
+            supCol.sizeDelta = new Vector2(36f, 58f);
+            var svlg = supCol.gameObject.AddComponent<VerticalLayoutGroup>();
+            svlg.spacing = 2f;
+            svlg.childAlignment = TextAnchor.UpperRight;
+            svlg.childControlWidth = false;
+            svlg.childControlHeight = false;
+
+            for (int i = 0; i < 3; i++)
+            {
+                var bg = theme.CreateImage("SupBadge_" + i, supCol, theme.ButtonCapsule, HoloTheme.SkyDeep, true, false);
+                bg.rectTransform.sizeDelta = new Vector2(34f, 17f);
+                var rim = theme.CreateImage("Rim", bg.transform, theme.ButtonCapsuleRim, new Color(1f, 1f, 1f, 0.75f), true, false);
+                HoloTheme.Stretch(rim.rectTransform);
+                var lbl = theme.CreateText("Txt", bg.transform, "T1", 10f, Color.white, FontStyles.Bold, TextAlignmentOptions.Center, false);
+                HoloTheme.Stretch(lbl.rectTransform, 2f, 0f, 2f, 0f);
+                bg.gameObject.SetActive(false);
+                view.supportBadgeBgs.Add(bg);
+                view.supportBadgeLabels.Add(lbl);
+            }
+
+            // Floating Pre-Attack Damage Preview Pill (shown directly above HP capsule on glowing Art targets!)
+            view.damagePreviewBg = theme.CreateImage("DmgPreviewPill", rt, theme.ButtonCapsule,
+                new Color(0.84f, 0.14f, 0.22f, 0.96f), true, false);
+            view.damagePreviewBg.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+            view.damagePreviewBg.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            view.damagePreviewBg.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            view.damagePreviewBg.rectTransform.anchoredPosition = new Vector2(0f, 4f);
+            view.damagePreviewBg.rectTransform.sizeDelta = new Vector2(cardW + 10f, 26f);
+            var dmgRim = theme.CreateImage("Rim", view.damagePreviewBg.transform, theme.ButtonCapsuleRim,
+                new Color(1f, 0.94f, 0.72f, 0.95f), true, false);
+            HoloTheme.Stretch(dmgRim.rectTransform);
+            view.damagePreviewLabel = theme.CreateText("Txt", view.damagePreviewBg.transform, "−160 · KO!", 12f,
+                Color.white, FontStyles.Bold, TextAlignmentOptions.Center, false);
+            HoloTheme.Stretch(view.damagePreviewLabel.rectTransform, 4f, 0f, 4f, 0f);
+            view.damagePreviewBg.gameObject.SetActive(false);
+
             return view;
         }
 
         public void Bind(HoloTheme theme, bool isOccupied, Sprite mainCardSprite, bool isRested,
             int remainingHp, int maxHp, List<AttachedCheer> cheers, Func<string, Sprite> colourIconResolver,
-            Func<string, Sprite> cardSpriteResolver, CardFocusState focusState, bool canClick, bool isDropTarget)
+            Func<string, Sprite> cardSpriteResolver, CardFocusState focusState, bool canClick, bool isDropTarget,
+            bool isDimmed = false, SupportAttachmentInfo[] supportAtts = null,
+            string dmgPreviewText = null, bool dmgPreviewLethal = false)
         {
             occupied = isOccupied;
             rested = isOccupied && isRested;
@@ -452,10 +530,13 @@ namespace Holobot
             if (!occupied)
             {
                 statCapsule.gameObject.SetActive(false);
+                for (int i = 0; i < supportBadgeBgs.Count; i++) supportBadgeBgs[i].gameObject.SetActive(false);
+                if (damagePreviewBg != null) damagePreviewBg.gameObject.SetActive(false);
                 return;
             }
 
             cardFace.sprite = mainCardSprite;
+            cardFace.color = isDimmed ? new Color(0.56f, 0.63f, 0.74f, 1f) : Color.white;
 
             int peekCount = cheers != null ? Mathf.Min(cheerPeeks.Count, cheers.Count) : 0;
             int startSlot = cheerPeeks.Count - peekCount;
@@ -465,6 +546,76 @@ namespace Holobot
                 cheerPeeks[i].gameObject.SetActive(show);
                 if (show)
                     cheerPeeks[i].sprite = cardSpriteResolver(cheers[cheerPeeks.Count - 1 - i].CardNumber);
+            }
+
+            // Left-edge Support peeks + Top-Right T/M/F micro-badges
+            int supCount = supportAtts != null ? supportAtts.Length : 0;
+            int supPeekCnt = Mathf.Min(supportPeeks.Count, supCount);
+            int supStart = supportPeeks.Count - supPeekCnt;
+            for (int i = 0; i < supportPeeks.Count; i++)
+            {
+                bool show = i >= supStart;
+                supportPeeks[i].gameObject.SetActive(show);
+                if (show)
+                    supportPeeks[i].sprite = cardSpriteResolver(supportAtts[supportPeeks.Count - 1 - i].number);
+            }
+
+            int tools = 0, mascots = 0, fans = 0, others = 0;
+            if (supportAtts != null)
+            {
+                foreach (var sa in supportAtts)
+                {
+                    string st = (sa.subtype ?? "").ToLowerInvariant();
+                    if (st == "tool") tools++;
+                    else if (st == "mascot") mascots++;
+                    else if (st == "fan") fans++;
+                    else others++;
+                }
+            }
+            int bIdx = 0;
+            if (tools > 0 && bIdx < supportBadgeBgs.Count)
+            {
+                supportBadgeBgs[bIdx].gameObject.SetActive(true);
+                supportBadgeBgs[bIdx].color = HoloTheme.SkyDeep;
+                supportBadgeLabels[bIdx].text = "T×" + tools;
+                bIdx++;
+            }
+            if (mascots > 0 && bIdx < supportBadgeBgs.Count)
+            {
+                supportBadgeBgs[bIdx].gameObject.SetActive(true);
+                supportBadgeBgs[bIdx].color = HoloTheme.ButtonWarmHover;
+                supportBadgeLabels[bIdx].text = "M×" + mascots;
+                bIdx++;
+            }
+            if (fans > 0 && bIdx < supportBadgeBgs.Count)
+            {
+                supportBadgeBgs[bIdx].gameObject.SetActive(true);
+                supportBadgeBgs[bIdx].color = HoloTheme.Hex("#DB2777");
+                supportBadgeLabels[bIdx].text = "F×" + fans;
+                bIdx++;
+            }
+            if (others > 0 && bIdx < supportBadgeBgs.Count)
+            {
+                supportBadgeBgs[bIdx].gameObject.SetActive(true);
+                supportBadgeBgs[bIdx].color = HoloTheme.CardZonePill;
+                supportBadgeLabels[bIdx].text = "S×" + others;
+                bIdx++;
+            }
+            for (; bIdx < supportBadgeBgs.Count; bIdx++)
+                supportBadgeBgs[bIdx].gameObject.SetActive(false);
+
+            // Live Pre-Attack Damage Preview Pill
+            bool showDmgPrev = !string.IsNullOrEmpty(dmgPreviewText);
+            if (damagePreviewBg != null)
+            {
+                damagePreviewBg.gameObject.SetActive(showDmgPrev);
+                if (showDmgPrev)
+                {
+                    damagePreviewLabel.text = dmgPreviewText;
+                    damagePreviewBg.color = dmgPreviewLethal
+                        ? new Color(0.84f, 0.14f, 0.22f, 0.96f)
+                        : new Color(0.06f, 0.24f, 0.42f, 0.94f);
+                }
             }
 
             bool hasCheers = cheers != null && cheers.Count > 0;
@@ -533,14 +684,50 @@ namespace Holobot
                 auraImage.gameObject.SetActive(true);
                 bool gold = focus == CardFocusState.Selected;
                 Color baseColor = gold ? HoloTheme.AuraSelected : HoloTheme.AuraEligible;
-                float pulse = 0.72f + 0.28f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * (gold ? 4.4f : 2.9f)));
+                float pulse = 0.78f + 0.22f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * (gold ? 4.4f : 2.9f)));
                 baseColor.a = pulse;
                 auraImage.color = baseColor;
+
+                // Animate 2 diametrically opposite glowing light orbs (+ comet tails) tracing the card outline!
+                float hw = cardPivot.sizeDelta.x * 0.5f + 4f;
+                float hh = cardPivot.sizeDelta.y * 0.5f + 4f;
+                float speed = gold ? 0.58f : 0.38f;
+                float baseU = (Time.unscaledTime * speed) % 1f;
+                Color coreCol = gold ? new Color(1f, 0.95f, 0.76f, 1f) : new Color(0.84f, 0.99f, 1f, 1f);
+                for (int i = 0; i < auraOrbitOrbs.Count; i++)
+                {
+                    int comet = i / 3;
+                    int seg = i % 3;
+                    float u = (baseU + comet * 0.5f - seg * 0.028f + 2f) % 1f;
+                    var orb = auraOrbitOrbs[i];
+                    orb.gameObject.SetActive(true);
+                    orb.rectTransform.anchoredPosition = TraceRectPerimeter(u, hw, hh);
+                    Color oc = seg == 0 ? coreCol : baseColor;
+                    oc.a = seg == 0 ? 0.98f : (seg == 1 ? 0.62f : 0.32f);
+                    orb.color = oc;
+                }
             }
             else
             {
                 auraImage.gameObject.SetActive(false);
+                for (int i = 0; i < auraOrbitOrbs.Count; i++)
+                    auraOrbitOrbs[i].gameObject.SetActive(false);
             }
+        }
+
+        public static Vector2 TraceRectPerimeter(float u, float hw, float hh)
+        {
+            float w = hw * 2f;
+            float h = hh * 2f;
+            float perim = 2f * (w + h);
+            float d = Mathf.Repeat(u, 1f) * perim;
+            if (d < w) return new Vector2(-hw + d, hh);
+            d -= w;
+            if (d < h) return new Vector2(hw, hh - d);
+            d -= h;
+            if (d < w) return new Vector2(hw - d, -hh);
+            d -= w;
+            return new Vector2(-hw, -hh + d);
         }
 
         public void OnPointerEnter(PointerEventData eventData)
@@ -552,6 +739,7 @@ namespace Holobot
         public void OnPointerExit(PointerEventData eventData)
         {
             hovered = false;
+            if (onHoverExitSlot != null) onHoverExitSlot(slotKey);
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -797,6 +985,7 @@ namespace Holobot
         public RectTransform slotRoot;
         public RectTransform visualPivot;
         public Image auraImage;
+        public readonly List<Image> auraOrbitOrbs = new List<Image>();
         public Image shadowImage;
         public Image cardImage;
 
@@ -837,8 +1026,18 @@ namespace Holobot
             view.visualPivot.sizeDelta = new Vector2(width, height);
 
             view.auraImage = theme.CreateImage("Aura", view.visualPivot, theme.CardAura, Color.clear, true, false);
-            HoloTheme.Stretch(view.auraImage.rectTransform, -10f, -10f, -10f, -10f);
+            HoloTheme.Stretch(view.auraImage.rectTransform, -16f, -16f, -16f, -16f);
             view.auraImage.gameObject.SetActive(false);
+
+            for (int i = 0; i < 4; i++)
+            {
+                var orb = theme.CreateImage("HandAuraOrb_" + i, view.visualPivot, theme.GlowOrb, Color.clear, false, false);
+                int seg = i % 2;
+                float sz = seg == 0 ? 18f : 11f;
+                orb.rectTransform.sizeDelta = new Vector2(sz, sz);
+                orb.gameObject.SetActive(false);
+                view.auraOrbitOrbs.Add(orb);
+            }
 
             view.shadowImage = theme.CreateImage("Shadow", view.visualPivot, theme.PanelShadow,
                 new Color(0.02f, 0.14f, 0.28f, 0.36f), true, false);
@@ -928,12 +1127,31 @@ namespace Holobot
                 auraImage.gameObject.SetActive(true);
                 bool gold = focus == CardFocusState.Selected;
                 Color c = gold ? HoloTheme.AuraSelected : HoloTheme.AuraEligible;
-                c.a = 0.76f + 0.24f * Mathf.Sin(Time.unscaledTime * (gold ? 4.2f : 2.8f));
+                c.a = 0.80f + 0.20f * Mathf.Sin(Time.unscaledTime * (gold ? 4.2f : 2.8f));
                 auraImage.color = c;
+
+                float hw = visualPivot.sizeDelta.x * 0.5f + 3f;
+                float hh = visualPivot.sizeDelta.y * 0.5f + 3f;
+                float baseU = (Time.unscaledTime * (gold ? 0.55f : 0.36f)) % 1f;
+                Color coreCol = gold ? new Color(1f, 0.95f, 0.76f, 1f) : new Color(0.84f, 0.99f, 1f, 1f);
+                for (int i = 0; i < auraOrbitOrbs.Count; i++)
+                {
+                    int comet = i / 2;
+                    int seg = i % 2;
+                    float u = (baseU + comet * 0.5f - seg * 0.032f + 2f) % 1f;
+                    var orb = auraOrbitOrbs[i];
+                    orb.gameObject.SetActive(true);
+                    orb.rectTransform.anchoredPosition = HoloStageSlotView.TraceRectPerimeter(u, hw, hh);
+                    Color oc = seg == 0 ? coreCol : c;
+                    oc.a = seg == 0 ? 0.95f : 0.52f;
+                    orb.color = oc;
+                }
             }
             else
             {
                 auraImage.gameObject.SetActive(false);
+                for (int i = 0; i < auraOrbitOrbs.Count; i++)
+                    auraOrbitOrbs[i].gameObject.SetActive(false);
             }
         }
 

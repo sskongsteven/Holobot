@@ -2,844 +2,6 @@
   "schema_version": "1.0.0",
   "dataset_id": "holobot_expansion",
   "cards": {
-    "hSD01-016": {
-      "card_id": "hSD01-016",
-      "name_ja": "春先のどか",
-      "card_type": "support",
-      "source_card_type_ja": "サポート・スタッフ・LIMITED",
-      "colors": [],
-      "hp": null,
-      "life": null,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": true,
-      "support_subtype": "staff",
-      "baton_pass_cost": null,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hSD01-016.ability.1"
-      ],
-      "source": {
-        "file": "cards_final.json",
-        "selected_record_id": 16,
-        "available_record_ids": [
-          16,
-          185,
-          829
-        ]
-      }
-    },
-    "hSD01-017": {
-      "card_id": "hSD01-017",
-      "name_ja": "マネちゃん",
-      "card_type": "support",
-      "source_card_type_ja": "サポート・スタッフ・LIMITED",
-      "colors": [],
-      "hp": null,
-      "life": null,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": true,
-      "support_subtype": "staff",
-      "baton_pass_cost": null,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hSD01-017.ability.1"
-      ],
-      "source": {
-        "file": "cards_final.json",
-        "selected_record_id": 17,
-        "available_record_ids": [
-          17,
-          505,
-          951
-        ]
-      }
-    },
-    "hSD01-018": {
-      "card_id": "hSD01-018",
-      "name_ja": "サブパソコン",
-      "card_type": "support",
-      "source_card_type_ja": "サポート・アイテム",
-      "colors": [],
-      "hp": null,
-      "life": null,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": "item",
-      "baton_pass_cost": null,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hSD01-018.ability.1"
-      ],
-      "source": {
-        "file": "cards_final.json",
-        "selected_record_id": 18,
-        "available_record_ids": [
-          18,
-          506,
-          842
-        ]
-      }
-    },
-    "hY01-001": {
-      "card_id": "hY01-001",
-      "name_ja": "白エール",
-      "card_type": "cheer",
-      "source_card_type_ja": "エール",
-      "colors": [
-        "white"
-      ],
-      "hp": null,
-      "life": null,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": null,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hY01-001.ability.1"
-      ],
-      "source": {
-        "file": "cards_final.json",
-        "selected_record_id": 168,
-        "available_record_ids": [
-          168
-        ]
-      }
-    },
-    "hBP08-003": {
-      "card_id": "hBP08-003",
-      "name_ja": "FUWAMOCO",
-      "card_type": "oshi",
-      "colors": [
-        "red"
-      ],
-      "hp": null,
-      "life": 5,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": null,
-      "copy_limit": 1,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hBP08-003.stage_skill",
-        "hBP08-003.oshi"
-      ]
-    },
-    "hSD12-014": {
-      "card_id": "hSD12-014",
-      "name_ja": "フワワ・アビスガード",
-      "card_type": "holomem",
-      "colors": [
-        "blue"
-      ],
-      "hp": 100,
-      "life": null,
-      "bloom_level": "debut",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 0,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Advent",
-        "#ケモミミ"
-      ],
-      "arts": [
-        {
-          "art_id": "hSD12-014.art.1",
-          "name_ja": "ほんまにほんまだよ！",
-          "base_damage": 30,
-          "cost": [
-            {
-              "color": "colorless",
-              "amount": 1
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": []
-        }
-      ],
-      "effect_ids": [
-        "hSD12-014.collab"
-      ]
-    },
-    "hBP07-094": {
-      "card_id": "hBP07-094",
-      "name_ja": "ギリわるロボ",
-      "card_type": "support",
-      "colors": [
-        "colorless"
-      ],
-      "hp": null,
-      "life": null,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": true,
-      "support_subtype": "event",
-      "baton_pass_cost": null,
-      "copy_limit": 4,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hBP07-094.ability.1"
-      ]
-    },
-    "hSD12-015": {
-      "card_id": "hSD12-015",
-      "name_ja": "脱獄を果たした共犯者たち",
-      "card_type": "support",
-      "colors": [
-        "colorless"
-      ],
-      "hp": null,
-      "life": null,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": "event",
-      "baton_pass_cost": null,
-      "copy_limit": 4,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hSD12-015.ability.1"
-      ]
-    },
-    "hBP03-038": {
-      "card_id": "hBP03-038",
-      "name_ja": "モココ・アビスガード",
-      "card_type": "holomem",
-      "colors": [
-        "red"
-      ],
-      "hp": 130,
-      "life": null,
-      "bloom_level": "1st",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 0,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Advent",
-        "#ケモミミ"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP03-038.art.1",
-          "name_ja": "モココとドーナツクッキング",
-          "base_damage": 30,
-          "cost": [
-            {
-              "color": "colorless",
-              "amount": 1
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": []
-        }
-      ],
-      "effect_ids": [
-        "hBP03-038.bloom"
-      ]
-    },
-    "hBP01-108": {
-      "card_id": "hBP01-108",
-      "name_ja": "じゃあ敵だね",
-      "card_type": "support",
-      "colors": [
-        "colorless"
-      ],
-      "hp": null,
-      "life": null,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": true,
-      "support_subtype": "event",
-      "baton_pass_cost": null,
-      "copy_limit": 4,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hBP01-108.ability.1"
-      ]
-    },
-    "hBP08-039": {
-      "card_id": "hBP08-039",
-      "name_ja": "モココ・アビスガード",
-      "card_type": "holomem",
-      "colors": [
-        "red"
-      ],
-      "hp": 200,
-      "life": null,
-      "bloom_level": "2nd",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 2,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Advent",
-        "#ケモミミ"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP08-039.art.1",
-          "name_ja": "もこもこバウンティハンター",
-          "base_damage": 90,
-          "cost": [
-            {
-              "color": "red",
-              "amount": 3
-            }
-          ],
-          "color_bonus": {
-            "target_color": "purple",
-            "damage": 50
-          },
-          "effect_ids": [
-            "hBP08-039.art.1"
-          ]
-        }
-      ],
-      "effect_ids": [
-        "hBP08-039.bloom",
-        "hBP08-039.art.1"
-      ]
-    },
-    "hBP03-050": {
-      "card_id": "hBP03-050",
-      "name_ja": "FUWAMOCO",
-      "extra_names": [
-        "フワワ・アビスガード",
-        "モココ・アビスガード"
-      ],
-      "card_type": "holomem",
-      "colors": [
-        "blue",
-        "red"
-      ],
-      "hp": 150,
-      "life": null,
-      "bloom_level": "1st",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 1,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Advent",
-        "#ケモミミ"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP03-050.art.1",
-          "name_ja": "魔界乃番犬シスターズ",
-          "base_damage": 40,
-          "cost": [
-            {
-              "color": "colorless",
-              "amount": 2
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": [
-            "hBP03-050.art.1"
-          ]
-        },
-        {
-          "art_id": "hBP03-050.art.2",
-          "name_ja": "2人揃ってFUWAMOCOです！",
-          "base_damage": 60,
-          "cost": [
-            {
-              "color": "blue",
-              "amount": 1
-            },
-            {
-              "color": "red",
-              "amount": 1
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": []
-        }
-      ],
-      "effect_ids": [
-        "hBP03-050.art.1",
-        "hBP03-050.extra.1"
-      ]
-    },
-    "hBP08-037": {
-      "card_id": "hBP08-037",
-      "name_ja": "モココ・アビスガード",
-      "card_type": "holomem",
-      "colors": [
-        "red"
-      ],
-      "hp": 170,
-      "life": null,
-      "bloom_level": "1st",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 1,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Advent",
-        "#ケモミミ"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP08-037.art.1",
-          "name_ja": "がんBAUるねー！",
-          "base_damage": 30,
-          "cost": [
-            {
-              "color": "red",
-              "amount": 2
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": [
-            "hBP08-037.art.1"
-          ]
-        }
-      ],
-      "effect_ids": [
-        "hBP08-037.bloom",
-        "hBP08-037.art.1"
-      ]
-    },
-    "hBP03-037": {
-      "card_id": "hBP03-037",
-      "name_ja": "モココ・アビスガード",
-      "card_type": "holomem",
-      "colors": [
-        "red"
-      ],
-      "hp": 80,
-      "life": null,
-      "bloom_level": "debut",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 0,
-      "copy_limit": 50,
-      "tags_ja": [
-        "#EN",
-        "#Advent",
-        "#ケモミミ"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP03-037.art.1",
-          "name_ja": "フワワじゃないよ、モココだよ",
-          "base_damage": 20,
-          "cost": [
-            {
-              "color": "colorless",
-              "amount": 1
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": [
-            "hBP03-037.art.1"
-          ]
-        }
-      ],
-      "effect_ids": [
-        "hBP03-037.art.1"
-      ]
-    },
-    "hSD12-013": {
-      "card_id": "hSD12-013",
-      "name_ja": "モココ・アビスガード",
-      "card_type": "holomem",
-      "colors": [
-        "red"
-      ],
-      "hp": 130,
-      "life": null,
-      "bloom_level": "debut",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 1,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Advent",
-        "#ケモミミ"
-      ],
-      "arts": [
-        {
-          "art_id": "hSD12-013.art.1",
-          "name_ja": "ほんまにほんま～！！",
-          "base_damage": 30,
-          "cost": [
-            {
-              "color": "colorless",
-              "amount": 1
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": []
-        }
-      ],
-      "effect_ids": [
-        "hSD12-013.collab"
-      ]
-    },
-    "hBP08-034": {
-      "card_id": "hBP08-034",
-      "name_ja": "モココ・アビスガード",
-      "card_type": "holomem",
-      "colors": [
-        "red"
-      ],
-      "hp": 120,
-      "life": null,
-      "bloom_level": "debut",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 0,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Advent",
-        "#ケモミミ"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP08-034.art.1",
-          "name_ja": "あなたのもこもこなモココ",
-          "base_damage": 30,
-          "cost": [
-            {
-              "color": "colorless",
-              "amount": 1
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": []
-        }
-      ],
-      "effect_ids": [
-        "hBP08-034.collab"
-      ]
-    },
-    "hBP08-055": {
-      "card_id": "hBP08-055",
-      "name_ja": "フワワ・アビスガード",
-      "card_type": "holomem",
-      "colors": [
-        "blue"
-      ],
-      "hp": 110,
-      "life": null,
-      "bloom_level": "debut",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 1,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Advent",
-        "#ケモミミ"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP08-055.art.1",
-          "name_ja": "あなたのふわふわなフワワ",
-          "base_damage": 20,
-          "cost": [
-            {
-              "color": "blue",
-              "amount": 1
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": [
-            "hBP08-055.art.1"
-          ]
-        }
-      ],
-      "effect_ids": [
-        "hBP08-055.collab",
-        "hBP08-055.art.1"
-      ]
-    },
-    "hBP03-040": {
-      "card_id": "hBP03-040",
-      "name_ja": "フワワ・アビスガード",
-      "card_type": "holomem",
-      "colors": [
-        "blue"
-      ],
-      "hp": 100,
-      "life": null,
-      "bloom_level": "debut",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 1,
-      "copy_limit": 50,
-      "tags_ja": [
-        "#EN",
-        "#Advent",
-        "#ケモミミ"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP03-040.art.1",
-          "name_ja": "チワワじゃないよ、フワワだよ",
-          "base_damage": 30,
-          "cost": [
-            {
-              "color": "colorless",
-              "amount": 1
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": []
-        }
-      ],
-      "effect_ids": []
-    },
-    "hBP08-059": {
-      "card_id": "hBP08-059",
-      "name_ja": "フワワ・アビスガード",
-      "card_type": "holomem",
-      "colors": [
-        "blue"
-      ],
-      "hp": 210,
-      "life": null,
-      "bloom_level": "2nd",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 2,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Advent",
-        "#ケモミミ"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP08-059.art.1",
-          "name_ja": "ふわふわバウンダリースパナー",
-          "base_damage": 80,
-          "cost": [
-            {
-              "color": "blue",
-              "amount": 3
-            }
-          ],
-          "color_bonus": {
-            "target_color": "white",
-            "damage": 50
-          },
-          "effect_ids": [
-            "hBP08-059.art.1"
-          ]
-        }
-      ],
-      "effect_ids": [
-        "hBP08-059.gift",
-        "hBP08-059.art.1"
-      ]
-    },
-    "hBP01-104": {
-      "card_id": "hBP01-104",
-      "name_ja": "ふつうのパソコン",
-      "card_type": "support",
-      "colors": [
-        "colorless"
-      ],
-      "hp": null,
-      "life": null,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": "item",
-      "baton_pass_cost": null,
-      "copy_limit": 4,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hBP01-104.ability.1"
-      ]
-    },
-    "hBP05-074": {
-      "card_id": "hBP05-074",
-      "name_ja": "フレンドリーパソコン",
-      "card_type": "support",
-      "colors": [
-        "colorless"
-      ],
-      "hp": null,
-      "life": null,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": "item",
-      "baton_pass_cost": null,
-      "copy_limit": 4,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hBP05-074.ability.1"
-      ]
-    },
-    "hBP08-057": {
-      "card_id": "hBP08-057",
-      "name_ja": "フワワ・アビスガード",
-      "card_type": "holomem",
-      "colors": [
-        "blue"
-      ],
-      "hp": 180,
-      "life": null,
-      "bloom_level": "1st",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 1,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Advent",
-        "#ケモミミ"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP08-057.art.1",
-          "name_ja": "寄り添うふたり",
-          "base_damage": 30,
-          "cost": [
-            {
-              "color": "blue",
-              "amount": 1
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": [
-            "hBP08-057.art.1"
-          ]
-        }
-      ],
-      "effect_ids": [
-        "hBP08-057.collab",
-        "hBP08-057.art.1"
-      ]
-    },
-    "hBP08-092": {
-      "card_id": "hBP08-092",
-      "name_ja": "思い出のドーナツショップ",
-      "card_type": "support",
-      "colors": [
-        "colorless"
-      ],
-      "hp": null,
-      "life": null,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": true,
-      "support_subtype": "event",
-      "baton_pass_cost": null,
-      "copy_limit": 4,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hBP08-092.ability.1"
-      ]
-    },
-    "hBP06-090": {
-      "card_id": "hBP06-090",
-      "name_ja": "ブルームステージ",
-      "card_type": "support",
-      "colors": [
-        "colorless"
-      ],
-      "hp": null,
-      "life": null,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": true,
-      "support_subtype": "event",
-      "baton_pass_cost": null,
-      "copy_limit": 4,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hBP06-090.ability.1"
-      ]
-    },
-    "hY03-001": {
-      "card_id": "hY03-001",
-      "name_ja": "赤エール",
-      "card_type": "cheer",
-      "colors": [
-        "red"
-      ],
-      "hp": null,
-      "life": null,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": null,
-      "copy_limit": 20,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hY03-001.ability.1"
-      ]
-    },
-    "hBP08-001": {
-      "card_id": "hBP08-001",
-      "name_ja": "IRyS",
-      "card_type": "oshi",
-      "colors": [
-        "white"
-      ],
-      "hp": null,
-      "life": 5,
-      "bloom_level": null,
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": null,
-      "copy_limit": 1,
-      "tags_ja": [],
-      "arts": [],
-      "effect_ids": [
-        "hBP08-001.oshi",
-        "hBP08-001.sp_oshi"
-      ]
-    },
     "hBP01-028": {
       "card_id": "hBP01-028",
       "name_ja": "IRyS",
@@ -876,126 +38,6 @@
         }
       ],
       "effect_ids": []
-    },
-    "hBP08-009": {
-      "card_id": "hBP08-009",
-      "name_ja": "IRyS",
-      "card_type": "holomem",
-      "colors": [
-        "white"
-      ],
-      "hp": 110,
-      "life": null,
-      "bloom_level": "debut",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 1,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Promise",
-        "#歌"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP08-009.art.1",
-          "name_ja": "あたしはもっと深いところを見てるの",
-          "base_damage": 20,
-          "cost": [
-            {
-              "color": "colorless",
-              "amount": 1
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": []
-        }
-      ],
-      "effect_ids": [
-        "hBP08-009.collab"
-      ]
-    },
-    "hBP08-008": {
-      "card_id": "hBP08-008",
-      "name_ja": "IRyS",
-      "card_type": "holomem",
-      "colors": [
-        "white"
-      ],
-      "hp": 130,
-      "life": null,
-      "bloom_level": "debut",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 1,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Promise",
-        "#歌"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP08-008.art.1",
-          "name_ja": "芽吹く春",
-          "base_damage": 30,
-          "cost": [
-            {
-              "color": "colorless",
-              "amount": 1
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": []
-        }
-      ],
-      "effect_ids": [
-        "hBP08-008.collab"
-      ]
-    },
-    "hBP08-011": {
-      "card_id": "hBP08-011",
-      "name_ja": "IRyS",
-      "card_type": "holomem",
-      "colors": [
-        "white"
-      ],
-      "hp": 170,
-      "life": null,
-      "bloom_level": "1st",
-      "is_buzz": false,
-      "limited": false,
-      "support_subtype": null,
-      "baton_pass_cost": 1,
-      "copy_limit": 4,
-      "tags_ja": [
-        "#EN",
-        "#Promise",
-        "#歌"
-      ],
-      "arts": [
-        {
-          "art_id": "hBP08-011.art.1",
-          "name_ja": "Hot Ending",
-          "base_damage": 30,
-          "cost": [
-            {
-              "color": "colorless",
-              "amount": 1
-            }
-          ],
-          "color_bonus": null,
-          "effect_ids": [
-            "hBP08-011.art.1"
-          ]
-        }
-      ],
-      "effect_ids": [
-        "hBP08-011.collab",
-        "hBP08-011.art.1"
-      ]
     },
     "hBP01-030": {
       "card_id": "hBP01-030",
@@ -1114,6 +156,711 @@
         "hBP01-094.bloom"
       ]
     },
+    "hBP01-104": {
+      "card_id": "hBP01-104",
+      "name_ja": "ふつうのパソコン",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "item",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP01-104.ability.1"
+      ]
+    },
+    "hBP01-108": {
+      "card_id": "hBP01-108",
+      "name_ja": "じゃあ敵だね",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP01-108.ability.1"
+      ]
+    },
+    "hBP02-024": {
+      "card_id": "hBP02-024",
+      "name_ja": "大神ミオ",
+      "card_type": "holomem",
+      "colors": [
+        "green"
+      ],
+      "hp": 90,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 50,
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP02-024.art.1",
+          "name_ja": "うちうち、うちだよ～大神ミオだよ～",
+          "base_damage": 10,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP02-024.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP02-024.art.1",
+        "hBP02-024.extra.1"
+      ]
+    },
+    "hBP02-026": {
+      "card_id": "hBP02-026",
+      "name_ja": "大神ミオ",
+      "card_type": "holomem",
+      "colors": [
+        "green"
+      ],
+      "hp": 100,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP02-026.art.1",
+          "name_ja": "今年も見守っててね！",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP02-026.bloom"
+      ]
+    },
+    "hBP03-037": {
+      "card_id": "hBP03-037",
+      "name_ja": "モココ・アビスガード",
+      "card_type": "holomem",
+      "colors": [
+        "red"
+      ],
+      "hp": 80,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 0,
+      "copy_limit": 50,
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP03-037.art.1",
+          "name_ja": "フワワじゃないよ、モココだよ",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP03-037.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP03-037.art.1"
+      ]
+    },
+    "hBP03-038": {
+      "card_id": "hBP03-038",
+      "name_ja": "モココ・アビスガード",
+      "card_type": "holomem",
+      "colors": [
+        "red"
+      ],
+      "hp": 130,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 0,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP03-038.art.1",
+          "name_ja": "モココとドーナツクッキング",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP03-038.bloom"
+      ]
+    },
+    "hBP03-040": {
+      "card_id": "hBP03-040",
+      "name_ja": "フワワ・アビスガード",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
+      ],
+      "hp": 100,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 50,
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP03-040.art.1",
+          "name_ja": "チワワじゃないよ、フワワだよ",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": []
+    },
+    "hBP03-050": {
+      "card_id": "hBP03-050",
+      "name_ja": "FUWAMOCO",
+      "extra_names": [
+        "フワワ・アビスガード",
+        "モココ・アビスガード"
+      ],
+      "card_type": "holomem",
+      "colors": [
+        "blue",
+        "red"
+      ],
+      "hp": 150,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP03-050.art.1",
+          "name_ja": "魔界乃番犬シスターズ",
+          "base_damage": 40,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 2
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP03-050.art.1"
+          ]
+        },
+        {
+          "art_id": "hBP03-050.art.2",
+          "name_ja": "2人揃ってFUWAMOCOです！",
+          "base_damage": 60,
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            },
+            {
+              "color": "red",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP03-050.art.1",
+        "hBP03-050.extra.1"
+      ]
+    },
+    "hBP03-088": {
+      "card_id": "hBP03-088",
+      "name_ja": "凸待ち",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP03-088.ability.1"
+      ]
+    },
+    "hBP04-020": {
+      "card_id": "hBP04-020",
+      "name_ja": "儒烏風亭らでん",
+      "card_type": "holomem",
+      "colors": [
+        "green"
+      ],
+      "hp": 110,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 50,
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP04-020.art.1",
+          "name_ja": "儒烏風亭一門は前座見習い！",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        },
+        {
+          "art_id": "hBP04-020.art.2",
+          "name_ja": "儒烏風亭らでんでございます！",
+          "base_damage": 40,
+          "cost": [
+            {
+              "color": "green",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP04-020.extra.1"
+      ]
+    },
+    "hBP04-043": {
+      "card_id": "hBP04-043",
+      "name_ja": "雪花ラミィ",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
+      ],
+      "hp": 90,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 50,
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP04-043.art.1",
+          "name_ja": "こんらみ～",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP04-043.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP04-043.art.1",
+        "hBP04-043.extra.1"
+      ]
+    },
+    "hBP04-050": {
+      "card_id": "hBP04-050",
+      "name_ja": "シオリ・ノヴェラ",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
+      ],
+      "hp": 110,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 50,
+      "tags_ja": [
+        "#EN",
+        "#Advent"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP04-050.art.1",
+          "name_ja": "しおり～ん！",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP04-050.extra.1"
+      ]
+    },
+    "hBP05-074": {
+      "card_id": "hBP05-074",
+      "name_ja": "フレンドリーパソコン",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "item",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP05-074.ability.1"
+      ]
+    },
+    "hBP05-080": {
+      "card_id": "hBP05-080",
+      "name_ja": "SorAZセレブレーション",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP05-080.ability.1"
+      ]
+    },
+    "hBP06-087": {
+      "card_id": "hBP06-087",
+      "name_ja": "しめじダンス",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#きのこ"
+      ],
+      "arts": [],
+      "effect_ids": [
+        "hBP06-087.ability.1"
+      ]
+    },
+    "hBP06-090": {
+      "card_id": "hBP06-090",
+      "name_ja": "ブルームステージ",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP06-090.ability.1"
+      ]
+    },
+    "hBP07-003": {
+      "card_id": "hBP07-003",
+      "name_ja": "大神ミオ",
+      "card_type": "oshi",
+      "colors": [
+        "green"
+      ],
+      "hp": null,
+      "life": 5,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "copy_limit": 1,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP07-003.oshi",
+        "hBP07-003.sp_oshi"
+      ]
+    },
+    "hBP07-023": {
+      "card_id": "hBP07-023",
+      "name_ja": "大神ミオ",
+      "card_type": "holomem",
+      "colors": [
+        "green"
+      ],
+      "hp": 120,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP07-023.art.1",
+          "name_ja": "MIOON!",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP07-023.collab"
+      ]
+    },
+    "hBP07-027": {
+      "card_id": "hBP07-027",
+      "name_ja": "大神ミオ",
+      "card_type": "holomem",
+      "colors": [
+        "green"
+      ],
+      "hp": 160,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP07-027.art.1",
+          "name_ja": "女王陛下と呼びなさい",
+          "base_damage": 70,
+          "cost": [
+            {
+              "color": "green",
+              "amount": 2
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP07-027.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP07-027.bloom",
+        "hBP07-027.art.1"
+      ]
+    },
+    "hBP07-028": {
+      "card_id": "hBP07-028",
+      "name_ja": "大神ミオ",
+      "card_type": "holomem",
+      "colors": [
+        "green"
+      ],
+      "hp": 200,
+      "life": null,
+      "bloom_level": "2nd",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP07-028.art.1",
+          "name_ja": "天まで届け、みんなの願い",
+          "base_damage": 90,
+          "cost": [
+            {
+              "color": "green",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": {
+            "target_color": "blue",
+            "damage": 50
+          },
+          "effect_ids": [
+            "hBP07-028.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP07-028.collab",
+        "hBP07-028.art.1"
+      ]
+    },
     "hBP07-055": {
       "card_id": "hBP07-055",
       "name_ja": "オーロ・クロニー",
@@ -1157,6 +904,362 @@
       ],
       "effect_ids": [
         "hBP07-055.bloom"
+      ]
+    },
+    "hBP07-091": {
+      "card_id": "hBP07-091",
+      "name_ja": "ライブスタッフ",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "staff",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP07-091.ability.1"
+      ]
+    },
+    "hBP07-094": {
+      "card_id": "hBP07-094",
+      "name_ja": "ギリわるロボ",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP07-094.ability.1"
+      ]
+    },
+    "hBP07-097": {
+      "card_id": "hBP07-097",
+      "name_ja": "時の支配者 -Promise-",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP07-097.ability.1"
+      ]
+    },
+    "hBP07-098": {
+      "card_id": "hBP07-098",
+      "name_ja": "ビッグゴッドミオーンの占い",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP07-098.ability.1"
+      ]
+    },
+    "hBP07-106": {
+      "card_id": "hBP07-106",
+      "name_ja": "ハトタウロス",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "mascot",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#白上'sキャラクター"
+      ],
+      "arts": [],
+      "effect_ids": [
+        "hBP07-106.ability.1"
+      ]
+    },
+    "hBP08-001": {
+      "card_id": "hBP08-001",
+      "name_ja": "IRyS",
+      "card_type": "oshi",
+      "colors": [
+        "white"
+      ],
+      "hp": null,
+      "life": 5,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "copy_limit": 1,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP08-001.oshi",
+        "hBP08-001.sp_oshi"
+      ]
+    },
+    "hBP08-003": {
+      "card_id": "hBP08-003",
+      "name_ja": "FUWAMOCO",
+      "card_type": "oshi",
+      "colors": [
+        "red"
+      ],
+      "hp": null,
+      "life": 5,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "copy_limit": 1,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP08-003.stage_skill",
+        "hBP08-003.oshi"
+      ]
+    },
+    "hBP08-008": {
+      "card_id": "hBP08-008",
+      "name_ja": "IRyS",
+      "card_type": "holomem",
+      "colors": [
+        "white"
+      ],
+      "hp": 130,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP08-008.art.1",
+          "name_ja": "芽吹く春",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP08-008.collab"
+      ]
+    },
+    "hBP08-009": {
+      "card_id": "hBP08-009",
+      "name_ja": "IRyS",
+      "card_type": "holomem",
+      "colors": [
+        "white"
+      ],
+      "hp": 110,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP08-009.art.1",
+          "name_ja": "あたしはもっと深いところを見てるの",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP08-009.collab"
+      ]
+    },
+    "hBP08-010": {
+      "card_id": "hBP08-010",
+      "name_ja": "IRyS",
+      "card_type": "holomem",
+      "colors": [
+        "white"
+      ],
+      "hp": 130,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP08-010.art.1",
+          "name_ja": "I am Lightning Speed",
+          "base_damage": 40,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP08-010.bloom"
+      ]
+    },
+    "hBP08-011": {
+      "card_id": "hBP08-011",
+      "name_ja": "IRyS",
+      "card_type": "holomem",
+      "colors": [
+        "white"
+      ],
+      "hp": 170,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP08-011.art.1",
+          "name_ja": "Hot Ending",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP08-011.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP08-011.collab",
+        "hBP08-011.art.1"
+      ]
+    },
+    "hBP08-012": {
+      "card_id": "hBP08-012",
+      "name_ja": "IRyS",
+      "card_type": "holomem",
+      "colors": [
+        "white"
+      ],
+      "hp": 160,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP08-012.art.1",
+          "name_ja": "片や天使 片や悪魔",
+          "base_damage": 50,
+          "cost": [
+            {
+              "color": "white",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP08-012.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP08-012.bloom",
+        "hBP08-012.art.1"
       ]
     },
     "hBP08-014": {
@@ -1208,6 +1311,1254 @@
         "hBP08-014.art.1"
       ]
     },
+    "hBP08-034": {
+      "card_id": "hBP08-034",
+      "name_ja": "モココ・アビスガード",
+      "card_type": "holomem",
+      "colors": [
+        "red"
+      ],
+      "hp": 120,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 0,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP08-034.art.1",
+          "name_ja": "あなたのもこもこなモココ",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP08-034.collab"
+      ]
+    },
+    "hBP08-037": {
+      "card_id": "hBP08-037",
+      "name_ja": "モココ・アビスガード",
+      "card_type": "holomem",
+      "colors": [
+        "red"
+      ],
+      "hp": 170,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP08-037.art.1",
+          "name_ja": "がんBAUるねー！",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "red",
+              "amount": 2
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP08-037.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP08-037.bloom",
+        "hBP08-037.art.1"
+      ]
+    },
+    "hBP08-039": {
+      "card_id": "hBP08-039",
+      "name_ja": "モココ・アビスガード",
+      "card_type": "holomem",
+      "colors": [
+        "red"
+      ],
+      "hp": 200,
+      "life": null,
+      "bloom_level": "2nd",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP08-039.art.1",
+          "name_ja": "もこもこバウンティハンター",
+          "base_damage": 90,
+          "cost": [
+            {
+              "color": "red",
+              "amount": 3
+            }
+          ],
+          "color_bonus": {
+            "target_color": "purple",
+            "damage": 50
+          },
+          "effect_ids": [
+            "hBP08-039.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP08-039.bloom",
+        "hBP08-039.art.1"
+      ]
+    },
+    "hBP08-055": {
+      "card_id": "hBP08-055",
+      "name_ja": "フワワ・アビスガード",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
+      ],
+      "hp": 110,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP08-055.art.1",
+          "name_ja": "あなたのふわふわなフワワ",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP08-055.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP08-055.collab",
+        "hBP08-055.art.1"
+      ]
+    },
+    "hBP08-057": {
+      "card_id": "hBP08-057",
+      "name_ja": "フワワ・アビスガード",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
+      ],
+      "hp": 180,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP08-057.art.1",
+          "name_ja": "寄り添うふたり",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP08-057.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP08-057.collab",
+        "hBP08-057.art.1"
+      ]
+    },
+    "hBP08-059": {
+      "card_id": "hBP08-059",
+      "name_ja": "フワワ・アビスガード",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
+      ],
+      "hp": 210,
+      "life": null,
+      "bloom_level": "2nd",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP08-059.art.1",
+          "name_ja": "ふわふわバウンダリースパナー",
+          "base_damage": 80,
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 3
+            }
+          ],
+          "color_bonus": {
+            "target_color": "white",
+            "damage": 50
+          },
+          "effect_ids": [
+            "hBP08-059.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP08-059.gift",
+        "hBP08-059.art.1"
+      ]
+    },
+    "hBP08-092": {
+      "card_id": "hBP08-092",
+      "name_ja": "思い出のドーナツショップ",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP08-092.ability.1"
+      ]
+    },
+    "hBP08-101": {
+      "card_id": "hBP08-101",
+      "name_ja": "We are ReGLOSS",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP08-101.ability.1"
+      ]
+    },
+    "hBP08-105": {
+      "card_id": "hBP08-105",
+      "name_ja": "Bloom＆Gloom",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "mascot",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP08-105.ability.1"
+      ]
+    },
+    "hBP08-106": {
+      "card_id": "hBP08-106",
+      "name_ja": "GuyRyS",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "fan",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP08-106.ability.1"
+      ]
+    },
+    "hBP09-006": {
+      "card_id": "hBP09-006",
+      "name_ja": "綺々羅々ヴィヴィ",
+      "card_type": "oshi",
+      "colors": [
+        "purple"
+      ],
+      "hp": null,
+      "life": 5,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "copy_limit": 1,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP09-006.oshi",
+        "hBP09-006.sp_oshi"
+      ]
+    },
+    "hBP09-007": {
+      "card_id": "hBP09-007",
+      "name_ja": "雪花ラミィ",
+      "card_type": "oshi",
+      "colors": [
+        "yellow"
+      ],
+      "hp": null,
+      "life": 5,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "copy_limit": 1,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP09-007.stage_skill",
+        "hBP09-007.oshi"
+      ]
+    },
+    "hBP09-032": {
+      "card_id": "hBP09-032",
+      "name_ja": "大神ミオ",
+      "card_type": "holomem",
+      "colors": [
+        "green"
+      ],
+      "hp": 100,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-032.art.1",
+          "name_ja": "いってみぉーん",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "green",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP09-032.collab"
+      ]
+    },
+    "hBP09-033": {
+      "card_id": "hBP09-033",
+      "name_ja": "大神ミオ",
+      "card_type": "holomem",
+      "colors": [
+        "green"
+      ],
+      "hp": 170,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-033.art.1",
+          "name_ja": "火照る湯あみ",
+          "base_damage": 50,
+          "cost": [
+            {
+              "color": "green",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP09-033.bloom"
+      ]
+    },
+    "hBP09-035": {
+      "card_id": "hBP09-035",
+      "name_ja": "大神ミオ",
+      "card_type": "holomem",
+      "colors": [
+        "green"
+      ],
+      "hp": 210,
+      "life": null,
+      "bloom_level": "2nd",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-035.art.1",
+          "name_ja": "料理は愛情",
+          "base_damage": 180,
+          "cost": [
+            {
+              "color": "green",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 3
+            }
+          ],
+          "color_bonus": {
+            "target_color": "blue",
+            "damage": 50
+          },
+          "effect_ids": [
+            "hBP09-035.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP09-035.bloom",
+        "hBP09-035.art.1"
+      ]
+    },
+    "hBP09-064": {
+      "card_id": "hBP09-064",
+      "name_ja": "綺々羅々ヴィヴィ",
+      "card_type": "holomem",
+      "colors": [
+        "purple"
+      ],
+      "hp": 130,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-064.art.1",
+          "name_ja": "もう離せへんで～",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "purple",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP09-064.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP09-064.art.1"
+      ]
+    },
+    "hBP09-065": {
+      "card_id": "hBP09-065",
+      "name_ja": "綺々羅々ヴィヴィ",
+      "card_type": "holomem",
+      "colors": [
+        "purple"
+      ],
+      "hp": 120,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-065.art.1",
+          "name_ja": "喜んでくれたらヴィヴィもうれしい！",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP09-065.collab"
+      ]
+    },
+    "hBP09-066": {
+      "card_id": "hBP09-066",
+      "name_ja": "綺々羅々ヴィヴィ",
+      "card_type": "holomem",
+      "colors": [
+        "purple"
+      ],
+      "hp": 160,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-066.art.1",
+          "name_ja": "買い物つきあってー！",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "purple",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP09-066.collab"
+      ]
+    },
+    "hBP09-067": {
+      "card_id": "hBP09-067",
+      "name_ja": "綺々羅々ヴィヴィ",
+      "card_type": "holomem",
+      "colors": [
+        "purple"
+      ],
+      "hp": 130,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-067.art.1",
+          "name_ja": "早くこっちに来て～",
+          "base_damage": 50,
+          "cost": [
+            {
+              "color": "purple",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP09-067.bloom"
+      ]
+    },
+    "hBP09-068": {
+      "card_id": "hBP09-068",
+      "name_ja": "綺々羅々ヴィヴィ",
+      "card_type": "holomem",
+      "colors": [
+        "purple"
+      ],
+      "hp": 170,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-068.art.1",
+          "name_ja": "コスメへのこだわり",
+          "base_damage": 40,
+          "cost": [
+            {
+              "color": "purple",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        },
+        {
+          "art_id": "hBP09-068.art.2",
+          "name_ja": "これ、試してみようかな",
+          "base_damage": 60,
+          "cost": [
+            {
+              "color": "purple",
+              "amount": 2
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP09-068.art.2"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP09-068.art.2"
+      ]
+    },
+    "hBP09-070": {
+      "card_id": "hBP09-070",
+      "name_ja": "綺々羅々ヴィヴィ",
+      "card_type": "holomem",
+      "colors": [
+        "purple"
+      ],
+      "hp": 200,
+      "life": null,
+      "bloom_level": "2nd",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-070.art.1",
+          "name_ja": "ヴィヴェイシャスヴィジョン",
+          "base_damage": 120,
+          "cost": [
+            {
+              "color": "purple",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 2
+            }
+          ],
+          "color_bonus": {
+            "target_color": "yellow",
+            "damage": 50
+          },
+          "effect_ids": [
+            "hBP09-070.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP09-070.gift",
+        "hBP09-070.art.1"
+      ]
+    },
+    "hBP09-077": {
+      "card_id": "hBP09-077",
+      "name_ja": "雪花ラミィ",
+      "card_type": "holomem",
+      "colors": [
+        "yellow"
+      ],
+      "hp": 130,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-077.art.1",
+          "name_ja": "待った？",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "yellow",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP09-077.collab"
+      ]
+    },
+    "hBP09-078": {
+      "card_id": "hBP09-078",
+      "name_ja": "雪花ラミィ",
+      "card_type": "holomem",
+      "colors": [
+        "yellow"
+      ],
+      "hp": 130,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-078.art.1",
+          "name_ja": "晩酌のお誘い",
+          "base_damage": 10,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP09-078.collab"
+      ]
+    },
+    "hBP09-079": {
+      "card_id": "hBP09-079",
+      "name_ja": "雪花ラミィ",
+      "card_type": "holomem",
+      "colors": [
+        "yellow"
+      ],
+      "hp": 160,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-079.art.1",
+          "name_ja": "令嬢のウィンク",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP09-079.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP09-079.bloom",
+        "hBP09-079.art.1"
+      ]
+    },
+    "hBP09-080": {
+      "card_id": "hBP09-080",
+      "name_ja": "雪花ラミィ",
+      "card_type": "holomem",
+      "colors": [
+        "yellow"
+      ],
+      "hp": 190,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-080.art.1",
+          "name_ja": "ラミィしか愛せないんじゃないの？",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP09-080.collab"
+      ]
+    },
+    "hBP09-081": {
+      "card_id": "hBP09-081",
+      "name_ja": "雪花ラミィ",
+      "card_type": "holomem",
+      "colors": [
+        "yellow"
+      ],
+      "hp": 170,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-081.art.1",
+          "name_ja": "んー！ うますぎるー！",
+          "base_damage": 60,
+          "cost": [
+            {
+              "color": "yellow",
+              "amount": 2
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP09-081.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP09-081.gift",
+        "hBP09-081.art.1"
+      ]
+    },
+    "hBP09-082": {
+      "card_id": "hBP09-082",
+      "name_ja": "雪花ラミィ",
+      "card_type": "holomem",
+      "colors": [
+        "yellow"
+      ],
+      "hp": 200,
+      "life": null,
+      "bloom_level": "2nd",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-082.art.1",
+          "name_ja": "この後は至福の一杯で",
+          "base_damage": 130,
+          "cost": [
+            {
+              "color": "yellow",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 2
+            }
+          ],
+          "color_bonus": {
+            "target_color": "blue",
+            "damage": 50
+          },
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP09-082.bloom"
+      ]
+    },
+    "hBP09-083": {
+      "card_id": "hBP09-083",
+      "name_ja": "雪花ラミィ",
+      "card_type": "holomem",
+      "colors": [
+        "yellow"
+      ],
+      "hp": 200,
+      "life": null,
+      "bloom_level": "2nd",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP09-083.art.1",
+          "name_ja": "酒、酒、つまみ、酒、酒、酒！",
+          "base_damage": 160,
+          "cost": [
+            {
+              "color": "yellow",
+              "amount": 1
+            }
+          ],
+          "color_bonus": {
+            "target_color": "white",
+            "damage": 50
+          },
+          "effect_ids": [
+            "hBP09-083.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP09-083.gift",
+        "hBP09-083.art.1"
+      ]
+    },
+    "hBP09-090": {
+      "card_id": "hBP09-090",
+      "name_ja": "コラボパソコン",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "item",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP09-090.ability.1"
+      ]
+    },
+    "hBP09-092": {
+      "card_id": "hBP09-092",
+      "name_ja": "雨の日ヴィヴィ",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP09-092.ability.1"
+      ]
+    },
+    "hBP09-093": {
+      "card_id": "hBP09-093",
+      "name_ja": "応援するホロリス",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP09-093.ability.1"
+      ]
+    },
+    "hBP09-095": {
+      "card_id": "hBP09-095",
+      "name_ja": "君に乾杯",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#ラミィのお酒"
+      ],
+      "arts": [],
+      "effect_ids": [
+        "hBP09-095.ability.1"
+      ]
+    },
+    "hBP09-105": {
+      "card_id": "hBP09-105",
+      "name_ja": "BIG3",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP09-105.ability.1"
+      ]
+    },
+    "hBP09-109": {
+      "card_id": "hBP09-109",
+      "name_ja": "メイクアップ",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "tool",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP09-109.ability.1"
+      ]
+    },
+    "hBP09-110": {
+      "card_id": "hBP09-110",
+      "name_ja": "雪夜月",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "tool",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#ラミィのお酒"
+      ],
+      "arts": [],
+      "effect_ids": [
+        "hBP09-110.ability.1"
+      ]
+    },
+    "hBP10-004": {
+      "card_id": "hBP10-004",
+      "name_ja": "儒烏風亭らでん",
+      "card_type": "oshi",
+      "colors": [
+        "blue"
+      ],
+      "hp": null,
+      "life": 5,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "copy_limit": 1,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hBP10-004.stage_skill",
+        "hBP10-004.oshi"
+      ]
+    },
     "hBP10-018": {
       "card_id": "hBP10-018",
       "name_ja": "IRyS",
@@ -1253,31 +2604,72 @@
         "hBP10-018.art.1"
       ]
     },
-    "hBP08-010": {
-      "card_id": "hBP08-010",
-      "name_ja": "IRyS",
+    "hBP10-046": {
+      "card_id": "hBP10-046",
+      "name_ja": "儒烏風亭らでん",
       "card_type": "holomem",
       "colors": [
-        "white"
+        "blue"
       ],
       "hp": 130,
       "life": null,
-      "bloom_level": "1st",
+      "bloom_level": "debut",
       "is_buzz": false,
       "limited": false,
       "support_subtype": null,
       "baton_pass_cost": 1,
       "copy_limit": 4,
       "tags_ja": [
-        "#EN",
-        "#Promise",
-        "#歌"
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
       ],
       "arts": [
         {
-          "art_id": "hBP08-010.art.1",
-          "name_ja": "I am Lightning Speed",
-          "base_damage": 40,
+          "art_id": "hBP10-046.art.1",
+          "name_ja": "仲良くやろうじゃありませんか",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP10-046.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP10-046.art.1"
+      ]
+    },
+    "hBP10-047": {
+      "card_id": "hBP10-047",
+      "name_ja": "儒烏風亭らでん",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
+      ],
+      "hp": 120,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP10-047.art.1",
+          "name_ja": "解説開始",
+          "base_damage": 20,
           "cost": [
             {
               "color": "colorless",
@@ -1289,15 +2681,57 @@
         }
       ],
       "effect_ids": [
-        "hBP08-010.bloom"
+        "hBP10-047.collab"
       ]
     },
-    "hBP08-012": {
-      "card_id": "hBP08-012",
-      "name_ja": "IRyS",
+    "hBP10-048": {
+      "card_id": "hBP10-048",
+      "name_ja": "儒烏風亭らでん",
       "card_type": "holomem",
       "colors": [
-        "white"
+        "blue"
+      ],
+      "hp": 170,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP10-048.art.1",
+          "name_ja": "風流な返礼",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP10-048.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP10-048.collab",
+        "hBP10-048.art.1"
+      ]
+    },
+    "hBP10-049": {
+      "card_id": "hBP10-049",
+      "name_ja": "儒烏風亭らでん",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
       ],
       "hp": 160,
       "life": null,
@@ -1308,18 +2742,18 @@
       "baton_pass_cost": 1,
       "copy_limit": 4,
       "tags_ja": [
-        "#EN",
-        "#Promise",
-        "#歌"
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
       ],
       "arts": [
         {
-          "art_id": "hBP08-012.art.1",
-          "name_ja": "片や天使 片や悪魔",
-          "base_damage": 50,
+          "art_id": "hBP10-049.art.1",
+          "name_ja": "革新の体現者",
+          "base_damage": 40,
           "cost": [
             {
-              "color": "white",
+              "color": "blue",
               "amount": 1
             },
             {
@@ -1329,18 +2763,243 @@
           ],
           "color_bonus": null,
           "effect_ids": [
-            "hBP08-012.art.1"
+            "hBP10-049.art.1"
           ]
         }
       ],
       "effect_ids": [
-        "hBP08-012.bloom",
-        "hBP08-012.art.1"
+        "hBP10-049.gift",
+        "hBP10-049.art.1"
       ]
     },
-    "hBP07-097": {
-      "card_id": "hBP07-097",
-      "name_ja": "時の支配者 -Promise-",
+    "hBP10-050": {
+      "card_id": "hBP10-050",
+      "name_ja": "儒烏風亭らでん",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
+      ],
+      "hp": 130,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP10-050.art.1",
+          "name_ja": "まだまだ語り足りません",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hBP10-050.bloom"
+      ]
+    },
+    "hBP10-051": {
+      "card_id": "hBP10-051",
+      "name_ja": "儒烏風亭らでん",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
+      ],
+      "hp": 200,
+      "life": null,
+      "bloom_level": "2nd",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP10-051.art.1",
+          "name_ja": "これを言うためにホロライブに入った！",
+          "base_damage": 60,
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": {
+            "target_color": "white",
+            "damage": 50
+          },
+          "effect_ids": [
+            "hBP10-051.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP10-051.collab",
+        "hBP10-051.art.1"
+      ]
+    },
+    "hBP10-052": {
+      "card_id": "hBP10-052",
+      "name_ja": "儒烏風亭らでん",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
+      ],
+      "hp": 220,
+      "life": null,
+      "bloom_level": "2nd",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP10-052.art.1",
+          "name_ja": "マジ雅じゃんそれ～！",
+          "base_damage": 120,
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 2
+            },
+            {
+              "color": "colorless",
+              "amount": 2
+            }
+          ],
+          "color_bonus": {
+            "target_color": "red",
+            "damage": 50
+          },
+          "effect_ids": [
+            "hBP10-052.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP10-052.gift",
+        "hBP10-052.art.1"
+      ]
+    },
+    "hBP10-068": {
+      "card_id": "hBP10-068",
+      "name_ja": "綺々羅々ヴィヴィ",
+      "card_type": "holomem",
+      "colors": [
+        "purple"
+      ],
+      "hp": 240,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": true,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "arts": [
+        {
+          "art_id": "hBP10-068.art.1",
+          "name_ja": "やーらし！",
+          "base_damage": 70,
+          "cost": [
+            {
+              "color": "purple",
+              "amount": 2
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hBP10-068.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hBP10-068.bloom",
+        "hBP10-068.art.1",
+        "hBP10-068.extra.1"
+      ]
+    },
+    "hBP10-093": {
+      "card_id": "hBP10-093",
+      "name_ja": "儒烏風亭らでんの博物館巡り",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#文化"
+      ],
+      "arts": [],
+      "effect_ids": [
+        "hBP10-093.ability.1"
+      ]
+    },
+    "hBP10-094": {
+      "card_id": "hBP10-094",
+      "name_ja": "儒烏風亭らでんの美術館巡り",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#文化"
+      ],
+      "arts": [],
+      "effect_ids": [
+        "hBP10-094.ability.1"
+      ]
+    },
+    "hBP10-095": {
+      "card_id": "hBP10-095",
+      "name_ja": "チキン温め会場",
       "card_type": "support",
       "colors": [
         "colorless"
@@ -1356,12 +3015,316 @@
       "tags_ja": [],
       "arts": [],
       "effect_ids": [
-        "hBP07-097.ability.1"
+        "hBP10-095.ability.1"
       ]
     },
-    "hBP07-091": {
-      "card_id": "hBP07-091",
-      "name_ja": "ライブスタッフ",
+    "hSD01-016": {
+      "card_id": "hSD01-016",
+      "name_ja": "春先のどか",
+      "card_type": "support",
+      "source_card_type_ja": "サポート・スタッフ・LIMITED",
+      "colors": [],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "staff",
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hSD01-016.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 16,
+        "available_record_ids": [
+          16,
+          185,
+          829
+        ]
+      }
+    },
+    "hSD01-017": {
+      "card_id": "hSD01-017",
+      "name_ja": "マネちゃん",
+      "card_type": "support",
+      "source_card_type_ja": "サポート・スタッフ・LIMITED",
+      "colors": [],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
+      "support_subtype": "staff",
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hSD01-017.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 17,
+        "available_record_ids": [
+          17,
+          505,
+          951
+        ]
+      }
+    },
+    "hSD01-018": {
+      "card_id": "hSD01-018",
+      "name_ja": "サブパソコン",
+      "card_type": "support",
+      "source_card_type_ja": "サポート・アイテム",
+      "colors": [],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": "item",
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hSD01-018.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 18,
+        "available_record_ids": [
+          18,
+          506,
+          842
+        ]
+      }
+    },
+    "hSD10-007": {
+      "card_id": "hSD10-007",
+      "name_ja": "綺々羅々ヴィヴィ",
+      "card_type": "holomem",
+      "colors": [
+        "purple"
+      ],
+      "hp": 120,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 50,
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD10-007.art.1",
+          "name_ja": "ん〜〜〜〜〜ッヴィヴィ〜！",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hSD10-007.extra.1"
+      ]
+    },
+    "hSD10-009": {
+      "card_id": "hSD10-009",
+      "name_ja": "綺々羅々ヴィヴィ",
+      "card_type": "holomem",
+      "colors": [
+        "purple"
+      ],
+      "hp": 200,
+      "life": null,
+      "bloom_level": "2nd",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 2,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD10-009.art.1",
+          "name_ja": "ヴィジランスヴィーナス",
+          "base_damage": 80,
+          "cost": [
+            {
+              "color": "purple",
+              "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": {
+            "target_color": "blue",
+            "damage": 50
+          },
+          "effect_ids": [
+            "hSD10-009.art.1"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hSD10-009.collab",
+        "hSD10-009.art.1"
+      ]
+    },
+    "hSD12-004": {
+      "card_id": "hSD12-004",
+      "name_ja": "シオリ・ノヴェラ",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
+      ],
+      "hp": 170,
+      "life": null,
+      "bloom_level": "1st",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Advent"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD12-004.art.1",
+          "name_ja": "不穏な忠告",
+          "base_damage": 20,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hSD12-004.art.1"
+          ]
+        },
+        {
+          "art_id": "hSD12-004.art.2",
+          "name_ja": "Just a Humble, Kind Witch",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "blue",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": [
+            "hSD12-004.art.2"
+          ]
+        }
+      ],
+      "effect_ids": [
+        "hSD12-004.art.1",
+        "hSD12-004.art.2"
+      ]
+    },
+    "hSD12-013": {
+      "card_id": "hSD12-013",
+      "name_ja": "モココ・アビスガード",
+      "card_type": "holomem",
+      "colors": [
+        "red"
+      ],
+      "hp": 130,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 1,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD12-013.art.1",
+          "name_ja": "ほんまにほんま～！！",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hSD12-013.collab"
+      ]
+    },
+    "hSD12-014": {
+      "card_id": "hSD12-014",
+      "name_ja": "フワワ・アビスガード",
+      "card_type": "holomem",
+      "colors": [
+        "blue"
+      ],
+      "hp": 100,
+      "life": null,
+      "bloom_level": "debut",
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": 0,
+      "copy_limit": 4,
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "arts": [
+        {
+          "art_id": "hSD12-014.art.1",
+          "name_ja": "ほんまにほんまだよ！",
+          "base_damage": 30,
+          "cost": [
+            {
+              "color": "colorless",
+              "amount": 1
+            }
+          ],
+          "color_bonus": null,
+          "effect_ids": []
+        }
+      ],
+      "effect_ids": [
+        "hSD12-014.collab"
+      ]
+    },
+    "hSD12-015": {
+      "card_id": "hSD12-015",
+      "name_ja": "脱獄を果たした共犯者たち",
       "card_type": "support",
       "colors": [
         "colorless"
@@ -1371,18 +3334,39 @@
       "bloom_level": null,
       "is_buzz": false,
       "limited": false,
+      "support_subtype": "event",
+      "baton_pass_cost": null,
+      "copy_limit": 4,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hSD12-015.ability.1"
+      ]
+    },
+    "hSD14-010": {
+      "card_id": "hSD14-010",
+      "name_ja": "holoAN",
+      "card_type": "support",
+      "colors": [
+        "colorless"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": true,
       "support_subtype": "staff",
       "baton_pass_cost": null,
       "copy_limit": 4,
       "tags_ja": [],
       "arts": [],
       "effect_ids": [
-        "hBP07-091.ability.1"
+        "hSD14-010.ability.1"
       ]
     },
-    "hBP08-105": {
-      "card_id": "hBP08-105",
-      "name_ja": "Bloom＆Gloom",
+    "hSD17-010": {
+      "card_id": "hSD17-010",
+      "name_ja": "ステラ",
       "card_type": "support",
       "colors": [
         "colorless"
@@ -1392,34 +3376,111 @@
       "bloom_level": null,
       "is_buzz": false,
       "limited": false,
-      "support_subtype": "mascot",
+      "support_subtype": "event",
       "baton_pass_cost": null,
       "copy_limit": 4,
       "tags_ja": [],
       "arts": [],
       "effect_ids": [
-        "hBP08-105.ability.1"
+        "hSD17-010.ability.1"
       ]
     },
-    "hBP08-106": {
-      "card_id": "hBP08-106",
-      "name_ja": "GuyRyS",
-      "card_type": "support",
+    "hY01-001": {
+      "card_id": "hY01-001",
+      "name_ja": "白エール",
+      "card_type": "cheer",
+      "source_card_type_ja": "エール",
       "colors": [
-        "colorless"
+        "white"
       ],
       "hp": null,
       "life": null,
       "bloom_level": null,
       "is_buzz": false,
       "limited": false,
-      "support_subtype": "fan",
+      "support_subtype": null,
       "baton_pass_cost": null,
-      "copy_limit": 4,
       "tags_ja": [],
       "arts": [],
       "effect_ids": [
-        "hBP08-106.ability.1"
+        "hY01-001.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 168,
+        "available_record_ids": [
+          168
+        ]
+      }
+    },
+    "hY02-001": {
+      "card_id": "hY02-001",
+      "name_ja": "緑エール",
+      "card_type": "cheer",
+      "source_card_type_ja": "エール",
+      "colors": [
+        "green"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hY02-001.ability.1"
+      ],
+      "source": {
+        "file": "cards_final.json",
+        "selected_record_id": 169,
+        "available_record_ids": [
+          169
+        ]
+      }
+    },
+    "hY03-001": {
+      "card_id": "hY03-001",
+      "name_ja": "赤エール",
+      "card_type": "cheer",
+      "colors": [
+        "red"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "copy_limit": 20,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hY03-001.ability.1"
+      ]
+    },
+    "hY04-001": {
+      "card_id": "hY04-001",
+      "name_ja": "青エール",
+      "card_type": "cheer",
+      "colors": [
+        "blue"
+      ],
+      "hp": null,
+      "life": null,
+      "bloom_level": null,
+      "is_buzz": false,
+      "limited": false,
+      "support_subtype": null,
+      "baton_pass_cost": null,
+      "copy_limit": 20,
+      "tags_ja": [],
+      "arts": [],
+      "effect_ids": [
+        "hY04-001.ability.1"
       ]
     },
     "hY05-001": {
@@ -1443,25 +3504,25 @@
         "hY05-001.ability.1"
       ]
     },
-    "hSD14-010": {
-      "card_id": "hSD14-010",
-      "name_ja": "holoAN",
-      "card_type": "support",
+    "hY06-001": {
+      "card_id": "hY06-001",
+      "name_ja": "黄エール",
+      "card_type": "cheer",
       "colors": [
-        "colorless"
+        "yellow"
       ],
       "hp": null,
       "life": null,
       "bloom_level": null,
       "is_buzz": false,
-      "limited": true,
-      "support_subtype": "staff",
+      "limited": false,
+      "support_subtype": null,
       "baton_pass_cost": null,
-      "copy_limit": 4,
+      "copy_limit": 20,
       "tags_ja": [],
       "arts": [],
       "effect_ids": [
-        "hSD14-010.ability.1"
+        "hY06-001.ability.1"
       ]
     }
   }

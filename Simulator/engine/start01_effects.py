@@ -88,6 +88,14 @@ class Effects:
     art_used_names: set = field(default_factory=set)
     debut_to_1st_this_turn: set = field(default_factory=set)
     used_card_names_this_turn: set = field(default_factory=set)
+    used_skill_names_this_turn: set = field(default_factory=set)
+    no_life_down_ids: set = field(default_factory=set)
+    downed_in_cur_turn: set = field(default_factory=set)
+    downed_in_prev_turn: set = field(default_factory=set)
+    chicken_venue_pending: dict = field(default_factory=dict)
+    skip_unrest_next_reset: dict = field(default_factory=dict)
+    last_paid_holopower_cards: list = field(default_factory=list)
+    pending_hp_archive_return: list = field(default_factory=list)
     _down_hooks_fired: set = field(default_factory=set)
 
     def reset_turn(self):
@@ -96,6 +104,10 @@ class Effects:
         self.art_used_names.clear()
         self.debut_to_1st_this_turn.clear()
         self.used_card_names_this_turn.clear()
+        self.used_skill_names_this_turn.clear()
+        self.no_life_down_ids.clear()
+        self.downed_in_prev_turn = set(self.downed_in_cur_turn)
+        self.downed_in_cur_turn.clear()
         # Expire shields that lasted until the start/end of this active player's turn.
 
     @staticmethod
@@ -117,38 +129,73 @@ class Effects:
             cols.add('Blue')
         return cols
 
+    def effective_art_cost(self, game, side, zone: str, art_index: int) -> str:
+        card = side.zones.get(zone)
+        if card is None or art_index not in card.arts:
+            return ''
+        cost = card.arts[art_index].get('cost', '')
+        delta_n = 0
+        # hBP09-070 Kikirara Vivi 2nd Gift ([Center] only): opp hand >= 7 -> Colorless -2
+        if card.number == 'hBP09-070' and zone == 'Center':
+            opp = next((p for p in game.players.values() if p is not side), None)
+            if opp is not None and len(opp.hand) >= 7:
+                delta_n -= 2
+        # hBP09-081 Yukihana Lamy 1st Gift: archive #ラミィのお酒 Supports <= 1 -> Colorless +1
+        elif card.number == 'hBP09-081':
+            sake = sum(1 for c in side.archive if c.cardType == 'Support' and c.has_tag('#ラミィのお酒'))
+            if sake <= 1:
+                delta_n += 1
+        # hBP09-083 Yukihana Lamy 2nd Gift: archive #ラミィのお酒 Supports <= 4 -> Colorless +2
+        elif card.number == 'hBP09-083':
+            sake = sum(1 for c in side.archive if c.cardType == 'Support' and c.has_tag('#ラミィのお酒'))
+            if sake <= 4:
+                delta_n += 2
+        if delta_n > 0:
+            cost = cost + ('N' * delta_n)
+        elif delta_n < 0:
+            to_drop = -delta_n
+            out = []
+            for ch in cost:
+                if ch == 'N' and to_drop > 0:
+                    to_drop -= 1
+                    continue
+                out.append(ch)
+            cost = ''.join(out)
+        return cost
+
     def can_pay_art(self, game, side, zone: str, art_index: int) -> bool:
         card = side.zones.get(zone)
         if card is None or art_index not in card.arts:
             return False
-        art = card.arts[art_index]
-        cost = art.get('cost', '')
         # hBP03-037 Mococo Debut Art 1: costs 0 Cheer if Center is <Fuwawa Abyssgard>
         if card.number == 'hBP03-037' and art_index == 0:
             center = side.zones.get('Center')
             if center is not None and center.has_name('フワワ・アビスガード'):
                 return True
+        cost = self.effective_art_cost(game, side, zone, art_index)
         if getattr(side.oshi, 'number', None) == 'hBP08-003':
             csets = [self.effective_cheer_colors(side, card, c) for c in card.attached if c.cardType == 'Cheer']
             return can_pay_art_colors(cost, csets)
         return can_pay_art(card, cost)
 
-    def extra_attack_targets(self, game, side, source_zone: str) -> list[str]:
-        """Return extra opposing zones targetable by Arts (e.g. hBP08-059 Fuwawa 2nd Gift)."""
+    def extra_attack_targets(self, game, side, source_zone: str, art_index: int = 0) -> list[str]:
+        """Return extra opposing zones targetable by Arts (e.g. hBP08-059 Fuwawa 2nd Gift, hSD12-004 Shiori Art 1)."""
         card = side.zones.get(source_zone)
         if card is None:
             return []
+        opp = game.passive_player
         if card.number == 'hBP08-059':
             red_count = sum(
                 1 for z, h in members(side).items()
                 for c in h.attached if c.cardType == 'Cheer' and 'Red' in self.effective_cheer_colors(side, h, c)
             )
             if red_count >= 6:
-                opp = game.passive_player
                 return [
                     z for z, m in opp.zones.items()
                     if z.startswith('Back') and m is not None and getattr(m, 'level', 0) != 0
                 ]
+        if card.number == 'hSD12-004' and art_index == 0:
+            return [z for z, m in opp.zones.items() if z.startswith('Back') and m is not None]
         return []
 
     def reset_shields_for(self, player_id: str):
@@ -310,10 +357,77 @@ class Effects:
                 if spec and spec.on_ko:
                     spec.on_ko(self, game, owner_side, zone, host)
 
+    def archive_holopower(self, game, side, count: int) -> list:
+        """Archive `count` cards from `side.holopower` and queue hBP10-052 Gift if archived on owner's turn."""
+        if len(side.holopower) < count:
+            raise ValueError('Insufficient holo Power')
+        spent = [side.holopower.pop() for _ in range(count)]
+        side.archive_cards(spent)
+        if side is game.active_player:
+            for c in spent:
+                if c.number == 'hBP10-052':
+                    self.pending_hp_archive_return.append((side.player_id, c))
+        return spent
+
+    def _flush_hp_archive_returns(self, game) -> None:
+        if not self.pending_hp_archive_return or self.frame:
+            return
+        queued = list(self.pending_hp_archive_return)
+        self.pending_hp_archive_return.clear()
+        for pid, card in queued:
+            side = game.players[pid]
+            if card in side.archive:
+                side.take_into_hand(side.archive, card)
+                game._event('revealed_to_hand', player_id=pid, card_number=card.number)
+
+    def on_performance_start(self, game) -> None:
+        """Execute start-of-Performance triggers (e.g. hBP10-095 Chicken Warming Venue)."""
+        opp = game.passive_player
+        tracked_id = self.chicken_venue_pending.pop(opp.player_id, None)
+        if tracked_id is None:
+            return
+        center = opp.zones.get('Center')
+        if center is not None and center.id == tracked_id and opp.zones.get('Collab') is not None:
+            empty_back = next((z for z, c in opp.zones.items() if z.startswith('Back') and c is None), None)
+            if empty_back is not None:
+                center.rest()
+                opp.move_member('Center', empty_back)
+                self.skip_unrest_next_reset.setdefault(opp.player_id, set()).add(center.id)
+                game._event('member_moved_back_rested', player_id=opp.player_id,
+                            zone=empty_back, card_number=center.number)
+                self.sync_stage_hp(game)
+
+    def on_performance_end(self, game) -> None:
+        """Execute end-of-Performance triggers (hBP09-110 Yukiyozuki, hBP09-109 Make-up)."""
+        side = game.active_player
+        # hBP09-110 Yukiyozuki: if attached to <雪花ラミィ> that used an Art this turn, archive it and draw 1
+        for zone, host in list(members(side).items()):
+            if not host.has_name('雪花ラミィ') or host.id not in game.attacked_members:
+                continue
+            yuki = next((a for a in list(host.attached) if a.number == 'hBP09-110'), None)
+            if yuki is not None:
+                host.attached.remove(yuki)
+                side.archive_cards([yuki])
+                game._event('support_unattached', player_id=side.player_id, zone=zone, card_number=yuki.number)
+                self.draw(game, 1)
+        # hBP09-109 Make-up: if attached to 1st+ <綺々羅々ヴィヴィ> in Center, optional extra Bloom on a #FLOW GLOW
+        center = side.zones.get('Center')
+        if (
+            center is not None
+            and center.level >= 1
+            and center.has_name('綺々羅々ヴィヴィ')
+            and not side.first_turn
+            and any(a.number == 'hBP09-109' for a in center.attached)
+            and 'hBP09-109.perf_end' in EFFECT_REGISTRY
+        ):
+            self.trigger_queue.append(('hBP09-109.perf_end', {'zone': 'Center', 'host_id': center.id}))
+            self._pump_triggers(game)
+
     def check_timing(self, game):
         """Execute hOCG Check Timing: illegal attachment cleanup (11.4.2), HP sync, simultaneous Downs (11.1.2/11.3.1)."""
         if game.game_over:
             return
+        self._flush_hp_archive_returns(game)
         sides = (
             [game.active_player, game.passive_player]
             if (game.active_player is not None and game.passive_player is not None)
@@ -365,12 +479,16 @@ class Effects:
                 if side.zones.get(zone) is not host:
                     continue
                 self._down_hooks_fired.discard(host.id)
-                life_damage = 2 if host.buzz else 1
+                no_life = host.id in self.no_life_down_ids
+                self.no_life_down_ids.discard(host.id)
+                life_damage = 0 if no_life else (2 if host.buzz else 1)
                 archived = side.down_member(zone)
+                self.downed_in_cur_turn.add(side.player_id)
                 game._event('member_down', player_id=side.player_id, zone=zone,
                             card_number=host.number, archived=[c.number for c in archived],
                             life_damage=life_damage)
-                self.deferred_life.append((side.player_id, life_damage))
+                if life_damage > 0:
+                    self.deferred_life.append((side.player_id, life_damage))
         game._check_basic_defeat()
 
     def on_pre_game(self, game):
@@ -535,7 +653,9 @@ class Effects:
     def pay_skill(self, game, eid):
         side = game.active_player
         skill = next((k for k in side.oshi.skills if k['effect_id'] == eid))
-        spent = side.pay_holopower(skill['cost'])
+        spent_cards = self.archive_holopower(game, side, skill['cost'])
+        self.last_paid_holopower_cards = list(spent_cards)
+        spent = [c.number for c in spent_cards]
         if skill.get('stageSkill'):
             self.stage_skill_used = True
         elif skill['sp']:

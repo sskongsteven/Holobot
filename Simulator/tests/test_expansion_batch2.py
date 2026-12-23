@@ -1,0 +1,479 @@
+"""Exhaustive card-by-card unit tests and fuzz audits for Batch-2 decks (Lamy, Raden, Vivi, Mio)."""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+SIM_ROOT = Path(__file__).resolve().parents[1]
+if str(SIM_ROOT) not in sys.path:
+    sys.path.insert(0, str(SIM_ROOT))
+
+import engine.expansion_effects  # noqa: F401
+from engine.catalog import CardCatalog, DEFAULT_DATA_DIR
+from engine.deck_validator import validate_and_prepare_deck
+from engine.effect_registry import EFFECT_REGISTRY
+from engine.game import Game, GamePhase, TurnPhase
+from engine.player_side import PlayerSide
+from rl_v2.card_encoder import D_CARD_STATIC
+from rl_v2.encoding import D_CAND_CTX, D_ENTITY, NUM_ACTION_KINDS
+from rl_v2.heuristic_bot import GenericHeuristicPolicy
+from rl_v2.network import HolobotNetV2
+from engine.validation import check_invariants, inventory
+
+EXP_DIR = SIM_ROOT / 'data' / 'expansion'
+UNITY_CARDS_DIR = SIM_ROOT.parent / 'Assets' / 'StreamingAssets' / 'Cards'
+
+
+def _make_expansion_game(deck_a_slug: str, deck_b_slug: str, seed: int = 100) -> tuple[Game, CardCatalog]:
+    cat = CardCatalog.load(EXP_DIR, effects_enabled=False)
+    sides = {}
+    for pid, slug in (('A', deck_a_slug), ('B', deck_b_slug)):
+        doc = cat.load_deck(EXP_DIR / 'decks' / f'{slug}.json')
+        oshi, main, cheers, valid, errs = validate_and_prepare_deck(doc, catalog=cat)
+        assert valid, f'Invalid deck {slug}: {errs}'
+        sides[pid] = PlayerSide(pid, doc['name'], oshi, main, cheers)
+    game = Game(sides['A'], sides['B'], seed=seed, rules_mode='full')
+    game.start()
+    return game, cat
+
+
+def _advance_to_main(game: Game, first_player: str = 'A', seed: int = 1) -> None:
+    """Fast-forward setup through Turn 1 Draw & Cheer straight into MAIN phase."""
+    while not game.game_over and not (game.phase == GamePhase.PLAYING and game.turn_phase == TurnPhase.MAIN):
+        pid = game.current_player_id
+        legal = game.legal_actions(pid)
+        if legal[0]['type'] == 'choose_first':
+            act = next(a for a in legal if a['first_player_id'] == first_player)
+        elif legal[0]['type'] == 'voluntary_mulligan':
+            act = next(a for a in legal if not a['redraw'])
+        elif legal[0]['type'] == 'choose_penalty':
+            act = {'type': 'choose_penalty', 'ordered_card_ids': legal[0]['candidate_card_ids'][:legal[0]['count']]}
+        elif legal[0]['type'] == 'finish_back':
+            act = legal[0]
+        else:
+            act = legal[0]
+        game.apply_action(pid, act)
+
+
+def _find_card_anywhere(side: PlayerSide, number: str):
+    for container in (side.hand, side.deck, side.archive, side.holopower, side.cheer_deck):
+        for c in container:
+            if c.number == number:
+                return container, c
+    for z, m in side.zones.items():
+        if m is not None and m.number == number:
+            return z, m
+    raise AssertionError(f'Card {number} not found on side {side.player_id}')
+
+
+def _put_on_zone(side: PlayerSide, number: str, zone: str, rested: bool = False):
+    """Move a card matching `number` onto `zone` cleanly (archiving any existing card there into deck)."""
+    old = side.zones.get(zone)
+    if old is not None:
+        side.zones[zone] = None
+        for a in list(old.attached):
+            old.attached.remove(a)
+            if a.cardType == 'Cheer':
+                side.cheer_deck.append(a)
+            else:
+                side.deck.append(a)
+        for u in list(old.onTopOf):
+            old.onTopOf.remove(u)
+            side.deck.append(u)
+        old.onstage = False
+        old.flipDown()
+        side.deck.append(old)
+    src, card = _find_card_anywhere(side, number)
+    if isinstance(src, list):
+        src.remove(card)
+    else:
+        side.zones[src] = None
+    card.flipUp()
+    card.onstage = True
+    card.clear_damage()
+    if rested:
+        card.rest()
+    else:
+        card.unrest()
+    side.zones[zone] = card
+    return card
+
+
+def _move_to_hand(side: PlayerSide, number: str):
+    src, card = _find_card_anywhere(side, number)
+    if isinstance(src, list):
+        if src is not side.hand:
+            src.remove(card)
+            card.flipUp()
+            side.hand.append(card)
+    else:
+        side.zones[src] = None
+        card.onstage = False
+        card.flipUp()
+        side.hand.append(card)
+    return card
+
+
+def _move_to_archive(side: PlayerSide, number: str):
+    src, card = _find_card_anywhere(side, number)
+    if isinstance(src, list):
+        if src is not side.archive:
+            src.remove(card)
+            side.archive_cards([card])
+    else:
+        side.zones[src] = None
+        side.archive_cards([card])
+    return card
+
+
+def _attach_cheers(side: PlayerSide, zone: str, count: int):
+    for _ in range(count):
+        if side.cheer_deck:
+            c = side.cheer_deck.pop(0)
+            c.flipUp()
+            side.zones[zone].attach(c)
+
+
+class Batch2ExpansionDeckTests(unittest.TestCase):
+    def test_all_six_expansion_decks_valid_and_all_effects_bound(self):
+        cat = CardCatalog.load(EXP_DIR, effects_enabled=False)
+        for slug in ('fuwamoco', 'irys', 'lamy', 'raden', 'vivi', 'mio'):
+            doc = cat.load_deck(EXP_DIR / 'decks' / f'{slug}.json')
+            oshi, main, cheers, valid, errs = validate_and_prepare_deck(doc, catalog=cat)
+            self.assertTrue(valid, f'{slug} invalid: {errs}')
+            self.assertEqual(len(main), 50)
+            self.assertEqual(len(cheers), 20)
+            for card in [oshi, *main, *cheers]:
+                for eid in getattr(card, 'effect_ids', ()):
+                    self.assertIn(eid, EFFECT_REGISTRY, f'Unbound effect {eid} on {card.number}')
+        # Verify HolobotNet-v2 tensor shapes & param count stayed 100% invariant
+        self.assertEqual(D_CARD_STATIC, 86)
+        self.assertEqual(D_ENTITY, 128)
+        self.assertEqual(D_CAND_CTX, 16)
+        self.assertEqual(NUM_ACTION_KINDS, 36)
+        self.assertEqual(HolobotNetV2().count_parameters(), 604_801)
+
+    def test_lamy_oshi_stage_skill_dynamic_cost_and_no_life_down(self):
+        game, _ = _make_expansion_game('lamy', 'raden', seed=101)
+        _advance_to_main(game, first_player='A')
+        side_a, side_b = game.player_a, game.player_b
+        side_a.first_turn = False
+
+        # 1. hBP09-007 Stage Skill (+20 normally, +50 with >=5 #ラミィのお酒 Supports in Archive)
+        _put_on_zone(side_a, 'hBP09-083', 'Center')
+        _put_on_zone(side_b, 'hBP10-046', 'Center')
+        self.assertEqual(game.effects.compute_attack_modifier(game, side_a, 'Center', side_b, 'Center', 0), 20)
+        # hBP09-083 Gift: with 0 #ラミィのお酒 in archive, needs Y + NN (3 cheers), cannot pay with 1 Yellow
+        _attach_cheers(side_a, 'Center', 1)
+        self.assertFalse(game.effects.can_pay_art(game, side_a, 'Center', 0))
+        # Move 5 #ラミィのお酒 Supports (hBP09-095 x4 + hBP09-110 x1) to Archive
+        for _ in range(4):
+            _move_to_archive(side_a, 'hBP09-095')
+        _move_to_archive(side_a, 'hBP09-110')
+        self.assertEqual(game.effects.compute_attack_modifier(game, side_a, 'Center', side_b, 'Center', 0), 50)
+        self.assertTrue(game.effects.can_pay_art(game, side_a, 'Center', 0))
+
+        # 2. hBP04-043 Lamy Debut Art 1: 10 special damage Downs opp Back WITHOUT reducing opp Life
+        _put_on_zone(side_a, 'hBP04-043', 'Center')
+        _attach_cheers(side_a, 'Center', 1)
+        b_back = _put_on_zone(side_b, 'hBP10-046', 'Back1')
+        b_back.damage = b_back.hp - 10  # 10 HP remaining
+        life_before = len(side_b.life)
+        game.turn_phase = TurnPhase.PERFORMANCE
+        game.apply_action('A', {'type': 'attack', 'source': 'Center', 'art_index': 0, 'target': 'Center'})
+        # Choose Back1 for the 10 special damage
+        game.apply_action('A', {'type': 'effect_choice', 'step': 'swap', 'zone': 'Back1'})
+        self.assertIsNone(side_b.zones['Back1'])  # Back1 was Downed
+        self.assertEqual(len(side_b.life), life_before)  # Life was NOT reduced!
+        self.assertIsNone(game.pending_choice)
+
+    def test_lamy_yukiyozuki_and_totsumachi_q369(self):
+        game, _ = _make_expansion_game('lamy', 'mio', seed=102)
+        _advance_to_main(game, first_player='A')
+        side_a, side_b = game.player_a, game.player_b
+        side_a.first_turn = False
+
+        # Totsumachi (Q369): opponent chooses which Back moves to Collab when own Life < opp Life
+        side_a.life.pop(0)  # A life=4 < B life=5
+        _put_on_zone(side_b, 'hBP02-024', 'Back1')
+        _put_on_zone(side_b, 'hBP07-023', 'Back2')
+        side_b.zones['Collab'] = None
+        totsu = _move_to_hand(side_a, 'hBP03-088')
+        game.apply_action('A', {'type': 'play_support', 'card_id': totsu.id})
+        self.assertEqual(game.current_player_id, 'B')  # Q369: Opponent chooses!
+        game.apply_action('B', {'type': 'effect_choice', 'step': 'green_target', 'zone': 'Back2'})
+        self.assertEqual(side_b.zones['Collab'].number, 'hBP07-023')
+        self.assertIsNone(side_b.zones['Back2'])
+
+        # Yukiyozuki: attach to Lamy Center, attack, end_performance -> archives Yukiyozuki & draws 1
+        lamy = _put_on_zone(side_a, 'hBP09-077', 'Center')
+        _attach_cheers(side_a, 'Center', 1)
+        yuki = _move_to_hand(side_a, 'hBP09-110')
+        game.apply_action('A', {'type': 'attach_support', 'card_id': yuki.id, 'zone': 'Center'})
+        game.apply_action('A', {'type': 'end_main'})
+        game.apply_action('A', {'type': 'attack', 'source': 'Center', 'art_index': 0, 'target': 'Center'})
+        hand_before = len(side_a.hand)
+        game.apply_action('A', {'type': 'end_performance'})
+        self.assertEqual(len(side_a.hand), hand_before + 1)
+        self.assertIn(yuki, side_a.archive)
+        self.assertNotIn(yuki, lamy.attached)
+
+    def test_raden_pre_game_oshi_q778_gift_hbp10_052_and_art_q794(self):
+        game, _ = _make_expansion_game('raden', 'vivi', seed=103)
+        _advance_to_main(game, first_player='A')
+        side_a, side_b = game.player_a, game.player_b
+        side_a.first_turn = False
+
+        # 1. Pre-game Stage Skill placed 10 cards into Holo Power
+        self.assertEqual(len(side_a.holopower), 10)
+
+        # 2. Oshi Skill (Q778) + hBP10-052 Gift interaction:
+        # Put a known card + hBP10-052 + another card on top of holopower (popped from end of list)
+        _put_on_zone(side_a, 'hBP10-047', 'Collab')
+        _, c_raden52 = _find_card_anywhere(side_a, 'hBP10-052')
+        if c_raden52 in side_a.holopower:
+            side_a.holopower.remove(c_raden52)
+        else:
+            for box in (side_a.deck, side_a.hand, side_a.archive):
+                if c_raden52 in box:
+                    box.remove(c_raden52)
+                    break
+        _, c_cult = _find_card_anywhere(side_a, 'hBP10-094')
+        for box in (side_a.deck, side_a.hand, side_a.archive, side_a.holopower):
+            if c_cult in box:
+                box.remove(c_cult)
+                break
+        side_a.holopower.extend([c_raden52, c_cult])  # Top 3 popped will include both c_cult and c_raden52
+        game.apply_action('A', {'type': 'oshi_skill'})
+        legal = game.legal_actions('A')
+        # Q778: ONLY the 3 cards archived by this activation are offered
+        self.assertEqual(len(legal), 3)
+        # Pick c_cult with Oshi Skill; hBP10-052 should ALSO bounce itself to hand via Gift!
+        pick = next(a for a in legal if a['card_id'] == c_cult.id)
+        game.apply_action('A', pick)
+        self.assertIn(c_cult, side_a.hand)
+        self.assertIn(c_raden52, side_a.hand)
+
+        # 3. hBP10-052 Art 1 (Q794): 4 #文化 in Archive + 1 #文化 archived as the 3 HP cost -> hits 2 non-Debut for 100!
+        _put_on_zone(side_a, 'hBP10-052', 'Center')
+        _attach_cheers(side_a, 'Center', 4)
+        for _ in range(3):
+            _move_to_archive(side_a, 'hBP10-093')
+        _move_to_archive(side_a, 'hBP10-094')
+        # Put a 5th #文化 card on top of holopower
+        c5 = _move_to_hand(side_a, 'hBP10-094')
+        side_a.hand_to_power(c5)
+        b_c = _put_on_zone(side_b, 'hBP09-070', 'Center')  # 2nd, HP 200
+        b_b1 = _put_on_zone(side_b, 'hBP09-067', 'Back1')  # 1st, HP 130
+        b_b2 = _put_on_zone(side_b, 'hBP09-064', 'Back2')  # Debut (ineligible!)
+        game.turn_phase = TurnPhase.PERFORMANCE
+        game.apply_action('A', {'type': 'attack', 'source': 'Center', 'art_index': 0, 'target': 'Center'})
+        # Confirm paying 3 HP
+        game.apply_action('A', {'type': 'effect_choice', 'step': 'green_target', 'zone': 'Center'})
+        # Both Center (100 special + 120 attack = 220 -> Down!) and Back1 (100 special) took damage; Back2 Debut untouched!
+        self.assertIsNone(side_b.zones['Center'])
+        self.assertEqual(b_b1.damage, 100)
+        self.assertEqual(b_b2.damage, 0)
+
+    def test_vivi_sp_oshi_cost_reduction_makeup_and_chicken_venue(self):
+        game, _ = _make_expansion_game('vivi', 'lamy', seed=104)
+        _advance_to_main(game, first_player='A')
+        side_a, side_b = game.player_a, game.player_b
+        side_a.first_turn = False
+
+        # 1. hBP09-070 Vivi 2nd Center Gift (-2 Colorless when opp hand >= 7) & +100 Art at opp hand >= 10
+        v2 = _put_on_zone(side_a, 'hBP09-070', 'Center')
+        _attach_cheers(side_a, 'Center', 1)  # Only 1 Purple Cheer!
+        while len(side_b.hand) > 6:
+            side_b.deck.append(side_b.hand.pop())
+        self.assertFalse(game.effects.can_pay_art(game, side_a, 'Center', 0))
+        side_b.draw_card(1)  # Now opp hand == 7
+        self.assertTrue(game.effects.can_pay_art(game, side_a, 'Center', 0))
+
+        # 2. hBP09-006 SP Oshi: shuffles hand + Archive Holomem/Supports into deck, keeps Cheer in Archive, draws 7
+        arch_cheer = side_a.cheer_deck.pop(0)
+        side_a.archive_cards([arch_cheer])
+        _move_to_archive(side_a, 'hBP09-064')
+        for _ in range(3):
+            side_a.holopower.append(side_a.deck.pop(0))
+        game.apply_action('A', {'type': 'sp_oshi_skill'})
+        self.assertEqual(len(side_a.hand), 7)
+        self.assertEqual(len(side_b.hand), 7)
+        self.assertEqual(side_a.archive, [arch_cheer])  # Cheer stayed in Archive!
+
+        # 3. hBP09-109 Make-up Tool: +20 Arts + end_performance extra Bloom on #FLOW GLOW bloomed this turn
+        makeup = _move_to_hand(side_a, 'hBP09-109')
+        game.apply_action('A', {'type': 'attach_support', 'card_id': makeup.id, 'zone': 'Center'})
+        self.assertEqual(game.effects.compute_attack_modifier(game, side_a, 'Center', side_b, 'Center', 0), 20)
+        b_v1 = _put_on_zone(side_a, 'hBP09-066', 'Back1')
+        b_v1.bloomed_this_turn = True
+        v2_hand = _move_to_hand(side_a, 'hSD10-009')
+        # 4. hBP10-095 Chicken Warming Venue: usable when downed_in_prev_turn
+        game.effects.downed_in_prev_turn.add('A')
+        _put_on_zone(side_a, 'hBP09-064', 'Collab')
+        chicken = _move_to_hand(side_a, 'hBP10-095')
+        game.apply_action('A', {'type': 'play_support', 'card_id': chicken.id})
+        game.apply_action('A', {'type': 'end_main'})
+        game.apply_action('A', {'type': 'end_performance'})
+        # Make-up triggers at end_performance!
+        legal = game.legal_actions('A')
+        bloom_opt = next(a for a in legal if a.get('card_id') == v2_hand.id and a.get('zone') == 'Back1')
+        game.apply_action('A', bloom_opt)
+        self.assertEqual(side_a.zones['Back1'].number, 'hSD10-009')
+
+        # Now end A's turn -> B's turn -> B enters Performance Step -> Chicken Venue moves A's Center to Back rested!
+        game.apply_action('A', {'type': 'end_turn'})
+        while game.turn_phase != TurnPhase.MAIN:
+            game.apply_action('B', game.legal_actions('B')[0])
+        side_b.first_turn = False
+        game.apply_action('B', {'type': 'end_main'})
+        self.assertIsNone(side_a.zones['Center'])
+        moved_zone = next(z for z, m in side_a.zones.items() if m is v2)
+        self.assertTrue(moved_zone.startswith('Back'))
+        self.assertTrue(v2.rested)
+        # End B's turn -> A's Reset Step -> v2 MUST remain rested!
+        game.apply_action('B', {'type': 'end_performance'})
+        game.apply_action('B', {'type': 'end_turn'})
+        game.apply_action('A', {'type': 'reset_step'})
+        self.assertTrue(v2.rested)
+
+    def test_mio_sp_q583_hatotaurus_q615_shiori_q561_and_q241(self):
+        game, _ = _make_expansion_game('mio', 'lamy', seed=105)
+        _advance_to_main(game, first_player='A')
+        side_a, side_b = game.player_a, game.player_b
+        side_a.first_turn = False
+
+        # 1. hBP07-003 SP Oshi (Q583): mandatory take 3, rest to TOP, heal 50 on all own holomem
+        mio_c = _put_on_zone(side_a, 'hBP09-035', 'Center')
+        mio_c.damage = 70
+        for _ in range(2):
+            side_a.holopower.append(side_a.deck.pop(0))
+        top6 = list(side_a.deck[:6])
+        hand_before = len(side_a.hand)
+        game.apply_action('A', {'type': 'sp_oshi_skill'})
+        for i in range(3):
+            opts = game.legal_actions('A')
+            self.assertFalse(any(a.get('card_id') is None for a in opts))  # Q583: cannot skip!
+            game.apply_action('A', opts[0])
+        # Order remaining 3 cards back to TOP of deck
+        order_opt = game.legal_actions('A')[0]
+        rev_ids = list(reversed([c['card_id'] for c in order_opt['looked']]))
+        game.apply_action('A', {'type': 'effect_choice', 'step': 'look_and_order', 'take': [], 'bottom': rev_ids})
+        self.assertEqual(len(side_a.hand), hand_before + 3)
+        self.assertEqual([c.id for c in side_a.deck[:3]], rev_ids)
+        self.assertEqual(mio_c.damage, 20)  # Healed 50 HP!
+
+        # 2. hBP07-106 Hatotaurus (Q615): Mio with 10 HP left Collabs, bounces Hatotaurus -> recovers Holomem -> THEN Downs!
+        mio_b = _put_on_zone(side_a, 'hBP02-024', 'Back1')  # HP 90
+        hato = _move_to_hand(side_a, 'hBP07-106')
+        game.apply_action('A', {'type': 'attach_support', 'card_id': hato.id, 'zone': 'Back1'})
+        self.assertEqual(mio_b.hp + mio_b.extra_hp, 110)
+        mio_b.damage = 100  # 10 HP left!
+        arch_holo = _move_to_archive(side_a, 'hBP07-023')
+        game.apply_action('A', {'type': 'collab', 'zone': 'Back1'})
+        # Confirm bouncing Hatotaurus to top of deck
+        game.apply_action('A', {'type': 'effect_choice', 'step': 'green_target', 'zone': 'Collab'})
+        self.assertIs(side_a.deck[0], hato)
+        # Q615: recover Holomem from Archive FIRST
+        pick = next(a for a in game.legal_actions('A') if a['card_id'] == arch_holo.id)
+        game.apply_action('A', pick)
+        self.assertIn(arch_holo, side_a.hand)
+        # THEN Check Timing Downed Mio!
+        self.assertIsNone(side_a.zones['Collab'])
+        self.assertEqual(game.pending_choice['kind'], 'attach_life')
+        game.apply_action('A', {'type': 'attach_life', 'zone': 'Center'})
+
+        # 3. hSD12-004 Shiori Art 1 (Q561): can target opposing Back Holomem; Art 2 cannot!
+        _put_on_zone(side_a, 'hSD12-004', 'Center')
+        _attach_cheers(side_a, 'Center', 1)
+        _put_on_zone(side_b, 'hBP09-077', 'Back1')
+        game.turn_phase = TurnPhase.PERFORMANCE
+        legal_atk = game.legal_actions('A')
+        self.assertTrue(any(a.get('art_index') == 0 and a.get('target') == 'Back1' for a in legal_atk))
+        self.assertFalse(any(a.get('art_index') == 1 and a.get('target') == 'Back1' for a in legal_atk))
+
+    def test_fuzz_all_four_new_decks_with_strict_invariants(self):
+        matchups = [
+            ('lamy', 'raden', 701),
+            ('raden', 'vivi', 702),
+            ('vivi', 'mio', 703),
+            ('mio', 'lamy', 704),
+            ('lamy', 'fuwamoco', 705),
+            ('raden', 'irys', 706),
+            ('vivi', 'vivi', 707),
+            ('mio', 'mio', 708),
+        ]
+        cat = CardCatalog.load(EXP_DIR, effects_enabled=False)
+        bot = GenericHeuristicPolicy(cat)
+        for d_a, d_b, seed in matchups:
+            game, _ = _make_expansion_game(d_a, d_b, seed=seed)
+            orig = inventory(game)
+            steps = 0
+            while not game.game_over and steps < 2500:
+                pid = game.current_player_id
+                legal = game.legal_actions(pid)
+                self.assertTrue(legal, f'{d_a} vs {d_b} seed {seed}: empty legal_actions')
+                view = game.observation_for(pid)
+                act, _ = bot.choose(view, legal)
+                game.apply_action(pid, act)
+                steps += 1
+            self.assertTrue(game.game_over, f'{d_a} vs {d_b} seed {seed}: did not finish within 2500 steps')
+            self.assertEqual(inventory(game), orig, f'{d_a} vs {d_b} seed {seed}: card inventory mismatch!')
+
+    def test_desktop_bridge_all_eight_decks_and_ppo_v2(self):
+        py = sys.executable
+        payload = '\n'.join([
+            json.dumps({
+                'cmd': 'start',
+                'paced': True,
+                'human': 'A',
+                'humanDeck': 'lamy',
+                'botDeck': 'raden',
+                'policy': 'ppo_v2',
+                'seed': 77,
+            }),
+            json.dumps({'cmd': 'tick', 'version': 0}),
+            json.dumps({
+                'cmd': 'start',
+                'paced': True,
+                'human': 'A',
+                'humanDeck': 'vivi',
+                'botDeck': 'mio',
+                'policy': 'ppo_v2',
+                'seed': 88,
+            }),
+            json.dumps({'cmd': 'tick', 'version': 0}),
+        ]) + '\n'
+        res = subprocess.run(
+            [py, '-B', '-u', str(SIM_ROOT / 'desktop_bridge.py'), str(UNITY_CARDS_DIR / 'cards.json')],
+            cwd=str(SIM_ROOT),
+            input=payload,
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            timeout=30,
+            check=True,
+        )
+        lines = [ln for ln in res.stdout.splitlines() if ln.strip()]
+        self.assertEqual(len(lines), 4)
+        snap1 = json.loads(lines[0])
+        self.assertNotIn('error', snap1)
+        self.assertEqual(
+            [d['slug'] for d in snap1['decks']],
+            ['start01_sora', 'start01_azki', 'fuwamoco', 'irys', 'lamy', 'mio', 'raden', 'vivi'],
+        )
+        for d in snap1['decks']:
+            self.assertEqual(sum(r['quantity'] for r in d['main']), 50)
+            self.assertEqual(sum(r['quantity'] for r in d['cheer']), 20)
+        self.assertEqual(snap1['human']['oshi'], 'hBP09-007')
+        self.assertEqual(snap1['bot']['oshi'], 'hBP10-004')
+        snap3 = json.loads(lines[2])
+        self.assertEqual(snap3['human']['oshi'], 'hBP09-006')
+        self.assertEqual(snap3['bot']['oshi'], 'hBP07-003')
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "holobot_expansion",
+  "name": "Ookami Mio (Green)",
+  "oshi": {
+    "card_id": "hBP07-003",
+    "source_selector": 0
+  },
+  "main_deck": [
+    {
+      "card_id": "hBP02-024",
+      "quantity": 5,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP07-023",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-032",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP02-026",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP07-027",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-033",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP07-028",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-035",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP04-050",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD12-004",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP01-104",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP05-074",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP05-080",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP07-094",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP07-098",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP07-106",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD14-010",
+      "quantity": 2,
+      "source_selector": 0
+    }
+  ],
+  "cheer_deck": [
+    {
+      "card_id": "hY02-001",
+      "quantity": 20,
+      "source_selector": 0
+    }
+  ]
+}

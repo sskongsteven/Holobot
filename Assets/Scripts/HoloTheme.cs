@@ -18,19 +18,19 @@ namespace Holobot
             return new Color(((rgb >> 16) & 0xFF) / 255f, ((rgb >> 8) & 0xFF) / 255f, (rgb & 0xFF) / 255f, alpha);
         }
 
-        // Concept B Palette Tokens
+        // Theme 01 ("Holo-Prism Stage") + Layout 05 ("Crystal Air Full-Bleed") Palette Tokens
         public static readonly Color
-            SkyAtmosphereOverlay = new Color(0.76f, 0.91f, 1.00f, 0.52f),
-            GlassPanelTint       = new Color(0.965f, 0.988f, 1.00f, 0.84f),
-            GlassHeaderTint      = new Color(0.972f, 0.992f, 1.00f, 0.88f),
-            GlassModalTint       = new Color(0.975f, 0.992f, 1.00f, 0.93f),
-            GlassShadowColor     = new Color(0.035f, 0.25f, 0.45f, 0.18f),
-            ModalBackdropColor   = new Color(0.04f, 0.16f, 0.30f, 0.46f),
+            SkyAtmosphereOverlay = new Color(0.08f, 0.34f, 0.62f, 0.72f),
+            GlassPanelTint       = new Color(0.97f, 0.992f, 1.00f, 0.88f),
+            GlassHeaderTint      = new Color(0.975f, 0.994f, 1.00f, 0.90f),
+            GlassModalTint       = new Color(0.978f, 0.995f, 1.00f, 0.94f),
+            GlassShadowColor     = new Color(0.025f, 0.20f, 0.40f, 0.24f),
+            ModalBackdropColor   = new Color(0.03f, 0.14f, 0.28f, 0.48f),
 
-            PlaymatWellTint      = new Color(0.075f, 0.31f, 0.52f, 0.66f),
-            PlaymatDivider       = new Color(0.72f, 0.92f, 1.00f, 0.45f),
-            SlotIdleColor        = new Color(0.82f, 0.95f, 1.00f, 0.30f),
-            SlotDropColor        = new Color(0.16f, 0.80f, 1.00f, 0.88f),
+            PlaymatWellTint      = new Color(0.11f, 0.44f, 0.72f, 0.46f),
+            PlaymatDivider       = new Color(0.80f, 0.95f, 1.00f, 0.72f),
+            SlotIdleColor        = new Color(0.84f, 0.96f, 1.00f, 0.38f),
+            SlotDropColor        = new Color(0.16f, 0.86f, 1.00f, 0.94f),
 
             InkPrimary           = Hex("#0F2942"),
             InkSecondary         = Hex("#486989"),
@@ -82,6 +82,7 @@ namespace Holobot
         public Sprite RoundMedallion { get; private set; }
         public Sprite RoundMedallionRim { get; private set; }
         public Sprite CardAura { get; private set; }
+        public Sprite GlowOrb { get; private set; }
         public Sprite CrystalPip { get; private set; }
         public Sprite LogoMark { get; private set; }
 
@@ -186,7 +187,8 @@ namespace Holobot
             ButtonCapsuleRim  = MakeTactileRimSprite("ButtonCapsuleRim", 88, 44, 21f, 1.7f, 22);
             RoundMedallion    = MakeTactileMedallionSprite("RoundMedallion", 96);
             RoundMedallionRim = MakeCircleRimSprite("RoundMedallionRim", 96, 2.4f);
-            CardAura          = MakeAuraSprite("CardAuraFrame", 84, 84, 14f, 28);
+            CardAura          = MakeAuraSprite("CardAuraFrame", 112, 112, 16f, 38);
+            GlowOrb           = MakeGlowOrbSprite("AuraGlowOrb", 44);
             CrystalPip        = MakeCrystalPipSprite("CrystalPip", 36);
             LogoMark          = MakeLogoTriangleSprite("HoloLogoMark", 40);
         }
@@ -576,7 +578,7 @@ namespace Holobot
             };
             var pixels = new Color[w * h];
             Vector2 center = new Vector2((w - 1) * 0.5f, (h - 1) * 0.5f);
-            float pad = 13f;
+            float pad = 22f;
             Vector2 half = new Vector2(w * 0.5f - pad, h * 0.5f - pad);
 
             for (int y = 0; y < h; y++)
@@ -585,9 +587,9 @@ namespace Holobot
                 {
                     float dist = SdfRoundedBox(new Vector2(x, y) - center, half, radius);
                     float outerGlow = dist >= 0f
-                        ? Mathf.Exp(-dist * 0.24f) * Mathf.Clamp01(1f - dist / pad)
-                        : Mathf.Clamp01(1f - (-dist) / 4.2f) * 0.85f;
-                    float crispRing = Mathf.Exp(-Mathf.Abs(dist) * 0.9f) * 0.65f;
+                        ? Mathf.Exp(-dist * 0.145f) * Mathf.Clamp01(1f - dist / pad) * 1.05f
+                        : Mathf.Clamp01(1f - (-dist) / 5.5f) * 0.90f;
+                    float crispRing = Mathf.Exp(-Mathf.Abs(dist) * 0.65f) * 0.78f;
                     float a = Mathf.Clamp01(outerGlow + crispRing);
                     pixels[y * w + x] = new Color(1f, 1f, 1f, a);
                 }
@@ -599,6 +601,46 @@ namespace Holobot
 
             var sp = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f, 0,
                 SpriteMeshType.FullRect, new Vector4(slice, slice, slice, slice));
+            sp.name = name;
+            ownedObjects.Add(sp);
+            return sp;
+        }
+
+        Sprite MakeGlowOrbSprite(string name, int size)
+        {
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                name = name,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            var pixels = new Color[size * size];
+            Vector2 center = new Vector2((size - 1) * 0.5f, (size - 1) * 0.5f);
+            float maxR = size * 0.48f;
+
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float r = (new Vector2(x, y) - center).magnitude / maxR;
+                    if (r >= 1f)
+                    {
+                        pixels[y * size + x] = Color.clear;
+                        continue;
+                    }
+                    float core = Mathf.Exp(-r * r * 14f);
+                    float halo = Mathf.Pow(1f - r, 2.2f) * 0.85f;
+                    float a = Mathf.Clamp01(core + halo);
+                    float whiteHot = Mathf.Clamp01(0.72f + core * 0.55f);
+                    pixels[y * size + x] = new Color(whiteHot, whiteHot, 1f, a);
+                }
+            }
+
+            tex.SetPixels(pixels);
+            tex.Apply(false, false);
+            ownedObjects.Add(tex);
+
+            var sp = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
             sp.name = name;
             ownedObjects.Add(sp);
             return sp;

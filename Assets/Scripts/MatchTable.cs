@@ -64,9 +64,18 @@ namespace Holobot
         HoloButton headerDecksBtn;
         HoloButton headerRematchBtn;
 
-        // Left Sidebar: Card Preview (top) + Match Log (bottom)
+        // Floating Auto-Hide Hover Card Preview Popover + Collapsible Bottom-Left Live Log Drawer (Layout 05!)
         string hoveredCardId = "";
         Slot hoveredSlot;
+        bool cardHoverActive;
+        float lastCardHoverTime;
+        bool inspectorPinned;
+        bool logDrawerOpen;
+        RectTransform inspectorPanelRoot;
+        CanvasGroup inspectorCanvasGroup;
+        HoloButton inspectorPinBtn;
+        RectTransform logDrawerPanel;
+        HoloButton logTogglePillBtn;
         string lastShownInspectorKey = "";
         Image inspectorCardFace;
         readonly List<Image> inspectorColorIcons = new List<Image>();
@@ -74,6 +83,8 @@ namespace Holobot
         TextMeshProUGUI inspectorMeta;
         GameObject inspectorCheerRow;
         TextMeshProUGUI inspectorCheerText;
+        GameObject inspectorSupportRow;
+        TextMeshProUGUI inspectorSupportText;
         TextMeshProUGUI inspectorSummary;
         RectTransform inspectorArtsRoot;
         readonly List<GameObject> inspectorArtCards = new List<GameObject>();
@@ -91,8 +102,18 @@ namespace Holobot
         TextMeshProUGUI opponentHandLabel;
         TextMeshProUGUI playerSeatWatermark;
 
+        GameObject midStatusPillObj;
         Image midlineCheerIcon;
         TextMeshProUGUI midlineStatusLabel;
+
+        // Eye-Catching Forced-Effect Action Banner (Item 3: replaces calm status pill when an effect forces a choice!)
+        RectTransform effectBannerRoot;
+        Image effectBannerRim;
+        Image effectBannerCardArt;
+        TextMeshProUGUI effectBannerTag;
+        TextMeshProUGUI effectBannerLabel;
+        float effectBannerPopTime;
+        string lastEffectBannerText = "";
 
         readonly Dictionary<string, HoloStageSlotView> stageViews = new Dictionary<string, HoloStageSlotView>();
         readonly Dictionary<string, HoloPileView> pileViews = new Dictionary<string, HoloPileView>();
@@ -265,6 +286,9 @@ namespace Holobot
             state = null;
             hoveredCardId = "";
             hoveredSlot = null;
+            cardHoverActive = false;
+            lastCardHoverTime = -10f;
+            logDrawerOpen = false;
             hoveredHandIndex = -1;
             archive = "";
             renderedArchiveKey = "";
@@ -375,6 +399,11 @@ namespace Holobot
                     archive = "";
                     uiDirty = true;
                 }
+                else if (logDrawerOpen)
+                {
+                    logDrawerOpen = false;
+                    if (logDrawerPanel != null) logDrawerPanel.gameObject.SetActive(false);
+                }
                 else if (deckModalOpen)
                 {
                     deckModalOpen = false;
@@ -437,6 +466,8 @@ namespace Holobot
             }
 
             UpdateBoardEventVisuals();
+            UpdateFloatingHoverInspector();
+            UpdateEffectBannerPulse();
 
             if (endPhaseArmed && Time.realtimeSinceStartup >= endPhaseArmExpire)
             {
@@ -502,35 +533,66 @@ namespace Holobot
             BuildEventOverlay();
             BuildContextMenu();
             BuildArchiveModal();
+            BuildCheerTransferModal();
             BuildSearchModal();
             BuildRematchModal();
             BuildDeckListModal();
             BuildStatusBanner();
         }
 
+        void UpdateFloatingHoverInspector()
+        {
+            if (inspectorCanvasGroup == null || inspectorPanelRoot == null) return;
+            bool shouldShow = state != null && !confirmReset && !deckModalOpen &&
+                (inspectorPinned || cardHoverActive || (Time.realtimeSinceStartup - lastCardHoverTime) < 0.45f);
+            float targetAlpha = shouldShow ? 1f : 0f;
+            float dt = Mathf.Clamp01(Time.unscaledDeltaTime * 14f);
+            inspectorCanvasGroup.alpha = Mathf.Lerp(inspectorCanvasGroup.alpha, targetAlpha, dt);
+            bool interactive = inspectorCanvasGroup.alpha > 0.25f;
+            inspectorCanvasGroup.blocksRaycasts = interactive;
+            inspectorCanvasGroup.interactable = interactive;
+
+            float targetX = shouldShow ? 16f : 4f;
+            Vector2 pos = inspectorPanelRoot.anchoredPosition;
+            pos.x = Mathf.Lerp(pos.x, targetX, dt);
+            inspectorPanelRoot.anchoredPosition = pos;
+        }
+
+        void MarkCardHoverEnter(string cardId, Slot slot = null)
+        {
+            if (string.IsNullOrEmpty(cardId)) return;
+            hoveredCardId = cardId;
+            hoveredSlot = slot;
+            cardHoverActive = true;
+            lastCardHoverTime = Time.realtimeSinceStartup;
+        }
+
+        void MarkCardHoverExit()
+        {
+            cardHoverActive = false;
+            lastCardHoverTime = Time.realtimeSinceStartup;
+        }
+
         void BuildTopHeader()
         {
-            var header = theme.CreateFrostedPanel("TopHeader", tableFrame, HoloTheme.GlassHeaderTint);
-            HoloTheme.PlaceTopLeft(header, 12f, 8f, 1576f, 46f);
+            // Layout 05 ("Crystal Air Full-Bleed") + Theme 01 ("Holo-Prism Stage"):
+            // Floating sculpted frosted-glass top capsules instead of a heavy full-width header bar!
+            var brandCapsule = theme.CreateFrostedPanel("FloatingBrandPill", tableFrame, HoloTheme.GlassHeaderTint);
+            HoloTheme.PlaceTopLeft(brandCapsule, 16f, 12f, 166f, 40f);
 
-            var logo = theme.CreateImage("LogoMark", header, theme.LogoMark, Color.white, false, false);
-            HoloTheme.PlaceTopLeft(logo.rectTransform, 14f, 10f, 26f, 26f);
+            var logo = theme.CreateImage("LogoMark", brandCapsule, theme.LogoMark, Color.white, false, false);
+            HoloTheme.PlaceTopLeft(logo.rectTransform, 14f, 8f, 24f, 24f);
 
-            var brand = theme.CreateText("Brand", header, "Holobot", 22.5f, HoloTheme.InkPrimary,
+            var brand = theme.CreateText("Brand", brandCapsule, "Holobot", 20.5f, HoloTheme.InkPrimary,
                 FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
-            HoloTheme.PlaceTopLeft(brand.rectTransform, 46f, 5f, 118f, 36f);
+            HoloTheme.PlaceTopLeft(brand.rectTransform, 44f, 2f, 114f, 36f);
 
-            var subtitle = theme.CreateText("Subtitle", header, "HOLOBOT / MATCH TABLE", 11.5f, HoloTheme.InkSecondary,
-                FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
-            HoloTheme.PlaceTopLeft(subtitle.rectTransform, 154f, 7f, 185f, 32f);
+            // Centered Floating 6-Step Phase Stepper Capsule
+            var stepperBg = theme.CreateFrostedPanel("FloatingPhaseStepper", tableFrame, HoloTheme.GlassHeaderTint);
+            HoloTheme.PlaceTopLeft(stepperBg, 474f, 12f, 560f, 40f);
 
-            // Centered 6-Step Phase Stepper capsule
-            var stepperBg = theme.CreateImage("PhaseStepperTrack", header, theme.PillOutline,
-                new Color(1f, 1f, 1f, 0.72f), true, false);
-            HoloTheme.PlaceTopLeft(stepperBg.rectTransform, 350f, 6f, 608f, 34f);
-
-            var stepperRow = HoloTheme.CreateRect("StepperRow", stepperBg.transform);
-            HoloTheme.Stretch(stepperRow, 10f, 3f, 10f, 3f);
+            var stepperRow = HoloTheme.CreateRect("StepperRow", stepperBg);
+            HoloTheme.Stretch(stepperRow, 12f, 4f, 12f, 4f);
             var hlg = stepperRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.childAlignment = TextAnchor.MiddleCenter;
             hlg.spacing = 4f;
@@ -538,12 +600,12 @@ namespace Holobot
             hlg.childControlHeight = false;
             hlg.childForceExpandWidth = false;
 
-            float[] pillWidths = { 66f, 64f, 70f, 64f, 110f, 58f };
+            float[] pillWidths = { 62f, 60f, 66f, 60f, 106f, 54f };
             for (int i = 0; i < PhaseNames.Length; i++)
             {
-                var pillImg = theme.CreateImage("Phase_" + PhaseNames[i], stepperRow, theme.Pill, Color.clear, true, false);
-                pillImg.rectTransform.sizeDelta = new Vector2(pillWidths[i], 26f);
-                var lbl = theme.CreateText("Label", pillImg.transform, PhaseNames[i], 13f, HoloTheme.InkSecondary,
+                var pillImg = theme.CreateImage("Phase_" + PhaseNames[i], stepperRow, theme.ButtonCapsule, Color.clear, true, false);
+                pillImg.rectTransform.sizeDelta = new Vector2(pillWidths[i], 28f);
+                var lbl = theme.CreateText("Label", pillImg.transform, PhaseNames[i], 12.5f, HoloTheme.InkSecondary,
                     FontStyles.Bold, TextAlignmentOptions.Center, false);
                 HoloTheme.Stretch(lbl.rectTransform, 4f, 0f, 4f, 0f);
                 phaseStepPills[i] = pillImg;
@@ -551,42 +613,44 @@ namespace Holobot
 
                 if (i < PhaseNames.Length - 1)
                 {
-                    var sep = theme.CreateText("Sep_" + i, stepperRow, "›", 14f, HoloTheme.InkMuted,
+                    var sep = theme.CreateText("Sep_" + i, stepperRow, "›", 13.5f, HoloTheme.InkMuted,
                         FontStyles.Bold, TextAlignmentOptions.Center, false);
-                    sep.rectTransform.sizeDelta = new Vector2(14f, 26f);
+                    sep.rectTransform.sizeDelta = new Vector2(12f, 26f);
                 }
             }
 
-            // Turn Status Badge
-            var turnPill = theme.CreateImage("TurnBadge", header, theme.Pill, HoloTheme.SkyBadgeFill, true, false);
-            HoloTheme.PlaceTopLeft(turnPill.rectTransform, 966f, 8f, 180f, 30f);
-            headerTurnLabel = theme.CreateText("TurnText", turnPill.transform, "Opening table", 13.5f, HoloTheme.SkyDeep,
+            // Top-Right Floating Turn & Deck-Cheer Capsule + Round Decks / Rematch Pills
+            var infoPill = theme.CreateFrostedPanel("FloatingTurnCapsule", tableFrame, HoloTheme.GlassHeaderTint);
+            HoloTheme.PlaceTopLeft(infoPill, 1054f, 12f, 326f, 40f);
+
+            var turnBadge = theme.CreateImage("TurnBadge", infoPill, theme.ButtonCapsule, HoloTheme.SkyBadgeFill, true, false);
+            HoloTheme.PlaceTopLeft(turnBadge.rectTransform, 6f, 5f, 166f, 30f);
+            headerTurnLabel = theme.CreateText("TurnText", turnBadge.transform, "Opening table", 12.8f, HoloTheme.SkyDeep,
                 FontStyles.Bold, TextAlignmentOptions.Center, false);
             HoloTheme.Stretch(headerTurnLabel.rectTransform, 8f, 0f, 8f, 0f);
 
-            // Active Deck Cheer Icons & Seed
-            headerCheerIconA = theme.CreateImage("CheerIconA", header, null, Color.white, false, false);
+            headerCheerIconA = theme.CreateImage("CheerIconA", infoPill, null, Color.white, false, false);
             headerCheerIconA.preserveAspect = true;
-            HoloTheme.PlaceTopLeft(headerCheerIconA.rectTransform, 1154f, 9f, 20f, 26f);
+            HoloTheme.PlaceTopLeft(headerCheerIconA.rectTransform, 178f, 7f, 18f, 24f);
 
-            headerCheerTxtA = theme.CreateText("CheerTxtA", header, "White", 11.5f, HoloTheme.InkPrimary,
+            headerCheerTxtA = theme.CreateText("CheerTxtA", infoPill, "White", 11f, HoloTheme.InkPrimary,
                 FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
-            HoloTheme.PlaceTopLeft(headerCheerTxtA.rectTransform, 1176f, 8f, 44f, 30f);
+            HoloTheme.PlaceTopLeft(headerCheerTxtA.rectTransform, 198f, 5f, 38f, 30f);
 
-            headerCheerIconB = theme.CreateImage("CheerIconB", header, null, Color.white, false, false);
+            headerCheerIconB = theme.CreateImage("CheerIconB", infoPill, null, Color.white, false, false);
             headerCheerIconB.preserveAspect = true;
-            HoloTheme.PlaceTopLeft(headerCheerIconB.rectTransform, 1222f, 9f, 20f, 26f);
+            HoloTheme.PlaceTopLeft(headerCheerIconB.rectTransform, 238f, 7f, 18f, 24f);
 
-            headerCheerTxtB = theme.CreateText("CheerTxtB", header, "Green", 11.5f, HoloTheme.InkPrimary,
+            headerCheerTxtB = theme.CreateText("CheerTxtB", infoPill, "Green", 11f, HoloTheme.InkPrimary,
                 FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
-            HoloTheme.PlaceTopLeft(headerCheerTxtB.rectTransform, 1244f, 8f, 44f, 30f);
+            HoloTheme.PlaceTopLeft(headerCheerTxtB.rectTransform, 258f, 5f, 40f, 30f);
 
-            headerSeedLabel = theme.CreateText("Seed", header, "Seed 42", 12f, HoloTheme.InkSecondary,
+            headerSeedLabel = theme.CreateText("Seed", infoPill, "42", 10.5f, HoloTheme.InkMuted,
                 FontStyles.Normal, TextAlignmentOptions.MidlineRight, false);
-            HoloTheme.PlaceTopLeft(headerSeedLabel.rectTransform, 1290f, 8f, 68f, 30f);
+            HoloTheme.PlaceTopLeft(headerSeedLabel.rectTransform, 294f, 5f, 26f, 30f);
 
-            headerDecksBtn = HoloButton.Create(theme, "DecksButton", header, "Decks", HoloButtonKind.Neutral, 13f);
-            HoloTheme.PlaceTopLeft(headerDecksBtn.GetComponent<RectTransform>(), 1366f, 8f, 86f, 30f);
+            headerDecksBtn = HoloButton.Create(theme, "DecksButton", tableFrame, "Decks", HoloButtonKind.Neutral, 13f);
+            HoloTheme.PlaceTopLeft(headerDecksBtn.GetComponent<RectTransform>(), 1388f, 14f, 88f, 36f);
             headerDecksBtn.onClick = () =>
             {
                 StopHandDrag();
@@ -596,8 +660,8 @@ namespace Holobot
                 uiDirty = true;
             };
 
-            headerRematchBtn = HoloButton.Create(theme, "RematchButton", header, "Rematch", HoloButtonKind.Neutral, 13f);
-            HoloTheme.PlaceTopLeft(headerRematchBtn.GetComponent<RectTransform>(), 1460f, 8f, 104f, 30f);
+            headerRematchBtn = HoloButton.Create(theme, "RematchButton", tableFrame, "Rematch", HoloButtonKind.Neutral, 13f);
+            HoloTheme.PlaceTopLeft(headerRematchBtn.GetComponent<RectTransform>(), 1484f, 14f, 100f, 36f);
             headerRematchBtn.onClick = () =>
             {
                 StopHandDrag();
@@ -610,50 +674,79 @@ namespace Holobot
 
         void BuildLeftSidebar()
         {
-            // TOP CARD: Persistent Card Preview Inspector (slimmed to 242px so playmat & hand cards are larger)
-            var previewCard = theme.CreateFrostedPanel("CardPreviewPanel", tableFrame, HoloTheme.GlassPanelTint);
-            HoloTheme.PlaceTopLeft(previewCard, 12f, 62f, 242f, 522f);
+            // Layout 05: Zero permanent sidebar walls!
+            // 1) Floating Auto-Hide Card Preview Popover (glides in cleanly when hovering any card; optionally Pinnable!)
+            inspectorPanelRoot = theme.CreateFrostedPanel("FloatingHoverPreview", tableFrame, HoloTheme.GlassModalTint, true, true);
+            HoloTheme.PlaceTopLeft(inspectorPanelRoot, 16f, 66f, 234f, 472f);
+            inspectorCanvasGroup = inspectorPanelRoot.gameObject.AddComponent<CanvasGroup>();
+            inspectorCanvasGroup.alpha = 0f;
+            inspectorCanvasGroup.blocksRaycasts = false;
+            var popTrig = inspectorPanelRoot.gameObject.AddComponent<EventTrigger>();
+            var popEnter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+            popEnter.callback.AddListener(_ => { cardHoverActive = true; lastCardHoverTime = Time.realtimeSinceStartup; });
+            popTrig.triggers.Add(popEnter);
+            var popExit = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+            popExit.callback.AddListener(_ => MarkCardHoverExit());
+            popTrig.triggers.Add(popExit);
 
-            var headerLbl = theme.CreateText("Header", previewCard, "Card Preview", 16f, HoloTheme.InkPrimary,
-                FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
-            HoloTheme.PlaceTopLeft(headerLbl.rectTransform, 14f, 12f, 144f, 24f);
+            var tagPill = theme.CreateImage("HoverTagPill", inspectorPanelRoot, theme.ButtonCapsule, HoloTheme.SkyBadgeFill, true, false);
+            HoloTheme.PlaceTopLeft(tagPill.rectTransform, 12f, 10f, 114f, 20f);
+            var tagTxt = theme.CreateText("Tag", tagPill.transform, "CARD PREVIEW", 9.8f, HoloTheme.SkyDeep,
+                FontStyles.Bold, TextAlignmentOptions.Center, false);
+            HoloTheme.Stretch(tagTxt.rectTransform, 4f, 0f, 4f, 0f);
+
+            inspectorPinBtn = HoloButton.Create(theme, "PinPreviewBtn", inspectorPanelRoot, "Pin", HoloButtonKind.Subtle, 10.5f);
+            HoloTheme.PlaceTopLeft(inspectorPinBtn.GetComponent<RectTransform>(), 178f, 8f, 44f, 24f);
+            inspectorPinBtn.onClick = () =>
+            {
+                inspectorPinned = !inspectorPinned;
+                inspectorPinBtn.SetKind(inspectorPinned ? HoloButtonKind.PrimarySky : HoloButtonKind.Subtle);
+                inspectorPinBtn.SetText(inspectorPinned ? "Pinned" : "Pin");
+            };
 
             for (int i = 0; i < 3; i++)
             {
-                var colIcon = theme.CreateImage("ColorIcon_" + i, previewCard, null, Color.white, false, false);
+                var colIcon = theme.CreateImage("ColorIcon_" + i, inspectorPanelRoot, null, Color.white, false, false);
                 colIcon.preserveAspect = true;
-                HoloTheme.PlaceTopLeft(colIcon.rectTransform, 208f - i * 22f, 10f, 20f, 26f);
+                HoloTheme.PlaceTopLeft(colIcon.rectTransform, 152f - i * 18f, 9f, 17f, 22f);
                 colIcon.gameObject.SetActive(false);
                 inspectorColorIcons.Add(colIcon);
             }
 
-            // Crisp framed card image preview
-            var artFrame = theme.CreateImage("ArtShadow", previewCard, theme.PanelShadow,
-                new Color(0.03f, 0.18f, 0.34f, 0.22f), true, false);
-            HoloTheme.PlaceTopLeft(artFrame.rectTransform, 41f, 40f, 160f, 218f);
+            var artFrame = theme.CreateImage("ArtShadow", inspectorPanelRoot, theme.PanelShadow,
+                new Color(0.03f, 0.18f, 0.34f, 0.24f), true, false);
+            HoloTheme.PlaceTopLeft(artFrame.rectTransform, 41f, 36f, 152f, 206f);
 
-            inspectorCardFace = theme.CreateImage("CardImage", previewCard, null, Color.white, false, false);
+            inspectorCardFace = theme.CreateImage("CardImage", inspectorPanelRoot, null, Color.white, false, false);
             inspectorCardFace.preserveAspect = true;
-            HoloTheme.PlaceTopLeft(inspectorCardFace.rectTransform, 47f, 44f, 148f, 207f);
+            HoloTheme.PlaceTopLeft(inspectorCardFace.rectTransform, 46f, 39f, 142f, 198f);
 
-            inspectorTitle = theme.CreateText("CardName", previewCard, "Tokino Sora", 17f, HoloTheme.InkPrimary,
+            inspectorTitle = theme.CreateText("CardName", inspectorPanelRoot, "Tokino Sora", 16f, HoloTheme.InkPrimary,
                 FontStyles.Bold, TextAlignmentOptions.TopLeft, true);
-            HoloTheme.PlaceTopLeft(inspectorTitle.rectTransform, 14f, 262f, 214f, 40f);
+            HoloTheme.PlaceTopLeft(inspectorTitle.rectTransform, 12f, 244f, 210f, 36f);
 
-            inspectorMeta = theme.CreateText("CardMeta", previewCard, "", 11.5f, HoloTheme.InkSecondary,
+            inspectorMeta = theme.CreateText("CardMeta", inspectorPanelRoot, "", 11f, HoloTheme.InkSecondary,
                 FontStyles.Bold, TextAlignmentOptions.TopLeft, true);
-            HoloTheme.PlaceTopLeft(inspectorMeta.rectTransform, 14f, 304f, 214f, 30f);
+            HoloTheme.PlaceTopLeft(inspectorMeta.rectTransform, 12f, 282f, 210f, 26f);
 
-            var cheerPill = theme.CreateImage("AttachedCheerPill", previewCard, theme.RoundedBox, HoloTheme.SkyBadgeFill, true, false);
-            HoloTheme.PlaceTopLeft(cheerPill.rectTransform, 14f, 336f, 214f, 24f);
+            var cheerPill = theme.CreateImage("AttachedCheerPill", inspectorPanelRoot, theme.ButtonCapsule, HoloTheme.SkyBadgeFill, true, false);
+            HoloTheme.PlaceTopLeft(cheerPill.rectTransform, 12f, 310f, 210f, 22f);
             inspectorCheerRow = cheerPill.gameObject;
-            inspectorCheerText = theme.CreateText("CheerTxt", cheerPill.transform, "", 11.5f, HoloTheme.SkyDeep,
+            inspectorCheerText = theme.CreateText("CheerTxt", cheerPill.transform, "", 11f, HoloTheme.SkyDeep,
                 FontStyles.Bold, TextAlignmentOptions.Center, false);
             HoloTheme.Stretch(inspectorCheerText.rectTransform, 6f, 0f, 6f, 0f);
 
-            // Scrollable English summary so long ability text never clips
-            var summaryViewport = HoloTheme.CreateRect("SummaryViewport", previewCard);
-            HoloTheme.PlaceTopLeft(summaryViewport, 14f, 366f, 214f, 70f);
+            var supPill = theme.CreateImage("AttachedSupportPill", inspectorPanelRoot, theme.ButtonCapsule,
+                new Color(0.96f, 0.88f, 0.72f, 0.50f), true, false);
+            HoloTheme.PlaceTopLeft(supPill.rectTransform, 12f, 334f, 210f, 22f);
+            inspectorSupportRow = supPill.gameObject;
+            inspectorSupportText = theme.CreateText("SupTxt", supPill.transform, "", 10.5f, HoloTheme.Hex("#9A3412"),
+                FontStyles.Bold, TextAlignmentOptions.Center, false);
+            HoloTheme.Stretch(inspectorSupportText.rectTransform, 6f, 0f, 6f, 0f);
+            inspectorSupportRow.SetActive(false);
+
+            var summaryViewport = HoloTheme.CreateRect("SummaryViewport", inspectorPanelRoot);
+            HoloTheme.PlaceTopLeft(summaryViewport, 12f, 358f, 210f, 46f);
             summaryViewport.gameObject.AddComponent<RectMask2D>();
             var summaryScroll = summaryViewport.gameObject.AddComponent<ScrollRect>();
             summaryScroll.horizontal = false;
@@ -664,11 +757,11 @@ namespace Holobot
             summaryContent.anchorMin = new Vector2(0f, 1f);
             summaryContent.anchorMax = new Vector2(1f, 1f);
             summaryContent.pivot = new Vector2(0.5f, 1f);
-            summaryContent.sizeDelta = new Vector2(0f, 70f);
+            summaryContent.sizeDelta = new Vector2(0f, 58f);
             var csf = summaryContent.gameObject.AddComponent<ContentSizeFitter>();
             csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            inspectorSummary = theme.CreateText("SummaryText", summaryContent, "", 12f, HoloTheme.InkPrimary,
+            inspectorSummary = theme.CreateText("SummaryText", summaryContent, "", 11.5f, HoloTheme.InkPrimary,
                 FontStyles.Normal, TextAlignmentOptions.TopLeft, true);
             var vlgSum = summaryContent.gameObject.AddComponent<VerticalLayoutGroup>();
             vlgSum.childControlWidth = true;
@@ -679,9 +772,8 @@ namespace Holobot
             summaryScroll.viewport = summaryViewport;
             summaryScroll.content = summaryContent;
 
-            // Art cost rows at bottom of Card Preview
-            inspectorArtsRoot = HoloTheme.CreateRect("ArtsStack", previewCard);
-            HoloTheme.PlaceTopLeft(inspectorArtsRoot, 14f, 440f, 214f, 74f);
+            inspectorArtsRoot = HoloTheme.CreateRect("ArtsStack", inspectorPanelRoot);
+            HoloTheme.PlaceTopLeft(inspectorArtsRoot, 12f, 406f, 210f, 60f);
             var artsLayout = inspectorArtsRoot.gameObject.AddComponent<VerticalLayoutGroup>();
             artsLayout.spacing = 4f;
             artsLayout.childControlWidth = true;
@@ -689,22 +781,22 @@ namespace Holobot
             artsLayout.childForceExpandWidth = true;
             artsLayout.childForceExpandHeight = false;
 
-            // BOTTOM CARD: Always-Visible Match Log
-            var logCard = theme.CreateFrostedPanel("MatchLogPanel", tableFrame, HoloTheme.GlassPanelTint);
-            HoloTheme.PlaceTopLeft(logCard, 12f, 594f, 242f, 294f);
+            // 2) Compact Collapsible Bottom-Left Live Log Pill + Expandable Frosted Match Log Drawer
+            logDrawerPanel = theme.CreateFrostedPanel("FloatingLogDrawer", tableFrame, HoloTheme.GlassModalTint, true, true);
+            HoloTheme.PlaceTopLeft(logDrawerPanel, 16f, 548f, 234f, 290f);
 
-            var logHeader = theme.CreateText("LogTitle", logCard, "Match log", 15.5f, HoloTheme.InkPrimary,
+            var logHeader = theme.CreateText("LogTitle", logDrawerPanel, "Match log", 15f, HoloTheme.InkPrimary,
                 FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
-            HoloTheme.PlaceTopLeft(logHeader.rectTransform, 14f, 10f, 130f, 24f);
+            HoloTheme.PlaceTopLeft(logHeader.rectTransform, 14f, 10f, 126f, 24f);
 
-            var livePill = theme.CreateImage("LivePill", logCard, theme.Pill, HoloTheme.SkyBadgeFill, true, false);
-            HoloTheme.PlaceTopLeft(livePill.rectTransform, 166f, 12f, 62f, 20f);
-            logCountBadge = theme.CreateText("Count", livePill.transform, "Live", 11f, HoloTheme.SkyDeep,
+            var livePill = theme.CreateImage("LivePill", logDrawerPanel, theme.ButtonCapsule, HoloTheme.SkyBadgeFill, true, false);
+            HoloTheme.PlaceTopLeft(livePill.rectTransform, 152f, 12f, 68f, 20f);
+            logCountBadge = theme.CreateText("Count", livePill.transform, "Live", 10.5f, HoloTheme.SkyDeep,
                 FontStyles.Bold, TextAlignmentOptions.Center, false);
             HoloTheme.Stretch(logCountBadge.rectTransform, 4f, 0f, 4f, 0f);
 
-            var logViewport = HoloTheme.CreateRect("LogViewport", logCard);
-            HoloTheme.PlaceTopLeft(logViewport, 12f, 40f, 218f, 242f);
+            var logViewport = HoloTheme.CreateRect("LogViewport", logDrawerPanel);
+            HoloTheme.PlaceTopLeft(logViewport, 12f, 38f, 210f, 240f);
             logViewport.gameObject.AddComponent<RectMask2D>();
             var vpImg = logViewport.gameObject.AddComponent<Image>();
             vpImg.color = Color.clear;
@@ -732,6 +824,18 @@ namespace Holobot
             logScrollRect.horizontal = false;
             logScrollRect.vertical = true;
             logScrollRect.scrollSensitivity = 22f;
+            logDrawerPanel.gameObject.SetActive(false);
+
+            // Compact Bottom-Left Live Log Toggle Pill
+            logTogglePillBtn = HoloButton.Create(theme, "LiveLogTogglePill", tableFrame, "● Log · Opening match ▸",
+                HoloButtonKind.Neutral, 11.8f);
+            HoloTheme.PlaceTopLeft(logTogglePillBtn.GetComponent<RectTransform>(), 16f, 846f, 234f, 36f);
+            logTogglePillBtn.label.alignment = TextAlignmentOptions.MidlineLeft;
+            logTogglePillBtn.onClick = () =>
+            {
+                logDrawerOpen = !logDrawerOpen;
+                logDrawerPanel.gameObject.SetActive(logDrawerOpen);
+            };
         }
 
         void BuildPlaymatWell()
@@ -791,6 +895,7 @@ namespace Holobot
             var midPill = theme.CreateImage("MidStatusPill", playmatWell, theme.ButtonCapsule,
                 new Color(0.96f, 0.99f, 1f, 0.94f), true, false);
             HoloTheme.PlaceTopLeft(midPill.rectTransform, 471f, 381f, 380f, 34f);
+            midStatusPillObj = midPill.gameObject;
 
             var midPillRim = theme.CreateImage("MidStatusRim", midPill.transform, theme.ButtonCapsuleRim,
                 new Color(0.52f, 0.80f, 0.98f, 0.72f), true, false);
@@ -808,6 +913,31 @@ namespace Holobot
             midlineStatusLabel = theme.CreateText("MidStatusText", midPill.transform, "Opening setup", 13.5f,
                 HoloTheme.InkPrimary, FontStyles.Bold, TextAlignmentOptions.Center, false);
             HoloTheme.Stretch(midlineStatusLabel.rectTransform, 14f, 0f, 14f, 0f);
+
+            // Item 3: Eye-Catching Forced-Effect Action Banner (gold-rimmed frosted capsule + triggering card thumbnail)
+            effectBannerRoot = theme.CreateFrostedPanel("EffectActionBanner", playmatWell,
+                new Color(1f, 0.985f, 0.93f, 0.97f), true, false);
+            HoloTheme.PlaceTopLeft(effectBannerRoot, 371f, 369f, 580f, 56f);
+
+            effectBannerRim = theme.CreateImage("BannerGlowRim", effectBannerRoot, theme.RoundedOutline,
+                HoloTheme.AuraSelected, true, false);
+            HoloTheme.Stretch(effectBannerRim.rectTransform, -2f, -2f, -2f, -2f);
+
+            effectBannerCardArt = theme.CreateImage("BannerCardThumb", effectBannerRoot, null, Color.white, false, false);
+            effectBannerCardArt.preserveAspect = true;
+            HoloTheme.PlaceTopLeft(effectBannerCardArt.rectTransform, 12f, 5f, 34f, 46f);
+
+            var tagBg = theme.CreateImage("ActionTagPill", effectBannerRoot, theme.ButtonCapsule,
+                HoloTheme.ButtonWarmFill, true, false);
+            HoloTheme.PlaceTopLeft(tagBg.rectTransform, 54f, 7f, 118f, 18f);
+            effectBannerTag = theme.CreateText("Tag", tagBg.transform, "ACTION REQUIRED", 9.8f, Color.white,
+                FontStyles.Bold, TextAlignmentOptions.Center, false);
+            HoloTheme.Stretch(effectBannerTag.rectTransform, 4f, 0f, 4f, 0f);
+
+            effectBannerLabel = theme.CreateText("BannerText", effectBannerRoot, "", 13.5f, HoloTheme.InkPrimary,
+                FontStyles.Bold, TextAlignmentOptions.MidlineLeft, true);
+            HoloTheme.PlaceTopLeft(effectBannerLabel.rectTransform, 54f, 26f, 514f, 24f);
+            effectBannerRoot.gameObject.SetActive(false);
 
             // Enlarged Symmetrical Stage Slots (112x156, Back pitch 164px so -90 deg Rested cards 156px wide never overlap!)
             const float cardW = 112f, cardH = 156f;
@@ -853,6 +983,7 @@ namespace Holobot
         {
             var view = HoloStageSlotView.Create(theme, playmatWell, key, displayZone, cx, cy, w, h, isOshi);
             view.onHoverSlot = OnHoverStageSlot;
+            view.onHoverExitSlot = _ => MarkCardHoverExit();
             view.onClickSlot = ClickStageCard;
             view.onRightClickSlot = OpenCardContextMenu;
             stageViews[key] = view;
@@ -862,7 +993,7 @@ namespace Holobot
         void RegisterPile(string key, string title, bool own, float cx, float cy, bool isLifeZone)
         {
             var view = HoloPileView.Create(theme, playmatWell, key, title, own, cx, cy, isLifeZone);
-            view.onHoverCard = id => { hoveredCardId = id; hoveredSlot = null; };
+            view.onHoverCard = id => MarkCardHoverEnter(id);
             view.onClickPile = OnClickPile;
             pileViews[key] = view;
             anchorTransforms[key] = view.root;
@@ -890,16 +1021,19 @@ namespace Holobot
             Side side = own ? state.human : state.bot;
             if (key.EndsWith("/Oshi"))
             {
-                hoveredCardId = side.oshi ?? "";
-                hoveredSlot = null;
+                MarkCardHoverEnter(side.oshi ?? "");
                 return;
             }
             string zone = key.Substring(key.IndexOf('/') + 1);
             Slot slot = side.slots != null ? side.slots.FirstOrDefault(s => s.zone == zone) : null;
             if (slot != null && !(slot.hidden && string.IsNullOrEmpty(slot.number)) && !string.IsNullOrEmpty(slot.number))
             {
-                hoveredCardId = slot.number;
-                hoveredSlot = slot;
+                MarkCardHoverEnter(slot.number, slot);
+                if (TargetModeActive && midlineStatusLabel != null)
+                {
+                    string txt = GetTargetModeMidlineText();
+                    if (!string.IsNullOrEmpty(txt)) midlineStatusLabel.text = txt;
+                }
             }
         }
 
@@ -1267,6 +1401,7 @@ namespace Holobot
             RefreshMatchLog();
             RefreshMidlineActionBar();
             RefreshArchiveModal();
+            RefreshCheerTransferModal();
             RefreshSearchModal();
             RefreshRematchModal();
             RefreshDeckListModal();
@@ -1357,22 +1492,52 @@ namespace Holobot
             opponentHandLabel.text = state.botName + "  ·  Hand " + state.bot.count;
             playerSeatWatermark.text = state.humanName;
 
-            // Midline phase / action status capsule
+            // Midline status capsule vs. Eye-Catching Forced-Effect Action Banner (Item 3)
+            bool hasForcedBanner = !busy && !state.botPending && !state.gameOver && !PickerOpen && !CheerTransferOpen &&
+                                   !TargetModeActive && !string.IsNullOrEmpty(state.effectBannerText);
+            if (effectBannerRoot != null)
+            {
+                effectBannerRoot.gameObject.SetActive(hasForcedBanner);
+                if (midStatusPillObj != null) midStatusPillObj.SetActive(!hasForcedBanner);
+                if (hasForcedBanner)
+                {
+                    if (state.effectBannerText != lastEffectBannerText)
+                    {
+                        lastEffectBannerText = state.effectBannerText;
+                        effectBannerPopTime = Time.realtimeSinceStartup;
+                    }
+                    effectBannerLabel.text = state.effectBannerText;
+                    Sprite thumb = !string.IsNullOrEmpty(state.effectBannerCard) ? CardSprite(state.effectBannerCard) : null;
+                    bool hasThumb = thumb != null;
+                    effectBannerCardArt.gameObject.SetActive(hasThumb);
+                    if (hasThumb) effectBannerCardArt.sprite = thumb;
+                    float tx = hasThumb ? 54f : 18f;
+                    float tw = hasThumb ? 514f : 546f;
+                    HoloTheme.PlaceTopLeft(effectBannerLabel.rectTransform, tx, 26f, tw, 24f);
+                    HoloTheme.PlaceTopLeft(effectBannerTag.transform.parent.GetComponent<RectTransform>(), tx, 7f, 118f, 18f);
+                }
+                else
+                {
+                    lastEffectBannerText = "";
+                }
+            }
+
             CardInfo cheerInfo;
-            if (!busy && !string.IsNullOrEmpty(state.revealedCheer) && catalog.TryGetValue(state.revealedCheer, out cheerInfo))
+            if (!hasForcedBanner && !busy && !string.IsNullOrEmpty(state.revealedCheer) && catalog.TryGetValue(state.revealedCheer, out cheerInfo))
             {
                 midlineCheerIcon.gameObject.SetActive(true);
                 midlineCheerIcon.sprite = ColourIconSprite(cheerInfo.colors != null && cheerInfo.colors.Length > 0 ? cheerInfo.colors[0] : "none");
                 midlineStatusLabel.rectTransform.offsetMin = new Vector2(34f, 0f);
                 midlineStatusLabel.text = cheerInfo.display_name_en + " · Click a recipient";
             }
-            else
+            else if (!hasForcedBanner)
             {
                 midlineCheerIcon.gameObject.SetActive(false);
                 midlineStatusLabel.rectTransform.offsetMin = new Vector2(12f, 0f);
                 string phase = state.gameOver ? state.result :
                     (state.turn == 0 ? "Opening setup" : state.active + "  /  " + state.phase);
-                midlineStatusLabel.text = TargetModeActive ? (targetModeLabel + " · Click a glowing target") :
+                string targetStatus = TargetModeActive ? GetTargetModeMidlineText() : null;
+                midlineStatusLabel.text = !string.IsNullOrEmpty(targetStatus) ? targetStatus :
                     (pendingBoard != null ? EventDescription() :
                     (state.botPending ? (state.botName + " is playing…") : phase));
             }
@@ -1381,6 +1546,20 @@ namespace Holobot
             BindSideStage(state.human, true);
             BindSidePiles(state.bot, false);
             BindSidePiles(state.human, true);
+        }
+
+        void UpdateEffectBannerPulse()
+        {
+            if (effectBannerRoot == null || !effectBannerRoot.gameObject.activeSelf) return;
+            float elapsed = Time.realtimeSinceStartup - effectBannerPopTime;
+            float pop = elapsed < 0.25f ? (1f + Mathf.Sin((elapsed / 0.25f) * Mathf.PI) * 0.045f) : 1f;
+            effectBannerRoot.localScale = new Vector3(pop, pop, 1f);
+            if (effectBannerRim != null)
+            {
+                Color c = HoloTheme.AuraSelected;
+                c.a = 0.62f + 0.38f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 4.5f));
+                effectBannerRim.color = c;
+            }
         }
 
         void BindSideStage(Side side, bool own)
@@ -1409,11 +1588,18 @@ namespace Holobot
 
                 int maxHp = slot != null ? slot.hp : 0;
                 int remHp = slot != null ? Mathf.Max(0, slot.hp - slot.damage) : 0;
-                bool canClick = availableCards.Contains(key) && !busy && !confirmReset && !deckModalOpen && !PickerOpen;
+                bool canClick = availableCards.Contains(key) && !busy && !confirmReset && !deckModalOpen && !PickerOpen && !CheerTransferOpen;
                 bool dropHere = !string.IsNullOrEmpty(dragHandKey) && HasDrop(key);
+                CardFocusState focusState = FocusFor(key);
+                bool dimNonTargets = IsForcedBoardTargetSelection() && occupied && focusState == CardFocusState.None;
+                string dmgPrev = null;
+                bool dmgLethal = false;
+                if (!own && occupied)
+                    TryGetArtDamagePreviewForTarget(key, remHp, out dmgPrev, out dmgLethal);
 
                 view.Bind(theme, occupied, face, slot != null && slot.rested,
-                    remHp, maxHp, cheers, ColourIconSprite, CardSprite, FocusFor(key), canClick, dropHere);
+                    remHp, maxHp, cheers, ColourIconSprite, CardSprite, focusState, canClick, dropHere,
+                    dimNonTargets, slot != null ? slot.supportAttachments : null, dmgPrev, dmgLethal);
             }
 
             // Oshi slot
@@ -1422,9 +1608,11 @@ namespace Holobot
             if (stageViews.TryGetValue(oshiKey, out oshiView))
             {
                 bool hasOshi = !string.IsNullOrEmpty(side.oshi);
-                bool canClickOshi = availableCards.Contains(oshiKey) && !busy && !confirmReset && !deckModalOpen && !PickerOpen;
+                bool canClickOshi = availableCards.Contains(oshiKey) && !busy && !confirmReset && !deckModalOpen && !PickerOpen && !CheerTransferOpen;
+                CardFocusState oshiFocus = FocusFor(oshiKey);
+                bool dimOshi = IsForcedBoardTargetSelection() && hasOshi && oshiFocus == CardFocusState.None;
                 oshiView.Bind(theme, hasOshi, CardSprite(side.oshi), false, 0, 0, null,
-                    ColourIconSprite, CardSprite, FocusFor(oshiKey), canClickOshi, false);
+                    ColourIconSprite, CardSprite, oshiFocus, canClickOshi, false, dimOshi);
             }
         }
 
@@ -1458,6 +1646,7 @@ namespace Holobot
             else if (hoveredHandIndex == idx)
             {
                 hoveredHandIndex = -1;
+                MarkCardHoverExit();
             }
             ApplyHandNeighborPush();
         }
@@ -1493,7 +1682,7 @@ namespace Holobot
             while (handCardViews.Count < cards.Length)
             {
                 var cardView = HoloHandCardView.Create(theme, handDockRoot, 58f, 81f);
-                cardView.onHoverCard = id => { hoveredCardId = id; hoveredSlot = null; };
+                cardView.onHoverCard = id => MarkCardHoverEnter(id);
                 cardView.onHoverIndexChanged = OnHandHoverChanged;
                 cardView.onClickHandCard = ClickHandCard;
                 cardView.onRightClickHandCard = OpenCardContextMenu;
@@ -1586,8 +1775,11 @@ namespace Holobot
                 string hoverCid = cid;
                 var trig = bg.gameObject.AddComponent<EventTrigger>();
                 var ent = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
-                ent.callback.AddListener(_ => { hoveredCardId = hoverCid; hoveredSlot = null; });
+                ent.callback.AddListener(_ => MarkCardHoverEnter(hoverCid));
                 trig.triggers.Add(ent);
+                var ex = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+                ex.callback.AddListener(_ => MarkCardHoverExit());
+                trig.triggers.Add(ex);
             }
         }
 
@@ -1689,6 +1881,24 @@ namespace Holobot
                 inspectorCheerRow.SetActive(false);
             }
 
+            if (slot != null && slot.supportAttachments != null && slot.supportAttachments.Length > 0)
+            {
+                inspectorSupportRow.SetActive(true);
+                var grouped = slot.supportAttachments
+                    .GroupBy(a => a.name + "|" + a.subtype)
+                    .Select(g =>
+                    {
+                        var first = g.First();
+                        string st = string.IsNullOrEmpty(first.subtype) ? "Sup" : first.subtype;
+                        return first.name + (g.Count() > 1 ? (" ×" + g.Count()) : "") + " (" + st + ")";
+                    }).ToArray();
+                inspectorSupportText.text = string.Join(" · ", grouped);
+            }
+            else
+            {
+                inspectorSupportRow.SetActive(false);
+            }
+
             inspectorSummary.text = info.summary_en ?? "";
 
             // Rebuild compact Art cost cards
@@ -1753,6 +1963,12 @@ namespace Holobot
             renderedLogLength = lines.Length;
 
             logCountBadge.text = lines.Length + " events";
+            if (logTogglePillBtn != null)
+            {
+                string latest = lines.Length > 0 ? lines[lines.Length - 1] : "Opening match";
+                if (latest.Length > 26) latest = latest.Substring(0, 24) + "…";
+                logTogglePillBtn.SetText("<color=#22C55E>●</color> " + latest + " ▸");
+            }
 
             for (int i = logContentRoot.childCount - 1; i >= 0; i--)
                 Destroy(logContentRoot.GetChild(i).gameObject);

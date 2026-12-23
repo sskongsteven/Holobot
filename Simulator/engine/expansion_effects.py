@@ -1615,3 +1615,6 @@ register_effect(
     resolve=_guyrys_prompt,
     choose=_guyrys_choose,
 )
+
+# Register Batch-2 expansion handlers (Lamy, Raden, Vivi, Mio)
+import engine.expansion_effects_batch2  # noqa: E402, F401

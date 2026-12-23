@@ -13,13 +13,21 @@ namespace Holobot
     }
     [Serializable] public class ArtInfo { public string printed_damage; public CostInfo[] cost; }
     [Serializable] public class CostInfo { public string color; public int amount; }
-    [Serializable] public class Choice { public string label, number, phaseEnd, actionKind; public bool inspect; public bool spSkill, cancelSelection; public int art; public string[] cards; }
+    [Serializable] public class Choice
+    {
+        public string label, number, phaseEnd, actionKind, damageBreakdown;
+        public bool inspect, spSkill, cancelSelection, hasRandomBonus;
+        public int art, baseDamage, previewDamage, weaknessBonus;
+        public string[] cards;
+    }
+    [Serializable] public class SupportAttachmentInfo { public string number, subtype, name; }
     [Serializable] public class Slot
     {
         public string zone, number;
         public bool hidden, rested;
         public int hp, damage;
         public string[] attachments;
+        public SupportAttachmentInfo[] supportAttachments;
     }
     [Serializable] public class Side
     {
@@ -41,11 +49,28 @@ namespace Holobot
         public string[] cheerColors;
         public DeckEntry[] main, cheer;
     }
+    [Serializable] public class CheerTransferTarget { public string zone, number, name; public int currentCheer; }
+    [Serializable] public class CheerTransferSource
+    {
+        public string sourceZone, sourceNumber, sourceName, color, cheerNumber;
+        public int available;
+        public string[] allowedTargets;
+    }
+    [Serializable] public class CheerTransferState
+    {
+        public string title, triggerCard;
+        public bool canSkip;
+        public int maxTotal;
+        public CheerTransferTarget[] targets;
+        public CheerTransferSource[] sources;
+    }
     [Serializable] public class TableState
     {
         public int version, seed, turn, botSteps;
         public HandDrop[] drops; public string picker, pickerTitle; public int[] pickOrder;
         public string phase, active, result, reason, prompt, error;
+        public string effectBannerCard, effectBannerText;
+        public CheerTransferState cheerTransfer;
         public bool gameOver, botPending;
         public string botMessage, humanName, botName, revealedCheer;
         public string humanDeck, botDeck;

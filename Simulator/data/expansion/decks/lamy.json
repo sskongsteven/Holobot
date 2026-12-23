@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "holobot_expansion",
+  "name": "Yukihana Lamy (Yellow)",
+  "oshi": {
+    "card_id": "hBP09-007",
+    "source_selector": 0
+  },
+  "main_deck": [
+    {
+      "card_id": "hBP04-043",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-077",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-078",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-079",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-080",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-081",
+      "quantity": 2,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-082",
+      "quantity": 3,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-083",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hSD01-016",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP01-104",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP05-074",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP07-094",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP03-088",
+      "quantity": 1,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-095",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-105",
+      "quantity": 4,
+      "source_selector": 0
+    },
+    {
+      "card_id": "hBP09-110",
+      "quantity": 4,
+      "source_selector": 0
+    }
+  ],
+  "cheer_deck": [
+    {
+      "card_id": "hY06-001",
+      "quantity": 20,
+      "source_selector": 0
+    }
+  ]
+}

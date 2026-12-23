@@ -913,7 +913,7 @@ class Game:
                     if can_pay:
                         targets = [t for t in ("Center", "Collab") if self.passive_player.zones[t] is not None]
                         if self.effects:
-                            for t in self.effects.extra_attack_targets(self, side, source):
+                            for t in self.effects.extra_attack_targets(self, side, source, index):
                                 if t not in targets and self.passive_player.zones.get(t) is not None:
                                     targets.append(t)
                         actions.extend({"type": "attack", "source": source, "art_index": index, "target": target}
@@ -942,10 +942,12 @@ class Game:
         side = self.active_player
         kind = action["type"]
         if kind == "reset_step":
-            # Rule 7.2: ready first, then move old Collab back resting.
+            # Rule 7.2: ready first (unless locked by hBP10-095), then move old Collab back resting.
+            skip_unrest = self.effects.skip_unrest_next_reset.pop(side.player_id, set()) if self.effects else set()
             for card in side.zones.values():
                 if card is not None:
-                    card.unrest()
+                    if card.id not in skip_unrest:
+                        card.unrest()
                     for attached in card.attached:
                         attached.unrest()
             if side.zones["Collab"] is not None:
@@ -995,6 +997,8 @@ class Game:
             side.bloom_member(card, action["zone"])
             if self.effects and old.id in self.effects.bonuses:
                 self.effects.bonuses[card.id] = self.effects.bonuses.pop(old.id)
+            if self.effects and self.effects.chicken_venue_pending.get(side.player_id) == old.id:
+                self.effects.chicken_venue_pending[side.player_id] = card.id
             if self.effects and old.level == 0 and card.level == 1:
                 self.effects.debut_to_1st_this_turn.add(card.id)
             self._event("member_bloomed", player_id=side.player_id, zone=action["zone"],
@@ -1013,10 +1017,20 @@ class Game:
                         card_number=side.zones["Collab"].number, holopower_added=int(powered))
             if self.effects:
                 self.effects.sync_stage_hp(self)
-                for eid in side.zones['Collab'].effect_ids:
-                    spec = self.effects and __import__('engine.effect_registry', fromlist=['EFFECT_REGISTRY']).EFFECT_REGISTRY.get(eid)
-                    if eid.endswith('.collab') or (spec and spec.trigger == 'collab'):
-                        self.effects.begin(self, eid)
+                from engine.effect_registry import EFFECT_REGISTRY
+                collab_host = side.zones.get('Collab')
+                if collab_host is not None:
+                    for eid in collab_host.effect_ids:
+                        spec = EFFECT_REGISTRY.get(eid)
+                        if eid.endswith('.collab') or (spec and spec.trigger == 'collab'):
+                            self.effects.trigger_queue.append((eid, {'zone': 'Collab', 'host_id': collab_host.id}))
+                    for att in list(collab_host.attached):
+                        if att.cardType == 'Support' and att.number == 'hBP07-106' and collab_host.has_name('大神ミオ'):
+                            if 'hBP07-106.collab' in EFFECT_REGISTRY:
+                                self.effects.trigger_queue.append(
+                                    ('hBP07-106.collab', {'zone': 'Collab', 'host_id': collab_host.id, 'att_id': att.id})
+                                )
+                    self.effects._pump_triggers(self)
         elif kind == "attach_support":
             card = self._card_from_hand(side, action['card_id'])
             side.attach_support(card, action['zone'])
@@ -1064,9 +1078,13 @@ class Game:
             skipped = side.first_turn and side.player_id == self.first_player_id
             self.turn_phase = TurnPhase.END if skipped else TurnPhase.PERFORMANCE
             self._event("main_completed", player_id=side.player_id, performance_skipped=skipped)
+            if not skipped and self.effects:
+                self.effects.on_performance_start(self)
         elif kind == "end_performance":
             self.turn_phase = TurnPhase.END
             self._event("performance_completed", player_id=side.player_id)
+            if self.effects:
+                self.effects.on_performance_end(self)
         elif kind == "attack":
             attacker = side.zones[action["source"]]
             target = self.passive_player.zones[action["target"]]
@@ -1102,6 +1120,9 @@ class Game:
         # No attack text can produce additional targets in BASIC.
         if target.damage >= target.hp + target.extra_hp:
             if self.effects:
+                # hBP07-027 Ookami Mio 1st Art 1 ([Center] only): draw 1 when this Art Downs an opposing Holomem
+                if attacker.number == 'hBP07-027' and action['source'] == 'Center' and action['art_index'] == 0:
+                    self.effects.draw(self, 1)
                 self.effects.check_timing(self)
                 if not self.effects.frame and not self.pending_choice:
                     self.effects._flush_deferred_life(self)

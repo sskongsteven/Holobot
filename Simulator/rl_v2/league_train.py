@@ -630,6 +630,7 @@ def train_league(
     mirror_prob: float = 0.25,
     device: str = 'auto',
     priority: str = 'below_normal',
+    baseline_name: str = 'baseline_expansion_zero_shot.pt',
 ) -> PPOTrainerV2:
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -677,7 +678,7 @@ def train_league(
 
         has_start01 = {'start01_sora', 'start01_azki'}.issubset(registry.decks)
         has_constructed = bool(scheduler.constructed_decks)
-        baseline_exp_path = run_dir / 'baseline_expansion_zero_shot.pt'
+        baseline_exp_path = run_dir / baseline_name
         if has_constructed:
             if scheduler.phase1_start_matches is None:
                 scheduler.phase1_start_matches = trainer.matches
@@ -797,8 +798,9 @@ def train_league(
                     rep_exp_h = None
                     rep_exp_b = None
                     if has_constructed:
+                        exp_games = 120 if len(scheduler.constructed_decks) >= 5 else 80
                         rep_exp_h = evaluate_expansion_v2(
-                            trainer.model, registry, total_games=80, opponent='anchor',
+                            trainer.model, registry, total_games=exp_games, opponent='anchor',
                             executor=executor, workers=workers,
                         )
                         report['expansion_vs_heuristic'] = rep_exp_h['per_deck']
@@ -808,14 +810,15 @@ def train_league(
 
                         if baseline_exp_path.is_file():
                             rep_exp_b = evaluate_expansion_v2(
-                                trainer.model, registry, total_games=80, opponent='history',
+                                trainer.model, registry, total_games=exp_games, opponent='history',
                                 baseline_ckpt=baseline_exp_path,
                                 executor=executor, workers=workers,
                             )
                             report['expansion_vs_baseline'] = rep_exp_b['per_deck']
                             report['expansion_vs_baseline_wins'] = rep_exp_b['total_wins']
                             report['expansion_vs_baseline_games'] = rep_exp_b['games']
-                            log_parts.append(f"Exp vs ZeroShot: {rep_exp_b['total_wins']}/{rep_exp_b['games']}")
+                            report['baseline_name'] = baseline_exp_path.name
+                            log_parts.append(f"Exp vs Base: {rep_exp_b['total_wins']}/{rep_exp_b['games']}")
 
                     if has_constructed:
                         h_wr = rep_exp_h['winrate'] if rep_exp_h else 0.0
@@ -831,16 +834,21 @@ def train_league(
                     out_file.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
                     print(f"[Eval @ {trainer.matches:,}] " + ' | '.join(log_parts), flush=True)
 
-                    # Auto-refresh Unity's exported ppo_v2_latest.npz when setting a new validation record
+                    # Auto-refresh Unity's exported ppo_v2_latest.npz when setting a new record for this deck pool
                     should_export = False
                     if has_constructed:
-                        prev_best_c = max(
-                            (json.loads(vf.read_text(encoding='utf-8')).get('combined_score', -1.0)
-                             for vf in run_dir.glob('validation_*.json') if vf != out_file),
-                            default=-1.0,
-                        )
+                        cur_decks = sorted(registry.deck_names)
+                        prev_scores = []
+                        for vf in run_dir.glob('validation_*.json'):
+                            if vf == out_file:
+                                continue
+                            vdoc = json.loads(vf.read_text(encoding='utf-8'))
+                            if sorted(vdoc.get('active_decks') or ()) == cur_decks and 'combined_score' in vdoc:
+                                prev_scores.append(float(vdoc['combined_score']))
+                        prev_best_c = max(prev_scores, default=-1.0)
                         start01_ok = (not has_start01) or (rep_rules is not None and rep_rules['total_wins'] >= 45)
-                        should_export = start01_ok and (report['combined_score'] >= prev_best_c)
+                        heur_ok = (rep_exp_h is not None and rep_exp_h['winrate'] >= 0.70)
+                        should_export = start01_ok and heur_ok and (report['combined_score'] >= prev_best_c)
                     elif rep_rules is not None:
                         prev_best = max(
                             (json.loads(vf.read_text(encoding='utf-8')).get('vs_rules_wins', -1)
@@ -883,6 +891,8 @@ def main():
                    help='Learner PPO update device: auto (CUDA if available, else CPU), cuda, or cpu')
     p.add_argument('--priority', type=str, choices=('below_normal', 'normal', 'idle'), default='below_normal',
                    help='OS process priority for trainer and rollout workers (default below_normal)')
+    p.add_argument('--baseline-name', type=str, default='baseline_expansion_zero_shot.pt',
+                   help='Filename inside run dir for frozen expansion baseline snapshot')
     args = p.parse_args()
     train_league(
         target_matches=args.matches,
@@ -901,6 +911,7 @@ def main():
         mirror_prob=args.mirror_prob,
         device=args.device,
         priority=args.priority,
+        baseline_name=args.baseline_name,
     )
 
 
