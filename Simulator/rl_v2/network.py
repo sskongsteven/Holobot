@@ -149,8 +149,10 @@ class HolobotNetV2(nn.Module):
         step: EncodedStep,
         rng: np.random.Generator | None = None,
         greedy: bool = False,
-        device: torch.device | str = 'cpu',
+        device: torch.device | str | None = None,
     ) -> tuple[int, float, float]:
+        if device is None:
+            device = next(self.parameters()).device
         ef = torch.from_numpy(step.entity_feats).unsqueeze(0).to(device)
         eb = torch.from_numpy(step.entity_buckets).unsqueeze(0).to(device)
         epad = torch.zeros((1, step.entity_feats.shape[0]), dtype=torch.bool, device=device)
@@ -247,6 +249,29 @@ def compute_gae(
     return out
 
 
+def resolve_device(device: torch.device | str | None = 'auto') -> torch.device:
+    """Resolve 'auto' to CUDA when available, otherwise CPU."""
+    if isinstance(device, torch.device):
+        return device
+    req = (device or 'auto').strip().lower()
+    if req == 'auto':
+        return torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    return torch.device(req)
+
+
+def _state_to_cpu(obj: Any) -> Any:
+    """Recursively move tensors in optimizer/checkpoint state dicts to CPU for portable saves."""
+    if isinstance(obj, torch.Tensor):
+        return obj.detach().cpu()
+    if isinstance(obj, dict):
+        return {k: _state_to_cpu(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_state_to_cpu(v) for v in obj]
+    if isinstance(obj, tuple):
+        return tuple(_state_to_cpu(v) for v in obj)
+    return obj
+
+
 class PPOTrainerV2:
     """Clipped PPO optimizer + atomic checkpoint manager for HolobotNetV2."""
 
@@ -260,10 +285,10 @@ class PPOTrainerV2:
         max_grad_norm: float = 0.5,
         target_kl: float = 0.03,
         seed: int = 42,
-        device: str = 'cpu',
+        device: torch.device | str = 'cpu',
     ):
         torch.manual_seed(seed)
-        self.device = torch.device(device)
+        self.device = resolve_device(device)
         self.seed = seed
         self.model = (model or HolobotNetV2()).to(self.device)
         self.model.eval()
@@ -361,8 +386,8 @@ class PPOTrainerV2:
         payload = dict(
             schema=SCHEMA_V2,
             config=self.model.config,
-            model_state={k: v.cpu() for k, v in self.model.state_dict().items()},
-            optimizer_state=self.optimizer.state_dict(),
+            model_state={k: v.detach().cpu() for k, v in self.model.state_dict().items()},
+            optimizer_state=_state_to_cpu(self.optimizer.state_dict()),
             seed=self.seed,
             base_lr=self.base_lr,
             matches=self.matches,
@@ -381,13 +406,14 @@ class PPOTrainerV2:
             tmp_path.unlink(missing_ok=True)
 
     @classmethod
-    def load(cls, path: Path | str, device: str = 'cpu') -> 'PPOTrainerV2':
-        ckpt = torch.load(Path(path), map_location=device, weights_only=False)
+    def load(cls, path: Path | str, device: torch.device | str = 'cpu') -> 'PPOTrainerV2':
+        resolved = resolve_device(device)
+        ckpt = torch.load(Path(path), map_location='cpu', weights_only=False)
         if ckpt.get('schema') != SCHEMA_V2:
             raise ValueError(f"Unsupported checkpoint schema: {ckpt.get('schema')!r}")
         net = HolobotNetV2(**ckpt['config'])
         net.load_state_dict(ckpt['model_state'])
-        trainer = cls(model=net, lr=ckpt.get('base_lr', 3e-4), seed=ckpt.get('seed', 42), device=device)
+        trainer = cls(model=net, lr=ckpt.get('base_lr', 3e-4), seed=ckpt.get('seed', 42), device=resolved)
         if 'optimizer_state' in ckpt:
             trainer.optimizer.load_state_dict(ckpt['optimizer_state'])
         trainer.matches = int(ckpt.get('matches', 0))

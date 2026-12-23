@@ -37,7 +37,26 @@ from rl.train import TRAIN_BASE, training_lock
 from rl_v2.card_encoder import CardFeatureDB, get_card_feature_db
 from rl_v2.encoding import DecisionSession
 from rl_v2.heuristic_bot import GenericHeuristicPolicy
-from rl_v2.network import FrozenV2Bot, HolobotNetV2, PPOTrainerV2, compute_gae
+from rl_v2.network import FrozenV2Bot, HolobotNetV2, PPOTrainerV2, compute_gae, resolve_device
+
+
+def _apply_process_priority(priority: str = 'below_normal') -> None:
+    """Lower Windows/POSIX process scheduling priority so desktop apps (Chrome/YouTube) stay snappy."""
+    mode = (priority or 'below_normal').strip().lower()
+    if mode == 'normal':
+        return
+    try:
+        if os.name == 'nt':
+            import ctypes
+            BELOW_NORMAL_PRIORITY_CLASS = 0x00004000
+            IDLE_PRIORITY_CLASS = 0x00000040
+            cls_flag = IDLE_PRIORITY_CLASS if mode == 'idle' else BELOW_NORMAL_PRIORITY_CLASS
+            handle = ctypes.windll.kernel32.GetCurrentProcess()
+            ctypes.windll.kernel32.SetPriorityClass(handle, cls_flag)
+        else:
+            os.nice(10 if mode == 'idle' else 5)
+    except Exception:
+        pass
 
 
 class DeckRegistry:
@@ -187,8 +206,9 @@ _W_HIST_CACHE: dict[str, FrozenV2Bot] = {}
 _W_PPO_V1: PPOPolicy | None = None
 
 
-def _worker_init(data_dirs_str: list[str], net_config: dict[str, Any]) -> None:
+def _worker_init(data_dirs_str: list[str], net_config: dict[str, Any], priority: str = 'below_normal') -> None:
     global _W_REG, _W_NET, _W_HIST_CACHE
+    _apply_process_priority(priority)
     torch.set_num_threads(1)
     _W_REG = DeckRegistry([Path(p) for p in data_dirs_str])
     _W_NET = HolobotNetV2(**net_config)
@@ -608,6 +628,8 @@ def train_league(
     add_matches: int | None = None,
     start01_ratio: float | None = None,
     mirror_prob: float = 0.25,
+    device: str = 'auto',
+    priority: str = 'below_normal',
 ) -> PPOTrainerV2:
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -618,15 +640,25 @@ def train_league(
         raise ValueError('batch_matches must be a multiple of 4.')
 
     with training_lock(run_dir):
+        _apply_process_priority(priority)
+        resolved_device = resolve_device(device)
         torch.set_num_threads(max(1, min(8, (os.cpu_count() or 4) // 2)))
         registry = DeckRegistry(data_dirs)
         latest_path = run_dir / 'latest.pt'
         prev_active_decks: tuple[str, ...] = ()
         if resume and latest_path.is_file():
-            trainer = PPOTrainerV2.load(latest_path)
+            trainer = PPOTrainerV2.load(latest_path, device=resolved_device)
             prev_active_decks = tuple(trainer.active_decks)
         else:
-            trainer = PPOTrainerV2(lr=lr, seed=seed)
+            trainer = PPOTrainerV2(lr=lr, seed=seed, device=resolved_device)
+        dev_desc = (
+            f"{resolved_device} ({torch.cuda.get_device_name(resolved_device)})"
+            if resolved_device.type == 'cuda' else str(resolved_device)
+        )
+        print(
+            f"[HolobotNet-v2] Learner device: {dev_desc} | Rollout workers: {workers} (CPU, priority={priority})",
+            flush=True,
+        )
         if add_matches is not None and add_matches > 0:
             target_matches = trainer.matches + int(add_matches)
         trainer.active_decks = list(registry.deck_names)
@@ -663,7 +695,7 @@ def train_league(
             ProcessPoolExecutor(
                 max_workers=workers,
                 initializer=_worker_init,
-                initargs=(data_dirs_str, trainer.model.config),
+                initargs=(data_dirs_str, trainer.model.config, priority),
             )
             if workers > 1 else None
         )
@@ -847,6 +879,10 @@ def main():
                    help='Mirror-match probability on constructed decks (default 0.25)')
     p.add_argument('--resume', action='store_true')
     p.add_argument('--seed', type=int, default=42)
+    p.add_argument('--device', type=str, default='auto',
+                   help='Learner PPO update device: auto (CUDA if available, else CPU), cuda, or cpu')
+    p.add_argument('--priority', type=str, choices=('below_normal', 'normal', 'idle'), default='below_normal',
+                   help='OS process priority for trainer and rollout workers (default below_normal)')
     args = p.parse_args()
     train_league(
         target_matches=args.matches,
@@ -863,6 +899,8 @@ def main():
         add_matches=args.add_matches,
         start01_ratio=args.start01_ratio,
         mirror_prob=args.mirror_prob,
+        device=args.device,
+        priority=args.priority,
     )
 
 

@@ -34,13 +34,18 @@ if not "%HOLOBOT_SKIP_RELAY_CHECK%"=="1" (
 set "workers=6"
 for /f %%w in ('"%runner%" rl_v2\relay_sync.py print-workers --default 6') do set "workers=%%w"
 
+set "device=%HOLOBOT_DEVICE%"
+if not defined device set "device=auto"
+set "priority=%HOLOBOT_PRIORITY%"
+if not defined priority set "priority=below_normal"
+
 set "resume="
 if exist "runs\league_v2\latest.pt" set "resume=--resume"
 if defined target (
-    echo Launching HolobotNet-v2 Phase-1 Multi-Deck League Trainer ^(target=%target%, start01_ratio=%start01_ratio%, workers=%workers%, %resume%^)...
-    "%runner%" -u -m rl_v2.league_train --matches "%target%" --run runs\league_v2 --data-dirs data\start01 data\expansion --start01-ratio "%start01_ratio%" --mirror-prob 0.25 --workers %workers% %resume%
+    echo Launching HolobotNet-v2 Phase-1 Multi-Deck League Trainer ^(target=%target%, start01_ratio=%start01_ratio%, workers=%workers%, device=%device%, priority=%priority%, %resume%^)...
+    "%runner%" -u -m rl_v2.league_train --matches "%target%" --run runs\league_v2 --data-dirs data\start01 data\expansion --start01-ratio "%start01_ratio%" --mirror-prob 0.25 --workers %workers% --device "%device%" --priority "%priority%" %resume%
 ) else (
-    echo Launching HolobotNet-v2 Phase-1 Multi-Deck League Trainer ^(+200,000 matches, start01_ratio=%start01_ratio%, workers=%workers%, %resume%^)...
-    "%runner%" -u -m rl_v2.league_train --add-matches 200000 --run runs\league_v2 --data-dirs data\start01 data\expansion --start01-ratio "%start01_ratio%" --mirror-prob 0.25 --workers %workers% %resume%
+    echo Launching HolobotNet-v2 Phase-1 Multi-Deck League Trainer ^(+200,000 matches, start01_ratio=%start01_ratio%, workers=%workers%, device=%device%, priority=%priority%, %resume%^)...
+    "%runner%" -u -m rl_v2.league_train --add-matches 200000 --run runs\league_v2 --data-dirs data\start01 data\expansion --start01-ratio "%start01_ratio%" --mirror-prob 0.25 --workers %workers% --device "%device%" --priority "%priority%" %resume%
 )
 exit /b %errorlevel%

@@ -162,6 +162,43 @@ class HolobotNetV2Tests(unittest.TestCase):
             leg = game.legal_actions('A')
             self.assertEqual(bot1.choose(v, leg), bot2.choose(v, leg))
 
+    def test_ppo_v2_device_resolution_and_portable_cpu_checkpoints(self):
+        from rl_v2.network import resolve_device
+
+        self.assertEqual(resolve_device('cpu'), torch.device('cpu'))
+        expected_auto = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        self.assertEqual(resolve_device('auto'), expected_auto)
+
+        trainer = PPOTrainerV2(lr=3e-4, seed=11, device='auto')
+        opp = self.registry.anchor_bot_for('start01_azki')
+        trans, _ = play_episode_v2(
+            self.registry, trainer.model,
+            {'seed': 42, 'deck_a': 'start01_sora', 'deck_b': 'start01_azki', 'seat': 'A', 'first': 'A', 'rng_seed': 101},
+            opp, greedy_learner=False, audit=False,
+        )
+        stats = trainer.update(trans, epochs=1, minibatch_size=32)
+        self.assertTrue(np.isfinite(stats['loss']))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ckpt = Path(tmp) / 'portable.pt'
+            trainer.matches = 24
+            trainer.save(ckpt)
+            raw = torch.load(ckpt, map_location='cpu', weights_only=False)
+            for tensor in raw['model_state'].values():
+                self.assertEqual(tensor.device.type, 'cpu')
+            for state_entry in raw['optimizer_state']['state'].values():
+                for val in state_entry.values():
+                    if isinstance(val, torch.Tensor):
+                        self.assertEqual(val.device.type, 'cpu')
+            # Must reload cleanly onto CPU and also onto auto/CUDA without device mismatches
+            cpu_loaded = PPOTrainerV2.load(ckpt, device='cpu')
+            self.assertEqual(cpu_loaded.matches, 24)
+            cpu_stats = cpu_loaded.update(trans, epochs=1, minibatch_size=32)
+            self.assertTrue(np.isfinite(cpu_stats['loss']))
+            auto_loaded = PPOTrainerV2.load(ckpt, device='auto')
+            auto_stats = auto_loaded.update(trans, epochs=1, minibatch_size=32)
+            self.assertTrue(np.isfinite(auto_stats['loss']))
+
     def test_league_trainer_smoke_run_with_resume(self):
         with tempfile.TemporaryDirectory() as tmp:
             run_dir = Path(tmp) / 'smoke_v2'
