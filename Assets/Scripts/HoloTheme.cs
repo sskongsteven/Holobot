@@ -88,6 +88,7 @@ namespace Holobot
 
         public Material FrostedMaterial { get; private set; }
         public Material FrostedModalMaterial { get; private set; }
+        public Material WaveAuraMaterial { get; private set; }
         public TMP_FontAsset PrimaryFont { get; private set; }
 
         readonly List<UnityEngine.Object> ownedObjects = new List<UnityEngine.Object>();
@@ -106,51 +107,121 @@ namespace Holobot
             if (baseTmp == null)
                 baseTmp = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
 
-            // Create a dynamic OS SDF fallback so Unicode glyphs (·, ×, →, −, •, ›, ↻) render crisply without boxes.
-            TMP_FontAsset dynamicFallback = null;
-            try
+            // OS dynamic fallbacks so Unicode symbols (·, ×, →, ↑, −, •, ›, ↻) and Japanese glyphs render crisply.
+            TMP_FontAsset osSymbolFallback = CreateOsTmpFont(new[] { "Segoe UI Semibold", "Segoe UI", "Arial", "Liberation Sans" });
+            TMP_FontAsset osJpFallback = CreateOsTmpFont(new[] { "Noto Sans JP", "Yu Gothic UI", "Meiryo", "MS Gothic" });
+
+            // Primary UI typeface: Plus Jakarta Sans (bundled SIL OFL TTFs in Assets/Resources/Fonts/)
+            TMP_FontAsset pjsMedium = CreateResourceTmpFont("Fonts/PlusJakartaSans-Medium");
+            TMP_FontAsset pjsBold = CreateResourceTmpFont("Fonts/PlusJakartaSans-Bold");
+            TMP_FontAsset pjsMediumItalic = CreateResourceTmpFont("Fonts/PlusJakartaSans-MediumItalic");
+            TMP_FontAsset pjsBoldItalic = CreateResourceTmpFont("Fonts/PlusJakartaSans-BoldItalic");
+
+            if (pjsMedium != null)
             {
-                Font osFont = Font.CreateDynamicFontFromOSFont(
-                    new[] { "Segoe UI Semibold", "Segoe UI", "Arial", "Liberation Sans" }, 32);
-                if (osFont != null)
+                PrimaryFont = pjsMedium;
+
+                AttachFallbacks(pjsMedium, osSymbolFallback, osJpFallback, baseTmp);
+                AttachFallbacks(pjsBold, osSymbolFallback, osJpFallback, baseTmp);
+                AttachFallbacks(pjsMediumItalic, osSymbolFallback, osJpFallback, baseTmp);
+                AttachFallbacks(pjsBoldItalic, osSymbolFallback, osJpFallback, baseTmp);
+
+                if (PrimaryFont.fontWeightTable != null && PrimaryFont.fontWeightTable.Length > 7)
                 {
-                    ownedObjects.Add(osFont);
-                    dynamicFallback = TMP_FontAsset.CreateFontAsset(osFont);
-                    if (dynamicFallback != null)
+                    PrimaryFont.fontWeightTable[4] = new TMP_FontWeightPair
                     {
-                        dynamicFallback.atlasPopulationMode = AtlasPopulationMode.Dynamic;
-                        ownedObjects.Add(dynamicFallback);
+                        regularTypeface = pjsMedium,
+                        italicTypeface = pjsMediumItalic != null ? pjsMediumItalic : pjsMedium,
+                    };
+                    if (pjsBold != null)
+                    {
+                        PrimaryFont.fontWeightTable[7] = new TMP_FontWeightPair
+                        {
+                            regularTypeface = pjsBold,
+                            italicTypeface = pjsBoldItalic != null ? pjsBoldItalic : pjsBold,
+                        };
                     }
                 }
-            }
-            catch
-            {
-                // Ignore if OS dynamic font creation is unavailable; built-in fallback below handles it.
+                return;
             }
 
-            if (dynamicFallback == null)
+            // Graceful fallback if bundled TTF resources are unavailable
+            TMP_FontAsset fallbackPrimary = osSymbolFallback;
+            if (fallbackPrimary == null)
             {
                 Font builtin = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
                 if (builtin != null)
                 {
-                    dynamicFallback = TMP_FontAsset.CreateFontAsset(builtin);
-                    if (dynamicFallback != null)
+                    fallbackPrimary = TMP_FontAsset.CreateFontAsset(builtin);
+                    if (fallbackPrimary != null)
                     {
-                        dynamicFallback.atlasPopulationMode = AtlasPopulationMode.Dynamic;
-                        ownedObjects.Add(dynamicFallback);
+                        fallbackPrimary.atlasPopulationMode = AtlasPopulationMode.Dynamic;
+                        ownedObjects.Add(fallbackPrimary);
                     }
                 }
             }
 
-            if (dynamicFallback != null)
+            if (fallbackPrimary != null)
             {
-                PrimaryFont = dynamicFallback;
-                if (baseTmp != null && PrimaryFont.fallbackFontAssetTable != null && !PrimaryFont.fallbackFontAssetTable.Contains(baseTmp))
-                    PrimaryFont.fallbackFontAssetTable.Add(baseTmp);
+                PrimaryFont = fallbackPrimary;
+                AttachFallbacks(PrimaryFont, osJpFallback, baseTmp);
             }
             else
             {
                 PrimaryFont = baseTmp;
+            }
+        }
+
+        TMP_FontAsset CreateResourceTmpFont(string resourcePath)
+        {
+            try
+            {
+                Font src = Resources.Load<Font>(resourcePath);
+                if (src == null) return null;
+                TMP_FontAsset tmp = TMP_FontAsset.CreateFontAsset(src);
+                if (tmp != null)
+                {
+                    tmp.atlasPopulationMode = AtlasPopulationMode.Dynamic;
+                    ownedObjects.Add(tmp);
+                }
+                return tmp;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        TMP_FontAsset CreateOsTmpFont(string[] fontNames)
+        {
+            try
+            {
+                Font osFont = Font.CreateDynamicFontFromOSFont(fontNames, 32);
+                if (osFont == null) return null;
+                ownedObjects.Add(osFont);
+                TMP_FontAsset tmp = TMP_FontAsset.CreateFontAsset(osFont);
+                if (tmp != null)
+                {
+                    tmp.atlasPopulationMode = AtlasPopulationMode.Dynamic;
+                    ownedObjects.Add(tmp);
+                }
+                return tmp;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        static void AttachFallbacks(TMP_FontAsset target, params TMP_FontAsset[] fallbacks)
+        {
+            if (target == null || fallbacks == null) return;
+            if (target.fallbackFontAssetTable == null)
+                target.fallbackFontAssetTable = new List<TMP_FontAsset>();
+            foreach (var fb in fallbacks)
+            {
+                if (fb != null && fb != target && !target.fallbackFontAssetTable.Contains(fb))
+                    target.fallbackFontAssetTable.Add(fb);
             }
         }
 
@@ -171,6 +242,17 @@ namespace Holobot
                 FrostedModalMaterial.SetFloat("_BlurRadius", 5.2f);
                 FrostedModalMaterial.SetFloat("_FrostMix", 0.86f);
                 ownedObjects.Add(FrostedModalMaterial);
+            }
+
+            Shader waveShader = Resources.Load<Shader>("Shaders/WaveAuraUI");
+            if (waveShader == null)
+                waveShader = Shader.Find("Holobot/WaveAuraUI");
+            if (waveShader != null && waveShader.isSupported)
+            {
+                WaveAuraMaterial = new Material(waveShader) { name = "HoloWaveAura" };
+                WaveAuraMaterial.SetFloat("_WaveSpeed", 2.6f);
+                WaveAuraMaterial.SetFloat("_WaveStrength", 0.42f);
+                ownedObjects.Add(WaveAuraMaterial);
             }
         }
 

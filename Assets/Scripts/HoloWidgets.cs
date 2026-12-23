@@ -233,7 +233,6 @@ namespace Holobot
 
         public RectTransform cardPivot;
         public Image auraImage;
-        public readonly List<Image> auraOrbitOrbs = new List<Image>();
         public readonly List<Image> cheerPeeks = new List<Image>();
         public readonly List<Image> supportPeeks = new List<Image>();
         public Image cardShadow;
@@ -312,20 +311,9 @@ namespace Holobot
             view.cardPivot = HoloTheme.CreateRect("CardPivot", rt);
             view.cardPivot.sizeDelta = new Vector2(cardW, cardH);
 
-            view.auraImage = theme.CreateImage("Aura", view.cardPivot, theme.CardAura, Color.clear, true, false);
-            HoloTheme.Stretch(view.auraImage.rectTransform, -24f, -24f, -24f, -24f);
+            view.auraImage = theme.CreateImage("Aura", view.cardPivot, theme.CardAura, Color.clear, true, false, theme.WaveAuraMaterial);
+            HoloTheme.Stretch(view.auraImage.rectTransform, -26f, -26f, -26f, -26f);
             view.auraImage.gameObject.SetActive(false);
-
-            // Two orbiting glowing light orbs with soft comet trails gliding around the card perimeter!
-            for (int i = 0; i < 6; i++)
-            {
-                var orb = theme.CreateImage("AuraOrb_" + i, view.cardPivot, theme.GlowOrb, Color.clear, false, false);
-                int trailIdx = i % 3;
-                float orbSz = trailIdx == 0 ? 24f : (trailIdx == 1 ? 16f : 11f);
-                orb.rectTransform.sizeDelta = new Vector2(orbSz, orbSz);
-                orb.gameObject.SetActive(false);
-                view.auraOrbitOrbs.Add(orb);
-            }
 
             for (int i = 0; i < 3; i++)
             {
@@ -684,50 +672,16 @@ namespace Holobot
                 auraImage.gameObject.SetActive(true);
                 bool gold = focus == CardFocusState.Selected;
                 Color baseColor = gold ? HoloTheme.AuraSelected : HoloTheme.AuraEligible;
-                float pulse = 0.78f + 0.22f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * (gold ? 4.4f : 2.9f)));
-                baseColor.a = pulse;
+                float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * (gold ? 3.8f : 2.6f));
+                baseColor.a = 0.78f + 0.22f * wave;
                 auraImage.color = baseColor;
-
-                // Animate 2 diametrically opposite glowing light orbs (+ comet tails) tracing the card outline!
-                float hw = cardPivot.sizeDelta.x * 0.5f + 4f;
-                float hh = cardPivot.sizeDelta.y * 0.5f + 4f;
-                float speed = gold ? 0.58f : 0.38f;
-                float baseU = (Time.unscaledTime * speed) % 1f;
-                Color coreCol = gold ? new Color(1f, 0.95f, 0.76f, 1f) : new Color(0.84f, 0.99f, 1f, 1f);
-                for (int i = 0; i < auraOrbitOrbs.Count; i++)
-                {
-                    int comet = i / 3;
-                    int seg = i % 3;
-                    float u = (baseU + comet * 0.5f - seg * 0.028f + 2f) % 1f;
-                    var orb = auraOrbitOrbs[i];
-                    orb.gameObject.SetActive(true);
-                    orb.rectTransform.anchoredPosition = TraceRectPerimeter(u, hw, hh);
-                    Color oc = seg == 0 ? coreCol : baseColor;
-                    oc.a = seg == 0 ? 0.98f : (seg == 1 ? 0.62f : 0.32f);
-                    orb.color = oc;
-                }
+                float waveScale = 1.0f + 0.032f * Mathf.Sin(Time.unscaledTime * (gold ? 3.2f : 2.2f));
+                auraImage.rectTransform.localScale = new Vector3(waveScale, waveScale, 1f);
             }
             else
             {
                 auraImage.gameObject.SetActive(false);
-                for (int i = 0; i < auraOrbitOrbs.Count; i++)
-                    auraOrbitOrbs[i].gameObject.SetActive(false);
             }
-        }
-
-        public static Vector2 TraceRectPerimeter(float u, float hw, float hh)
-        {
-            float w = hw * 2f;
-            float h = hh * 2f;
-            float perim = 2f * (w + h);
-            float d = Mathf.Repeat(u, 1f) * perim;
-            if (d < w) return new Vector2(-hw + d, hh);
-            d -= w;
-            if (d < h) return new Vector2(hw, hh - d);
-            d -= h;
-            if (d < w) return new Vector2(hw - d, -hh);
-            d -= w;
-            return new Vector2(-hw, -hh + d);
         }
 
         public void OnPointerEnter(PointerEventData eventData)
@@ -985,7 +939,6 @@ namespace Holobot
         public RectTransform slotRoot;
         public RectTransform visualPivot;
         public Image auraImage;
-        public readonly List<Image> auraOrbitOrbs = new List<Image>();
         public Image shadowImage;
         public Image cardImage;
 
@@ -1025,19 +978,9 @@ namespace Holobot
             view.visualPivot = HoloTheme.CreateRect("Visual", rt);
             view.visualPivot.sizeDelta = new Vector2(width, height);
 
-            view.auraImage = theme.CreateImage("Aura", view.visualPivot, theme.CardAura, Color.clear, true, false);
-            HoloTheme.Stretch(view.auraImage.rectTransform, -16f, -16f, -16f, -16f);
+            view.auraImage = theme.CreateImage("Aura", view.visualPivot, theme.CardAura, Color.clear, true, false, theme.WaveAuraMaterial);
+            HoloTheme.Stretch(view.auraImage.rectTransform, -18f, -18f, -18f, -18f);
             view.auraImage.gameObject.SetActive(false);
-
-            for (int i = 0; i < 4; i++)
-            {
-                var orb = theme.CreateImage("HandAuraOrb_" + i, view.visualPivot, theme.GlowOrb, Color.clear, false, false);
-                int seg = i % 2;
-                float sz = seg == 0 ? 18f : 11f;
-                orb.rectTransform.sizeDelta = new Vector2(sz, sz);
-                orb.gameObject.SetActive(false);
-                view.auraOrbitOrbs.Add(orb);
-            }
 
             view.shadowImage = theme.CreateImage("Shadow", view.visualPivot, theme.PanelShadow,
                 new Color(0.02f, 0.14f, 0.28f, 0.36f), true, false);
@@ -1127,31 +1070,14 @@ namespace Holobot
                 auraImage.gameObject.SetActive(true);
                 bool gold = focus == CardFocusState.Selected;
                 Color c = gold ? HoloTheme.AuraSelected : HoloTheme.AuraEligible;
-                c.a = 0.80f + 0.20f * Mathf.Sin(Time.unscaledTime * (gold ? 4.2f : 2.8f));
+                c.a = 0.80f + 0.20f * Mathf.Sin(Time.unscaledTime * (gold ? 3.8f : 2.6f));
                 auraImage.color = c;
-
-                float hw = visualPivot.sizeDelta.x * 0.5f + 3f;
-                float hh = visualPivot.sizeDelta.y * 0.5f + 3f;
-                float baseU = (Time.unscaledTime * (gold ? 0.55f : 0.36f)) % 1f;
-                Color coreCol = gold ? new Color(1f, 0.95f, 0.76f, 1f) : new Color(0.84f, 0.99f, 1f, 1f);
-                for (int i = 0; i < auraOrbitOrbs.Count; i++)
-                {
-                    int comet = i / 2;
-                    int seg = i % 2;
-                    float u = (baseU + comet * 0.5f - seg * 0.032f + 2f) % 1f;
-                    var orb = auraOrbitOrbs[i];
-                    orb.gameObject.SetActive(true);
-                    orb.rectTransform.anchoredPosition = HoloStageSlotView.TraceRectPerimeter(u, hw, hh);
-                    Color oc = seg == 0 ? coreCol : c;
-                    oc.a = seg == 0 ? 0.95f : 0.52f;
-                    orb.color = oc;
-                }
+                float waveScale = 1.0f + 0.03f * Mathf.Sin(Time.unscaledTime * (gold ? 3.2f : 2.2f));
+                auraImage.rectTransform.localScale = new Vector3(waveScale, waveScale, 1f);
             }
             else
             {
                 auraImage.gameObject.SetActive(false);
-                for (int i = 0; i < auraOrbitOrbs.Count; i++)
-                    auraOrbitOrbs[i].gameObject.SetActive(false);
             }
         }
 

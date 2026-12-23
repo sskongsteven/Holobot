@@ -241,11 +241,12 @@ class Match:
 
     def apply_table_action(self, pid, action):
         start = len(self.game.public_events)
-        # Capture pre-action card numbers for smooth movement animations (public stage cards only)
+        # Capture pre-action card numbers & pile counts for accurate movement animations
         pre_zones = {
             p_id: {z: (c.number if c else '') for z, c in side.zones.items()}
             for p_id, side in self.game.players.items()
         }
+        pre_cheer_len = {p_id: len(side.cheer_deck) for p_id, side in self.game.players.items()}
         played_support_num = ''
         if action.get('type') == 'play_support' and action.get('card_id') is not None:
             s_card = next((c for c in self.game.players[pid].hand if c.id == action['card_id']), None)
@@ -272,7 +273,10 @@ class Match:
                     if step == 'reattach':
                         origin = action['source']
                     elif step in ('green_cheer', 'paint', 'recover_cheer'):
-                        origin = 'Archive'
+                        if len(self.game.players[actor_id].cheer_deck) < pre_cheer_len.get(actor_id, 0):
+                            origin = 'Cheer'
+                        else:
+                            origin = 'Archive'
                 self.board_events.append(dict(kind='cheer', source=actor + origin,
                     target=actor + event['zone'], number=event['card_number']))
             elif kind in ('hand_step_draw', 'effect_draw'):
@@ -285,14 +289,21 @@ class Match:
                             num = h_cards[-1].number
                     self.board_events.append(dict(kind='draw', source=actor + 'Deck',
                         target=actor + 'Hand', number=num, damage=cnt))
+            elif kind == 'revealed_to_hand':
+                step = action.get('step', '')
+                origin = 'Power' if step == 'look_power' else ('Archive' if step == 'paint' else 'Deck')
+                self.board_events.append(dict(kind='draw', source=actor + origin,
+                    target=actor + 'Hand', number=event.get('card_number', ''), damage=1))
             elif kind == 'member_deployed':
-                self.board_events.append(dict(kind='deploy', source=actor + 'Hand',
+                src_zone = 'Deck' if action.get('type') == 'effect_choice' else 'Hand'
+                self.board_events.append(dict(kind='deploy', source=actor + src_zone,
                     target=actor + event['zone'], number=event.get('card_number', '')))
             elif kind == 'member_bloomed':
                 self.board_events.append(dict(kind='bloom', source=actor + 'Hand',
                     target=actor + event['zone'], number=event.get('card_number', '')))
             elif kind == 'support_attached':
-                self.board_events.append(dict(kind='deploy', source=actor + 'Hand',
+                src_zone = 'Archive' if action.get('step') == 'recover_cheer' else 'Hand'
+                self.board_events.append(dict(kind='deploy', source=actor + src_zone,
                     target=actor + event['zone'], number=event.get('card_number', '')))
             elif kind == 'effect_started' and action.get('type') == 'play_support':
                 num = played_support_num or str(event.get('effect_id', '')).split('.')[0]

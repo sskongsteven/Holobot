@@ -55,7 +55,7 @@ namespace Holobot
 
         // Combat, Card-Movement, Bloom Burst & Aiming-Arc Overlay
         RectTransform eventOverlayRoot;
-        Image movingCheerIcon;
+        readonly List<Image> movingCheerPool = new List<Image>();
         RectTransform flyingCardRoot;
         Image flyingCardShadow;
         Image flyingCardFace;
@@ -119,6 +119,19 @@ namespace Holobot
 
         BoardEvent CurrentEvent { get { return pendingBoard.boardEvents[eventIndex]; } }
 
+        int CurrentCheerVolleyCount()
+        {
+            if (pendingBoard == null || pendingBoard.boardEvents == null || eventIndex >= pendingBoard.boardEvents.Length)
+                return 1;
+            if (pendingBoard.boardEvents[eventIndex].kind != "cheer") return 1;
+            int cnt = 1;
+            while (eventIndex + cnt < pendingBoard.boardEvents.Length &&
+                   cnt < movingCheerPool.Count &&
+                   pendingBoard.boardEvents[eventIndex + cnt].kind == "cheer")
+                cnt++;
+            return cnt;
+        }
+
         float EventSeconds
         {
             get
@@ -127,14 +140,18 @@ namespace Holobot
                 {
                     case "attack": return 0.86f;
                     case "support": return 0.78f;
-                    case "cheer": return 0.54f;
-                    case "bloom": return 0.48f;
-                    case "down": return 0.44f;
+                    case "cheer":
+                    {
+                        int v = CurrentCheerVolleyCount();
+                        return 0.40f + Mathf.Min(0.28f, (v - 1) * 0.055f);
+                    }
+                    case "bloom": return 0.46f;
+                    case "down": return 0.42f;
                     case "deploy": return 0.40f;
                     case "move":
-                    case "swap": return 0.42f;
+                    case "swap": return 0.40f;
                     case "draw": return 0.36f;
-                    default: return 0.44f;
+                    default: return 0.42f;
                 }
             }
         }
@@ -230,10 +247,14 @@ namespace Holobot
             HoloTheme.Stretch(flyingCardFace.rectTransform);
             flyingCardRoot.gameObject.SetActive(false);
 
-            movingCheerIcon = theme.CreateImage("MovingCheer", eventOverlayRoot, null, Color.white, false, false);
-            movingCheerIcon.preserveAspect = true;
-            movingCheerIcon.rectTransform.sizeDelta = new Vector2(44f, 54f);
-            movingCheerIcon.gameObject.SetActive(false);
+            for (int i = 0; i < 8; i++)
+            {
+                var ch = theme.CreateImage("MovingCheer_" + i, eventOverlayRoot, null, Color.white, false, false);
+                ch.preserveAspect = true;
+                ch.rectTransform.sizeDelta = new Vector2(44f, 54f);
+                ch.gameObject.SetActive(false);
+                movingCheerPool.Add(ch);
+            }
 
             for (int i = 0; i < 12; i++)
             {
@@ -484,6 +505,9 @@ namespace Holobot
                     byKey[gKey] = g;
                     groups.Add(g);
                 }
+                // Deduplicate identical recover_cheer options (e.g., 2 Red Cheers in Archive targeting same Holomem)
+                if (akind == "recover_cheer" && g.optionIndices.Count > 0)
+                    continue;
                 g.optionIndices.Add(i);
             }
 
@@ -688,6 +712,12 @@ namespace Holobot
 
         string ShortSubOptionLabel(Choice opt)
         {
+            if (!string.IsNullOrEmpty(opt.number))
+            {
+                CardInfo ci;
+                if (catalog.TryGetValue(opt.number, out ci))
+                    return ci.display_name_en;
+            }
             string raw = opt.label ?? "Choose";
             int arrow = raw.LastIndexOf("→");
             if (arrow >= 0 && arrow + 1 < raw.Length)
@@ -840,7 +870,7 @@ namespace Holobot
         void AdvancePlayback()
         {
             if (Time.realtimeSinceStartup - eventStart < EventSeconds) return;
-            eventIndex++;
+            eventIndex += (CurrentEvent.kind == "cheer") ? CurrentCheerVolleyCount() : 1;
             if (eventIndex >= pendingBoard.boardEvents.Length)
             {
                 HideEventVisuals();
@@ -890,7 +920,8 @@ namespace Holobot
 
         void HideEventVisuals()
         {
-            if (movingCheerIcon != null) movingCheerIcon.gameObject.SetActive(false);
+            for (int i = 0; i < movingCheerPool.Count; i++)
+                movingCheerPool[i].gameObject.SetActive(false);
             if (flyingCardRoot != null) flyingCardRoot.gameObject.SetActive(false);
             if (bloomBurstRing != null) bloomBurstRing.gameObject.SetActive(false);
             if (floatingDamagePill != null) floatingDamagePill.gameObject.SetActive(false);
@@ -984,19 +1015,50 @@ namespace Holobot
                 floatingDamagePill.gameObject.SetActive(false);
                 for (int i = 0; i < attackTrailDots.Count; i++) attackTrailDots[i].gameObject.SetActive(false);
 
-                float move = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / 0.85f));
-                Vector2 pos = Vector2.Lerp(from, to, move);
-                pos.y += Mathf.Sin(move * Mathf.PI) * 52f;
+                // Point 7: Play consecutive batch Cheer transfers as a snappy staggered volley!
+                int volley = CurrentCheerVolleyCount();
+                float elapsed = Time.realtimeSinceStartup - eventStart;
+                const float singleDur = 0.36f;
+                const float stagger = 0.055f;
 
-                CardInfo cheer;
-                if (!string.IsNullOrEmpty(e.number) && catalog.TryGetValue(e.number, out cheer) &&
-                    cheer.colors != null && cheer.colors.Length > 0)
+                for (int i = 0; i < movingCheerPool.Count; i++)
                 {
-                    movingCheerIcon.gameObject.SetActive(true);
-                    movingCheerIcon.sprite = ColourIconSprite(cheer.colors[0]);
-                    movingCheerIcon.rectTransform.anchoredPosition = pos;
-                    float pop = 1f + 0.28f * Mathf.Sin(move * Mathf.PI);
-                    movingCheerIcon.rectTransform.localScale = new Vector3(pop, pop, 1f);
+                    if (i >= volley)
+                    {
+                        movingCheerPool[i].gameObject.SetActive(false);
+                        continue;
+                    }
+                    var ev = pendingBoard.boardEvents[eventIndex + i];
+                    Vector2 cFrom, cTo;
+                    if (!TryGetOverlayPoint(ev.source, out cFrom) || !TryGetOverlayPoint(ev.target, out cTo))
+                    {
+                        movingCheerPool[i].gameObject.SetActive(false);
+                        continue;
+                    }
+                    float localT = (elapsed - i * stagger) / singleDur;
+                    if (localT < 0f || localT > 1.12f)
+                    {
+                        movingCheerPool[i].gameObject.SetActive(false);
+                        continue;
+                    }
+                    float move = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(localT));
+                    Vector2 pos = Vector2.Lerp(cFrom, cTo, move);
+                    pos.y += Mathf.Sin(move * Mathf.PI) * (46f + (i % 3) * 12f);
+
+                    CardInfo cheer;
+                    if (!string.IsNullOrEmpty(ev.number) && catalog.TryGetValue(ev.number, out cheer) &&
+                        cheer.colors != null && cheer.colors.Length > 0)
+                    {
+                        movingCheerPool[i].gameObject.SetActive(true);
+                        movingCheerPool[i].sprite = ColourIconSprite(cheer.colors[0]);
+                        movingCheerPool[i].rectTransform.anchoredPosition = pos;
+                        float pop = 1f + 0.26f * Mathf.Sin(move * Mathf.PI);
+                        movingCheerPool[i].rectTransform.localScale = new Vector3(pop, pop, 1f);
+                    }
+                    else
+                    {
+                        movingCheerPool[i].gameObject.SetActive(false);
+                    }
                 }
                 return;
             }
@@ -1004,7 +1066,7 @@ namespace Holobot
             if (e.kind == "draw" || e.kind == "deploy" || e.kind == "bloom" ||
                 e.kind == "move" || e.kind == "swap" || e.kind == "support" || e.kind == "down")
             {
-                movingCheerIcon.gameObject.SetActive(false);
+                for (int i = 0; i < movingCheerPool.Count; i++) movingCheerPool[i].gameObject.SetActive(false);
                 floatingDamagePill.gameObject.SetActive(false);
                 for (int i = 0; i < attackTrailDots.Count; i++) attackTrailDots[i].gameObject.SetActive(false);
 
@@ -1018,14 +1080,15 @@ namespace Holobot
 
                 if (e.kind == "draw")
                 {
+                    // Point 2: Clean smooth glide from Deck/Power/Archive -> Hand without awkward horizontal squishing
                     Vector2 pos = Vector2.Lerp(from, to, ease);
-                    pos.y += Mathf.Sin(ease * Mathf.PI) * 44f;
+                    pos.y += Mathf.Sin(ease * Mathf.PI) * 52f;
                     flyingCardRoot.anchoredPosition = pos;
-                    bool ownDraw = e.source.StartsWith("own/") && !string.IsNullOrEmpty(e.number);
-                    float flipX = ownDraw ? Mathf.Abs(Mathf.Cos(ease * Mathf.PI)) : 1f;
-                    flyingCardFace.sprite = (ownDraw && ease >= 0.5f) ? faceSp : backSp;
-                    float sc = Mathf.Lerp(0.68f, 0.96f, Mathf.Sin(ease * Mathf.PI));
-                    flyingCardRoot.localScale = new Vector3(Mathf.Max(0.08f, flipX) * sc, sc, 1f);
+                    bool ownDraw = e.target.StartsWith("own/") && !string.IsNullOrEmpty(e.number);
+                    flyingCardFace.sprite = (ownDraw && ease >= 0.42f) ? faceSp : backSp;
+                    float sc = Mathf.Lerp(0.56f, 0.84f, Mathf.Sin(ease * Mathf.PI * 0.85f));
+                    flyingCardRoot.localScale = new Vector3(sc, sc, 1f);
+                    flyingCardRoot.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-10f, 0f, ease));
                 }
                 else if (e.kind == "support")
                 {
@@ -1101,7 +1164,7 @@ namespace Holobot
             }
 
             // Attack animation: source lunge + energy stream + target shake + rising damage pill
-            movingCheerIcon.gameObject.SetActive(false);
+            for (int i = 0; i < movingCheerPool.Count; i++) movingCheerPool[i].gameObject.SetActive(false);
             flyingCardRoot.gameObject.SetActive(false);
 
             HoloStageSlotView attackerView, defenderView;
@@ -1307,18 +1370,19 @@ namespace Holobot
                 bool hasPhaseEnd = Array.Exists(state.options, o => !string.IsNullOrEmpty(o.phaseEnd));
                 if (!string.IsNullOrEmpty(state.revealedCheer) || !hasPhaseEnd)
                 {
-                    int matchCount = 0;
+                    // Deduplicate identical card choices (e.g., 2 Red Cheers in Archive for hBP08-055 targeting same Holomem)
+                    var distinctKeys = new HashSet<string>();
                     int matchIdx = -1;
                     for (int i = 0; i < state.options.Length; i++)
                     {
                         var o = state.options[i];
                         if (o.cards != null && o.cards.Length == 1 && o.cards[0] == key)
                         {
-                            matchCount++;
-                            matchIdx = i;
+                            string sig = InferActionKind(o) + "|" + (o.number ?? "");
+                            if (distinctKeys.Add(sig)) matchIdx = i;
                         }
                     }
-                    if (matchCount == 1 && matchIdx >= 0)
+                    if (distinctKeys.Count == 1 && matchIdx >= 0)
                     {
                         SubmitChoice(matchIdx);
                         return;
@@ -1491,12 +1555,13 @@ namespace Holobot
                     bool hasRemainingActions = isMainEnd
                         ? (state.options.Length > 1)
                         : state.options.Any(o => o.art > 0);
+                    // Point 6: Cancel double confirmation on Main step (1-click direct End Main -> Perf!)
+                    bool guardThis = !isMainEnd && hasRemainingActions;
                     string idleTxt = isMainEnd ? "End\nMain" : "End\nPerf";
-                    bool armedNow = endPhaseArmed && hasRemainingActions;
+                    bool armedNow = endPhaseArmed && guardThis;
                     endPhaseButton.SetText(armedNow ? "Confirm\nEnd?" : idleTxt);
                     endPhaseButton.SetKind(armedNow ? HoloButtonKind.ConfirmDanger : HoloButtonKind.WarmAction);
                     int capturedEnd = phaseEndIdx;
-                    bool guardThis = hasRemainingActions;
                     endPhaseButton.onClick = () =>
                     {
                         CloseContextMenu();
