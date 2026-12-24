@@ -1,24 +1,26 @@
 {
-  "matches": 1319776,
-  "updates": 1649734,
+  "matches": 1861824,
+  "updates": 2385153,
   "active_decks": [
-    "start01_sora",
-    "start01_azki",
     "fuwamoco",
-    "irys"
+    "irys",
+    "lamy",
+    "mio",
+    "raden",
+    "vivi"
   ],
-  "latest_sha256": "3b4a4673e678a70bebcf4268f6c94f05326084bf135837bb877f633878609ec5",
-  "league_count": 265,
+  "latest_sha256": "3b21846003d90b43b1931170543b4d1ba6970ddc9e07cebdb1ff84c5deb174e5",
+  "league_count": 333,
   "latest_validation": {
-    "file": "validation_1316000.json",
-    "matches": 1316000,
-    "vs_rules_wins": 57,
-    "vs_ppo_v1_5480k_wins": 61,
-    "expansion_vs_heuristic_wins": 72,
-    "expansion_vs_heuristic_games": 80,
-    "expansion_vs_baseline_wins": 72,
-    "expansion_vs_baseline_games": 80
+    "file": "validation_1860000.json",
+    "matches": 1860000,
+    "vs_rules_wins": null,
+    "vs_ppo_v1_5480k_wins": null,
+    "expansion_vs_heuristic_wins": 101,
+    "expansion_vs_heuristic_games": 120,
+    "expansion_vs_baseline_wins": 79,
+    "expansion_vs_baseline_games": 120
   },
   "hostname": "DESKTOP-DM5GQMA",
-  "timestamp_utc": "2026-12-23T11:31:10+00:00"
+  "timestamp_utc": "2026-12-24T06:30:24+00:00"
 }
