@@ -631,6 +631,7 @@ def train_league(
     device: str = 'auto',
     priority: str = 'below_normal',
     baseline_name: str = 'baseline_expansion_zero_shot.pt',
+    eval_games: int | None = None,
 ) -> PPOTrainerV2:
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -798,7 +799,7 @@ def train_league(
                     rep_exp_h = None
                     rep_exp_b = None
                     if has_constructed:
-                        exp_games = 120 if len(scheduler.constructed_decks) >= 5 else 80
+                        exp_games = int(eval_games) if eval_games else (120 if len(scheduler.constructed_decks) >= 5 else 80)
                         rep_exp_h = evaluate_expansion_v2(
                             trainer.model, registry, total_games=exp_games, opponent='anchor',
                             executor=executor, workers=workers,
@@ -834,21 +835,27 @@ def train_league(
                     out_file.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
                     print(f"[Eval @ {trainer.matches:,}] " + ' | '.join(log_parts), flush=True)
 
-                    # Auto-refresh Unity's exported ppo_v2_latest.npz when setting a new record for this deck pool
+                    # Auto-refresh Unity's exported ppo_v2_latest.npz when setting a new record for this deck pool + baseline
                     should_export = False
                     if has_constructed:
                         cur_decks = sorted(registry.deck_names)
+                        cur_base = baseline_exp_path.name
                         prev_scores = []
                         for vf in run_dir.glob('validation_*.json'):
                             if vf == out_file:
                                 continue
                             vdoc = json.loads(vf.read_text(encoding='utf-8'))
-                            if sorted(vdoc.get('active_decks') or ()) == cur_decks and 'combined_score' in vdoc:
+                            if (
+                                sorted(vdoc.get('active_decks') or ()) == cur_decks
+                                and vdoc.get('baseline_name', 'baseline_expansion_zero_shot.pt') == cur_base
+                                and 'combined_score' in vdoc
+                            ):
                                 prev_scores.append(float(vdoc['combined_score']))
                         prev_best_c = max(prev_scores, default=-1.0)
                         start01_ok = (not has_start01) or (rep_rules is not None and rep_rules['total_wins'] >= 45)
                         heur_ok = (rep_exp_h is not None and rep_exp_h['winrate'] >= 0.70)
-                        should_export = start01_ok and heur_ok and (report['combined_score'] >= prev_best_c)
+                        base_ok = (rep_exp_b is None) or (not cur_base.startswith('baseline_phase2_18')) or (rep_exp_b['winrate'] > 0.52 and rep_exp_h['winrate'] >= 0.80)
+                        should_export = start01_ok and heur_ok and base_ok and (report['combined_score'] >= prev_best_c)
                     elif rep_rules is not None:
                         prev_best = max(
                             (json.loads(vf.read_text(encoding='utf-8')).get('vs_rules_wins', -1)
@@ -893,6 +900,8 @@ def main():
                    help='OS process priority for trainer and rollout workers (default below_normal)')
     p.add_argument('--baseline-name', type=str, default='baseline_expansion_zero_shot.pt',
                    help='Filename inside run dir for frozen expansion baseline snapshot')
+    p.add_argument('--eval-games', type=int, default=None,
+                   help='Total games per expansion eval pass (default 120 for 5+ decks, 80 otherwise)')
     args = p.parse_args()
     train_league(
         target_matches=args.matches,
@@ -912,6 +921,7 @@ def main():
         device=args.device,
         priority=args.priority,
         baseline_name=args.baseline_name,
+        eval_games=args.eval_games,
     )
 
 
