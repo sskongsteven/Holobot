@@ -1124,4 +1124,31 @@ namespace Holobot
             if (onEndDragCard != null) onEndDragCard(handKey, eventData);
         }
     }
+
+    /// <summary>
+    /// Scroll-safe pointer relay for items inside ScrollRects.
+    /// Unlike Unity's EventTrigger (which implements IScrollHandler/IDragHandler and swallows mouse-wheel events),
+    /// this component ONLY listens to enter/exit/click so wheel scrolling always bubbles cleanly to parent ScrollRects.
+    /// </summary>
+    public sealed class HoloPointerRelay : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+    {
+        public Action onEnter;
+        public Action onExit;
+        public Action<PointerEventData> onClick;
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            if (onEnter != null) onEnter();
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            if (onExit != null) onExit();
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (onClick != null) onClick(eventData);
+        }
+    }
 }

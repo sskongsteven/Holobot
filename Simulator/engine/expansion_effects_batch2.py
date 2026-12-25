@@ -102,6 +102,7 @@ def _choose_look_take_top(effects: Effects, game, action: dict) -> None:
         cid = action['card_id']
         card = next(c for c in side.deck if c.id == cid)
         side.take_into_hand(side.deck, card)
+        game._event('deck_to_hand_hidden', player_id=side.player_id, count=1)
         effects.frame['ltt_rem_ids'].remove(cid)
         effects.frame['ltt_picks_left'] -= 1
         _prompt_look_take_top(effects, game)
@@ -243,7 +244,7 @@ def _lamy_043_art_choose(effects: Effects, game, action: dict) -> None:
         was_down = target.damage >= target.hp + target.extra_hp
         effects.deal_effect_damage(game, opp, action['zone'], 10)
         if not was_down and target.damage >= target.hp + target.extra_hp:
-            effects.no_life_down_ids.add(target.id)
+            effects.no_life_down_ids.add((opp.player_id, target.id))
     effects.finish(game)
 
 
@@ -1421,6 +1422,7 @@ def _vivi_sd10_collab_choose(effects: Effects, game, action: dict) -> None:
     side = game.active_player
     card = next(c for c in side.deck if c.id == action['card_id'])
     side.take_into_hand(side.deck, card)
+    game._event('deck_to_hand_hidden', player_id=side.player_id, count=1)
     side.shuffle_deck()
     effects.finish(game)
 
@@ -2033,6 +2035,7 @@ def _mion_fortune_resolve(effects: Effects, game) -> None:
         effects.finish(game)
         return
     looked = side.deck[:k]
+    game._event('cards_revealed', player_id=side.player_id, cards=[c.number for c in looked])
     supp_cnt = sum(1 for c in looked if c.cardType == 'Support')
     if supp_cnt > 0:
         amt = 20 * supp_cnt

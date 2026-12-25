@@ -33,6 +33,7 @@ namespace Holobot
         HoloButton endPhaseButton;
         RectTransform midlineActionBar;
         RectTransform midlineActionRow;
+        RectTransform aimArcLayer;
 
         // Misclick Guard state for Midline End Phase orb
         bool endPhaseArmed;
@@ -139,6 +140,7 @@ namespace Holobot
                 switch (CurrentEvent.kind)
                 {
                     case "attack": return 0.86f;
+                    case "reveal": return 0.96f;
                     case "support": return 0.78f;
                     case "cheer":
                     {
@@ -188,14 +190,14 @@ namespace Holobot
 
         void BuildMidlineActionBar()
         {
-            // Floating contextual pill bar centered just below the midline status pill.
-            // ONLY visible for cardless/global decisions (Mulligan, First/Second, Finish Back, Roll, Cheer Cost, Target Cancel, Rematch).
+            // Floating contextual pill bar docked cleanly ON the horizontal midline corridor (zero card overlap!).
+            // ONLY visible for cardless/global decisions (Mulligan, First/Second, Finish Setup, Roll, Cheer Cost, Target Cancel, Rematch).
             midlineActionBar = theme.CreateFrostedPanel("MidlineActionBar", tableFrame, HoloTheme.GlassModalTint, true, true);
             midlineActionBar.anchorMin = new Vector2(0f, 1f);
             midlineActionBar.anchorMax = new Vector2(0f, 1f);
-            midlineActionBar.pivot = new Vector2(0.5f, 1f);
-            midlineActionBar.anchoredPosition = new Vector2(927f, -482f);
-            midlineActionBar.sizeDelta = new Vector2(560f, 48f);
+            midlineActionBar.pivot = new Vector2(0f, 0.5f);
+            midlineActionBar.anchoredPosition = new Vector2(1086f, -460f);
+            midlineActionBar.sizeDelta = new Vector2(260f, 46f);
 
             var csf = midlineActionBar.gameObject.AddComponent<ContentSizeFitter>();
             csf.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
@@ -203,7 +205,7 @@ namespace Holobot
 
             var hlg = midlineActionBar.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 8f;
-            hlg.padding = new RectOffset(12, 12, 7, 7);
+            hlg.padding = new RectOffset(10, 10, 5, 5);
             hlg.childAlignment = TextAnchor.MiddleCenter;
             hlg.childControlWidth = true;
             hlg.childControlHeight = true;
@@ -219,10 +221,11 @@ namespace Holobot
             eventOverlayRoot = HoloTheme.CreateRect("EventOverlay", tableFrame);
             HoloTheme.Stretch(eventOverlayRoot);
 
-            // Target Mode smooth curved aiming arc beads
+            // Target Mode smooth curved aiming arc beads (parented to aimArcLayer BEHIND midline HUD pills!)
+            RectTransform arcParent = aimArcLayer != null ? aimArcLayer : eventOverlayRoot;
             for (int i = 0; i < 14; i++)
             {
-                var dot = theme.CreateImage("AimDot_" + i, eventOverlayRoot, theme.Pill, HoloTheme.AuraEligible, true, false);
+                var dot = theme.CreateImage("AimDot_" + i, arcParent, theme.Pill, HoloTheme.AuraEligible, true, false);
                 float sz = Mathf.Lerp(6f, 12f, i / 13f);
                 dot.rectTransform.sizeDelta = new Vector2(sz, sz);
                 dot.gameObject.SetActive(false);
@@ -741,11 +744,12 @@ namespace Holobot
 
             float menuW = contextMenuPanel.rect.width > 10f ? contextMenuPanel.rect.width : 214f;
             float menuH = contextMenuPanel.rect.height > 10f ? contextMenuPanel.rect.height : 100f;
-            float px = localPt.x + 14f;
-            float py = localPt.y + 14f;
-            if (px + menuW > 786f) px = localPt.x - menuW - 14f;
+            bool isHandMenu = !string.IsNullOrEmpty(contextMenuKey) && contextMenuKey.StartsWith("hand/");
+            float px = localPt.x + (isHandMenu ? 26f : 14f);
+            float py = isHandMenu ? (localPt.y + menuH + 44f) : (localPt.y + 14f);
+            if (px + menuW > 786f) px = localPt.x - menuW - (isHandMenu ? 26f : 14f);
             if (px < -786f) px = -786f;
-            if (py - menuH < -438f) py = -438f + menuH;
+            if (py - menuH < -432f) py = -432f + menuH;
             if (py > 438f) py = 438f;
             contextMenuPanel.anchoredPosition = new Vector2(px, py);
         }
@@ -802,7 +806,8 @@ namespace Holobot
             sr.content = searchGridContent;
             sr.horizontal = false;
             sr.vertical = true;
-            sr.scrollSensitivity = 26f;
+            sr.scrollSensitivity = 42f;
+            sr.movementType = ScrollRect.MovementType.Clamped;
 
             searchFooterRoot = HoloTheme.CreateRect("FooterControls", dialog);
             HoloTheme.PlaceTopLeft(searchFooterRoot, 22f, 576f, 676f, 92f);
@@ -811,7 +816,7 @@ namespace Holobot
             footerLayout.childAlignment = TextAnchor.MiddleRight;
             footerLayout.childControlWidth = true;
             footerLayout.childControlHeight = false;
-            footerLayout.childForceExpandWidth = true;
+            footerLayout.childForceExpandWidth = false;
 
             searchModalBackdrop.SetActive(false);
         }
@@ -899,6 +904,7 @@ namespace Holobot
                 case "attack": return who + " · Art " + e.art + " (" + from + " → " + to + ")";
                 case "cheer": return who + " attaches " + (cardName.Length > 0 ? cardName : "Cheer") + " → " + to;
                 case "draw": return who + " draws " + (e.damage > 1 ? (e.damage + " cards") : "a card");
+                case "reveal": return who + " reveals " + (cardName.Length > 0 ? cardName : "a card") + (to == "Hand" ? " → Hand" : "");
                 case "deploy": return who + " plays " + (cardName.Length > 0 ? cardName : "Holomem") + " → " + to;
                 case "bloom": return who + " Blooms " + (cardName.Length > 0 ? cardName : "Holomem") + " (" + to + ")";
                 case "support": return who + " plays " + (cardName.Length > 0 ? cardName : "Support");
@@ -909,13 +915,21 @@ namespace Holobot
             }
         }
 
-        bool TryGetOverlayPoint(string key, out Vector2 localPoint)
+        bool TryGetPointInRect(RectTransform container, string key, out Vector2 localPoint)
         {
             localPoint = Vector2.zero;
+            if (container == null) return false;
             RectTransform targetRt;
             if (!anchorTransforms.TryGetValue(key, out targetRt) || targetRt == null) return false;
-            Vector2 screenPt = RectTransformUtility.WorldToScreenPoint(uiCamera, targetRt.position);
-            return RectTransformUtility.ScreenPointToLocalPointInRectangle(eventOverlayRoot, screenPt, uiCamera, out localPoint);
+            // Use geometric rect center (not pivot!) so top-left-pivoted docks like own/Hand resolve to their true center!
+            Vector3 worldCenter = targetRt.TransformPoint(targetRt.rect.center);
+            Vector2 screenPt = RectTransformUtility.WorldToScreenPoint(uiCamera, worldCenter);
+            return RectTransformUtility.ScreenPointToLocalPointInRectangle(container, screenPt, uiCamera, out localPoint);
+        }
+
+        bool TryGetOverlayPoint(string key, out Vector2 localPoint)
+        {
+            return TryGetPointInRect(eventOverlayRoot, key, out localPoint);
         }
 
         void HideEventVisuals()
@@ -943,15 +957,16 @@ namespace Holobot
                 return;
             }
 
+            RectTransform arcContainer = aimArcLayer != null ? aimArcLayer : eventOverlayRoot;
             Vector2 from;
-            if (!TryGetOverlayPoint(targetModeSource, out from))
+            if (!TryGetPointInRect(arcContainer, targetModeSource, out from))
             {
                 HideAimArc();
                 return;
             }
 
             Vector2 cursorPt;
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(eventOverlayRoot, Input.mousePosition, uiCamera, out cursorPt))
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(arcContainer, Input.mousePosition, uiCamera, out cursorPt))
             {
                 HideAimArc();
                 return;
@@ -962,7 +977,7 @@ namespace Holobot
             foreach (string tKey in targetModeTargets.Keys)
             {
                 Vector2 tPos;
-                if (TryGetOverlayPoint(tKey, out tPos) && (tPos - cursorPt).sqrMagnitude < 76f * 76f)
+                if (TryGetPointInRect(arcContainer, tKey, out tPos) && (tPos - cursorPt).sqrMagnitude < 76f * 76f)
                 {
                     cursorPt = tPos;
                     snapped = true;
@@ -1063,7 +1078,7 @@ namespace Holobot
                 return;
             }
 
-            if (e.kind == "draw" || e.kind == "deploy" || e.kind == "bloom" ||
+            if (e.kind == "draw" || e.kind == "reveal" || e.kind == "deploy" || e.kind == "bloom" ||
                 e.kind == "move" || e.kind == "swap" || e.kind == "support" || e.kind == "down")
             {
                 for (int i = 0; i < movingCheerPool.Count; i++) movingCheerPool[i].gameObject.SetActive(false);
@@ -1089,6 +1104,39 @@ namespace Holobot
                     float sc = Mathf.Lerp(0.56f, 0.84f, Mathf.Sin(ease * Mathf.PI * 0.85f));
                     flyingCardRoot.localScale = new Vector3(sc, sc, 1f);
                     flyingCardRoot.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-10f, 0f, ease));
+                }
+                else if (e.kind == "reveal")
+                {
+                    // Public reveal (Promise, We are ReGLOSS, Raden/Vivi/IRyS/Lamy searches, etc.):
+                    // Always FACE-UP for BOTH players! Glides to midline showcase -> crisp hold -> glides to Hand/Deck.
+                    Vector2 showcase = new Vector2(127f, 40f);
+                    flyingCardFace.sprite = faceSp ?? backSp;
+                    if (t < 0.24f)
+                    {
+                        float k = Mathf.SmoothStep(0f, 1f, t / 0.24f);
+                        flyingCardRoot.anchoredPosition = Vector2.Lerp(from, showcase, k);
+                        float sc = Mathf.Lerp(0.68f, 1.38f, k);
+                        flyingCardRoot.localScale = new Vector3(sc, sc, 1f);
+                    }
+                    else if (t < 0.76f)
+                    {
+                        flyingCardRoot.anchoredPosition = showcase;
+                        flyingCardRoot.localScale = new Vector3(1.38f, 1.38f, 1f);
+                        bloomBurstRing.gameObject.SetActive(true);
+                        float pulse = 0.5f + 0.5f * Mathf.Sin((t - 0.24f) * 14f);
+                        bloomBurstRing.rectTransform.localScale = new Vector3(1.22f + pulse * 0.08f, 1.22f + pulse * 0.08f, 1f);
+                        Color rc = HoloTheme.AuraSelected;
+                        rc.a = 0.45f + pulse * 0.35f;
+                        bloomBurstRing.color = rc;
+                    }
+                    else
+                    {
+                        float k = Mathf.SmoothStep(0f, 1f, (t - 0.76f) / 0.24f);
+                        flyingCardRoot.anchoredPosition = Vector2.Lerp(showcase, to, k);
+                        float sc = Mathf.Lerp(1.38f, 0.62f, k);
+                        flyingCardRoot.localScale = new Vector3(sc, sc, 1f);
+                        flyingCardFace.color = new Color(1f, 1f, 1f, 1f - k * 0.35f);
+                    }
                 }
                 else if (e.kind == "support")
                 {
@@ -1588,9 +1636,11 @@ namespace Holobot
 
             int addedCount = 0;
 
-            // 2) Game Over -> clean Rematch capsule button
+            // 2) Game Over -> clean Rematch capsule button centered below midline
             if (state.gameOver)
             {
+                midlineActionBar.pivot = new Vector2(0.5f, 0.5f);
+                midlineActionBar.anchoredPosition = new Vector2(927f, -496f);
                 var rematchBtn = HoloButton.Create(theme, "MidRematchBtn", midlineActionRow, "Rematch Options",
                     HoloButtonKind.PrimarySky, 14f);
                 var le = rematchBtn.gameObject.AddComponent<LayoutElement>();
@@ -1600,21 +1650,27 @@ namespace Holobot
                 rematchBtn.onClick = () => { confirmReset = true; uiDirty = true; };
                 addedCount++;
             }
-            // 3) Target Mode -> compact Cancel pill right under midline
+            // 3) Target Mode -> compact Cancel pill docked cleanly ON the midline beside MidStatusPill (zero overlap with Center!)
             else if (TargetModeActive)
             {
-                var cancelBtn = HoloButton.Create(theme, "CancelTargetBtn", midlineActionRow, "Cancel " + targetModeLabel + " (Esc)",
-                    HoloButtonKind.Neutral, 13f);
+                midlineActionBar.pivot = new Vector2(0f, 0.5f);
+                midlineActionBar.anchoredPosition = new Vector2(1126f, -460f);
+                var cancelBtn = HoloButton.Create(theme, "CancelTargetBtn", midlineActionRow, "Cancel (Esc)",
+                    HoloButtonKind.Neutral, 12.5f);
                 var le = cancelBtn.gameObject.AddComponent<LayoutElement>();
-                le.minWidth = 170f;
-                le.minHeight = 34f;
-                le.preferredHeight = 34f;
+                le.minWidth = 116f;
+                le.preferredWidth = 116f;
+                le.minHeight = 32f;
+                le.preferredHeight = 32f;
                 cancelBtn.onClick = () => { CancelTargetMode(); uiDirty = true; };
                 addedCount++;
             }
-            // 4) Cardless global decisions (Mulligan, First/Second, Finish Back, Roll, Stay, Cheer cost picks, Cancel)
+            // 4) Cardless global decisions (Mulligan, First/Second, Finish Setup, Roll, Stay, Cheer cost picks, Cancel)
             else if (state.options != null)
             {
+                bool hasBanner = !string.IsNullOrEmpty(state.effectBannerText);
+                midlineActionBar.pivot = hasBanner ? new Vector2(0f, 0.5f) : new Vector2(0.5f, 0.5f);
+                midlineActionBar.anchoredPosition = hasBanner ? new Vector2(1086f, -460f) : new Vector2(927f, -460f);
                 var cardless = Enumerable.Range(0, state.options.Length)
                     .Where(i => string.IsNullOrEmpty(state.options[i].phaseEnd) &&
                                 (state.options[i].cards == null || state.options[i].cards.Length == 0))
@@ -1646,7 +1702,7 @@ namespace Holobot
 
                     string previewNum = opt.number;
                     if (!string.IsNullOrEmpty(previewNum))
-                        btn.onHoverEnter = () => { hoveredCardId = previewNum; hoveredSlot = null; };
+                        btn.onHoverEnter = () => MarkCardHoverEnter(previewNum);
                     int captured = idx;
                     btn.onClick = () => SubmitChoice(captured);
                     addedCount++;
@@ -1673,11 +1729,46 @@ namespace Holobot
 
             var cardOptionIndices = Enumerable.Range(0, options.Length)
                 .Where(i => !string.IsNullOrEmpty(options[i].number)).ToArray();
-            string[] cards = draft
-                ? (state.inspected ?? new string[0])
-                : cardOptionIndices.Select(i => options[i].number).ToArray();
             var controlIndices = Enumerable.Range(0, options.Length)
                 .Where(i => string.IsNullOrEmpty(options[i].number)).ToArray();
+
+            // Build display items: keep exact slots for draft/bottom pickers; deduplicate identical deck-search copies with ×N badges!
+            var displayCards = new List<string>();
+            var displayOptIdx = new List<int>();
+            var displayCounts = new List<int>();
+            if (draft)
+            {
+                string[] inspected = state.inspected ?? new string[0];
+                for (int i = 0; i < inspected.Length; i++)
+                {
+                    string key = "inspected/" + i;
+                    int optIdx = Array.FindIndex(options, o => o.cards != null && Array.IndexOf(o.cards, key) >= 0);
+                    displayCards.Add(inspected[i]);
+                    displayOptIdx.Add(optIdx);
+                    displayCounts.Add(1);
+                }
+            }
+            else
+            {
+                var seenMap = new Dictionary<string, int>(StringComparer.Ordinal);
+                foreach (int oi in cardOptionIndices)
+                {
+                    string cid = options[oi].number;
+                    string dedupKey = cid + "|" + (options[oi].label ?? "");
+                    int slotIdx;
+                    if (seenMap.TryGetValue(dedupKey, out slotIdx))
+                    {
+                        displayCounts[slotIdx] = displayCounts[slotIdx] + 1;
+                    }
+                    else
+                    {
+                        seenMap[dedupKey] = displayCards.Count;
+                        displayCards.Add(cid);
+                        displayOptIdx.Add(oi);
+                        displayCounts.Add(1);
+                    }
+                }
+            }
 
             searchTitleLabel.text = string.IsNullOrEmpty(state.pickerTitle) ? "Choose a card" : state.pickerTitle;
             searchPromptLabel.text = draft
@@ -1688,12 +1779,12 @@ namespace Holobot
             for (int i = searchGridContent.childCount - 1; i >= 0; i--)
                 Destroy(searchGridContent.GetChild(i).gameObject);
 
-            for (int i = 0; i < cards.Length; i++)
+            for (int i = 0; i < displayCards.Count; i++)
             {
+                string cid = displayCards[i];
                 string key = "inspected/" + i;
-                int optionIdx = draft
-                    ? Array.FindIndex(options, o => o.cards != null && Array.IndexOf(o.cards, key) >= 0)
-                    : cardOptionIndices[i];
+                int optionIdx = displayOptIdx[i];
+                int copyCount = displayCounts[i];
                 int order = bottom && state.pickOrder != null ? Array.IndexOf(state.pickOrder, i) : -1;
                 bool picked = draft && state.draftSelected != null && Array.IndexOf(state.draftSelected, key) >= 0;
 
@@ -1708,13 +1799,22 @@ namespace Holobot
                     new Color(0.97f, 0.99f, 1f, 0.95f), true, false);
                 HoloTheme.Stretch(inner.rectTransform, 3f, 30f, 3f, 3f);
 
-                var art = theme.CreateImage("CardFace", inner.transform, CardSprite(cards[i]),
+                var art = theme.CreateImage("CardFace", inner.transform, CardSprite(cid),
                     optionIdx >= 0 || picked ? Color.white : new Color(0.75f, 0.82f, 0.88f, 0.55f), false, false);
                 art.preserveAspect = true;
                 HoloTheme.Stretch(art.rectTransform, 3f, 3f, 3f, 3f);
 
+                if (copyCount > 1)
+                {
+                    var cntPill = theme.CreateImage("CopyBadge", cell, theme.ButtonCapsule, HoloTheme.SkyPrimary, true, false);
+                    HoloTheme.PlaceTopLeft(cntPill.rectTransform, 110f, 7f, 36f, 22f);
+                    var cntTxt = theme.CreateText("Txt", cntPill.transform, "×" + copyCount, 11.5f, Color.white,
+                        FontStyles.Bold, TextAlignmentOptions.Center, false);
+                    HoloTheme.Stretch(cntTxt.rectTransform, 2f, 0f, 2f, 0f);
+                }
+
                 CardInfo cInfo;
-                string cardName = catalog.TryGetValue(cards[i], out cInfo) ? cInfo.display_name_en : "Card";
+                string cardName = catalog.TryGetValue(cid, out cInfo) ? cInfo.display_name_en : "Card";
                 string caption = order >= 0 ? ("Bottom · " + (order + 1)) : (picked ? "✓ Selected" : cardName);
                 Color captionCol = (picked || order >= 0) ? HoloTheme.InkPrimary :
                     (optionIdx >= 0 ? Color.white : HoloTheme.InkPrimary);
@@ -1727,26 +1827,18 @@ namespace Holobot
                 lbl.rectTransform.anchoredPosition = new Vector2(0f, 3f);
                 lbl.rectTransform.sizeDelta = new Vector2(-8f, 24f);
 
-                string hoverId = cards[i];
-                var trigger = frame.gameObject.AddComponent<EventTrigger>();
-                var enterEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
-                enterEntry.callback.AddListener(_ => MarkCardHoverEnter(hoverId));
-                trigger.triggers.Add(enterEntry);
-                var exitEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
-                exitEntry.callback.AddListener(_ => MarkCardHoverExit());
-                trigger.triggers.Add(exitEntry);
-
+                string hoverId = cid;
+                var relay = frame.gameObject.AddComponent<HoloPointerRelay>();
+                relay.onEnter = () => MarkCardHoverEnter(hoverId);
+                relay.onExit = () => MarkCardHoverExit();
                 if (optionIdx >= 0)
                 {
                     int capturedOpt = optionIdx;
-                    var clickEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
-                    clickEntry.callback.AddListener(ev =>
+                    relay.onClick = pev =>
                     {
-                        var pev = ev as PointerEventData;
                         if (pev == null || pev.button == PointerEventData.InputButton.Left)
                             SubmitChoice(capturedOpt);
-                    });
-                    trigger.triggers.Add(clickEntry);
+                    };
                 }
             }
 
@@ -1757,9 +1849,19 @@ namespace Holobot
             {
                 Choice opt = options[ctrlIdx];
                 string btnText = opt.cancelSelection ? "Restart" : opt.label;
+                bool isSkipOrCancel = opt.cancelSelection ||
+                    (!string.IsNullOrEmpty(btnText) && (btnText.IndexOf("Skip", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                                        btnText.IndexOf("None", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                                        btnText.IndexOf("Cancel", StringComparison.OrdinalIgnoreCase) >= 0));
                 var btn = HoloButton.Create(theme, "ModalCtrl_" + ctrlIdx, searchFooterRoot, btnText,
-                    opt.cancelSelection ? HoloButtonKind.Neutral : HoloButtonKind.PrimarySky, 14f);
-                btn.GetComponent<RectTransform>().sizeDelta = new Vector2(0f, 40f);
+                    isSkipOrCancel ? HoloButtonKind.Neutral : HoloButtonKind.PrimarySky, 13.5f);
+                var le = btn.gameObject.AddComponent<LayoutElement>();
+                float bw = Mathf.Clamp(btnText.Length * 9.5f + 44f, 160f, 240f);
+                le.minWidth = bw;
+                le.preferredWidth = bw;
+                le.minHeight = 40f;
+                le.preferredHeight = 40f;
+                btn.GetComponent<RectTransform>().sizeDelta = new Vector2(bw, 40f);
                 int captured = ctrlIdx;
                 btn.onClick = () => SubmitChoice(captured);
             }
@@ -1856,7 +1958,8 @@ namespace Holobot
             sr.content = cheerTransferSourcesRoot;
             sr.horizontal = false;
             sr.vertical = true;
-            sr.scrollSensitivity = 24f;
+            sr.scrollSensitivity = 42f;
+            sr.movementType = ScrollRect.MovementType.Clamped;
 
             // Footer controls
             cheerTransferSkipBtn = HoloButton.Create(theme, "SkipTransferBtn", dialog, "Skip (Move 0)", HoloButtonKind.Neutral, 14f);
@@ -1936,6 +2039,19 @@ namespace Holobot
             Send("{\"cmd\":\"batch_reattach\",\"version\":" + state.version + ",\"target\":\"" + cheerTransferSelectedTarget + "\",\"moves\":" + movesJson + "}");
         }
 
+        static int ZoneSortPriority(string zone)
+        {
+            if (string.IsNullOrEmpty(zone)) return 99;
+            if (zone == "Center") return 0;
+            if (zone == "Collab") return 1;
+            if (zone.StartsWith("Back") && zone.Length > 4)
+            {
+                int n;
+                if (int.TryParse(zone.Substring(4), out n)) return 1 + n;
+            }
+            return 50;
+        }
+
         void RefreshCheerTransferModal()
         {
             if (cheerTransferBackdrop == null) return;
@@ -1948,15 +2064,14 @@ namespace Holobot
             }
 
             var ct = state.cheerTransfer;
+            if (ct.targets != null && ct.targets.Length > 1)
+                Array.Sort(ct.targets, (a, b) => ZoneSortPriority(a.zone).CompareTo(ZoneSortPriority(b.zone)));
             if (cheerTransferBoundVersion != state.version)
             {
                 cheerTransferBoundVersion = state.version;
                 cheerTransferCounts.Clear();
                 if (ct.targets != null && ct.targets.Length > 0)
-                {
-                    bool stillValid = Array.Exists(ct.targets, t => t.zone == cheerTransferSelectedTarget);
-                    if (!stillValid) cheerTransferSelectedTarget = ct.targets[0].zone;
-                }
+                    cheerTransferSelectedTarget = ct.targets[0].zone;
             }
 
             cheerTransferTitle.text = string.IsNullOrEmpty(ct.title) ? "Transfer Cheer" : ct.title;
@@ -2016,15 +2131,10 @@ namespace Holobot
                     HoloTheme.PlaceTopLeft(cLbl.rectTransform, 4f, 96f, 120f, 24f);
 
                     string hoverCid = tgt.number;
-                    var trig = bg.gameObject.AddComponent<EventTrigger>();
-                    var ent = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
-                    ent.callback.AddListener(_ => MarkCardHoverEnter(hoverCid));
-                    trig.triggers.Add(ent);
-                    var ex = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
-                    ex.callback.AddListener(_ => MarkCardHoverExit());
-                    trig.triggers.Add(ex);
-                    var clk = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
-                    clk.callback.AddListener(_ =>
+                    var relay = bg.gameObject.AddComponent<HoloPointerRelay>();
+                    relay.onEnter = () => MarkCardHoverEnter(hoverCid);
+                    relay.onExit = () => MarkCardHoverExit();
+                    relay.onClick = _ =>
                     {
                         if (cheerTransferSelectedTarget != tgt.zone)
                         {
@@ -2032,8 +2142,7 @@ namespace Holobot
                             cheerTransferCounts.Clear();
                             RebuildCheerTransferRows();
                         }
-                    });
-                    trig.triggers.Add(clk);
+                    };
                 }
             }
 
@@ -2141,7 +2250,9 @@ namespace Holobot
                 ? ("Selected: " + totalSel + " / " + ct.maxTotal + " Cheer")
                 : ("Selected: " + totalSel + " Cheer");
             cheerTransferConfirmBtn.SetText("Confirm Transfer (" + totalSel + ")");
-            cheerTransferConfirmBtn.interactable = !busy && (totalSel > 0 || ct.canSkip);
+            bool canConfirm = !busy && totalSel > 0;
+            cheerTransferConfirmBtn.SetKind(canConfirm ? HoloButtonKind.PrimarySky : HoloButtonKind.Subtle);
+            cheerTransferConfirmBtn.interactable = canConfirm;
         }
     }
 }

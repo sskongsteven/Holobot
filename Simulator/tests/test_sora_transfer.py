@@ -28,6 +28,7 @@ class SoraTransferTests(unittest.TestCase):
         f.stage(10,'Collab')
         f.stage(8,'Back1')
         self.energy('Center','White')
+        self.energy('Collab','White')
         green=self.energy('Back1','Green')
         target=f.stage(5,'Center',f.opp)
         target.damage=target.hp-80
@@ -56,6 +57,7 @@ class SoraTransferTests(unittest.TestCase):
         f.stage(10,'Collab')
         self.energy('Center','White')
         self.energy('Collab','Green')
+        self.energy('Collab','White')
         f.opp.zones['Center'].extra_hp=300
         self.assertEqual(self.choose()['type'],'end_main')
         # In an already-paid choice the legal same-host option keeps both Arts available.

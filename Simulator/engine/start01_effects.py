@@ -273,7 +273,7 @@ class Effects:
 
     def _recompute_stage_hp(self, game):
         """Recompute dynamic extra_hp delta from attached Supports, [Gift] passives, and passive Oshi Stage Skills."""
-        active_ids = set()
+        active_keys = set()
         for side in game.players.values():
             gift_specs = [
                 (z, m, EFFECT_REGISTRY[eid])
@@ -292,7 +292,8 @@ class Effects:
                 and EFFECT_REGISTRY[eid].hp_mod
             ]
             for zone, host in members(side).items():
-                active_ids.add(host.id)
+                key = (side.player_id, host.id)
+                active_keys.add(key)
                 bonus_hp = 0
                 for att in host.attached:
                     if att.cardType == 'Support':
@@ -305,14 +306,14 @@ class Effects:
                 for o_spec in oshi_hp_specs:
                     bonus_hp += o_spec.hp_mod(game, zone, host, side.oshi)
                 new_bonus = max(0, bonus_hp)
-                prev_bonus = self._managed_extra_hp.get(host.id, 0)
+                prev_bonus = self._managed_extra_hp.get(key, 0)
                 delta = new_bonus - prev_bonus
                 if delta != 0:
                     host.extra_hp = max(0, host.extra_hp + delta)
-                self._managed_extra_hp[host.id] = new_bonus
-        for cid in list(self._managed_extra_hp):
-            if cid not in active_ids:
-                del self._managed_extra_hp[cid]
+                self._managed_extra_hp[key] = new_bonus
+        for key in list(self._managed_extra_hp):
+            if key not in active_keys:
+                del self._managed_extra_hp[key]
 
     def sync_stage_hp(self, game, *, check_downs: bool = True):
         """Recompute dynamic extra_hp and enforce Check-Timing Downs on HP-buff loss (4.4.5.3 / 11.3.1)."""
@@ -469,18 +470,20 @@ class Effects:
 
             # Rule 11.3.1.1: Fire pre-archive hooks while all Downed Holomems and attachments are still on stage.
             for side, zone, host in downed:
-                if host.id in self._down_hooks_fired:
+                key = (side.player_id, host.id)
+                if key in self._down_hooks_fired:
                     continue
-                self._down_hooks_fired.add(host.id)
+                self._down_hooks_fired.add(key)
                 self._fire_down_hooks(game, side, zone, host)
                 if self.frame:
                     return
             for side, zone, host in downed:
                 if side.zones.get(zone) is not host:
                     continue
-                self._down_hooks_fired.discard(host.id)
-                no_life = host.id in self.no_life_down_ids
-                self.no_life_down_ids.discard(host.id)
+                key = (side.player_id, host.id)
+                self._down_hooks_fired.discard(key)
+                no_life = key in self.no_life_down_ids
+                self.no_life_down_ids.discard(key)
                 life_damage = 0 if no_life else (2 if host.buzz else 1)
                 archived = side.down_member(zone)
                 self.downed_in_cur_turn.add(side.player_id)
@@ -622,8 +625,11 @@ class Effects:
 
     def on_bloom(self, game, zone: str, card, previous_card):
         # Card.bloom() copies previous_card.extra_hp onto card; transfer tracked managed delta so it isn't double-counted.
-        if previous_card.id in self._managed_extra_hp:
-            self._managed_extra_hp[card.id] = self._managed_extra_hp.pop(previous_card.id)
+        owner = next((p for p in game.players.values() if p.zones.get(zone) is card), None)
+        if owner is not None:
+            prev_key = (owner.player_id, previous_card.id)
+            if prev_key in self._managed_extra_hp:
+                self._managed_extra_hp[(owner.player_id, card.id)] = self._managed_extra_hp.pop(prev_key)
         self.sync_stage_hp(game)
         self._queue_card_triggers(game, card, 'bloom', zone=zone, previous_card=previous_card.number)
 

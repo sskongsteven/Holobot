@@ -474,6 +474,68 @@ class Batch2ExpansionDeckTests(unittest.TestCase):
         self.assertEqual(snap3['human']['oshi'], 'hBP09-006')
         self.assertEqual(snap3['bot']['oshi'], 'hBP07-003')
 
+    def test_cross_player_card_id_collision_does_not_inflate_raden_hp(self):
+        """Regression test: identical runtime card.id on both sides must never stack _managed_extra_hp."""
+        game, _ = _make_expansion_game('raden', 'fuwamoco', seed=909)
+        _advance_to_main(game, first_player='A')
+        side_a, side_b = game.player_a, game.player_b
+        side_a.first_turn = False
+        # Place 3 #Culture supports in Player A's archive so hBP10-049 Gift (+30 HP) is active
+        for _ in range(3):
+            _move_to_archive(side_a, 'hBP10-094')
+        raden_1st = _put_on_zone(side_a, 'hBP10-049', 'Back1')  # printed HP 160
+        # Force Player B to have a stage member with the EXACT same runtime card.id!
+        opp_holo = next(c for c in side_b.deck if c.cardType == 'Holomem')
+        opp_member = _put_on_zone(side_b, opp_holo.number, 'Center')
+        opp_member.id = raden_1st.id
+        # Call sync_stage_hp repeatedly (simulating many actions / turns)
+        for _ in range(12):
+            game.effects.sync_stage_hp(game)
+        self.assertEqual(raden_1st.extra_hp, 30)
+        self.assertEqual(raden_1st.hp + raden_1st.extra_hp, 190)
+        self.assertEqual(opp_member.extra_hp, 0)
+        # Bloom 2nd Raden (hBP10-052, printed HP 220) onto hBP10-049 -> +30 Gift must cleanly vanish!
+        raden_2nd = _move_to_hand(side_a, 'hBP10-052')
+        raden_1st.bloomed_this_turn = False
+        game.apply_action('A', {'type': 'bloom', 'card_id': raden_2nd.id, 'zone': 'Back1'})
+        self.assertEqual(raden_2nd.extra_hp, 0)
+        self.assertEqual(raden_2nd.hp + raden_2nd.extra_hp, 220)
+
+    def test_public_reveal_events_and_private_holopower_pick(self):
+        """Promise & We are ReGLOSS emit public reveal board events; hBP10-018 HoloPower pick stays private."""
+        import desktop_bridge as db
+
+        # 1. We are ReGLOSS (hBP08-101) -> public revealed_to_hand + desktop_bridge 'reveal' event
+        m = db.Match(77, {}, paced=True, human='A', policy='heuristic', human_deck='raden', bot_deck='vivi')
+        g, _ = _make_expansion_game('raden', 'vivi', seed=77)
+        _advance_to_main(g, first_player='A')
+        g.player_a.first_turn = False
+        m.game = g
+        for z in list(g.players['A'].zones):
+            g.players['A'].zones[z] = None
+        _put_on_zone(g.players['A'], 'hBP10-046', 'Center')
+        regloss = _move_to_hand(g.players['A'], 'hBP08-101')
+        m.board_events = []
+        m.apply_table_action('A', {'type': 'play_support', 'card_id': regloss.id})
+        pick_opt = next(a for a in g.legal_actions('A') if a.get('card_id') is not None)
+        m.board_events = []
+        m.apply_table_action('A', pick_opt)
+        self.assertTrue(any(ev['kind'] == 'reveal' and ev['number'] == pick_opt['card_number'] for ev in m.board_events))
+
+        # 2. hBP10-018 IRyS 2nd Collab -> text does NOT say 公開, so must NOT emit revealed_to_hand!
+        g2, _ = _make_expansion_game('irys', 'fuwamoco', seed=55)
+        _advance_to_main(g2, first_player='A')
+        sa = g2.player_a
+        _put_on_zone(sa, 'hBP10-018', 'Back1')
+        start_ev = len(g2.public_events)
+        g2.apply_action('A', {'type': 'collab', 'zone': 'Back1'})
+        for _ in range(2):
+            opts = g2.legal_actions('A')
+            g2.apply_action('A', opts[0])
+        new_evs = g2.public_events[start_ev:]
+        self.assertFalse(any(e['type'] == 'revealed_to_hand' for e in new_evs))
+        self.assertEqual(sum(1 for e in new_evs if e['type'] == 'holopower_to_hand'), 2)
+
 
 if __name__ == '__main__':
     unittest.main()

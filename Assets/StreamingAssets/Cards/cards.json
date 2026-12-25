@@ -2820,6 +2820,10 @@
             {
               "color": "green",
               "amount": 1
+            },
+            {
+              "color": "colorless",
+              "amount": 1
             }
           ],
           "printed_damage": "50",
@@ -2937,7 +2941,7 @@
           "cost": [
             {
               "color": "colorless",
-              "amount": 1
+              "amount": 2
             }
           ],
           "printed_damage": "50",
@@ -2969,6 +2973,10 @@
           "cost": [
             {
               "color": "white",
+              "amount": 1
+            },
+            {
+              "color": "green",
               "amount": 1
             }
           ],

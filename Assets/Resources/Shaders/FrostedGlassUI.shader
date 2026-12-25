@@ -117,25 +117,14 @@ Shader "Holobot/FrostedGlassUI"
                 #endif
 
                 float2 grabUV = IN.grabPos.xy / max(IN.grabPos.w, 0.0001);
-                float2 stepUV = _HoloGrabTex_TexelSize.xy * _BlurRadius;
+                float2 stepUV = _HoloGrabTex_TexelSize.xy * (_BlurRadius * 1.25);
 
-                // 13-tap symmetric frosted-glass kernel (center + inner ring + outer ring)
-                half3 blurred = tex2D(_HoloGrabTex, grabUV).rgb * 0.20;
-
-                blurred += tex2D(_HoloGrabTex, grabUV + float2( 1.0,  0.0) * stepUV).rgb * 0.10;
-                blurred += tex2D(_HoloGrabTex, grabUV + float2(-1.0,  0.0) * stepUV).rgb * 0.10;
-                blurred += tex2D(_HoloGrabTex, grabUV + float2( 0.0,  1.0) * stepUV).rgb * 0.10;
-                blurred += tex2D(_HoloGrabTex, grabUV + float2( 0.0, -1.0) * stepUV).rgb * 0.10;
-
-                blurred += tex2D(_HoloGrabTex, grabUV + float2( 0.85,  0.85) * stepUV * 1.6).rgb * 0.06;
-                blurred += tex2D(_HoloGrabTex, grabUV + float2(-0.85,  0.85) * stepUV * 1.6).rgb * 0.06;
-                blurred += tex2D(_HoloGrabTex, grabUV + float2( 0.85, -0.85) * stepUV * 1.6).rgb * 0.06;
-                blurred += tex2D(_HoloGrabTex, grabUV + float2(-0.85, -0.85) * stepUV * 1.6).rgb * 0.06;
-
-                blurred += tex2D(_HoloGrabTex, grabUV + float2( 2.2,  0.0) * stepUV).rgb * 0.04;
-                blurred += tex2D(_HoloGrabTex, grabUV + float2(-2.2,  0.0) * stepUV).rgb * 0.04;
-                blurred += tex2D(_HoloGrabTex, grabUV + float2( 0.0,  2.2) * stepUV).rgb * 0.04;
-                blurred += tex2D(_HoloGrabTex, grabUV + float2( 0.0, -2.2) * stepUV).rgb * 0.04;
+                // Fast 5-tap bilinear Kawase frosted-glass blur (2.6x fewer samples at 4K, silky smooth)
+                half3 blurred = tex2D(_HoloGrabTex, grabUV).rgb * 0.28;
+                blurred += tex2D(_HoloGrabTex, grabUV + float2( stepUV.x,  stepUV.y)).rgb * 0.18;
+                blurred += tex2D(_HoloGrabTex, grabUV + float2(-stepUV.x,  stepUV.y)).rgb * 0.18;
+                blurred += tex2D(_HoloGrabTex, grabUV + float2( stepUV.x, -stepUV.y)).rgb * 0.18;
+                blurred += tex2D(_HoloGrabTex, grabUV + float2(-stepUV.x, -stepUV.y)).rgb * 0.18;
 
                 // Blend blurred background with frosted ice-white tint and specular border luminance
                 half3 frostTint = IN.color.rgb * spriteSample.rgb;

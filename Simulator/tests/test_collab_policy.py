@@ -15,7 +15,7 @@ class CollabPolicyTests(unittest.TestCase):
                         hp=raw['hp'],damage=0,color=raw['color'],
                         attached=[dict(card_type='Cheer',card_number=c) for c in attached])
         zones={'Center':member('hSD01-003',['hY01-001']), 'Collab':None,
-               'Back1':member('hSD01-010',['hY01-001']), 'Back2':member('hSD01-004')}
+               'Back1':member('hSD01-010',['hY01-001','hY01-001']), 'Back2':member('hSD01-004')}
         target=member('hSD01-003')
         target['damage']=target['hp']-50
         view=dict(current_player_id='A',first_player_id='A',players={

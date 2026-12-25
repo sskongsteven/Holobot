@@ -1239,7 +1239,8 @@ def _irys_10_collab_choose(effects: Effects, game, action: dict) -> None:
     side = game.active_player
     card = next(c for c in side.holopower if c.id == action['card_id'])
     side.take_into_hand(side.holopower, card)
-    effects.reveal(game, [card])
+    # hBP10-018 text does NOT say 公開 ("reveal"): picked Holo Power cards stay hidden from opponent.
+    game._event('holopower_to_hand', player_id=side.player_id, count=1)
     effects.frame['picks_left'] -= 1
     _irys_10_collab_prompt(effects, game)
 

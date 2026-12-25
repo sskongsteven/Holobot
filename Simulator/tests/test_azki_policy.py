@@ -49,8 +49,9 @@ class AzkiTests(unittest.TestCase):
     def test_unspent_collab_can_finish_the_down(self):
         f=self.f
         f.stage(10,'Collab')
-        green=next(c for c in f.s.cheer_deck if c.cheer_color=='Green')
-        f.s.send_cheer(f.s.cheer_deck,green,'Collab')
+        for col in ('Green','White'):
+            c=next(c for c in f.s.cheer_deck if c.cheer_color==col)
+            f.s.send_cheer(f.s.cheer_deck,c,'Collab')
         self.destiny(140)
         self.assertNotIn('declare',self.choose())
 

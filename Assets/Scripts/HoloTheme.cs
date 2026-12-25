@@ -107,9 +107,13 @@ namespace Holobot
             if (baseTmp == null)
                 baseTmp = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
 
-            // OS dynamic fallbacks so Unicode symbols (·, ×, →, ↑, −, •, ›, ↻) and Japanese glyphs render crisply.
-            TMP_FontAsset osSymbolFallback = CreateOsTmpFont(new[] { "Segoe UI Semibold", "Segoe UI", "Arial", "Liberation Sans" });
-            TMP_FontAsset osJpFallback = CreateOsTmpFont(new[] { "Noto Sans JP", "Yu Gothic UI", "Meiryo", "MS Gothic" });
+            // OS DynamicOS fallbacks so Unicode symbols (▸, ✓, ·, ×, →, ↑, −, •, ›, ↻) and Japanese glyphs render crisply with zero warnings.
+            TMP_FontAsset osUiFallback = CreateSystemTmpFont(
+                ("Segoe UI", "Regular"), ("Arial", "Regular"));
+            TMP_FontAsset osSymbolFallback = CreateSystemTmpFont(
+                ("Segoe UI Symbol", "Regular"), ("Segoe UI Historic", "Regular"));
+            TMP_FontAsset osJpFallback = CreateSystemTmpFont(
+                ("Yu Gothic UI", "Regular"), ("Meiryo", "Regular"), ("Noto Sans JP", "Regular"), ("MS Gothic", "Regular"));
 
             // Primary UI typeface: Plus Jakarta Sans (bundled SIL OFL TTFs in Assets/Resources/Fonts/)
             TMP_FontAsset pjsMedium = CreateResourceTmpFont("Fonts/PlusJakartaSans-Medium");
@@ -121,10 +125,10 @@ namespace Holobot
             {
                 PrimaryFont = pjsMedium;
 
-                AttachFallbacks(pjsMedium, osSymbolFallback, osJpFallback, baseTmp);
-                AttachFallbacks(pjsBold, osSymbolFallback, osJpFallback, baseTmp);
-                AttachFallbacks(pjsMediumItalic, osSymbolFallback, osJpFallback, baseTmp);
-                AttachFallbacks(pjsBoldItalic, osSymbolFallback, osJpFallback, baseTmp);
+                AttachFallbacks(pjsMedium, osUiFallback, osSymbolFallback, osJpFallback, baseTmp);
+                AttachFallbacks(pjsBold, osUiFallback, osSymbolFallback, osJpFallback, baseTmp);
+                AttachFallbacks(pjsMediumItalic, osUiFallback, osSymbolFallback, osJpFallback, baseTmp);
+                AttachFallbacks(pjsBoldItalic, osUiFallback, osSymbolFallback, osJpFallback, baseTmp);
 
                 if (PrimaryFont.fontWeightTable != null && PrimaryFont.fontWeightTable.Length > 7)
                 {
@@ -146,7 +150,7 @@ namespace Holobot
             }
 
             // Graceful fallback if bundled TTF resources are unavailable
-            TMP_FontAsset fallbackPrimary = osSymbolFallback;
+            TMP_FontAsset fallbackPrimary = osUiFallback;
             if (fallbackPrimary == null)
             {
                 Font builtin = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -164,7 +168,7 @@ namespace Holobot
             if (fallbackPrimary != null)
             {
                 PrimaryFont = fallbackPrimary;
-                AttachFallbacks(PrimaryFont, osJpFallback, baseTmp);
+                AttachFallbacks(PrimaryFont, osSymbolFallback, osJpFallback, baseTmp);
             }
             else
             {
@@ -192,25 +196,26 @@ namespace Holobot
             }
         }
 
-        TMP_FontAsset CreateOsTmpFont(string[] fontNames)
+        TMP_FontAsset CreateSystemTmpFont(params (string family, string style)[] candidates)
         {
             try
             {
-                Font osFont = Font.CreateDynamicFontFromOSFont(fontNames, 32);
-                if (osFont == null) return null;
-                ownedObjects.Add(osFont);
-                TMP_FontAsset tmp = TMP_FontAsset.CreateFontAsset(osFont);
-                if (tmp != null)
+                for (int i = 0; i < candidates.Length; i++)
                 {
-                    tmp.atlasPopulationMode = AtlasPopulationMode.Dynamic;
-                    ownedObjects.Add(tmp);
+                    var (family, style) = candidates[i];
+                    TMP_FontAsset tmp = TMP_FontAsset.CreateFontAsset(family, style, 64);
+                    if (tmp != null)
+                    {
+                        ownedObjects.Add(tmp);
+                        return tmp;
+                    }
                 }
-                return tmp;
             }
             catch
             {
-                return null;
+                // Ignore if OS system font enumeration is unavailable on this platform.
             }
+            return null;
         }
 
         static void AttachFallbacks(TMP_FontAsset target, params TMP_FontAsset[] fallbacks)

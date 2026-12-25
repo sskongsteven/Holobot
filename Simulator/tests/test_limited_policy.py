@@ -40,6 +40,7 @@ class LimitedTests(unittest.TestCase):
         self.f.stage(7,'Back1')
         self.g.collab_used=True
         self.energy('Center','Green')
+        self.energy('Center','White')
         self.energy('Back1','White')
         self.f.opp.zones['Center'].damage=20
         self.f.opp.life[:]=self.f.opp.life[:1]

@@ -152,6 +152,17 @@ def event_line(e, names, deck_names=DECK_NAMES):
         return f'{who} placed a face-down Back holomem.'
     if kind in ('effect_draw','hand_step_draw'):
         return f"{who} drew {e['count']}."
+    if kind=='holopower_to_hand':
+        return f"{who} added {e['count']} card from Holo Power to hand."
+    if kind=='deck_to_hand_hidden':
+        return f"{who} added {e['count']} card from Deck to hand."
+    if kind=='cards_revealed':
+        shown = ', '.join(names.get(n, n) for n in e.get('cards', ()))
+        return f"{who} revealed {shown}."
+    if kind=='revealed_to_hand':
+        return f"{who} revealed and added {card} to hand."
+    if kind=='hand_returned_to_deck_top':
+        return f"{who} revealed {card} and placed it on top of Deck."
     if kind=='die_roll':
         return f"{who} rolled {e['rolled']} (result {e['result']})."
     if kind in ('oshi_skill_used','effect_started'):
@@ -225,7 +236,10 @@ class Match:
         if policy not in policies:
             raise ValueError('Unknown bot policy')
         if policy == 'ppo_v2':
-            self.policy = PPOV2Policy(catalog, extra_catalogs=extra_cats)
+            try:
+                self.policy = PPOV2Policy(catalog, extra_catalogs=extra_cats)
+            except FileNotFoundError:
+                self.policy = GenericHeuristicPolicy(catalog, extra_catalogs=extra_cats)
         elif policy == 'heuristic' or not is_start01_pair:
             # Non-Start01 decks use either HolobotNet-v2 Transformer (above) or GenericHeuristicPolicy
             self.policy = GenericHeuristicPolicy(catalog, extra_catalogs=extra_cats)
@@ -247,6 +261,8 @@ class Match:
             for p_id, side in self.game.players.items()
         }
         pre_cheer_len = {p_id: len(side.cheer_deck) for p_id, side in self.game.players.items()}
+        pre_hp_len = {p_id: len(side.holopower) for p_id, side in self.game.players.items()}
+        pre_deck_len = {p_id: len(side.deck) for p_id, side in self.game.players.items()}
         played_support_num = ''
         if action.get('type') == 'play_support' and action.get('card_id') is not None:
             s_card = next((c for c in self.game.players[pid].hand if c.id == action['card_id']), None)
@@ -279,7 +295,7 @@ class Match:
                             origin = 'Archive'
                 self.board_events.append(dict(kind='cheer', source=actor + origin,
                     target=actor + event['zone'], number=event['card_number']))
-            elif kind in ('hand_step_draw', 'effect_draw'):
+            elif kind in ('hand_step_draw', 'effect_draw', 'deck_to_hand_hidden', 'holopower_to_hand'):
                 cnt = int(event.get('count', 1) or 1)
                 if cnt > 0:
                     num = ''
@@ -287,13 +303,30 @@ class Match:
                         h_cards = self.game.players[self.human].hand
                         if h_cards:
                             num = h_cards[-1].number
-                    self.board_events.append(dict(kind='draw', source=actor + 'Deck',
+                    src_pile = 'Power' if kind == 'holopower_to_hand' else 'Deck'
+                    self.board_events.append(dict(kind='draw', source=actor + src_pile,
                         target=actor + 'Hand', number=num, damage=cnt))
             elif kind == 'revealed_to_hand':
                 step = action.get('step', '')
-                origin = 'Power' if step == 'look_power' else ('Archive' if step == 'paint' else 'Deck')
-                self.board_events.append(dict(kind='draw', source=actor + origin,
+                if step == 'look_power':
+                    origin = 'Power'
+                elif step == 'paint':
+                    origin = 'Archive'
+                elif len(self.game.players[actor_id].deck) < pre_deck_len.get(actor_id, 0):
+                    origin = 'Deck'
+                elif len(self.game.players[actor_id].holopower) < pre_hp_len.get(actor_id, 0):
+                    origin = 'Power'
+                else:
+                    origin = 'Archive'
+                self.board_events.append(dict(kind='reveal', source=actor + origin,
                     target=actor + 'Hand', number=event.get('card_number', ''), damage=1))
+            elif kind == 'cards_revealed':
+                for cnum in event.get('cards', ()):
+                    self.board_events.append(dict(kind='reveal', source=actor + 'Deck',
+                        target=actor + 'Deck', number=cnum, damage=1))
+            elif kind == 'hand_returned_to_deck_top':
+                self.board_events.append(dict(kind='reveal', source=actor + 'Hand',
+                    target=actor + 'Deck', number=event.get('card_number', ''), damage=1))
             elif kind == 'member_deployed':
                 src_zone = 'Deck' if action.get('type') == 'effect_choice' else 'Hand'
                 self.board_events.append(dict(kind='deploy', source=actor + src_zone,
@@ -765,6 +798,26 @@ class Match:
                 ('hBP07-055.bloom', 'green_target'): f'{cname} (Bloom) — Click 1 #Promise Holomem for +50 Arts',
                 ('hBP07-097.ability.1', 'green_target'): f'{cname} — Click 1 Holomem for +20 Arts',
                 ('hBP05-074.ability.1', 'replace_power'): f'{cname} — Choose 1 hand card to return to the bottom of your deck',
+                # Batch 2 (Raden / Vivi / Lamy / Mio) crystal-clear action prompts
+                ('hBP10-046.art.1', 'green_target'): f'{cname} (Art) — Click glowing Raden to archive 1 Holo Power & search 2 #ReGLOSS Debut (or Skip)',
+                ('hBP10-048.collab', 'green_target'): f'{cname} (Collab) — Click Collab Raden to archive 1 Holo Power & attach top Cheer (or Skip)',
+                ('hBP10-049.art.1', 'swap'): f'{cname} (Art) — Click 1 opponent Holomem to deal 30 special damage',
+                ('hBP10-050.bloom', 'replace_power'): f'{cname} (Bloom) — Choose 1 card from hand to place into Holo Power',
+                ('hBP10-051.art.1', 'green_target'): f'{cname} (Art) — Click Raden to archive 1 Holo Power for +50 Arts (or Skip)',
+                ('hBP10-052.art.1', 'green_target'): f'{cname} (Art) — Click 2nd Raden to archive 3 Holo Power & deal 100 dmg to 2 non-Debut (or Skip)',
+                ('hBP10-052.art.1', 'swap'): f'{cname} (Art) — Click an opponent non-Debut Holomem to deal 100 special damage',
+                ('hBP10-093.ability.1', 'replace_power'): f'{cname} — Choose 1 card from hand to place into Holo Power',
+                ('hBP08-101.ability.1', 'replace_power'): f'{cname} — Choose 1 card from hand to Archive',
+                ('hSD17-010.ability.1', 'swap'): f'{cname} — Click 1 opponent non-Debut Back Holomem to deal 20 special damage',
+                ('hBP09-093.ability.1', 'green_target'): f'{cname} — Click 1 Holomem to attach Cheer (or Skip)',
+                ('hBP09-109.perf_end', 'bloom'): f'{cname} (Make-up) — Optional extra Bloom on a #FLOW GLOW Holomem (or Skip)',
+                ('hBP04-043.art.1', 'swap'): f'{cname} (Art) — Click 1 opponent Holomem for 10 special damage (no Life loss)',
+                ('hBP09-083.art.1', 'swap'): f'{cname} (Art) — Click 1 opponent Holomem for special damage',
+                ('hBP03-088.ability.1', 'green_target'): f'{cname} — Choose 1 Back Holomem to move to Collab',
+                ('hBP07-106.collab', 'green_target'): f'{cname} (Hatotaurus) — Click Collab Mio to return Hatotaurus to deck top & recover Holomem (or Skip)',
+                ('hBP09-032.collab', 'replace_power'): f'{cname} (Collab) — Optional: reveal 1 Mascot/Fan to place on top of Deck (or Skip)',
+                ('hBP07-027.bloom', 'green_target'): f'{cname} (Bloom) — Click 1 other Back Holomem for +30 Arts',
+                ('hBP09-035.art.1', 'green_target'): f'{cname} (Art) — Click 1 Holomem for +30 Arts per archived Support',
             }
             if (eid, step) in specific:
                 return card_id, specific[(eid, step)]
@@ -970,7 +1023,7 @@ def serve():
                     int(req['seed']), names,
                     paced=req.get("paced", False),
                     human=req.get("human", "A"),
-                    policy=req.get("policy", "cheer"),
+                    policy=req.get("policy", "ppo_v2"),
                     human_deck=req.get("humanDeck"),
                     bot_deck=req.get("botDeck"),
                 )
