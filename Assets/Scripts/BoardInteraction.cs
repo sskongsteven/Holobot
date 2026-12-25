@@ -110,7 +110,7 @@ namespace Holobot
         bool IsForcedBoardTargetSelection()
         {
             if (state == null || busy || state.botPending || state.gameOver || PickerOpen || CheerTransferOpen ||
-                confirmReset || deckModalOpen || !string.IsNullOrEmpty(archive))
+                confirmReset || deckModalOpen || CardDetailOpen || !string.IsNullOrEmpty(archive))
                 return false;
             if (TargetModeActive) return true;
             if (state.options == null || state.options.Length == 0) return false;
@@ -153,6 +153,7 @@ namespace Holobot
                     case "move":
                     case "swap": return 0.40f;
                     case "draw": return 0.36f;
+                    case "holopower": return 0.44f;
                     default: return 0.42f;
                 }
             }
@@ -597,20 +598,36 @@ namespace Holobot
 
         void OpenCardContextMenuInternal(string key, PointerEventData eventData, bool showWhenEmpty)
         {
-            if (busy || confirmReset || deckModalOpen || PickerOpen || !string.IsNullOrEmpty(archive) ||
-                state == null || state.botPending || state.gameOver)
+            if (confirmReset || deckModalOpen || PickerOpen || CardDetailOpen || !string.IsNullOrEmpty(archive) || state == null)
                 return;
+
+            bool canAct = !busy && !state.botPending && !state.gameOver;
+            var groups = canAct ? BuildGroupedCardActions(key) : new List<CardActionGroup>();
+
+            string inspectCid = "";
+            Slot inspectSlot = null;
+            bool inspectOwn = false;
+            string inspectZone = "";
+            bool canInspectStage = (key.StartsWith("own/") || key.StartsWith("opponent/")) &&
+                                   TryResolveStageKeyInfo(key, out inspectCid, out inspectSlot, out inspectOwn, out inspectZone);
+
+            if (groups.Count == 0)
+            {
+                if (canInspectStage)
+                {
+                    OpenCardDetailModal(key);
+                    return;
+                }
+                if (!showWhenEmpty || !canAct)
+                {
+                    CloseContextMenu();
+                    uiDirty = true;
+                    return;
+                }
+            }
 
             StopHandDrag();
             DisarmEndPhase();
-
-            var groups = BuildGroupedCardActions(key);
-            if (groups.Count == 0 && !showWhenEmpty)
-            {
-                CloseContextMenu();
-                uiDirty = true;
-                return;
-            }
 
             contextMenuKey = key;
             for (int i = contextMenuListRoot.childCount - 1; i >= 0; i--)
@@ -642,6 +659,19 @@ namespace Holobot
                     le.preferredHeight = 36f;
                     btn.onClick = () => ExecuteOrExpandActionGroup(key, group, eventData);
                 }
+            }
+
+            if (canInspectStage)
+            {
+                int attCnt = (inspectSlot != null && inspectSlot.supportAttachments != null) ? inspectSlot.supportAttachments.Length : 0;
+                string inspLbl = attCnt > 0 ? ("Inspect (+" + attCnt + " Attach)") : "Inspect Card";
+                var inspBtn = HoloButton.Create(theme, "CtxInspectCard", contextMenuListRoot, inspLbl,
+                    HoloButtonKind.Subtle, 12.8f);
+                var ile = inspBtn.gameObject.AddComponent<LayoutElement>();
+                ile.minHeight = 32f;
+                ile.preferredHeight = 32f;
+                string capturedKey = key;
+                inspBtn.onClick = () => OpenCardDetailModal(capturedKey);
             }
 
             PositionAndShowContextMenu(eventData);
@@ -904,6 +934,7 @@ namespace Holobot
                 case "attack": return who + " · Art " + e.art + " (" + from + " → " + to + ")";
                 case "cheer": return who + " attaches " + (cardName.Length > 0 ? cardName : "Cheer") + " → " + to;
                 case "draw": return who + " draws " + (e.damage > 1 ? (e.damage + " cards") : "a card");
+                case "holopower": return who + " places " + (e.damage > 1 ? (e.damage + " cards") : "a card") + " → Holo Power";
                 case "reveal": return who + " reveals " + (cardName.Length > 0 ? cardName : "a card") + (to == "Hand" ? " → Hand" : "");
                 case "deploy": return who + " plays " + (cardName.Length > 0 ? cardName : "Holomem") + " → " + to;
                 case "bloom": return who + " Blooms " + (cardName.Length > 0 ? cardName : "Holomem") + " (" + to + ")";
@@ -951,7 +982,7 @@ namespace Holobot
 
         void UpdateAimingArc()
         {
-            if (!TargetModeActive || busy || ContextMenuOpen || PickerOpen || confirmReset || deckModalOpen)
+            if (!TargetModeActive || busy || ContextMenuOpen || PickerOpen || confirmReset || deckModalOpen || CardDetailOpen)
             {
                 HideAimArc();
                 return;
@@ -1078,7 +1109,7 @@ namespace Holobot
                 return;
             }
 
-            if (e.kind == "draw" || e.kind == "reveal" || e.kind == "deploy" || e.kind == "bloom" ||
+            if (e.kind == "draw" || e.kind == "holopower" || e.kind == "reveal" || e.kind == "deploy" || e.kind == "bloom" ||
                 e.kind == "move" || e.kind == "swap" || e.kind == "support" || e.kind == "down")
             {
                 for (int i = 0; i < movingCheerPool.Count; i++) movingCheerPool[i].gameObject.SetActive(false);
@@ -1093,13 +1124,13 @@ namespace Holobot
                 Sprite faceSp = !string.IsNullOrEmpty(e.number) ? CardSprite(e.number) : TableSprite("BackB");
                 Sprite backSp = TableSprite("BackB");
 
-                if (e.kind == "draw")
+                if (e.kind == "draw" || e.kind == "holopower")
                 {
-                    // Point 2: Clean smooth glide from Deck/Power/Archive -> Hand without awkward horizontal squishing
+                    // Point 2: Clean smooth glide from Deck/Power/Archive -> Hand (or Deck -> Power pre-game!)
                     Vector2 pos = Vector2.Lerp(from, to, ease);
-                    pos.y += Mathf.Sin(ease * Mathf.PI) * 52f;
+                    pos.y += Mathf.Sin(ease * Mathf.PI) * (e.kind == "holopower" ? 36f : 52f);
                     flyingCardRoot.anchoredPosition = pos;
-                    bool ownDraw = e.target.StartsWith("own/") && !string.IsNullOrEmpty(e.number);
+                    bool ownDraw = e.kind == "draw" && e.target.StartsWith("own/") && !string.IsNullOrEmpty(e.number);
                     flyingCardFace.sprite = (ownDraw && ease >= 0.42f) ? faceSp : backSp;
                     float sc = Mathf.Lerp(0.56f, 0.84f, Mathf.Sin(ease * Mathf.PI * 0.85f));
                     flyingCardRoot.localScale = new Vector3(sc, sc, 1f);
@@ -1108,8 +1139,8 @@ namespace Holobot
                 else if (e.kind == "reveal")
                 {
                     // Public reveal (Promise, We are ReGLOSS, Raden/Vivi/IRyS/Lamy searches, etc.):
-                    // Always FACE-UP for BOTH players! Glides to midline showcase -> crisp hold -> glides to Hand/Deck.
-                    Vector2 showcase = new Vector2(127f, 40f);
+                    // Always FACE-UP for BOTH players! Showcase sits cleanly ABOVE the midline status pill so text is never covered.
+                    Vector2 showcase = new Vector2(127f, 118f);
                     flyingCardFace.sprite = faceSp ?? backSp;
                     if (t < 0.24f)
                     {
@@ -1140,8 +1171,8 @@ namespace Holobot
                 }
                 else if (e.kind == "support")
                 {
-                    // Glide to midline showcase -> crisp readable hold -> sweep to Archive
-                    Vector2 showcase = new Vector2(127f, 40f);
+                    // Glide above midline showcase -> crisp readable hold -> sweep to Archive
+                    Vector2 showcase = new Vector2(127f, 118f);
                     flyingCardFace.sprite = faceSp ?? backSp;
                     if (t < 0.28f)
                     {
@@ -1390,7 +1421,20 @@ namespace Holobot
 
         void ClickStageCard(string key, PointerEventData eventData)
         {
-            if (state == null || busy || confirmReset || deckModalOpen || PickerOpen || !string.IsNullOrEmpty(archive)) return;
+            if (state == null || confirmReset || deckModalOpen || PickerOpen || CardDetailOpen || !string.IsNullOrEmpty(archive)) return;
+
+            // Allow clicking any occupied face-up stage card or Oshi to inspect details + attachments even during bot turn or game over!
+            if (busy || state.botPending || state.gameOver)
+            {
+                string cid;
+                Slot sl;
+                bool isOwn;
+                string zn;
+                if (TryResolveStageKeyInfo(key, out cid, out sl, out isOwn, out zn))
+                    OpenCardDetailModal(key);
+                return;
+            }
+
             DisarmEndPhase();
 
             // 1) Target Mode: Left-click glowing target -> execute immediately!
@@ -1438,8 +1482,22 @@ namespace Holobot
                 }
             }
 
-            // 3) Both Left-Click and Right-Click open the compact short-word action menu!
-            OpenCardContextMenuInternal(key, eventData, false);
+            // 3) If the card has gameplay actions, open the compact action menu (which also includes Inspect);
+            //    otherwise (e.g. opponent Holomem / Oshi / non-actionable own card), open the Card Detail Modal immediately!
+            var groups = BuildGroupedCardActions(key);
+            if (groups.Count > 0)
+            {
+                OpenCardContextMenuInternal(key, eventData, false);
+            }
+            else
+            {
+                string cid;
+                Slot sl;
+                bool isOwn;
+                string zn;
+                if (TryResolveStageKeyInfo(key, out cid, out sl, out isOwn, out zn))
+                    OpenCardDetailModal(key);
+            }
         }
 
         CardInfo AttackerCard(string attackerKey)
@@ -1593,7 +1651,7 @@ namespace Holobot
                 ? Array.FindIndex(state.options, o => !string.IsNullOrEmpty(o.phaseEnd))
                 : -1;
             bool showEndBtn = phaseEndIdx >= 0 && !busy && !state.botPending && !state.gameOver &&
-                              !PickerOpen && !CheerTransferOpen && !confirmReset && !deckModalOpen && string.IsNullOrEmpty(archive);
+                              !PickerOpen && !CheerTransferOpen && !confirmReset && !deckModalOpen && !CardDetailOpen && string.IsNullOrEmpty(archive);
             if (endPhaseButton != null)
             {
                 endPhaseButton.gameObject.SetActive(showEndBtn);
@@ -1627,7 +1685,7 @@ namespace Holobot
                 }
             }
 
-            bool blocked = busy || state.botPending || PickerOpen || CheerTransferOpen || confirmReset || deckModalOpen || !string.IsNullOrEmpty(archive);
+            bool blocked = busy || state.botPending || PickerOpen || CheerTransferOpen || confirmReset || deckModalOpen || CardDetailOpen || !string.IsNullOrEmpty(archive);
             if (blocked)
             {
                 midlineActionBar.gameObject.SetActive(false);
@@ -1815,7 +1873,8 @@ namespace Holobot
 
                 CardInfo cInfo;
                 string cardName = catalog.TryGetValue(cid, out cInfo) ? cInfo.display_name_en : "Card";
-                string caption = order >= 0 ? ("Bottom · " + (order + 1)) : (picked ? "✓ Selected" : cardName);
+                string orderTag = (!string.IsNullOrEmpty(state.prompt) && state.prompt.Contains("TOP")) ? "Top · " : "Bottom · ";
+                string caption = order >= 0 ? (orderTag + (order + 1)) : (picked ? "✓ Selected" : cardName);
                 Color captionCol = (picked || order >= 0) ? HoloTheme.InkPrimary :
                     (optionIdx >= 0 ? Color.white : HoloTheme.InkPrimary);
 

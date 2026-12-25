@@ -492,11 +492,19 @@ namespace Holobot.EditorTools
                     case "click_ui":
                     {
                         GameObject go = null;
-                        var triggers = UnityEngine.Object.FindObjectsByType<EventTrigger>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-                        var trig = triggers.FirstOrDefault(t => t != null && IsEffectivelyVisible(t.gameObject) &&
-                            (string.Equals(t.gameObject.name, cmd.target, StringComparison.OrdinalIgnoreCase) ||
-                             GetHierarchyPath(t.transform).IndexOf(cmd.target, StringComparison.OrdinalIgnoreCase) >= 0));
-                        if (trig != null) go = trig.gameObject;
+                        var relays = UnityEngine.Object.FindObjectsByType<HoloPointerRelay>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                        var rel = relays.FirstOrDefault(r => r != null && IsEffectivelyVisible(r.gameObject) &&
+                            (string.Equals(r.gameObject.name, cmd.target, StringComparison.OrdinalIgnoreCase) ||
+                             GetHierarchyPath(r.transform).IndexOf(cmd.target, StringComparison.OrdinalIgnoreCase) >= 0));
+                        if (rel != null) go = rel.gameObject;
+                        if (go == null)
+                        {
+                            var triggers = UnityEngine.Object.FindObjectsByType<EventTrigger>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                            var trig = triggers.FirstOrDefault(t => t != null && IsEffectivelyVisible(t.gameObject) &&
+                                (string.Equals(t.gameObject.name, cmd.target, StringComparison.OrdinalIgnoreCase) ||
+                                 GetHierarchyPath(t.transform).IndexOf(cmd.target, StringComparison.OrdinalIgnoreCase) >= 0));
+                            if (trig != null) go = trig.gameObject;
+                        }
                         if (go == null)
                         {
                             var uiBtn = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)

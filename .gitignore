@@ -5,6 +5,8 @@
 /obj/
 /UserSettings/
 /Builds/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
 /.idea/
 /.vs/
 *.csproj

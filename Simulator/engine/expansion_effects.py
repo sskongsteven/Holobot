@@ -943,6 +943,8 @@ def _bloom_stage_choose(effects: Effects, game, action: dict) -> None:
         side.bloom_member(card, zone)
         if old.id in effects.bonuses:
             effects.bonuses[card.id] = effects.bonuses.pop(old.id)
+        if effects.chicken_venue_pending.get(side.player_id) == old.id:
+            effects.chicken_venue_pending[side.player_id] = card.id
         game._event('member_bloomed', player_id=side.player_id, zone=zone,
                     previous_card=old.number, card_number=card.number, damage=card.damage)
         effects.on_bloom(game, zone, card, old)

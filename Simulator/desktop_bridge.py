@@ -154,6 +154,9 @@ def event_line(e, names, deck_names=DECK_NAMES):
         return f"{who} drew {e['count']}."
     if kind=='holopower_to_hand':
         return f"{who} added {e['count']} card from Holo Power to hand."
+    if kind=='holopower_added':
+        cnt = int(e.get('count', 1) or 1)
+        return f"{who} placed {cnt} card{'s' if cnt != 1 else ''} from Deck into Holo Power."
     if kind=='deck_to_hand_hidden':
         return f"{who} added {e['count']} card from Deck to hand."
     if kind=='cards_revealed':
@@ -306,6 +309,11 @@ class Match:
                     src_pile = 'Power' if kind == 'holopower_to_hand' else 'Deck'
                     self.board_events.append(dict(kind='draw', source=actor + src_pile,
                         target=actor + 'Hand', number=num, damage=cnt))
+            elif kind == 'holopower_added':
+                cnt = int(event.get('count', 1) or 1)
+                if cnt > 0:
+                    self.board_events.append(dict(kind='holopower', source=actor + 'Deck',
+                        target=actor + 'Power', number='', damage=cnt))
             elif kind == 'revealed_to_hand':
                 step = action.get('step', '')
                 if step == 'look_power':
@@ -649,10 +657,17 @@ class Match:
                 self.button('Finish choosing cards for hand',('order',None))
                 prompt=f"Choose up to {a['max_take']} for your hand. Selected {len(d['take'])}."
             else:
+                top_order_eids = ('hBP07-003.sp_oshi', 'hBP07-023.collab', 'hBP07-098.ability.1')
+                cur_eid = (self.view.get('pending_choice') or {}).get('effect_id', '')
+                is_top = cur_eid in top_order_eids
                 for cid in left:
-                    offer_id(cid,'Place next')
-                self.button('Confirm bottom order' if not left else 'Keep remaining order and confirm',('finish',left))
-                prompt='Choose bottom cards in order, nearest the top first.'
+                    offer_id(cid, 'Place next')
+                if is_top:
+                    self.button('Confirm TOP order' if not left else 'Keep remaining order and confirm', ('finish', left))
+                    prompt = 'Choose TOP-of-deck order (1st = very top card drawn next).'
+                else:
+                    self.button('Confirm bottom order' if not left else 'Keep remaining order and confirm', ('finish', left))
+                    prompt = 'Choose bottom cards in order, nearest the top first.'
         else:
             cost=a['count'] if mode=='choose_penalty' else a['cost']
             ids=a['candidate_card_ids'] if mode=='choose_penalty' else a['candidate_cheer_ids']
@@ -784,7 +799,12 @@ class Match:
                 ('hSD12-014.collab', 'green_target'): f'{cname} (Collab) — Click 1 Back Debut to return to deck bottom (or Skip)',
                 ('hSD12-013.collab', 'green_target'): f'{cname} (Collab) — Click 1 Back Debut to return to deck bottom (or Skip)',
                 ('hBP08-012.bloom', 'reattach'): f'{cname} (Bloom) — Click a Holomem to return 1 Cheer to Cheer Deck (or Skip)',
+                ('hBP08-003.oshi', 'paint'): f'{cname} (Oshi Skill) — Return 1 #Advent Holomem from Archive to hand',
                 ('hBP08-003.oshi', 'recover_cheer'): f'{cname} (Oshi) — Click a glowing #Advent Holomem to attach Archive Cheer',
+                ('hBP08-034.collab', 'search'): f'{cname} (Collab) — Search Deck for 1 Debut Fuwawa & 1 Debut Mococo to deploy',
+                ('hBP03-038.bloom', 'search'): f'{cname} (Bloom) — Search Deck for 1 1st Fuwawa Abyssgard to hand',
+                ('hBP08-039.bloom', 'green_target'): f'{cname} (Bloom) — Click 1 rested Fuwawa Abyssgard to unrest',
+                ('hBP08-092.ability.1', 'swap'): f'{cname} — Click 1 opponent Holomem to deal 20 special damage',
                 ('hSD12-015.ability.1', 'recover_cheer'): f'{cname} — Click a glowing Holomem to attach Archive Cheer',
                 ('hBP03-050.art.1', 'recover_cheer'): f'{cname} (Art) — Click an #Advent Holomem to attach Cheer from Cheer Deck',
                 ('hBP08-055.collab', 'recover_cheer'): f'{cname} (Collab) — Click an #Advent Holomem to attach Archive Cheer',
@@ -817,8 +837,46 @@ class Match:
                 ('hBP07-106.collab', 'green_target'): f'{cname} (Hatotaurus) — Click Collab Mio to return Hatotaurus to deck top & recover Holomem (or Skip)',
                 ('hBP09-032.collab', 'replace_power'): f'{cname} (Collab) — Optional: reveal 1 Mascot/Fan to place on top of Deck (or Skip)',
                 ('hBP07-027.bloom', 'green_target'): f'{cname} (Bloom) — Click 1 other Back Holomem for +30 Arts',
-                ('hBP09-035.art.1', 'green_target'): f'{cname} (Art) — Click 1 Holomem for +30 Arts per archived Support',
+                ('hBP09-033.bloom', 'green_target'): f'{cname} (Bloom) — Optional: Click glowing Mio to archive top Deck card (attach Cheer if Support) or Skip',
+                ('hBP07-028.art.1', 'green_target'): f'{cname} (Art) — Optional: Click glowing Mio to archive top Deck card (+50 Arts if Support) or Skip',
+                ('hBP09-035.bloom', 'replace_power'): f'{cname} (Bloom) — Choose a card from hand to place on TOP of your Deck',
+                ('hBP02-026.bloom', 'recover_cheer'): f'{cname} (Bloom) — Click a Holomem to attach a matching Cheer from Cheer Deck',
+                ('hBP07-003.oshi', 'paint'): f'{cname} (Oshi Skill) — Look at top 2 of Deck: choose 1 card to add to hand (other stays on top)',
+                ('hBP07-003.sp_oshi', 'paint'): f'{cname} (SP Oshi) — Look at top 6 of Deck: choose 3 cards to add to hand (then order rest on top & heal 50)',
+                ('hBP07-023.collab', 'paint'): f'{cname} (Collab) — Look at top 3 of Deck: choose 1 card to add to hand (then order rest on top)',
+                ('hBP07-028.collab', 'paint'): f'{cname} (Collab) — Look at top 2 of Deck: choose 1 card to add to hand (other stays on top)',
+                ('hBP07-106.collab', 'paint'): f'{cname} (Hatotaurus) — Return 1 Holomem from Archive to hand',
+                ('hBP08-009.collab', 'look_power'): f'{cname} (Collab) — Optional: Reveal 1 Support from Holo Power to hand (top Deck → Holo Power)',
+                ('hBP08-010.bloom', 'search'): f'{cname} (Bloom) — Search your Deck for 1 Bloom&Gloom or GuyRyS',
+                ('hBP10-018.collab', 'look_power'): f'{cname} (Collab) — Choose 2 cards from Holo Power to add to hand (hidden)',
+                ('hBP07-091.ability.1', 'paint'): f'{cname} — Return 1 Holomem from Archive to hand',
+                ('hBP06-087.ability.1', 'paint'): f'{cname} — Return 1 Juufuutei Raden from Archive to hand',
+                ('hBP10-004.oshi', 'paint'): f'{cname} (Oshi Skill) — Choose 1 of the 3 archived Holo Power cards to add to hand',
+                # Vivi & Lamy Search / Archive / Cheer prompts
+                ('hBP09-065.collab', 'search'): f'{cname} (Collab) — Search up to 2 Kikirara Vivi to hand (opponent draws 1)',
+                ('hBP09-068.art.2', 'search'): f'{cname} (Art 2) — Search 1 #FLOW GLOW Holomem to hand',
+                ('hBP10-068.bloom', 'paint'): f'{cname} (Bloom) — Optional: Return 1 #FLOW GLOW Holomem from Archive (opponent draws 1)',
+                ('hSD10-009.collab', 'paint'): f'{cname} (Collab) — Choose 1 card from top of Deck to add to hand',
+                ('hBP09-093.ability.1', 'recover_cheer'): f'{cname} — Click a Holomem to attach 1 Cheer from Archive',
+                ('hBP09-007.oshi', 'search'): f'{cname} (Oshi Skill) — Search 1–2 #Lamy\'s Sake Supports to hand',
+                ('hBP09-078.collab', 'replace_power'): f'{cname} (Collab) — Archive 1 card from hand (if not #Lamy\'s Sake, archive 1 more)',
+                ('hBP09-080.collab', 'recover_cheer'): f'{cname} (Collab) — Click an #Alcohol Holomem to attach 1 Archive Cheer',
+                ('hBP09-081.art.1', 'paint'): f'{cname} (Art) — Optional: Choose 2 attached Cheers to archive for 40 special dmg (or Skip)',
+                ('hBP09-081.art.1', 'swap'): f'{cname} (Art) — Click 1 opponent non-Debut Holomem for 40 special damage',
+                ('hBP09-095.ability.1', 'swap'): f'{cname} — Click opponent Center or Collab to deal special damage',
+                ('hBP07-097.ability.1', 'search'): f'{cname} — Search up to 2 #Promise Holomem to hand',
+                ('hBP08-101.ability.1', 'search'): f'{cname} — Search up to 2 #ReGLOSS Holomem to hand',
+                ('hBP08-092.ability.1', 'search'): f'{cname} — Search 1 Fuwawa and 1 Mococo to hand',
+                ('hBP10-051.collab', 'search'): f'{cname} (Collab) — Search 1 #Culture Support to hand',
+                ('hBP09-090.ability.1', 'search'): f'{cname} — Search 1 Holomem with a Collab Effect matching your Oshi',
+                ('hBP01-104.ability.1', 'search'): f'{cname} — Search 1 Debut Holomem to deploy to your stage',
+                ('hBP05-074.ability.1', 'search'): f'{cname} — Search 1–2 unlimited-copy Debut Holomem to deploy',
             }
+            if (eid, step) == ('hBP09-035.art.1', 'green_target'):
+                has_skip = any(a.get('card_id') is None and not a.get('zone') for a in self.legal)
+                if has_skip:
+                    return card_id, f'{cname} (Art) — Optional: Click glowing Mio to archive top 2 Deck cards (+30 Arts per Support) or Skip'
+                return card_id, f'{cname} (Art) — Click 1 Holomem to receive +30 Arts per archived Support'
             if (eid, step) in specific:
                 return card_id, specific[(eid, step)]
             step_desc = {
@@ -954,12 +1012,16 @@ class Match:
                     raise ValueError('Selected Cheer transfer is no longer legal.')
                 self.apply_table_action(self.human, match)
 
-        # Finish optional multi-cheer loop cleanly if the engine still offers Skip
+        # Finish optional single-target multi-cheer loops cleanly if the engine still offers Skip.
+        # Do NOT auto-skip after Move 1 of hBP09-093 (Cheering Hololis), which allows moving a 2nd Cheer to a different target!
         if not self.game.game_over and self.game.current_player_id == self.human:
-            legal = self.game.legal_actions(self.human)
-            skip = next((a for a in legal if a.get('step') == 'reattach' and a.get('card_id') is None and not a.get('zone')), None)
-            if skip is not None:
-                self.apply_table_action(self.human, skip)
+            active_eid = (self.game.pending_choice or {}).get('effect_id', '')
+            is_explicit_skip = not any(int(item.get('count', 0) or 0) > 0 for item in (moves or []))
+            if is_explicit_skip or active_eid != 'hBP09-093.ability.1':
+                legal = self.game.legal_actions(self.human)
+                skip = next((a for a in legal if a.get('step') == 'reattach' and a.get('card_id') is None and not a.get('zone')), None)
+                if skip is not None:
+                    self.apply_table_action(self.human, skip)
 
         self.advance()
         self.version += 1
@@ -983,7 +1045,10 @@ class Match:
         if command=='action':
             mode=value.get('step',value['type'])
             if mode in ('look_and_order','choose_penalty','baton_pass'):
-                self.draft=dict(action=value,mode='take' if mode=='look_and_order' else mode,take=[],bottom=[])
+                cur_eid = (self.game.pending_choice or {}).get('effect_id', '')
+                top_order_eids = ('hBP07-003.sp_oshi', 'hBP07-023.collab', 'hBP07-098.ability.1')
+                init_mode = 'bottom' if (mode == 'look_and_order' and cur_eid in top_order_eids and not value.get('max_take')) else ('take' if mode == 'look_and_order' else mode)
+                self.draft=dict(action=value,mode=init_mode,take=[],bottom=[])
             else:
                 action=value
         elif command=='cancel':

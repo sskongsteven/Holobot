@@ -236,6 +236,33 @@ class ExpansionDeckTests(unittest.TestCase):
         self.assertEqual(sched2.deck_play_counts['fuwamoco'], 25_000)
         self.assertAlmostEqual(sched2.ema_winrate['irys|anchor'], 0.80)
 
+    def test_weak_deck_focus_upweights_lagging_decks_without_starving_leaders(self):
+        import numpy as np
+        from rl_v2.league_train import PFSPLeagueScheduler
+
+        decks = ('fuwamoco', 'irys', 'lamy', 'mio', 'raden', 'vivi')
+        sched_uniform = PFSPLeagueScheduler(decks, np.random.default_rng(1), weak_deck_focus=0.0)
+        sched_focus = PFSPLeagueScheduler(decks, np.random.default_rng(1), weak_deck_focus=1.0)
+        for s in (sched_uniform, sched_focus):
+            for d in decks:
+                s.deck_play_counts[d] = 200_000
+            s.ema_winrate.update({
+                'raden|anchor': 0.58, 'raden|self': 0.35,
+                'mio|anchor': 0.81, 'mio|self': 0.35,
+                'lamy|anchor': 0.99, 'lamy|self': 0.80,
+                'vivi|anchor': 0.99, 'vivi|self': 0.46,
+                'irys|anchor': 0.91, 'irys|self': 0.53,
+                'fuwamoco|anchor': 0.96, 'fuwamoco|self': 0.40,
+            })
+
+        w_uni = dict(zip(decks, sched_uniform.constructed_deck_weights()))
+        w_foc = dict(zip(decks, sched_focus.constructed_deck_weights()))
+        self.assertAlmostEqual(w_uni['raden'], 1.0 / 6.0, places=5)
+        self.assertGreater(w_foc['raden'], w_foc['mio'])
+        self.assertGreater(w_foc['mio'], w_foc['lamy'])
+        self.assertGreater(w_foc['raden'], 0.22)
+        self.assertGreater(w_foc['lamy'], 0.11)  # strong decks still well-represented
+
 
 if __name__ == '__main__':
     unittest.main()

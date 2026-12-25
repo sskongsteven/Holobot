@@ -263,6 +263,7 @@ class PFSPLeagueScheduler:
         rng: np.random.Generator,
         start01_ratio: float | None = None,
         mirror_prob: float = 0.25,
+        weak_deck_focus: float = 0.0,
     ):
         self.deck_names = deck_names
         self.rng = rng
@@ -276,6 +277,7 @@ class PFSPLeagueScheduler:
         else:
             self.start01_ratio = 0.0
         self.mirror_prob = max(0.0, min(1.0, float(mirror_prob)))
+        self.weak_deck_focus = max(0.0, float(weak_deck_focus))
 
         self.deck_play_counts: dict[str, int] = {d: 0 for d in deck_names}
         self.history_ckpts: list[str] = []
@@ -366,6 +368,22 @@ class PFSPLeagueScheduler:
         chosen_hp = pool[int(self.rng.choice(len(pool), p=pfsp_arr))]
         return chosen_hp, f'history:{Path(chosen_hp).stem}'
 
+    def constructed_deck_weights(self) -> np.ndarray:
+        c_decks = list(self.constructed_decks)
+        weights = []
+        for d in c_decks:
+            plays = self.deck_play_counts.get(d, 0)
+            w = 2.0 if plays < 50_000 else 1.0
+            if self.weak_deck_focus > 0.0 and plays >= 10_000:
+                a_wr = self.ema_winrate.get(f'{d}|anchor', 0.80)
+                s_wr = self.ema_winrate.get(f'{d}|self', 0.50)
+                deficit = max(0.0, 0.90 - a_wr) + 0.6 * max(0.0, 0.50 - s_wr)
+                w *= min(2.2, 1.0 + self.weak_deck_focus * deficit * 2.5)
+            weights.append(w)
+        arr = np.asarray(weights, dtype=np.float64)
+        arr /= arr.sum()
+        return arr
+
     def sample_rollout_specs(self, start_match: int, batch_matches: int) -> list[dict[str, Any]]:
         assert batch_matches % 4 == 0, 'batch_matches must be a multiple of 4 paired conditions'
         specs = []
@@ -386,11 +404,7 @@ class PFSPLeagueScheduler:
                 is_constructed_match = False
             else:
                 c_decks = list(self.constructed_decks)
-                c_weights = np.asarray(
-                    [2.0 if self.deck_play_counts.get(d, 0) < 50_000 else 1.0 for d in c_decks],
-                    dtype=np.float64,
-                )
-                c_weights /= c_weights.sum()
+                c_weights = self.constructed_deck_weights()
                 idx_a = int(self.rng.choice(len(c_decks), p=c_weights))
                 d_a = c_decks[idx_a]
                 if len(c_decks) == 1 or float(self.rng.random()) < self.mirror_prob:
@@ -632,6 +646,7 @@ def train_league(
     priority: str = 'below_normal',
     baseline_name: str = 'baseline_expansion_zero_shot.pt',
     eval_games: int | None = None,
+    weak_deck_focus: float = 0.0,
 ) -> PPOTrainerV2:
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -670,6 +685,7 @@ def train_league(
             trainer.rng,
             start01_ratio=start01_ratio,
             mirror_prob=mirror_prob,
+            weak_deck_focus=weak_deck_focus,
         )
         scheduler.load_state_dict(
             trainer.scheduler_state,
@@ -854,7 +870,14 @@ def train_league(
                         prev_best_c = max(prev_scores, default=-1.0)
                         start01_ok = (not has_start01) or (rep_rules is not None and rep_rules['total_wins'] >= 45)
                         heur_ok = (rep_exp_h is not None and rep_exp_h['winrate'] >= 0.70)
-                        base_ok = (rep_exp_b is None) or (not cur_base.startswith('baseline_phase2_18')) or (rep_exp_b['winrate'] > 0.52 and rep_exp_h['winrate'] >= 0.80)
+                        if rep_exp_b is None:
+                            base_ok = True
+                        elif cur_base.startswith(('baseline_phase2_2', 'baseline_phase2_3')):
+                            base_ok = rep_exp_b['winrate'] > 0.52 and rep_exp_h['winrate'] >= 0.85
+                        elif cur_base.startswith('baseline_phase2_18'):
+                            base_ok = rep_exp_b['winrate'] > 0.52 and rep_exp_h['winrate'] >= 0.80
+                        else:
+                            base_ok = True
                         should_export = start01_ok and heur_ok and base_ok and (report['combined_score'] >= prev_best_c)
                     elif rep_rules is not None:
                         prev_best = max(
@@ -902,6 +925,8 @@ def main():
                    help='Filename inside run dir for frozen expansion baseline snapshot')
     p.add_argument('--eval-games', type=int, default=None,
                    help='Total games per expansion eval pass (default 120 for 5+ decks, 80 otherwise)')
+    p.add_argument('--weak-deck-focus', type=float, default=0.0,
+                   help='Softly upweight lagging constructed decks using EMA anchor/self winrates (e.g. 1.0 for polish)')
     args = p.parse_args()
     train_league(
         target_matches=args.matches,
@@ -922,6 +947,7 @@ def main():
         priority=args.priority,
         baseline_name=args.baseline_name,
         eval_games=args.eval_games,
+        weak_deck_focus=args.weak_deck_focus,
     )
 
 

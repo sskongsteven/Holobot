@@ -307,6 +307,7 @@ namespace Holobot
             pendingBoard = null;
             CloseArtPicker();
             CloseContextMenu();
+            CloseCardDetailModal();
             CancelTargetMode();
             DisarmEndPhase();
             StopHandDrag();
@@ -380,6 +381,7 @@ namespace Holobot
             pendingBoard = null;
             CloseArtPicker();
             CloseContextMenu();
+            CloseCardDetailModal();
             CancelTargetMode();
             DisarmEndPhase();
             StopHandDrag();
@@ -416,6 +418,11 @@ namespace Holobot
                 if (ContextMenuOpen)
                 {
                     CloseContextMenu();
+                    uiDirty = true;
+                }
+                else if (CardDetailOpen)
+                {
+                    CloseCardDetailModal();
                     uiDirty = true;
                 }
                 else if (TargetModeActive)
@@ -484,7 +491,7 @@ namespace Holobot
                         Fail(e.Message);
                     }
                 }
-                else if (!busy && state != null && state.botPending && !confirmReset && !deckModalOpen && Time.realtimeSinceStartup >= nextBotTime)
+                else if (!busy && state != null && state.botPending && !confirmReset && !deckModalOpen && !CardDetailOpen && Time.realtimeSinceStartup >= nextBotTime)
                 {
                     Send("{\"cmd\":\"tick\",\"version\":" + state.version + "}");
                 }
@@ -568,13 +575,14 @@ namespace Holobot
             BuildSearchModal();
             BuildRematchModal();
             BuildDeckListModal();
+            BuildCardDetailModal();
             BuildStatusBanner();
         }
 
         void UpdateFloatingHoverInspector()
         {
             if (inspectorCanvasGroup == null || inspectorPanelRoot == null) return;
-            bool shouldShow = state != null && !confirmReset &&
+            bool shouldShow = state != null && !confirmReset && !CardDetailOpen &&
                 (inspectorPinned || cardHoverActive || (Time.realtimeSinceStartup - lastCardHoverTime) < 0.45f);
             float targetAlpha = shouldShow ? 1f : 0f;
             float targetX = shouldShow ? 10f : 0f;
@@ -762,9 +770,23 @@ namespace Holobot
                 new Color(0.03f, 0.18f, 0.34f, 0.24f), true, false);
             HoloTheme.PlaceTopLeft(artFrame.rectTransform, 57f, 34f, 134f, 180f);
 
-            inspectorCardFace = theme.CreateImage("CardImage", inspectorPanelRoot, null, Color.white, false, false);
+            inspectorCardFace = theme.CreateImage("CardImage", inspectorPanelRoot, null, Color.white, false, true);
             inspectorCardFace.preserveAspect = true;
             HoloTheme.PlaceTopLeft(inspectorCardFace.rectTransform, 63f, 38f, 122f, 170f);
+            var previewClick = inspectorCardFace.gameObject.AddComponent<HoloPointerRelay>();
+            previewClick.onClick = pev =>
+            {
+                if (pev == null || pev.button == PointerEventData.InputButton.Left)
+                {
+                    string cid;
+                    Slot sl;
+                    ResolveActiveInspectorTarget(out cid, out sl);
+                    if (!string.IsNullOrEmpty(hoveredSlotKey) && sl != null)
+                        OpenCardDetailModal(hoveredSlotKey);
+                    else if (!string.IsNullOrEmpty(cid))
+                        OpenCardDetailModal("", cid);
+                }
+            };
 
             // Bold auto-sized Card Name + single-line Meta
             inspectorTitle = theme.CreateText("CardName", inspectorPanelRoot, "Tokino Sora", 16f, HoloTheme.InkPrimary,
@@ -834,7 +856,7 @@ namespace Holobot
             csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             inspectorSummary = theme.CreateText("SummaryText", summaryContent, "", 12.6f, HoloTheme.InkPrimary,
-                FontStyles.Normal, TextAlignmentOptions.TopLeft, true);
+                FontStyles.Normal, TextAlignmentOptions.TopJustified, true);
             inspectorSummary.lineSpacing = 5f;
             inspectorSummary.paragraphSpacing = 8f;
             inspectorSummary.raycastTarget = false;
@@ -1498,6 +1520,7 @@ namespace Holobot
                 rematchModalBackdrop.SetActive(false);
                 deckModalBackdrop.SetActive(false);
                 searchModalBackdrop.SetActive(false);
+                if (cardDetailModalBackdrop != null) cardDetailModalBackdrop.SetActive(false);
                 return;
             }
 
@@ -1509,6 +1532,7 @@ namespace Holobot
                 rematchModalBackdrop.SetActive(false);
                 deckModalBackdrop.SetActive(false);
                 searchModalBackdrop.SetActive(false);
+                if (cardDetailModalBackdrop != null) cardDetailModalBackdrop.SetActive(false);
                 return;
             }
 
@@ -1523,6 +1547,7 @@ namespace Holobot
             RefreshSearchModal();
             RefreshRematchModal();
             RefreshDeckListModal();
+            RefreshCardDetailModal();
         }
 
         void RefreshHeader()
@@ -1753,7 +1778,7 @@ namespace Holobot
 
                 int maxHp = slot != null ? slot.hp : 0;
                 int remHp = slot != null ? Mathf.Max(0, slot.hp - slot.damage) : 0;
-                bool canClick = availableCards.Contains(key) && !busy && !confirmReset && !deckModalOpen && !PickerOpen && !CheerTransferOpen;
+                bool canClick = availableCards.Contains(key) && !busy && !confirmReset && !deckModalOpen && !PickerOpen && !CheerTransferOpen && !CardDetailOpen;
                 bool dropHere = !string.IsNullOrEmpty(dragHandKey) && HasDrop(key);
                 CardFocusState focusState = FocusFor(key);
                 bool dimNonTargets = IsForcedBoardTargetSelection() && occupied && focusState == CardFocusState.None;
@@ -1773,7 +1798,7 @@ namespace Holobot
             if (stageViews.TryGetValue(oshiKey, out oshiView))
             {
                 bool hasOshi = !string.IsNullOrEmpty(side.oshi);
-                bool canClickOshi = availableCards.Contains(oshiKey) && !busy && !confirmReset && !deckModalOpen && !PickerOpen && !CheerTransferOpen;
+                bool canClickOshi = availableCards.Contains(oshiKey) && !busy && !confirmReset && !deckModalOpen && !PickerOpen && !CheerTransferOpen && !CardDetailOpen;
                 CardFocusState oshiFocus = FocusFor(oshiKey);
                 bool dimOshi = IsForcedBoardTargetSelection() && hasOshi && oshiFocus == CardFocusState.None;
                 oshiView.Bind(theme, hasOshi, CardSprite(side.oshi), false, 0, 0, null,

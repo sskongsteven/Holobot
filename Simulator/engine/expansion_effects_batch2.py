@@ -1355,7 +1355,6 @@ def _vivi_buzz_bloom_resolve(effects: Effects, game) -> None:
     if 'お金取るで？' not in effects.used_skill_names_this_turn:
         cands = [c for c in side.archive if c.cardType == 'Holomem' and c.has_tag(TAG_FLOW_GLOW)]
         if cands:
-            effects.used_skill_names_this_turn.add('お金取るで？')
             effects.ask(game, 'paint', effects.card_options(cands) + [{'card_id': None}])
             return
     effects.finish(game)
@@ -1364,6 +1363,7 @@ def _vivi_buzz_bloom_resolve(effects: Effects, game) -> None:
 def _vivi_buzz_bloom_choose(effects: Effects, game, action: dict) -> None:
     side = game.active_player
     if action.get('card_id') is not None:
+        effects.used_skill_names_this_turn.add('お金取るで？')
         card = next(c for c in side.archive if c.id == action['card_id'])
         side.take_into_hand(side.archive, card)
         effects.reveal(game, [card])

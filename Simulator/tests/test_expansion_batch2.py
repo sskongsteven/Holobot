@@ -536,6 +536,76 @@ class Batch2ExpansionDeckTests(unittest.TestCase):
         self.assertFalse(any(e['type'] == 'revealed_to_hand' for e in new_evs))
         self.assertEqual(sum(1 for e in new_evs if e['type'] == 'holopower_to_hand'), 2)
 
+    def test_vivi_cheering_hololis_two_moves_and_buzz_skip_preserves_once_per_turn(self):
+        """hBP09-093 batch_reattach must allow 2nd Cheer move; skipping hBP10-068 Bloom must not burn its 1/turn limit."""
+        import desktop_bridge as db
+
+        # 1. hBP09-093 Cheering Hololis: Move 1 via batch_reattach must keep Move 2 open (not auto-skip!)
+        m = db.Match(77, {}, paced=True, human='A', policy='heuristic', human_deck='vivi', bot_deck='lamy')
+        g, _ = _make_expansion_game('vivi', 'lamy', seed=77)
+        _advance_to_main(g, first_player='A')
+        g.player_a.first_turn = False
+        m.game = g
+        sa = g.player_a
+        _put_on_zone(sa, 'hBP09-064', 'Center')
+        _put_on_zone(sa, 'hBP09-065', 'Back1')
+        _attach_cheers(sa, 'Center', 2)
+        hololis = _move_to_hand(sa, 'hBP09-093')
+        m.apply_table_action('A', {'type': 'play_support', 'card_id': hololis.id})
+        snap1 = m.snapshot()
+        self.assertIsNotNone(snap1['cheerTransfer'])
+        self.assertFalse(snap1['cheerTransfer']['canSkip'])  # Q737: Move 1 mandatory
+        ch_num = snap1['cheerTransfer']['sources'][0]['cheerNumber']
+        snap2 = m.batch_reattach(snap1['version'], 'Back1', [{'source': 'Center', 'cheerNumber': ch_num, 'count': 1}])
+        # Move 2 MUST still be open (optional) so player can move a 2nd Cheer!
+        self.assertIsNotNone(snap2['cheerTransfer'])
+        self.assertTrue(snap2['cheerTransfer']['canSkip'])
+        snap3 = m.batch_reattach(snap2['version'], 'Back1', [{'source': 'Center', 'cheerNumber': ch_num, 'count': 1}])
+        self.assertIsNone(snap3['cheerTransfer'])
+        self.assertEqual(sum(1 for c in sa.zones['Back1'].attached if c.cardType == 'Cheer'), 2)
+
+        # 2. hBP10-068 Buzz Vivi Bloom: skipping 1st copy must allow activating 2nd copy in same turn
+        g2, _ = _make_expansion_game('vivi', 'lamy', seed=88)
+        _advance_to_main(g2, first_player='A')
+        sa2 = g2.player_a
+        sa2.first_turn = False
+        _put_on_zone(sa2, 'hBP09-064', 'Center')
+        _put_on_zone(sa2, 'hBP09-065', 'Back1')
+        _move_to_archive(sa2, 'hSD10-007')
+        buzz1 = _move_to_hand(sa2, 'hBP10-068')
+        g2.apply_action('A', {'type': 'bloom', 'card_id': buzz1.id, 'zone': 'Center'})
+        skip_opt = next(a for a in g2.legal_actions('A') if a.get('card_id') is None)
+        g2.apply_action('A', skip_opt)
+        self.assertNotIn('お金取るで？', g2.effects.used_skill_names_this_turn)
+        buzz2 = _move_to_hand(sa2, 'hBP10-068')
+        g2.apply_action('A', {'type': 'bloom', 'card_id': buzz2.id, 'zone': 'Back1'})
+        pick_opt = next(a for a in g2.legal_actions('A') if a.get('card_id') is not None)
+        g2.apply_action('A', pick_opt)
+        self.assertIn('お金取るで？', g2.effects.used_skill_names_this_turn)
+
+    def test_mio_fortune_telling_reveals_top3_and_enters_top_order_directly(self):
+        """hBP07-098 emits public reveal events for top 3 and jumps straight to TOP-of-deck ordering in desktop_bridge."""
+        import desktop_bridge as db
+
+        m = db.Match(77, {}, paced=True, human='A', policy='heuristic', human_deck='mio', bot_deck='irys')
+        g, _ = _make_expansion_game('mio', 'irys', seed=77)
+        _advance_to_main(g, first_player='A')
+        g.player_a.first_turn = False
+        m.game = g
+        sa = g.player_a
+        fortune = _move_to_hand(sa, 'hBP07-098')
+        top3_nums = [c.number for c in sa.deck[:3]]
+        m.board_events = []
+        m.apply_table_action('A', {'type': 'play_support', 'card_id': fortune.id})
+        rev_nums = [ev['number'] for ev in m.board_events if ev['kind'] == 'reveal']
+        self.assertEqual(rev_nums, top3_nums)
+        # Opening look_and_order draft must jump straight to TOP ordering (no empty "Finish choosing cards for hand" step!)
+        snap = m.snapshot()
+        snap2 = m.choose(snap['version'], 0)
+        self.assertEqual(snap2['picker'], 'bottom')
+        self.assertIn('TOP', snap2['prompt'])
+        self.assertTrue(any('Confirm TOP order' in o['label'] or 'Keep remaining order' in o['label'] for o in snap2['options']))
+
 
 if __name__ == '__main__':
     unittest.main()

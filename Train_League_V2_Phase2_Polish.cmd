@@ -39,10 +39,10 @@ for /f %%w in ('"%runner%" rl_v2\relay_sync.py print-workers --default 6') do se
 set "resume="
 if exist "runs\league_v2\latest.pt" set "resume=--resume"
 if defined target (
-    echo Launching HolobotNet-v2 Phase-2 Deep Counterplay Polish ^(6 decks, 240-game evals, lr=1.8e-4, target=%target%, workers=%workers%, device=%dev%, priority=%prio%, %resume%^)...
-    "%runner%" -u -m rl_v2.league_train --matches "%target%" --run runs\league_v2 --data-dirs data\expansion --mirror-prob 0.25 --lr 0.00018 --lr-horizon 2600000 --eval-every 8000 --eval-games 240 --baseline-name baseline_phase2_1862k.pt --workers %workers% --device "%dev%" --priority "%prio%" %resume%
+    echo Launching HolobotNet-v2 Phase-2 Weakness-Focused Polish ^(6 decks, 240-game evals, 2392k peak baseline, weak-deck-focus=1.0, lr=1.6e-4/3.2M, target=%target%, workers=%workers%, device=%dev%, priority=%prio%, %resume%^)...
+    "%runner%" -u -m rl_v2.league_train --matches "%target%" --run runs\league_v2 --data-dirs data\expansion --mirror-prob 0.25 --lr 0.00016 --lr-horizon 3200000 --weak-deck-focus 1.0 --eval-every 8000 --eval-games 240 --baseline-name baseline_phase2_2392k.pt --workers %workers% --device "%dev%" --priority "%prio%" %resume%
 ) else (
-    echo Launching HolobotNet-v2 Phase-2 Deep Counterplay Polish ^(6 decks, 240-game evals, lr=1.8e-4, +400,000 matches, workers=%workers%, device=%dev%, priority=%prio%, %resume%^)...
-    "%runner%" -u -m rl_v2.league_train --add-matches 400000 --run runs\league_v2 --data-dirs data\expansion --mirror-prob 0.25 --lr 0.00018 --lr-horizon 2600000 --eval-every 8000 --eval-games 240 --baseline-name baseline_phase2_1862k.pt --workers %workers% --device "%dev%" --priority "%prio%" %resume%
+    echo Launching HolobotNet-v2 Phase-2 Weakness-Focused Polish ^(6 decks, 240-game evals, 2392k peak baseline, weak-deck-focus=1.0, lr=1.6e-4/3.2M, +400,000 matches, workers=%workers%, device=%dev%, priority=%prio%, %resume%^)...
+    "%runner%" -u -m rl_v2.league_train --add-matches 400000 --run runs\league_v2 --data-dirs data\expansion --mirror-prob 0.25 --lr 0.00016 --lr-horizon 3200000 --weak-deck-focus 1.0 --eval-every 8000 --eval-games 240 --baseline-name baseline_phase2_2392k.pt --workers %workers% --device "%dev%" --priority "%prio%" %resume%
 )
 exit /b %errorlevel%
