@@ -54,7 +54,14 @@ def _add_zone_bonus(effects: Effects, game, side, zone: str, amount: int) -> Non
     host = side.zones.get(zone)
     if host is not None and amount > 0:
         effects.bonuses[host.id] = effects.bonuses.get(host.id, 0) + amount
-        game._event('arts_bonus', player_id=side.player_id, card_number=host.number, amount=amount)
+        game._event(
+            'arts_bonus',
+            player_id=side.player_id,
+            zone=zone,
+            card_number=host.number,
+            amount=amount,
+            source_eid=effects.frame.get('eid', ''),
+        )
 
 
 def _return_back_debut_to_deck_bottom(game, side, zone: str) -> None:
@@ -1085,12 +1092,27 @@ register_effect(
 
 
 # hBP01-030 IRyS 1st Bloom (this turn, #Promise Center & Collab get +30 Arts)
+# Rules 10.10.2 & 10.10.3: Applies to holomem already on Stage (including stage-to-stage moves into
+# Center/Collab like Collab or Baton Pass), while excluding holomem newly deployed from Hand/Deck later.
 def _irys_030_bloom_resolve(effects: Effects, game) -> None:
     side = game.active_player
-    for z in ('Center', 'Collab'):
-        m = side.zones.get(z)
-        if m is not None and m.has_tag(TAG_PROMISE):
-            _add_zone_bonus(effects, game, side, z, 30)
+    eligible_ids = {c.id for c in side.zones.values() if c is not None}
+    effects.zone_bonuses.append({
+        'player_id': side.player_id,
+        'zones': ('Center', 'Collab'),
+        'tag': TAG_PROMISE,
+        'amount': 30,
+        'eligible_ids': eligible_ids,
+    })
+    src_card = side.zones.get(effects.frame.get('zone', ''))
+    game._event(
+        'arts_bonus',
+        player_id=side.player_id,
+        card_number=src_card.number if src_card is not None else 'hBP01-030',
+        amount=30,
+        target_desc='#Promise Center/Collab',
+        source_eid='hBP01-030.bloom',
+    )
     effects.finish(game)
 
 

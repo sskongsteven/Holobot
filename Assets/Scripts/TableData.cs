@@ -5,10 +5,10 @@ namespace Holobot
     [Serializable] public class CardSet { public CardInfo[] cards; }
     [Serializable] public class CardInfo
     {
-        public string card_id, display_name_en, summary_en, image, card_type, bloom_level;
-        public string[] colors;
-        public bool limited;
-        public int hp, life;
+        public string card_id, display_name_en, summary_en, image, card_type, bloom_level, support_subtype;
+        public string[] colors, tags;
+        public bool limited, is_buzz;
+        public int hp, life, baton_pass_cost;
         public ArtInfo[] arts;
     }
     [Serializable] public class ArtInfo { public string printed_damage; public CostInfo[] cost; }
@@ -21,19 +21,27 @@ namespace Holobot
         public string[] cards;
     }
     [Serializable] public class SupportAttachmentInfo { public string number, subtype, name; }
+    [Serializable] public class LiveArtInfo
+    {
+        public int artIndex, baseDamage, previewDamage, weaknessBonus;
+        public bool hasRandomBonus, costModified;
+        public string damageBreakdown, effectiveCost;
+    }
     [Serializable] public class Slot
     {
         public string zone, number;
-        public bool hidden, rested;
-        public int hp, damage;
+        public bool hidden, rested, lockedRest, chickenArmed;
+        public int hp, damage, attackBonus;
         public string[] attachments;
         public SupportAttachmentInfo[] supportAttachments;
+        public LiveArtInfo[] liveArts;
     }
     [Serializable] public class Side
     {
         public string oshi;
         public string[] hand, archive;
         public int count, deck, cheer, life, power;
+        public bool oshiUsed, spUsed, limitedUsed;
         public Slot[] slots;
     }
     [Serializable] public class BoardEvent
@@ -58,7 +66,7 @@ namespace Holobot
     }
     [Serializable] public class CheerTransferState
     {
-        public string title, triggerCard;
+        public string title, subtitle, triggerCard;
         public bool canSkip;
         public int maxTotal;
         public CheerTransferTarget[] targets;

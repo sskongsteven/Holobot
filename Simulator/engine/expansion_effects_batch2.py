@@ -397,6 +397,7 @@ def _lamy_081_art_choose(effects: Effects, game, action: dict) -> None:
         c1 = next(c for c in host.attached if c.id == action['card_id'])
         host.attached.remove(c1)
         side.archive_cards([c1])
+        game._event('cheer_archived', player_id=side.player_id, zone=atk_zone, card_number=c1.number)
         rem_cheers = [c for c in host.attached if c.cardType == 'Cheer']
         effects.frame['phase'] = 'c2'
         effects.ask(game, 'paint', effects.card_options(rem_cheers))
@@ -405,6 +406,7 @@ def _lamy_081_art_choose(effects: Effects, game, action: dict) -> None:
         c2 = next(c for c in host.attached if c.id == action['card_id'])
         host.attached.remove(c2)
         side.archive_cards([c2])
+        game._event('cheer_archived', player_id=side.player_id, zone=atk_zone, card_number=c2.number)
         opp_non_debut = [z for z, m in members(game.passive_player).items() if getattr(m, 'level', 0) != 0]
         if opp_non_debut:
             effects.frame['phase'] = 'ping'
@@ -1939,6 +1941,7 @@ def _mio_035_bloom_choose(effects: Effects, game, action: dict) -> None:
     if effects.frame['put_idx'] < effects.frame['put_total'] and side.hand:
         effects.ask(game, 'replace_power', effects.card_options(side.hand))
         return
+    game._event('hand_to_deck_top', player_id=side.player_id, count=effects.frame['put_idx'])
     effects.finish(game)
 
 

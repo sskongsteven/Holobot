@@ -64,6 +64,8 @@ namespace Holobot
         readonly List<Image> attackTrailDots = new List<Image>();
         readonly List<Image> aimTrailDots = new List<Image>();
         RectTransform floatingDamagePill;
+        Image floatingDamageBg;
+        Image floatingDamageRim;
         TextMeshProUGUI floatingDamageText;
 
         // Deck Search / Draft Picker Modal
@@ -137,24 +139,29 @@ namespace Holobot
         {
             get
             {
+                float mult = botSpeedMode == 1 ? 0.5f : 1f;
                 switch (CurrentEvent.kind)
                 {
-                    case "attack": return 0.86f;
-                    case "reveal": return 0.96f;
-                    case "support": return 0.78f;
+                    case "attack": return 0.86f * mult;
+                    case "effect_damage": return 0.64f * mult;
+                    case "heal": return 0.60f * mult;
+                    case "die_roll": return 0.80f * mult;
+                    case "mill": return 0.68f * mult;
+                    case "reveal": return 0.96f * mult;
+                    case "support": return 0.78f * mult;
                     case "cheer":
                     {
                         int v = CurrentCheerVolleyCount();
-                        return 0.40f + Mathf.Min(0.28f, (v - 1) * 0.055f);
+                        return (0.40f + Mathf.Min(0.28f, (v - 1) * 0.055f)) * mult;
                     }
-                    case "bloom": return 0.46f;
-                    case "down": return 0.42f;
-                    case "deploy": return 0.40f;
+                    case "bloom": return 0.46f * mult;
+                    case "down": return 0.42f * mult;
+                    case "deploy": return 0.40f * mult;
                     case "move":
-                    case "swap": return 0.40f;
-                    case "draw": return 0.36f;
-                    case "holopower": return 0.44f;
-                    default: return 0.42f;
+                    case "swap": return 0.40f * mult;
+                    case "draw": return 0.36f * mult;
+                    case "holopower": return 0.44f * mult;
+                    default: return 0.42f * mult;
                 }
             }
         }
@@ -268,15 +275,15 @@ namespace Holobot
                 attackTrailDots.Add(dot);
             }
 
-            var dmgBg = theme.CreateImage("FloatingDamagePill", eventOverlayRoot, theme.ButtonCapsule,
+            floatingDamageBg = theme.CreateImage("FloatingDamagePill", eventOverlayRoot, theme.ButtonCapsule,
                 HoloTheme.CardStatCapsule, true, false);
-            floatingDamagePill = dmgBg.rectTransform;
-            floatingDamagePill.sizeDelta = new Vector2(118f, 36f);
+            floatingDamagePill = floatingDamageBg.rectTransform;
+            floatingDamagePill.sizeDelta = new Vector2(142f, 38f);
 
-            var dmgBorder = theme.CreateImage("Rim", floatingDamagePill, theme.ButtonCapsuleRim, HoloTheme.AuraSelected, true, false);
-            HoloTheme.Stretch(dmgBorder.rectTransform);
+            floatingDamageRim = theme.CreateImage("Rim", floatingDamagePill, theme.ButtonCapsuleRim, HoloTheme.AuraSelected, true, false);
+            HoloTheme.Stretch(floatingDamageRim.rectTransform);
 
-            floatingDamageText = theme.CreateText("Text", floatingDamagePill, "−50 HP", 18f,
+            floatingDamageText = theme.CreateText("Text", floatingDamagePill, "−50 HP", 17.5f,
                 HoloTheme.AuraSelected, FontStyles.Bold, TextAlignmentOptions.Center, false);
             HoloTheme.Stretch(floatingDamageText.rectTransform, 6f, 0f, 6f, 0f);
             floatingDamagePill.gameObject.SetActive(false);
@@ -438,7 +445,12 @@ namespace Holobot
                 {
                     string pr = state != null ? (state.prompt ?? "") : "";
                     if (pr.IndexOf("hBP08-012", StringComparison.OrdinalIgnoreCase) >= 0)
-                        return "Return Cheer";
+                    {
+                        CardInfo cInfo;
+                        string cname = (!string.IsNullOrEmpty(opt.number) && catalog.TryGetValue(opt.number, out cInfo))
+                            ? cInfo.display_name_en : "Cheer";
+                        return "Return " + cname;
+                    }
                     return "Move Cheer";
                 }
                 case "recover_cheer":
@@ -494,8 +506,10 @@ namespace Holobot
                 if (opt.art > 0 && opt.cards.Length > 0 && opt.cards[0] != key) continue;
 
                 string akind = InferActionKind(opt);
+                bool isReturnCheer = akind == "reattach" && !string.IsNullOrEmpty(opt.number) &&
+                    state.prompt != null && state.prompt.IndexOf("hBP08-012", StringComparison.OrdinalIgnoreCase) >= 0;
                 string gKey = opt.art > 0 ? ("attack_" + opt.art)
-                    : (akind == "recover_cheer" && !string.IsNullOrEmpty(opt.number) ? ("recover_" + opt.number) : akind);
+                    : ((akind == "recover_cheer" || isReturnCheer) && !string.IsNullOrEmpty(opt.number) ? (akind + "_" + opt.number) : akind);
                 CardActionGroup g;
                 if (!byKey.TryGetValue(gKey, out g))
                 {
@@ -509,8 +523,8 @@ namespace Holobot
                     byKey[gKey] = g;
                     groups.Add(g);
                 }
-                // Deduplicate identical recover_cheer options (e.g., 2 Red Cheers in Archive targeting same Holomem)
-                if (akind == "recover_cheer" && g.optionIndices.Count > 0)
+                // Deduplicate identical recover_cheer / return-cheer options (e.g., 2 White Cheers on same host)
+                if ((akind == "recover_cheer" || isReturnCheer) && g.optionIndices.Count > 0)
                     continue;
                 g.optionIndices.Add(i);
             }
@@ -800,7 +814,7 @@ namespace Holobot
             dialog.sizeDelta = new Vector2(720f, 680f);
 
             var topBar = theme.CreateImage("SkyAccentTop", dialog, theme.Pill, HoloTheme.SkyPrimary, true, false);
-            HoloTheme.PlaceTopLeft(topBar.rectTransform, 20f, 12f, 68f, 5f);
+            HoloTheme.PlaceTopLeft(topBar.rectTransform, 20f, 8f, 68f, 4f);
 
             searchTitleLabel = theme.CreateText("PickerTitle", dialog, "Choose a card", 21f, HoloTheme.InkPrimary,
                 FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
@@ -857,8 +871,10 @@ namespace Holobot
             CloseContextMenu();
             CancelTargetMode();
             DisarmEndPhase();
-            nextBotTime = Time.realtimeSinceStartup + 0.34f;
-            if (state != null && next.boardEvents != null && next.boardEvents.Length > 0)
+            float botDelay = botSpeedMode == 2 ? 0.04f : (botSpeedMode == 1 ? 0.14f : 0.34f);
+            nextBotTime = Time.realtimeSinceStartup + botDelay;
+            bool skipAnim = botSpeedMode == 2 && state != null && state.botPending;
+            if (!skipAnim && state != null && next.boardEvents != null && next.boardEvents.Length > 0)
             {
                 pendingBoard = next;
                 busy = true;
@@ -910,7 +926,8 @@ namespace Holobot
             {
                 HideEventVisuals();
                 ApplyBoard(pendingBoard);
-                nextBotTime = Mathf.Max(nextBotTime, Time.realtimeSinceStartup + 0.16f);
+                float postDelay = botSpeedMode == 2 ? 0.04f : (botSpeedMode == 1 ? 0.08f : 0.16f);
+                nextBotTime = Mathf.Max(nextBotTime, Time.realtimeSinceStartup + postDelay);
             }
             else
             {
@@ -932,6 +949,10 @@ namespace Holobot
             switch (e.kind)
             {
                 case "attack": return who + " · Art " + e.art + " (" + from + " → " + to + ")";
+                case "effect_damage": return who + " deals " + e.damage + " special dmg → " + to;
+                case "heal": return who + " heals +" + e.damage + " HP (" + to + ")";
+                case "die_roll": return who + " rolled a " + e.damage + (e.art > 0 && e.art != e.damage ? (" → " + e.art) : "");
+                case "mill": return who + " archived " + (cardName.Length > 0 ? cardName : "top card") + " from Deck";
                 case "cheer": return who + " attaches " + (cardName.Length > 0 ? cardName : "Cheer") + " → " + to;
                 case "draw": return who + " draws " + (e.damage > 1 ? (e.damage + " cards") : "a card");
                 case "holopower": return who + " places " + (e.damage > 1 ? (e.damage + " cards") : "a card") + " → Holo Power";
@@ -1110,7 +1131,7 @@ namespace Holobot
             }
 
             if (e.kind == "draw" || e.kind == "holopower" || e.kind == "reveal" || e.kind == "deploy" || e.kind == "bloom" ||
-                e.kind == "move" || e.kind == "swap" || e.kind == "support" || e.kind == "down")
+                e.kind == "move" || e.kind == "swap" || e.kind == "support" || e.kind == "down" || e.kind == "mill")
             {
                 for (int i = 0; i < movingCheerPool.Count; i++) movingCheerPool[i].gameObject.SetActive(false);
                 floatingDamagePill.gameObject.SetActive(false);
@@ -1169,7 +1190,7 @@ namespace Holobot
                         flyingCardFace.color = new Color(1f, 1f, 1f, 1f - k * 0.35f);
                     }
                 }
-                else if (e.kind == "support")
+                else if (e.kind == "support" || e.kind == "mill")
                 {
                     // Glide above midline showcase -> crisp readable hold -> sweep to Archive
                     Vector2 showcase = new Vector2(127f, 118f);
@@ -1242,6 +1263,50 @@ namespace Holobot
                 return;
             }
 
+            // Non-combat floating cues: effect_damage, heal, die_roll
+            if (e.kind == "effect_damage" || e.kind == "heal" || e.kind == "die_roll")
+            {
+                for (int i = 0; i < movingCheerPool.Count; i++) movingCheerPool[i].gameObject.SetActive(false);
+                flyingCardRoot.gameObject.SetActive(false);
+                for (int i = 0; i < attackTrailDots.Count; i++) attackTrailDots[i].gameObject.SetActive(false);
+
+                floatingDamagePill.gameObject.SetActive(true);
+                float rise = Mathf.SmoothStep(0f, 1f, t);
+                if (e.kind == "effect_damage")
+                {
+                    HoloStageSlotView tgtView;
+                    if (stageViews.TryGetValue(e.target, out tgtView) && t < 0.55f)
+                    {
+                        float shake = Mathf.Sin(t * 75f) * (1f - t / 0.55f) * 8f;
+                        tgtView.SetCombatOffset(new Vector2(shake, 0f));
+                    }
+                    if (floatingDamageBg != null) floatingDamageBg.color = new Color(0.55f, 0.08f, 0.14f, 0.96f);
+                    if (floatingDamageRim != null) floatingDamageRim.color = new Color(1f, 0.72f, 0.72f, 0.95f);
+                    floatingDamageText.color = Color.white;
+                    floatingDamageText.text = "−" + e.damage + " HP";
+                    floatingDamagePill.anchoredPosition = to + new Vector2(0f, 14f + rise * 32f);
+                }
+                else if (e.kind == "heal")
+                {
+                    if (floatingDamageBg != null) floatingDamageBg.color = new Color(0.05f, 0.44f, 0.28f, 0.96f);
+                    if (floatingDamageRim != null) floatingDamageRim.color = new Color(0.56f, 0.96f, 0.74f, 0.95f);
+                    floatingDamageText.color = Color.white;
+                    floatingDamageText.text = "+" + e.damage + " HP";
+                    floatingDamagePill.anchoredPosition = to + new Vector2(0f, 14f + rise * 32f);
+                }
+                else
+                {
+                    if (floatingDamageBg != null) floatingDamageBg.color = HoloTheme.SkyDeep;
+                    if (floatingDamageRim != null) floatingDamageRim.color = HoloTheme.AuraSelected;
+                    floatingDamageText.color = HoloTheme.AuraSelected;
+                    floatingDamageText.text = (e.art > 0 && e.art != e.damage)
+                        ? ("Die: " + e.damage + " → " + e.art)
+                        : ("Die: " + e.damage);
+                    floatingDamagePill.anchoredPosition = new Vector2(127f, 36f + rise * 26f);
+                }
+                return;
+            }
+
             // Attack animation: source lunge + energy stream + target shake + rising damage pill
             for (int i = 0; i < movingCheerPool.Count; i++) movingCheerPool[i].gameObject.SetActive(false);
             flyingCardRoot.gameObject.SetActive(false);
@@ -1276,6 +1341,9 @@ namespace Holobot
                 }
 
                 floatingDamagePill.gameObject.SetActive(true);
+                if (floatingDamageBg != null) floatingDamageBg.color = HoloTheme.CardStatCapsule;
+                if (floatingDamageRim != null) floatingDamageRim.color = HoloTheme.AuraSelected;
+                floatingDamageText.color = HoloTheme.AuraSelected;
                 float rise = (t - 0.42f) / 0.58f;
                 floatingDamagePill.anchoredPosition = to + new Vector2(0f, 18f + rise * 30f);
                 floatingDamageText.text = "−" + e.damage + " HP";
@@ -1806,6 +1874,45 @@ namespace Holobot
                     displayCounts.Add(1);
                 }
             }
+            else if (state.picker == "look_power" && state.inspected != null && state.inspected.Length > 0)
+            {
+                // Show ALL Holo Power cards (eligible cards highlighted first, non-eligible cards dimmed for full hOCG info!)
+                var optByCid = new Dictionary<string, int>(StringComparer.Ordinal);
+                foreach (int oi in cardOptionIndices)
+                {
+                    string ocid = options[oi].number;
+                    if (!optByCid.ContainsKey(ocid)) optByCid[ocid] = oi;
+                }
+                var eligMap = new Dictionary<string, int>(StringComparer.Ordinal);
+                var eligOrder = new List<string>();
+                var dimMap = new Dictionary<string, int>(StringComparer.Ordinal);
+                var dimOrder = new List<string>();
+                foreach (string cid in state.inspected)
+                {
+                    if (optByCid.ContainsKey(cid))
+                    {
+                        if (!eligMap.ContainsKey(cid)) { eligMap[cid] = 0; eligOrder.Add(cid); }
+                        eligMap[cid]++;
+                    }
+                    else
+                    {
+                        if (!dimMap.ContainsKey(cid)) { dimMap[cid] = 0; dimOrder.Add(cid); }
+                        dimMap[cid]++;
+                    }
+                }
+                foreach (string cid in eligOrder)
+                {
+                    displayCards.Add(cid);
+                    displayOptIdx.Add(optByCid[cid]);
+                    displayCounts.Add(eligMap[cid]);
+                }
+                foreach (string cid in dimOrder)
+                {
+                    displayCards.Add(cid);
+                    displayOptIdx.Add(-1);
+                    displayCounts.Add(dimMap[cid]);
+                }
+            }
             else
             {
                 var seenMap = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -1830,7 +1937,7 @@ namespace Holobot
 
             searchTitleLabel.text = string.IsNullOrEmpty(state.pickerTitle) ? "Choose a card" : state.pickerTitle;
             searchPromptLabel.text = draft
-                ? (bottom ? "Choose the bottom cards in order, nearest the top first." : state.prompt)
+                ? (!string.IsNullOrEmpty(state.prompt) ? state.prompt : (bottom ? "Choose the bottom cards in order, nearest the top first." : ""))
                 : (!string.IsNullOrEmpty(state.effectBannerText) ? state.effectBannerText
                    : (state.picker == "replace_power" ? "Choose a card to put into Holo Power." : state.prompt));
 
@@ -1864,8 +1971,10 @@ namespace Holobot
 
                 if (copyCount > 1)
                 {
-                    var cntPill = theme.CreateImage("CopyBadge", cell, theme.ButtonCapsule, HoloTheme.SkyPrimary, true, false);
-                    HoloTheme.PlaceTopLeft(cntPill.rectTransform, 110f, 7f, 36f, 22f);
+                    // Dock copy badge on top-left so printed HP in the top-right corner of Holomem cards is never covered!
+                    var cntPill = theme.CreateImage("CopyBadge", cell, theme.ButtonCapsule,
+                        optionIdx >= 0 ? HoloTheme.SkyPrimary : HoloTheme.Hex("#64748B"), true, false);
+                    HoloTheme.PlaceTopLeft(cntPill.rectTransform, 7f, 7f, 36f, 22f);
                     var cntTxt = theme.CreateText("Txt", cntPill.transform, "×" + copyCount, 11.5f, Color.white,
                         FontStyles.Bold, TextAlignmentOptions.Center, false);
                     HoloTheme.Stretch(cntTxt.rectTransform, 2f, 0f, 2f, 0f);
@@ -1876,7 +1985,7 @@ namespace Holobot
                 string orderTag = (!string.IsNullOrEmpty(state.prompt) && state.prompt.Contains("TOP")) ? "Top · " : "Bottom · ";
                 string caption = order >= 0 ? (orderTag + (order + 1)) : (picked ? "✓ Selected" : cardName);
                 Color captionCol = (picked || order >= 0) ? HoloTheme.InkPrimary :
-                    (optionIdx >= 0 ? Color.white : HoloTheme.InkPrimary);
+                    (optionIdx >= 0 ? Color.white : HoloTheme.InkSecondary);
 
                 var lbl = theme.CreateText("Caption", cell, caption, 12f, captionCol,
                     FontStyles.Bold, TextAlignmentOptions.Center, false);
@@ -1890,15 +1999,17 @@ namespace Holobot
                 var relay = frame.gameObject.AddComponent<HoloPointerRelay>();
                 relay.onEnter = () => MarkCardHoverEnter(hoverId);
                 relay.onExit = () => MarkCardHoverExit();
-                if (optionIdx >= 0)
+                int capturedOpt = optionIdx;
+                relay.onClick = pev =>
                 {
-                    int capturedOpt = optionIdx;
-                    relay.onClick = pev =>
+                    if (pev != null && pev.button == PointerEventData.InputButton.Right)
                     {
-                        if (pev == null || pev.button == PointerEventData.InputButton.Left)
-                            SubmitChoice(capturedOpt);
-                    };
-                }
+                        OpenCardDetailModal("", hoverId);
+                        return;
+                    }
+                    if (capturedOpt >= 0 && (pev == null || pev.button == PointerEventData.InputButton.Left))
+                        SubmitChoice(capturedOpt);
+                };
             }
 
             for (int i = searchFooterRoot.childCount - 1; i >= 0; i--)
@@ -1955,9 +2066,12 @@ namespace Holobot
             HoloTheme.PlaceTopLeft(cheerTransferTitle.rectTransform, 76f, 24f, 630f, 28f);
 
             cheerTransferSubtitle = theme.CreateText("TransferSub", dialog,
-                "1. Pick a destination Holomem   ·   2. Choose how many Cheers to move", 12.5f, HoloTheme.InkSecondary,
-                FontStyles.Normal, TextAlignmentOptions.MidlineLeft, false);
-            HoloTheme.PlaceTopLeft(cheerTransferSubtitle.rectTransform, 76f, 54f, 630f, 22f);
+                "1. Pick a destination Holomem   ·   2. Choose how many Cheers to move", 12.2f, HoloTheme.InkSecondary,
+                FontStyles.Normal, TextAlignmentOptions.MidlineLeft, true);
+            cheerTransferSubtitle.enableAutoSizing = true;
+            cheerTransferSubtitle.fontSizeMin = 10.2f;
+            cheerTransferSubtitle.fontSizeMax = 12.4f;
+            HoloTheme.PlaceTopLeft(cheerTransferSubtitle.rectTransform, 76f, 52f, 630f, 34f);
 
             // Step 1: Recipient Holomem horizontal card row
             var destLbl = theme.CreateText("DestLabel", dialog, "DESTINATION HOLOMEM", 11f, HoloTheme.SkyDeep,
@@ -2134,6 +2248,19 @@ namespace Holobot
             }
 
             cheerTransferTitle.text = string.IsNullOrEmpty(ct.title) ? "Transfer Cheer" : ct.title;
+            if (!string.IsNullOrEmpty(ct.subtitle))
+            {
+                bool isArtCtx = ct.subtitle.StartsWith("Attacking", StringComparison.OrdinalIgnoreCase);
+                cheerTransferSubtitle.text = ct.subtitle;
+                cheerTransferSubtitle.color = isArtCtx ? HoloTheme.SkyDeep : HoloTheme.InkSecondary;
+                cheerTransferSubtitle.fontStyle = isArtCtx ? FontStyles.Bold : FontStyles.Normal;
+            }
+            else
+            {
+                cheerTransferSubtitle.text = "1. Pick a destination Holomem   ·   2. Choose how many Cheers to move";
+                cheerTransferSubtitle.color = HoloTheme.InkSecondary;
+                cheerTransferSubtitle.fontStyle = FontStyles.Normal;
+            }
             Sprite trigSp = !string.IsNullOrEmpty(ct.triggerCard) ? CardSprite(ct.triggerCard) : null;
             cheerTransferTriggerThumb.gameObject.SetActive(trigSp != null);
             if (trigSp != null) cheerTransferTriggerThumb.sprite = trigSp;

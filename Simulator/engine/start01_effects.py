@@ -78,6 +78,7 @@ class Effects:
     stage_skill_used: bool = False
     sp_used: set = field(default_factory=set)
     bonuses: dict = field(default_factory=dict)
+    zone_bonuses: list = field(default_factory=list)
     shields: dict = field(default_factory=dict)
     # Private continuation. Only legal response options go to the decision owner.
     frame: dict = field(default_factory=dict)
@@ -101,6 +102,7 @@ class Effects:
     def reset_turn(self):
         self.limited = self.normal_used = self.stage_skill_used = False
         self.bonuses.clear()
+        self.zone_bonuses.clear()
         self.art_used_names.clear()
         self.debut_to_1st_this_turn.clear()
         self.used_card_names_this_turn.clear()
@@ -525,11 +527,26 @@ class Effects:
                 mod += spec.baton_cost_mod(game, side, zone, host, side.oshi)
         return mod
 
+    def effective_bonus_for(self, side, zone: str) -> int:
+        card = side.zones.get(zone) if side is not None else None
+        if card is None:
+            return 0
+        total = self.bonuses.get(card.id, 0)
+        for zb in self.zone_bonuses:
+            if (
+                zb['player_id'] == side.player_id
+                and zone in zb['zones']
+                and card.id in zb['eligible_ids']
+                and (not zb.get('tag') or card.has_tag(zb['tag']))
+            ):
+                total += zb['amount']
+        return total
+
     def compute_attack_modifier(self, game, attacker_side, source_zone, defender_side, target_zone, art_index) -> int:
         """Sum temporary bonuses, attached Support modifiers, [Gift] auras, Oshi Stage Skills, and target shields."""
         attacker = attacker_side.zones[source_zone]
         target = defender_side.zones[target_zone]
-        mod = self.bonuses.get(attacker.id, 0)
+        mod = self.effective_bonus_for(attacker_side, source_zone)
         # Outgoing attached Support, [Gift], and passive Oshi Stage Skill modifiers
         for att in attacker.attached:
             if att.cardType == 'Support':
@@ -630,6 +647,10 @@ class Effects:
             prev_key = (owner.player_id, previous_card.id)
             if prev_key in self._managed_extra_hp:
                 self._managed_extra_hp[(owner.player_id, card.id)] = self._managed_extra_hp.pop(prev_key)
+            # Rule 5.14.3 / 10.10.2: Blooming preserves eligibility for existing stage-scoped continuous effects.
+            for zb in self.zone_bonuses:
+                if zb['player_id'] == owner.player_id and previous_card.id in zb['eligible_ids']:
+                    zb['eligible_ids'].add(card.id)
         self.sync_stage_hp(game)
         self._queue_card_triggers(game, card, 'bloom', zone=zone, previous_card=previous_card.number)
 
@@ -637,7 +658,7 @@ class Effects:
         self.sync_stage_hp(game)
         for eid in getattr(card, 'effect_ids', ()):
             spec = EFFECT_REGISTRY.get(eid)
-            if spec and spec.resolve:
+            if spec and spec.resolve and not spec.on_down:
                 self.trigger_queue.append((eid, dict(zone=zone, attached_support=card.id)))
         self._pump_triggers(game)
 
@@ -715,10 +736,8 @@ class Effects:
         if 'support' in frame:
             side.finish_support(frame['support'])
         game._event('effect_resolved', player_id=side.player_id, effect_id=frame['eid'])
-        if not frame.get('skip_check_timing'):
-            self.check_timing(game)
-            if self.frame:
-                return
+        # Rules 12.3.4.2-12.3.4.5 & 10.1.1: Deal the declared Art's damage before Check Timing runs so
+        # on-down hooks (e.g. GuyRyS) triggered by pre-damage special damage never drop the main Art attack.
         if 'attack' in frame and not game.game_over:
             atk_zone = self._find_member_zone(side, frame.get('attacker_id'), frame['attack']['source'])
             tgt_zone = self._find_member_zone(game.passive_player, frame.get('target_id'), frame['attack']['target'])
@@ -732,6 +751,10 @@ class Effects:
                     game.attacked_members.add(frame['attacker_id'])
                 elif attacker is not None:
                     game.attacked_members.add(attacker.id)
+        if not self.frame and not frame.get('skip_check_timing'):
+            self.check_timing(game)
+            if self.frame:
+                return
         if not self.frame:
             self._flush_deferred_life(game)
         if not self.frame and not game.pending_choice and self.trigger_queue:

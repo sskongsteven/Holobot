@@ -12,6 +12,7 @@ namespace Holobot
     {
         // Click-to-Inspect Card Detail Modal (enlarged card image + live stats + justified effects + full Tool/Mascot/Fan attachment cards!)
         GameObject cardDetailModalBackdrop;
+        Image cardDetailTopAccent;
         Image cardDetailOwnerBadgeBg;
         TextMeshProUGUI cardDetailOwnerBadgeText;
         HoloButton cardDetailBackBtn;
@@ -55,8 +56,8 @@ namespace Holobot
             dialog.pivot = new Vector2(0.5f, 0.5f);
             dialog.sizeDelta = new Vector2(936f, 650f);
 
-            var topBar = theme.CreateImage("SkyAccentTop", dialog, theme.Pill, HoloTheme.SkyPrimary, true, false);
-            HoloTheme.PlaceTopLeft(topBar.rectTransform, 24f, 8f, 76f, 4f);
+            cardDetailTopAccent = theme.CreateImage("SkyAccentTop", dialog, theme.Pill, HoloTheme.SkyPrimary, true, false);
+            HoloTheme.PlaceTopLeft(cardDetailTopAccent.rectTransform, 24f, 8f, 76f, 4f);
 
             cardDetailOwnerBadgeBg = theme.CreateImage("OwnerZoneBadge", dialog, theme.ButtonCapsule,
                 HoloTheme.SkyBadgeFill, true, false);
@@ -286,7 +287,7 @@ namespace Holobot
         void RefreshCardDetailModal(bool force = false)
         {
             if (cardDetailModalBackdrop == null || !cardDetailModalBackdrop.activeSelf) return;
-            if (state == null || confirmReset || deckModalOpen)
+            if (state == null || confirmReset)
             {
                 CloseCardDetailModal();
                 return;
@@ -319,15 +320,18 @@ namespace Holobot
                 ? string.Join(",", slot.supportAttachments.Select(a => a.number).ToArray()) : "";
             string cheerSig = (slot != null && slot.attachments != null)
                 ? string.Join(",", slot.attachments) : "";
+            string liveArtSig = (slot != null && slot.liveArts != null)
+                ? string.Join(",", slot.liveArts.Select(a => a.previewDamage + ":" + a.effectiveCost).ToArray()) : "";
             string key = cardId + "|" + inspectedDetailSlotKey + "|" + inspectedDetailParentSlotKey + "|" +
-                         (slot != null ? (slot.hp + ":" + slot.damage + ":" + slot.rested) : "noslot") + "|" +
-                         cheerSig + "|" + attSig;
+                         (slot != null ? (slot.hp + ":" + slot.damage + ":" + slot.rested + ":" + slot.attackBonus + ":" + slot.lockedRest) : "noslot") + "|" +
+                         cheerSig + "|" + attSig + "|" + liveArtSig;
             if (!force && key == renderedCardDetailKey) return;
             renderedCardDetailKey = key;
 
-            // Header badge + Back button
+            // Header badge + Back button + matching top accent
             if (hasParent)
             {
+                if (cardDetailTopAccent != null) cardDetailTopAccent.color = HoloTheme.Hex("#D97706");
                 cardDetailOwnerBadgeBg.color = new Color(0.98f, 0.91f, 0.78f, 0.85f);
                 cardDetailOwnerBadgeText.color = HoloTheme.Hex("#9A3412");
                 cardDetailOwnerBadgeText.text = "EQUIPPED ATTACHMENT";
@@ -341,12 +345,14 @@ namespace Holobot
                 cardDetailBackBtn.gameObject.SetActive(false);
                 if (isOwn)
                 {
+                    if (cardDetailTopAccent != null) cardDetailTopAccent.color = HoloTheme.SkyPrimary;
                     cardDetailOwnerBadgeBg.color = HoloTheme.SkyBadgeFill;
                     cardDetailOwnerBadgeText.color = HoloTheme.SkyDeep;
                     cardDetailOwnerBadgeText.text = (state.humanName ?? "YOU").ToUpperInvariant() + " · " + zoneName.ToUpperInvariant();
                 }
                 else
                 {
+                    if (cardDetailTopAccent != null) cardDetailTopAccent.color = HoloTheme.Hex("#E11D48");
                     cardDetailOwnerBadgeBg.color = new Color(0.99f, 0.88f, 0.90f, 0.92f);
                     cardDetailOwnerBadgeText.color = HoloTheme.Hex("#BE123C");
                     cardDetailOwnerBadgeText.text = (state.botName ?? "OPPONENT").ToUpperInvariant() + " · " + zoneName.ToUpperInvariant();
@@ -354,6 +360,7 @@ namespace Holobot
             }
             else
             {
+                if (cardDetailTopAccent != null) cardDetailTopAccent.color = HoloTheme.SkyPrimary;
                 cardDetailBackBtn.gameObject.SetActive(false);
                 cardDetailOwnerBadgeBg.color = HoloTheme.SkyBadgeFill;
                 cardDetailOwnerBadgeText.color = HoloTheme.SkyDeep;
@@ -364,9 +371,16 @@ namespace Holobot
             cardDetailArtImage.sprite = CardSprite(cardId);
             cardDetailTitle.text = info.display_name_en;
 
+            string subtypeStr = !string.IsNullOrEmpty(info.support_subtype) ? (" · " + Title(info.support_subtype)) : "";
+            string buzzStr = info.is_buzz ? " · BUZZ (Life -2)" : "";
+            string batonStr = string.Equals(info.card_type, "holomem", StringComparison.OrdinalIgnoreCase)
+                ? (" · Baton " + info.baton_pass_cost) : "";
             string stats = Title(info.card_type) +
+                subtypeStr +
                 (info.limited ? " · LIMITED" : "") +
                 (string.IsNullOrEmpty(info.bloom_level) ? "" : " · " + FormatBloomLevel(info.bloom_level)) +
+                buzzStr +
+                batonStr +
                 (info.life > 0 ? " · Life " + info.life : "");
             cardDetailMeta.text = info.card_id + "  ·  " + stats;
 
@@ -403,23 +417,59 @@ namespace Holobot
                     : "Cheer: " + string.Join(" · ", slotCheers.Select(g => Title(g.ColorName) + " ×" + g.Count).ToArray());
 
                 int supCount = slot.supportAttachments != null ? slot.supportAttachments.Length : 0;
-                if (supCount == 0)
-                {
-                    cardDetailAttachSummaryLabel.text = "Attachments: None";
-                }
-                else
+                var statusParts = new List<string>();
+                if (slot.attackBonus != 0)
+                    statusParts.Add((slot.attackBonus > 0 ? "+" : "") + slot.attackBonus + " Arts buff");
+                if (slot.lockedRest)
+                    statusParts.Add("Won't unrest next Reset");
+                if (slot.chickenArmed)
+                    statusParts.Add("Chicken Venue armed");
+                if (supCount > 0)
                 {
                     var typeCounts = slot.supportAttachments
                         .GroupBy(a => string.IsNullOrEmpty(a.subtype) ? "Support" : a.subtype)
                         .Select(g => g.Count() + " " + g.Key + (g.Count() > 1 ? "s" : ""))
                         .ToArray();
-                    cardDetailAttachSummaryLabel.text = "Equipped: " + string.Join(" · ", typeCounts);
+                    statusParts.Add("Equipped: " + string.Join(" · ", typeCounts));
                 }
+                cardDetailAttachSummaryLabel.text = statusParts.Count > 0
+                    ? string.Join("  ·  ", statusParts.ToArray())
+                    : "Attachments: None";
             }
 
             // Rebuild scrollable right column
             for (int i = cardDetailScrollContent.childCount - 1; i >= 0; i--)
                 Destroy(cardDetailScrollContent.GetChild(i).gameObject);
+
+            // 0) TAGS & TRAITS strip (English #Tags, Baton Pass cost, Buzz)
+            if ((info.tags != null && info.tags.Length > 0) || info.is_buzz || string.Equals(info.card_type, "holomem", StringComparison.OrdinalIgnoreCase))
+            {
+                var traitCard = theme.CreateImage("DetailTraitsCard", cardDetailScrollContent, theme.RoundedBox,
+                    new Color(0.94f, 0.98f, 1f, 0.92f), true, false);
+                var traitRim = theme.CreateImage("Rim", traitCard.transform, theme.RoundedOutline,
+                    new Color(0.50f, 0.76f, 0.94f, 0.55f), true, false);
+                HoloTheme.Stretch(traitRim.rectTransform);
+                traitRim.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+
+                var traitVlg = traitCard.gameObject.AddComponent<VerticalLayoutGroup>();
+                traitVlg.spacing = 4f;
+                traitVlg.padding = new RectOffset(14, 14, 8, 9);
+                traitVlg.childControlWidth = true;
+                traitVlg.childControlHeight = true;
+                traitVlg.childForceExpandWidth = true;
+                traitVlg.childForceExpandHeight = false;
+
+                var traitParts = new List<string>();
+                if (info.tags != null && info.tags.Length > 0)
+                    traitParts.Add("<b><color=#0369A1>Tags:</color></b> " + string.Join("  ", info.tags));
+                if (string.Equals(info.card_type, "holomem", StringComparison.OrdinalIgnoreCase))
+                    traitParts.Add("<b><color=#0369A1>Baton Pass:</color></b> " + info.baton_pass_cost + " Cheer");
+                if (info.is_buzz)
+                    traitParts.Add("<b><color=#BE123C>Buzz Holomem</color></b> (Life -2 on Down)");
+
+                theme.CreateText("TraitBody", traitCard.transform, string.Join("   ·   ", traitParts.ToArray()),
+                    12.5f, HoloTheme.InkPrimary, FontStyles.Normal, TextAlignmentOptions.MidlineLeft, true);
+            }
 
             // 1) SKILLS & EFFECTS box (Justified!)
             var fxCard = theme.CreateImage("DetailEffectsCard", cardDetailScrollContent, theme.RoundedBox,
@@ -547,30 +597,54 @@ namespace Holobot
                 for (int i = 0; i < arts.Length; i++)
                 {
                     var art = arts[i];
+                    LiveArtInfo liveArt = (slot != null && slot.liveArts != null)
+                        ? Array.Find(slot.liveArts, la => la.artIndex == i)
+                        : null;
+                    bool hasLiveMod = liveArt != null && (!string.IsNullOrEmpty(liveArt.damageBreakdown) &&
+                        (liveArt.previewDamage != liveArt.baseDamage || liveArt.costModified || liveArt.hasRandomBonus));
                     var artRow = theme.CreateImage("DetailArt_" + i, cardDetailScrollContent, theme.RoundedBox,
                         new Color(1f, 1f, 1f, 0.92f), true, false);
                     var artLe = artRow.gameObject.AddComponent<LayoutElement>();
-                    artLe.minHeight = 52f;
-                    artLe.preferredHeight = 52f;
+                    float rowH = (liveArt != null && !string.IsNullOrEmpty(liveArt.damageBreakdown)) ? 68f : 52f;
+                    artLe.minHeight = rowH;
+                    artLe.preferredHeight = rowH;
 
                     var artRim = theme.CreateImage("Rim", artRow.transform, theme.RoundedOutline,
-                        new Color(0.50f, 0.76f, 0.95f, 0.62f), true, false);
+                        hasLiveMod ? HoloTheme.SkyPrimary : new Color(0.50f, 0.76f, 0.95f, 0.62f), true, false);
                     HoloTheme.Stretch(artRim.rectTransform);
 
-                    var aTitle = theme.CreateText("Title", artRow.transform,
-                        "Art " + (i + 1) + " · <color=#0284C7>" + art.printed_damage + "</color>",
+                    string dmgLabel = "Art " + (i + 1) + " · <color=#0284C7>" + art.printed_damage + "</color>";
+                    if (liveArt != null && !string.IsNullOrEmpty(liveArt.damageBreakdown))
+                    {
+                        string arrow = liveArt.previewDamage > liveArt.baseDamage ? " ↑" : (liveArt.previewDamage < liveArt.baseDamage ? " ↓" : "");
+                        string randTilde = liveArt.hasRandomBonus ? "~" : "";
+                        string colHex = liveArt.previewDamage > liveArt.baseDamage ? "#059669" : (liveArt.previewDamage < liveArt.baseDamage ? "#DC2626" : "#0284C7");
+                        dmgLabel = "Art " + (i + 1) + " · <color=" + colHex + ">" + liveArt.previewDamage + randTilde + arrow + "</color>" +
+                            (liveArt.previewDamage != liveArt.baseDamage ? (" <size=11.5><color=#64748B>(base " + art.printed_damage + ")</color></size>") : "");
+                    }
+                    var aTitle = theme.CreateText("Title", artRow.transform, dmgLabel,
                         14f, HoloTheme.InkPrimary, FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
-                    HoloTheme.PlaceTopLeft(aTitle.rectTransform, 14f, 5f, 320f, 22f);
+                    HoloTheme.PlaceTopLeft(aTitle.rectTransform, 14f, 5f, 410f, 22f);
 
                     var costs = art.cost ?? new CostInfo[0];
                     int totalIcons = costs.Sum(c => c.amount);
-                    string costText = totalIcons == 0
+                    string printedCostText = totalIcons == 0
                         ? "Free"
                         : string.Join(" + ", costs.Select(c => c.amount + " " + (c.color == "colorless" ? "Any" : Title(c.color))).ToArray());
+                    string costText = (liveArt != null && liveArt.costModified && !string.IsNullOrEmpty(liveArt.effectiveCost))
+                        ? ("<color=#059669>Live Cost: " + liveArt.effectiveCost + "</color>  <color=#64748B>(printed: " + printedCostText + ")</color>")
+                        : printedCostText;
 
                     var aCost = theme.CreateText("Cost", artRow.transform, costText, 11.8f, HoloTheme.InkSecondary,
                         FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
-                    HoloTheme.PlaceTopLeft(aCost.rectTransform, 14f, 27f, 340f, 18f);
+                    HoloTheme.PlaceTopLeft(aCost.rectTransform, 14f, 27f, 420f, 18f);
+
+                    if (liveArt != null && !string.IsNullOrEmpty(liveArt.damageBreakdown))
+                    {
+                        var aBreak = theme.CreateText("Breakdown", artRow.transform, "Live vs opp: " + liveArt.damageBreakdown,
+                            11f, HoloTheme.SkyDeep, FontStyles.Normal, TextAlignmentOptions.MidlineLeft, false);
+                        HoloTheme.PlaceTopLeft(aBreak.rectTransform, 14f, 46f, 440f, 17f);
+                    }
 
                     if (totalIcons == 0)
                     {

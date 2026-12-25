@@ -808,7 +808,8 @@ class Game:
             "card_effects_enabled": bool(self.effects),
             **({"effect_state": {"limited_used": self.effects.limited, "oshi_used": self.effects.normal_used,
                 "sp_used_by": sorted(self.effects.sp_used), "bonus_by_zone": {
-                    z: self.effects.bonuses.get(c.id, 0) for z,c in self.active_player.zones.items() if c}
+                    z: self.effects.effective_bonus_for(self.active_player, z)
+                    for z, c in self.active_player.zones.items() if c}
                     if self.active_player else {}}} if self.effects else {}),
             "active_player_id": self.active_player.player_id if self.active_player else None,
             "pending_choice": deepcopy(self.pending_choice),
@@ -1108,15 +1109,19 @@ class Game:
         attacker = side.zones[action['source']]
         defender = self.passive_player
         target = defender.zones[action["target"]]
-        damage = max(0, art_damage(attacker.arts[action["art_index"]], target) + extra_damage)
+        base_d = int(attacker.arts[action["art_index"]].get("damage", 0) or 0)
+        with_adv = art_damage(attacker.arts[action["art_index"]], target)
+        weak_d = with_adv - base_d
+        damage = max(0, with_adv + extra_damage)
         target.add_damage(damage)
         self.attacked_zones.add(action["source"])
         self.attacked_members.add(attacker.id)
         self._event("attack", player_id=side.player_id, source=action["source"],
                     attacker=attacker.number, art_index=action["art_index"],
                     target_player=defender.player_id, target=action["target"],
-                    target_card=target.number, damage=damage, total_damage=target.damage,
-                    hp=target.hp + target.extra_hp)
+                    target_card=target.number, damage=damage, base_damage=base_d,
+                    weakness_bonus=weak_d, bonus=extra_damage,
+                    total_damage=target.damage, hp=target.hp + target.extra_hp)
         # No attack text can produce additional targets in BASIC.
         if target.damage >= target.hp + target.extra_hp:
             if self.effects:

@@ -463,7 +463,7 @@ class Batch2ExpansionDeckTests(unittest.TestCase):
         self.assertNotIn('error', snap1)
         self.assertEqual(
             [d['slug'] for d in snap1['decks']],
-            ['start01_sora', 'start01_azki', 'fuwamoco', 'irys', 'lamy', 'mio', 'raden', 'vivi'],
+            ['fuwamoco', 'irys', 'lamy', 'mio', 'raden', 'vivi'],
         )
         for d in snap1['decks']:
             self.assertEqual(sum(r['quantity'] for r in d['main']), 50)
@@ -605,6 +605,197 @@ class Batch2ExpansionDeckTests(unittest.TestCase):
         self.assertEqual(snap2['picker'], 'bottom')
         self.assertIn('TOP', snap2['prompt'])
         self.assertTrue(any('Confirm TOP order' in o['label'] or 'Keep remaining order' in o['label'] for o in snap2['options']))
+
+    def test_guyrys_on_down_from_art_special_damage_preserves_main_attack(self):
+        """Rules 12.3.4.5 & 10.1.1: Pre-damage special damage triggering GuyRyS must not drop main Art damage."""
+        game, _ = _make_expansion_game('raden', 'irys', seed=42)
+        _advance_to_main(game, first_player='A')
+        sa, sb = game.player_a, game.player_b
+        sa.first_turn = False
+        # Put 3 #Culture Supports in Archive + hBP10-049 Raden 1st in Center with 2 Green Cheer
+        for _ in range(3):
+            _move_to_archive(sa, 'hBP10-094')
+        raden1 = _move_to_hand(sa, 'hBP10-049')
+        sa.bloom_member(raden1, 'Center', allow_instant=True)
+        for _ in range(2):
+            sa.send_cheer(sa.cheer_deck, sa.cheer_deck[0], 'Center')
+        # Put opposing Back1 IRyS equipped with GuyRyS (hBP08-106) and 1 Cheer, at lethal range for 30 special dmg
+        irys_back = _move_to_hand(sb, 'hBP01-028')
+        sb.deploy_member(irys_back, 'Back1')
+        guyrys = _move_to_hand(sb, 'hBP08-106')
+        sb.attach_support(guyrys, 'Back1')
+        sb.send_cheer(sb.cheer_deck, sb.cheer_deck[0], 'Back1')
+        irys_back.damage = irys_back.hp - 20
+        opp_center = sb.zones['Center']
+        opp_center.damage = 0
+
+        game.apply_action('A', {'type': 'end_main'})
+        game.apply_action('A', {'type': 'attack', 'source': 'Center', 'art_index': 0, 'target': 'Center'})
+        # Choose Back1 IRyS for Raden 1st's 30 special damage
+        ping_back1 = next(a for a in game.legal_actions('A') if a.get('zone') == 'Back1')
+        game.apply_action('A', ping_back1)
+
+        # Center MUST have taken the 40 main Art damage AND GuyRyS must now be prompting Player B!
+        self.assertEqual(opp_center.damage, 40)
+        self.assertEqual(game.current_player_id, 'B')
+        self.assertEqual(game.pending_choice.get('effect_id'), 'hBP08-106.ability.1')
+        # Player B resolves GuyRyS -> Back1 is Downed -> Life attach prompt
+        game.apply_action('B', game.legal_actions('B')[0])
+        self.assertIsNone(sb.zones['Back1'])
+        self.assertEqual(game.pending_choice.get('kind'), 'attach_life')
+
+    def test_irys_030_bloom_respects_rules_10_10_2_and_10_10_3(self):
+        """Rules 10.10.2 & 10.10.3: hBP01-030 buffs already-on-stage #Promise moving into Center/Collab, not newly deployed."""
+        game, _ = _make_expansion_game('irys', 'fuwamoco', seed=101)
+        _advance_to_main(game, first_player='A')
+        sa, sb = game.player_a, game.player_b
+        sa.first_turn = False
+        # Stage an existing #Promise holomem on Back1 BEFORE hBP01-030 resolves
+        existing_back = _move_to_hand(sa, 'hBP01-028')
+        sa.deploy_member(existing_back, 'Back1')
+        # Bloom Center into hBP01-030 (IRyS 1st: #Promise Center & Collab get +30 Arts this turn)
+        irys_030 = _move_to_hand(sa, 'hBP01-030')
+        game.apply_action('A', {'type': 'bloom', 'card_id': irys_030.id, 'zone': 'Center'})
+
+        # Center (#Promise, already on stage) gets +30
+        self.assertEqual(game.effects.effective_bonus_for(sa, 'Center'), 30)
+        # Existing Back1 gets 0 while in Back, then +30 once it moves Stage->Stage to Collab!
+        self.assertEqual(game.effects.effective_bonus_for(sa, 'Back1'), 0)
+        game.apply_action('A', {'type': 'collab', 'zone': 'Back1'})
+        self.assertEqual(game.effects.effective_bonus_for(sa, 'Collab'), 30)
+
+        # Deploy a brand-new #Promise from Hand AFTER hBP01-030 -> Baton Pass into Center -> MUST get +0 (10.10.2)!
+        new_debut = _move_to_hand(sa, 'hBP01-028')
+        game.apply_action('A', {'type': 'deploy', 'card_id': new_debut.id, 'zone': 'Back2'})
+        sa.send_cheer(sa.cheer_deck, sa.cheer_deck[0], 'Center')
+        sa.send_cheer(sa.cheer_deck, sa.cheer_deck[0], 'Center')
+        bp = next(a for a in game.legal_actions('A') if a['type'] == 'baton_pass' and a['zone'] == 'Back2')
+        game.apply_action('A', {'type': 'baton_pass', 'zone': 'Back2', 'cheer_ids': bp['candidate_cheer_ids'][:bp['cost']]})
+        self.assertEqual(game.effects.effective_bonus_for(sa, 'Center'), 0)
+        # Old Center moved to Back2 no longer sits in Center/Collab -> +0 (10.10.3)
+        self.assertEqual(game.effects.effective_bonus_for(sa, 'Back2'), 0)
+
+    def test_mio_035_bloom_emits_hand_to_deck_top_and_bridge_ux_features(self):
+        """Verify Mio 035 event, look_power full Holo Power inspection, Art CheerTransfer subtitle, and clean logs."""
+        import desktop_bridge as db
+
+        # 1) Mio 2nd Bloom emits hand_to_deck_top with count=2
+        g_mio, _ = _make_expansion_game('mio', 'irys', seed=55)
+        _advance_to_main(g_mio, first_player='A')
+        sa = g_mio.player_a
+        sa.first_turn = False
+        mio1 = _move_to_hand(sa, 'hBP07-027')
+        sa.bloom_member(mio1, 'Center', allow_instant=True)
+        mio1.bloomed_this_turn = False
+        mio2 = _move_to_hand(sa, 'hBP09-035')
+        g_mio.apply_action('A', {'type': 'bloom', 'card_id': mio2.id, 'zone': 'Center'})
+        g_mio.apply_action('A', g_mio.legal_actions('A')[0])
+        g_mio.apply_action('A', g_mio.legal_actions('A')[0])
+        top_ev = next((e for e in reversed(g_mio.public_events) if e['type'] == 'hand_to_deck_top'), None)
+        self.assertIsNotNone(top_ev)
+        self.assertEqual(top_ev['count'], 2)
+        self.assertIn('placed 2 cards from hand on top of Deck', db.event_line(top_ev, {}))
+
+        # 2) Raden hBP10-047.collab look_power prompt & full Holo Power inspected list
+        m_rad = db.Match(66, {'hBP10-047': 'Juufuutei Raden'}, paced=True, human='A', policy='heuristic',
+                         human_deck='raden', bot_deck='lamy')
+        g_rad, _ = _make_expansion_game('raden', 'lamy', seed=66)
+        _advance_to_main(g_rad, first_player='A')
+        m_rad.game = g_rad
+        rad_047 = _move_to_hand(g_rad.player_a, 'hBP10-047')
+        g_rad.player_a.deploy_member(rad_047, 'Back1')
+        g_rad.apply_action('A', {'type': 'collab', 'zone': 'Back1'})
+        snap = m_rad.snapshot()
+        self.assertEqual(snap['picker'], 'look_power')
+        self.assertNotIn('Resolve Look power', snap['effectBannerText'])
+        self.assertIn('#Culture', snap['effectBannerText'])
+        self.assertEqual(len(snap['inspected']), len(g_rad.player_a.holopower))
+
+        # 3) Mococo 2nd Art CheerTransfer subtitle shows locked damage context
+        m_fw = db.Match(42, {'hBP08-039': 'Mococo Abyssgard', 'hBP08-059': 'Fuwawa Abyssgard'},
+                        paced=True, human='A', policy='heuristic', human_deck='fuwamoco', bot_deck='irys')
+        g_fw, _ = _make_expansion_game('fuwamoco', 'irys', seed=42)
+        _advance_to_main(g_fw, first_player='A')
+        m_fw.game = g_fw
+        g_fw.player_a.first_turn = False
+        moco2 = _move_to_hand(g_fw.player_a, 'hBP08-039')
+        g_fw.player_a.bloom_member(moco2, 'Center', allow_instant=True)
+        fuwa = _move_to_hand(g_fw.player_a, 'hBP08-055')
+        g_fw.player_a.deploy_member(fuwa, 'Back1')
+        for _ in range(3):
+            g_fw.player_a.send_cheer(g_fw.player_a.cheer_deck, g_fw.player_a.cheer_deck[0], 'Center')
+        g_fw.apply_action('A', {'type': 'end_main'})
+        g_fw.apply_action('A', {'type': 'attack', 'source': 'Center', 'art_index': 0, 'target': 'Center'})
+        ct_snap = m_fw.snapshot()
+        self.assertIsNotNone(ct_snap['cheerTransfer'])
+        self.assertIn('Attacking Opponent Center', ct_snap['cheerTransfer']['subtitle'])
+        self.assertIn('Cheer bonus already locked in', ct_snap['cheerTransfer']['subtitle'])
+
+        # 4) Mulligan penalty with count=0 is suppressed in public_lines
+        lines = m_fw.public_lines([{'type': 'mulligan_penalty', 'player_id': 'A', 'count': 0}])
+        self.assertEqual(lines, [])
+
+        # 5) hBP08-012.bloom exposes distinct Cheer card numbers when White & Purple Cheer sit on the same IRyS
+        m_ir = db.Match(42, {'hBP08-012': 'IRyS', 'hY01-001': 'White Cheer', 'hY05-001': 'Purple Cheer'},
+                        paced=True, human='A', policy='heuristic', human_deck='irys', bot_deck='fuwamoco')
+        g_ir, _ = _make_expansion_game('irys', 'fuwamoco', seed=42)
+        _advance_to_main(g_ir, first_player='A')
+        g_ir.player_a.first_turn = False
+        m_ir.game = g_ir
+        w_ch = next(c for c in g_ir.player_a.cheer_deck if c.cheer_color == 'White')
+        p_ch = next(c for c in g_ir.player_a.cheer_deck if c.cheer_color == 'Purple')
+        g_ir.player_a.send_cheer(g_ir.player_a.cheer_deck, w_ch, 'Center')
+        g_ir.player_a.send_cheer(g_ir.player_a.cheer_deck, p_ch, 'Center')
+        irys_012 = _move_to_hand(g_ir.player_a, 'hBP08-012')
+        g_ir.apply_action('A', {'type': 'bloom', 'card_id': irys_012.id, 'zone': 'Center'})
+        ir_snap = m_ir.snapshot()
+        center_nums = {o['number'] for o in ir_snap['options'] if o.get('cards') == ['own/Center']}
+        self.assertEqual(center_nums, {w_ch.number, p_ch.number})
+
+        # 6) hBP09-095 banner counts Cheers to You copies (not #Lamy's Sake)
+        m_lm = db.Match(77, {'hBP09-095': 'Cheers to You'}, paced=True, human='A', policy='heuristic',
+                        human_deck='lamy', bot_deck='vivi')
+        g_lm, _ = _make_expansion_game('lamy', 'vivi', seed=77)
+        _advance_to_main(g_lm, first_player='A')
+        m_lm.game = g_lm
+        _move_to_archive(g_lm.player_a, 'hBP09-095')
+        _move_to_archive(g_lm.player_a, 'hBP09-095')
+        kanpai = _move_to_hand(g_lm.player_a, 'hBP09-095')
+        g_lm.apply_action('A', {'type': 'play_support', 'card_id': kanpai.id})
+        lm_snap = m_lm.snapshot()
+        self.assertIn('40 special damage', lm_snap['effectBannerText'])
+        self.assertIn('2/2 Cheers to You', lm_snap['effectBannerText'])
+
+    def test_irys_oshi_skill_applies_50_not_70_with_purple_cheer_and_logs_breakdown(self):
+        """hBP08-001.oshi grants +50 instead of +20 (never +70) when Purple Cheer is attached, and logs exact math."""
+        import desktop_bridge as db
+
+        g, _ = _make_expansion_game('irys', 'lamy', seed=42)
+        _advance_to_main(g, first_player='A')
+        sa = g.player_a
+        sa.first_turn = False
+        for _ in range(2):
+            sa.holopower.append(sa.deck.pop(0))
+        irys11 = _move_to_hand(sa, 'hBP08-011')
+        sa.bloom_member(irys11, 'Center', allow_instant=True)
+        p_ch = next(c for c in sa.cheer_deck if c.cheer_color == 'Purple')
+        sa.send_cheer(sa.cheer_deck, p_ch, 'Center')
+        g.apply_action('A', {'type': 'oshi_skill'})
+        pick_c = next(a for a in g.legal_actions('A') if a.get('zone') == 'Center')
+        g.apply_action('A', pick_c)
+        self.assertEqual(g.effects.effective_bonus_for(sa, 'Center'), 50)
+
+        g.apply_action('A', {'type': 'end_main'})
+        g.apply_action('A', {'type': 'attack', 'source': 'Center', 'art_index': 0, 'target': 'Center'})
+        atk_ev = next(e for e in reversed(g.public_events) if e['type'] == 'attack')
+        bonus_ev = next(e for e in reversed(g.public_events) if e['type'] == 'arts_bonus')
+        self.assertEqual(atk_ev['damage'], 80)
+        self.assertEqual(atk_ev['base_damage'], 30)
+        self.assertEqual(atk_ev['bonus'], 50)
+        nm = {'hBP08-001': 'IRyS', 'hBP08-011': 'IRyS'}
+        dm = {'A': 'IRyS', 'B': 'Lamy'}
+        self.assertIn('+50 Arts via IRyS (Oshi Skill)', db.event_line(bonus_ev, nm, dm))
+        self.assertIn('80 dmg (30 base +50 mod)', db.event_line(atk_ev, nm, dm))
 
 
 if __name__ == '__main__':

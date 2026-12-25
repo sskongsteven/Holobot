@@ -182,7 +182,7 @@ class ExpansionDeckTests(unittest.TestCase):
         self.assertEqual(snap['human']['oshi'], 'hBP08-003')
         self.assertEqual(snap['bot']['oshi'], 'hBP08-001')
         slugs = [d['slug'] for d in snap['decks']]
-        self.assertEqual(slugs, ['start01_sora', 'start01_azki', 'fuwamoco', 'irys', 'lamy', 'mio', 'raden', 'vivi'])
+        self.assertEqual(slugs, ['fuwamoco', 'irys', 'lamy', 'mio', 'raden', 'vivi'])
         for d in snap['decks']:
             self.assertEqual(sum(r['quantity'] for r in d['main']), 50)
             self.assertEqual(sum(r['quantity'] for r in d['cheer']), 20)

@@ -33,7 +33,14 @@
       "image": "Images/ja/hBP01-028.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP01-028_C_02.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Promise",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP01-030",
@@ -65,7 +72,14 @@
       "image": "Images/ja/hBP01-030.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP01/hBP01-030_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Promise",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP01-092",
@@ -97,7 +111,13 @@
       "image": "Images/ja/hBP01-092.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP01-092_02_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Promise"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP01-094",
@@ -129,7 +149,13 @@
       "image": "Images/ja/hBP01-094.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hEB01/hBP01-094_U_02.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Promise"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP01-104",
@@ -149,7 +175,10 @@
       "image": "Images/ja/hBP01-104.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hSD19/hBP01-104_07_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "item"
     },
     {
       "card_id": "hBP01-108",
@@ -169,7 +198,10 @@
       "image": "Images/ja/hBP01-108.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP01/hBP01-108_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP02-024",
@@ -201,7 +233,15 @@
       "image": "Images/ja/hBP02-024.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP02-024_C_02.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gamers",
+        "#Animal Ears",
+        "#Cooking"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP02-026",
@@ -233,7 +273,15 @@
       "image": "Images/ja/hBP02-026.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hEB01/hBP02-026_U_02.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gamers",
+        "#Animal Ears",
+        "#Cooking"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP03-037",
@@ -265,7 +313,14 @@
       "image": "Images/ja/hBP03-037.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP03-037_C_02.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP03-038",
@@ -297,7 +352,14 @@
       "image": "Images/ja/hBP03-038.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP03/hBP03-038_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP03-040",
@@ -329,7 +391,14 @@
       "image": "Images/ja/hBP03-040.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP03-040_C_02.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP03-050",
@@ -377,7 +446,14 @@
       "image": "Images/ja/hBP03-050.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hEB01/hBP03-050_R_02.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP03-088",
@@ -397,7 +473,10 @@
       "image": "Images/ja/hBP03-088.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP03/hBP03-088_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP04-020",
@@ -444,7 +523,14 @@
       "image": "Images/ja/hBP04-020.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP04-020_C_02.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP04-043",
@@ -476,7 +562,15 @@
       "image": "Images/ja/hBP04-043.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP04-043_C_02.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gen5",
+        "#Half-Elf",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP04-050",
@@ -508,7 +602,13 @@
       "image": "Images/ja/hBP04-050.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP04-050_03_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP05-074",
@@ -528,7 +628,10 @@
       "image": "Images/ja/hBP05-074.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hEB01/hBP05-074_C_04.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "item"
     },
     {
       "card_id": "hBP05-080",
@@ -548,7 +651,10 @@
       "image": "Images/ja/hBP05-080.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hEB01/hBP05-080_U_t02.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP06-087",
@@ -568,7 +674,12 @@
       "image": "Images/ja/hBP06-087.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP06/hBP06-087_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#Mushroom"
+      ],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP06-090",
@@ -588,13 +699,16 @@
       "image": "Images/ja/hBP06-090.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP06/hBP06-090_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP07-003",
       "name_ja": "大神ミオ",
       "display_name_en": "Ookami Mio",
-      "summary_en": "Oshi Skill (1 HP, 1/turn): Look at top 2 of deck, add 1 to hand, rest to top. SP Oshi Skill (2 HP, 1/game): Look at top 6 of deck, add 3 to hand, rest to top in any order; then heal 50 HP on all your holomem.",
+      "summary_en": "Oshi Skill (1 Holo Power, 1/turn): Look at top 2 of deck, add 1 to hand, rest to top. SP Oshi Skill (2 Holo Power, 1/game): Look at top 6 of deck, add 3 to hand, rest to top in any order; then heal 50 HP on all your holomem.",
       "limited": false,
       "card_type": "oshi",
       "hp": 0,
@@ -608,7 +722,10 @@
       "image": "Images/ja/hBP07-003.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-003_OSR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP07-023",
@@ -640,7 +757,15 @@
       "image": "Images/ja/hBP07-023.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-023_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gamers",
+        "#Animal Ears",
+        "#Cooking"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP07-027",
@@ -672,7 +797,15 @@
       "image": "Images/ja/hBP07-027.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-027_R.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gamers",
+        "#Animal Ears",
+        "#Cooking"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP07-028",
@@ -711,7 +844,15 @@
       "image": "Images/ja/hBP07-028.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-028_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gamers",
+        "#Animal Ears",
+        "#Cooking"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP07-055",
@@ -750,7 +891,13 @@
       "image": "Images/ja/hBP07-055.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-055_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Promise"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP07-091",
@@ -770,7 +917,10 @@
       "image": "Images/ja/hBP07-091.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-091_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "staff"
     },
     {
       "card_id": "hBP07-094",
@@ -790,7 +940,10 @@
       "image": "Images/ja/hBP07-094.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-094_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP07-097",
@@ -810,7 +963,10 @@
       "image": "Images/ja/hBP07-097.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-097_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP07-098",
@@ -830,7 +986,10 @@
       "image": "Images/ja/hBP07-098.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-098_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP07-106",
@@ -850,13 +1009,18 @@
       "image": "Images/ja/hBP07-106.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP07/hBP07-106_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#Shirakami's Character"
+      ],
+      "is_buzz": false,
+      "support_subtype": "mascot"
     },
     {
       "card_id": "hBP08-001",
       "name_ja": "IRyS",
       "display_name_en": "IRyS",
-      "summary_en": "Oshi Skill (2 HP, 1/turn): Choose 1 of your holomem; +20 Arts this turn (+50 instead if it has Purple Cheer). SP Oshi Skill (2 HP, 1/game): Draw 1 per Cheer on all your IRyS, then put top 1 card of deck into Holo Power per Purple Cheer on all your IRyS.",
+      "summary_en": "Oshi Skill (2 Holo Power, 1/turn): Choose 1 of your holomem; +20 Arts this turn (+50 instead if it has Purple Cheer). SP Oshi Skill (2 Holo Power, 1/game): Draw 1 per Cheer on all your IRyS, then put top 1 card of deck into Holo Power per Purple Cheer on all your IRyS.",
       "limited": false,
       "card_type": "oshi",
       "hp": 0,
@@ -870,13 +1034,16 @@
       "image": "Images/ja/hBP08-001.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-001_OSR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-003",
       "name_ja": "FUWAMOCO",
       "display_name_en": "FUWAMOCO",
-      "summary_en": "Stage Skill (Passive): All Red Cheer on your Fuwawa or Mococo also count as Blue Cheer. Oshi Skill (2 HP, 1/turn): If you have Red Cheer on stage, return 1 #Advent holomem from Archive to hand. If you have Blue Cheer on stage, attach 1 Cheer from Archive to an #Advent holomem.",
+      "summary_en": "Stage Skill (Passive): All Red Cheer on your Fuwawa or Mococo also count as Blue Cheer. Oshi Skill (2 Holo Power, 1/turn): If you have Red Cheer on stage, return 1 #Advent holomem from Archive to hand. If you have Blue Cheer on stage, attach 1 Cheer from Archive to an #Advent holomem.",
       "limited": false,
       "card_type": "oshi",
       "hp": 0,
@@ -890,7 +1057,10 @@
       "image": "Images/ja/hBP08-003.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-003_OSR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-008",
@@ -922,7 +1092,14 @@
       "image": "Images/ja/hBP08-008.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-008_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Promise",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-009",
@@ -954,7 +1131,14 @@
       "image": "Images/ja/hBP08-009.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-009_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Promise",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-010",
@@ -986,7 +1170,14 @@
       "image": "Images/ja/hBP08-010.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-010_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Promise",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-011",
@@ -1018,7 +1209,14 @@
       "image": "Images/ja/hBP08-011.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-011_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Promise",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-012",
@@ -1054,7 +1252,14 @@
       "image": "Images/ja/hBP08-012.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-012_R.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Promise",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-014",
@@ -1093,7 +1298,14 @@
       "image": "Images/ja/hBP08-014.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-014_RR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Promise",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-034",
@@ -1125,7 +1337,14 @@
       "image": "Images/ja/hBP08-034.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-034_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-037",
@@ -1157,7 +1376,14 @@
       "image": "Images/ja/hBP08-037.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-037_R.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-039",
@@ -1192,7 +1418,14 @@
       "image": "Images/ja/hBP08-039.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-039_RR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-055",
@@ -1224,7 +1457,14 @@
       "image": "Images/ja/hBP08-055.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-055_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-057",
@@ -1256,7 +1496,14 @@
       "image": "Images/ja/hBP08-057.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-057_R.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-059",
@@ -1291,7 +1538,14 @@
       "image": "Images/ja/hBP08-059.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-059_RR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP08-092",
@@ -1311,7 +1565,10 @@
       "image": "Images/ja/hBP08-092.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-092_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP08-101",
@@ -1331,7 +1588,10 @@
       "image": "Images/ja/hBP08-101.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-101_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP08-105",
@@ -1351,7 +1611,10 @@
       "image": "Images/ja/hBP08-105.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-105_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "mascot"
     },
     {
       "card_id": "hBP08-106",
@@ -1371,13 +1634,16 @@
       "image": "Images/ja/hBP08-106.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hBP08-106_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "fan"
     },
     {
       "card_id": "hBP09-006",
       "name_ja": "綺々羅々ヴィヴィ",
       "display_name_en": "Kikirara Vivi",
-      "summary_en": "Oshi Skill (2 HP, 1/turn): Draw 3; opponent draws 2. SP Oshi Skill (3 HP, 1/game): If your Center is 2nd Kikirara Vivi, both players shuffle their hands and all Archive Holomem & Supports into deck and draw 7.",
+      "summary_en": "Oshi Skill (2 Holo Power, 1/turn): Draw 3; opponent draws 2. SP Oshi Skill (3 Holo Power, 1/game): If your Center is 2nd Kikirara Vivi, both players shuffle their hands and all Archive Holomem & Supports into deck and draw 7.",
       "limited": false,
       "card_type": "oshi",
       "hp": 0,
@@ -1391,13 +1657,16 @@
       "image": "Images/ja/hBP09-006.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-006_OSR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-007",
       "name_ja": "雪花ラミィ",
       "display_name_en": "Yukihana Lamy",
-      "summary_en": "Stage Skill (Passive): Your Yukihana Lamy get +20 Arts (+50 instead if 5+ #Lamy's Sake Supports are in your Archive). Oshi Skill (2 HP, 1/turn): Search your deck for 1–2 #Lamy's Sake Supports and add them to hand.",
+      "summary_en": "Stage Skill (Passive): Your Yukihana Lamy get +20 Arts (+50 instead if 5+ #Lamy's Sake Supports are in your Archive). Oshi Skill (2 Holo Power, 1/turn): Search your deck for 1–2 #Lamy's Sake Supports and add them to hand.",
       "limited": false,
       "card_type": "oshi",
       "hp": 0,
@@ -1411,7 +1680,10 @@
       "image": "Images/ja/hBP09-007.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-007_OSR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-032",
@@ -1443,7 +1715,15 @@
       "image": "Images/ja/hBP09-032.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-032_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gamers",
+        "#Animal Ears",
+        "#Cooking"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-033",
@@ -1479,7 +1759,15 @@
       "image": "Images/ja/hBP09-033.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-033_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gamers",
+        "#Animal Ears",
+        "#Cooking"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-035",
@@ -1518,7 +1806,15 @@
       "image": "Images/ja/hBP09-035.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-035_RR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gamers",
+        "#Animal Ears",
+        "#Cooking"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-064",
@@ -1550,7 +1846,13 @@
       "image": "Images/ja/hBP09-064.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-064_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-065",
@@ -1582,7 +1884,13 @@
       "image": "Images/ja/hBP09-065.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-065_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-066",
@@ -1614,7 +1922,13 @@
       "image": "Images/ja/hBP09-066.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-066_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-067",
@@ -1650,7 +1964,13 @@
       "image": "Images/ja/hBP09-067.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-067_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-068",
@@ -1693,7 +2013,13 @@
       "image": "Images/ja/hBP09-068.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-068_R.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-070",
@@ -1732,7 +2058,13 @@
       "image": "Images/ja/hBP09-070.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-070_RR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-077",
@@ -1764,7 +2096,15 @@
       "image": "Images/ja/hBP09-077.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-077_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gen5",
+        "#Half-Elf",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-078",
@@ -1796,7 +2136,15 @@
       "image": "Images/ja/hBP09-078.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-078_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gen5",
+        "#Half-Elf",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-079",
@@ -1828,7 +2176,15 @@
       "image": "Images/ja/hBP09-079.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-079_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gen5",
+        "#Half-Elf",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-080",
@@ -1860,7 +2216,15 @@
       "image": "Images/ja/hBP09-080.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-080_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gen5",
+        "#Half-Elf",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-081",
@@ -1892,7 +2256,15 @@
       "image": "Images/ja/hBP09-081.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-081_R.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gen5",
+        "#Half-Elf",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-082",
@@ -1931,7 +2303,15 @@
       "image": "Images/ja/hBP09-082.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-082_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gen5",
+        "#Half-Elf",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-083",
@@ -1966,7 +2346,15 @@
       "image": "Images/ja/hBP09-083.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-083_RR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gen5",
+        "#Half-Elf",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP09-090",
@@ -1986,7 +2374,10 @@
       "image": "Images/ja/hBP09-090.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-090_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "item"
     },
     {
       "card_id": "hBP09-092",
@@ -2006,7 +2397,10 @@
       "image": "Images/ja/hBP09-092.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-092_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP09-093",
@@ -2026,7 +2420,10 @@
       "image": "Images/ja/hBP09-093.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-093_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP09-095",
@@ -2046,7 +2443,12 @@
       "image": "Images/ja/hBP09-095.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-095_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#Lamy's Sake"
+      ],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP09-105",
@@ -2066,7 +2468,10 @@
       "image": "Images/ja/hBP09-105.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-105_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP09-109",
@@ -2086,7 +2491,10 @@
       "image": "Images/ja/hBP09-109.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-109_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "tool"
     },
     {
       "card_id": "hBP09-110",
@@ -2106,13 +2514,18 @@
       "image": "Images/ja/hBP09-110.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hBP09-110_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#Lamy's Sake"
+      ],
+      "is_buzz": false,
+      "support_subtype": "tool"
     },
     {
       "card_id": "hBP10-004",
       "name_ja": "儒烏風亭らでん",
       "display_name_en": "Juufuutei Raden",
-      "summary_en": "Stage Skill (Pre-game): Put the top 10 cards of your deck into Holo Power. Oshi Skill (3 HP, 1/turn): If you have a #ReGLOSS Collab holomem, add 1 of the cards archived from Holo Power by this skill to hand.",
+      "summary_en": "Stage Skill (Pre-game): Put the top 10 cards of your deck into Holo Power. Oshi Skill (3 Holo Power, 1/turn): If you have a #ReGLOSS Collab holomem, add 1 of the cards archived from Holo Power by this skill to hand.",
       "limited": false,
       "card_type": "oshi",
       "hp": 0,
@@ -2126,7 +2539,10 @@
       "image": "Images/ja/hBP10-004.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-004_OSR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP10-018",
@@ -2161,7 +2577,14 @@
       "image": "Images/ja/hBP10-018.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-018_R.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Promise",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP10-046",
@@ -2193,7 +2616,14 @@
       "image": "Images/ja/hBP10-046.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-046_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP10-047",
@@ -2225,7 +2655,14 @@
       "image": "Images/ja/hBP10-047.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-047_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP10-048",
@@ -2257,7 +2694,14 @@
       "image": "Images/ja/hBP10-048.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-048_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP10-049",
@@ -2293,7 +2737,14 @@
       "image": "Images/ja/hBP10-049.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-049_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP10-050",
@@ -2325,7 +2776,14 @@
       "image": "Images/ja/hBP10-050.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-050_R.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP10-051",
@@ -2364,7 +2822,14 @@
       "image": "Images/ja/hBP10-051.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-051_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP10-052",
@@ -2403,7 +2868,14 @@
       "image": "Images/ja/hBP10-052.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-052_RR.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#Alcohol"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP10-068",
@@ -2435,7 +2907,13 @@
       "image": "Images/ja/hBP10-068.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-068_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "is_buzz": true,
+      "support_subtype": ""
     },
     {
       "card_id": "hBP10-093",
@@ -2455,7 +2933,12 @@
       "image": "Images/ja/hBP10-093.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-093_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#Culture"
+      ],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP10-094",
@@ -2475,7 +2958,12 @@
       "image": "Images/ja/hBP10-094.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-094_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#Culture"
+      ],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hBP10-095",
@@ -2495,7 +2983,10 @@
       "image": "Images/ja/hBP10-095.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP10/hBP10-095_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hSD01-001",
@@ -2515,7 +3006,10 @@
       "image": "Images/ja/hSD01-001.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552776281_nengs0.jpg",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-002",
@@ -2535,7 +3029,10 @@
       "image": "Images/ja/hSD01-002.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552809002_63589g.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-003",
@@ -2567,7 +3064,14 @@
       "image": "Images/ja/hSD01-003.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552820167_9mf62i.jpg",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gen0",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-004",
@@ -2599,7 +3103,14 @@
       "image": "Images/ja/hSD01-004.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552826682_xoqmvi.jpg",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gen0",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-005",
@@ -2646,7 +3157,14 @@
       "image": "Images/ja/hSD01-005.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552836597_6sjq1i.jpg",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gen0",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-006",
@@ -2701,7 +3219,14 @@
       "image": "Images/ja/hSD01-006.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552847713_85suuf.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [
+        "#JP",
+        "#Gen0",
+        "#Song"
+      ],
+      "is_buzz": true,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-007",
@@ -2733,7 +3258,14 @@
       "image": "Images/ja/hSD01-007.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552855004_xrxwt1.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [
+        "#EN",
+        "#Promise",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-008",
@@ -2765,7 +3297,14 @@
       "image": "Images/ja/hSD01-008.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552869988_ngat8x.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [
+        "#JP",
+        "#Gen0",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-009",
@@ -2797,7 +3336,14 @@
       "image": "Images/ja/hSD01-009.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552883669_2vlda6.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [
+        "#JP",
+        "#Gen0",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-010",
@@ -2833,7 +3379,14 @@
       "image": "Images/ja/hSD01-010.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552892284_uspsf6.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [
+        "#JP",
+        "#Gen0",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-011",
@@ -2886,7 +3439,14 @@
       "image": "Images/ja/hSD01-011.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552906903_xpoad4.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [
+        "#JP",
+        "#Gen0",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-012",
@@ -2918,7 +3478,14 @@
       "image": "Images/ja/hSD01-012.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552920790_894wr2.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [
+        "#ID",
+        "#ID1",
+        "#Art"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-013",
@@ -2951,7 +3518,14 @@
       "image": "Images/ja/hSD01-013.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791552940021_sv7wna.jpg",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#JP",
+        "#Gen0",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-014",
@@ -2987,7 +3561,14 @@
       "image": "Images/ja/hSD01-014.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553013793_czej6b.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [
+        "#JP",
+        "#Gen4",
+        "#Song"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-015",
@@ -3019,13 +3600,20 @@
       "image": "Images/ja/hSD01-015.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553033179_ksjw88.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [
+        "#JP",
+        "#holoX",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD01-016",
       "name_ja": "春先のどか",
       "display_name_en": "Harusaki Nodoka",
-      "summary_en": "Draw three cards.",
+      "summary_en": "LIMITED. Draw three cards.",
       "limited": true,
       "card_type": "support",
       "hp": 0,
@@ -3037,13 +3625,16 @@
       "image": "Images/ja/hSD01-016.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01/新規/16.jpg",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "staff"
     },
     {
       "card_id": "hSD01-017",
       "name_ja": "マネちゃん",
       "display_name_en": "Manager",
-      "summary_en": "You need at least one other card in hand. Shuffle the rest of your hand into your deck, then draw five cards.",
+      "summary_en": "LIMITED. You need at least one other card in hand. Shuffle the rest of your hand into your deck, then draw five cards.",
       "limited": true,
       "card_type": "support",
       "hp": 0,
@@ -3055,7 +3646,10 @@
       "image": "Images/ja/hSD01-017.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01/新規/17.jpg",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "staff"
     },
     {
       "card_id": "hSD01-018",
@@ -3073,7 +3667,10 @@
       "image": "Images/ja/hSD01-018.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01/新規/18.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "item"
     },
     {
       "card_id": "hSD01-019",
@@ -3091,7 +3688,10 @@
       "image": "Images/ja/hSD01-019.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01/新規/19.jpg",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "item"
     },
     {
       "card_id": "hSD01-020",
@@ -3109,7 +3709,10 @@
       "image": "Images/ja/hSD01-020.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553082099_4t16qc.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hSD01-021",
@@ -3127,7 +3730,10 @@
       "image": "Images/ja/hSD01-021.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553125021_sw0h7w.jpg",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hSD10-007",
@@ -3159,7 +3765,13 @@
       "image": "Images/ja/hSD10-007.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP09/hSD10-007_C_02.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD10-009",
@@ -3198,7 +3810,13 @@
       "image": "Images/ja/hSD10-009.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hSD10/hSD10-009_RR.png",
       "width": 400,
-      "height": 558
+      "height": 558,
+      "tags": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD12-004",
@@ -3241,7 +3859,13 @@
       "image": "Images/ja/hSD12-004.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hSD12/hSD12-004_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD12-013",
@@ -3273,7 +3897,14 @@
       "image": "Images/ja/hSD12-013.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hSD12/hSD12-013_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD12-014",
@@ -3305,7 +3936,14 @@
       "image": "Images/ja/hSD12-014.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hSD12/hSD12-014_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [
+        "#EN",
+        "#Advent",
+        "#Animal Ears"
+      ],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hSD12-015",
@@ -3325,7 +3963,10 @@
       "image": "Images/ja/hSD12-015.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hSD12/hSD12-015_U.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hSD14-010",
@@ -3345,7 +3986,10 @@
       "image": "Images/ja/hSD14-010.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hBP08/hSD14-010_C_02.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "staff"
     },
     {
       "card_id": "hSD17-010",
@@ -3365,7 +4009,10 @@
       "image": "Images/ja/hSD17-010.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hSD17/hSD17-010_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": "event"
     },
     {
       "card_id": "hY01-001",
@@ -3385,7 +4032,10 @@
       "image": "Images/ja/hY01-001.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553273673_zvguph.jpg",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hY02-001",
@@ -3405,7 +4055,10 @@
       "image": "Images/ja/hY02-001.png",
       "source_url": "https://pub-0e0c0866df284d7a9a466f1f8c41a51b.r2.dev/cards/hSD01____1791553286680_gka0nt.jpg",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hY03-001",
@@ -3425,7 +4078,10 @@
       "image": "Images/ja/hY03-001.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/COMMON/hY03-001_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hY04-001",
@@ -3445,7 +4101,10 @@
       "image": "Images/ja/hY04-001.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/COMMON/hY04-001_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hY05-001",
@@ -3465,7 +4124,10 @@
       "image": "Images/ja/hY05-001.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/COMMON/hY05-001_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     },
     {
       "card_id": "hY06-001",
@@ -3485,7 +4147,10 @@
       "image": "Images/ja/hY06-001.png",
       "source_url": "https://hololive-official-cardgame.com/wp-content/images/cardlist/hSD07/hY06-001_C.png",
       "width": 400,
-      "height": 559
+      "height": 559,
+      "tags": [],
+      "is_buzz": false,
+      "support_subtype": ""
     }
   ]
 }

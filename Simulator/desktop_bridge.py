@@ -85,6 +85,8 @@ def serialize_deck_summaries(names):
     _, _, decks = load_all_decks()
     out = []
     for slug, (cat, doc) in decks.items():
+        if slug in ('start01_sora', 'start01_azki'):
+            continue
         oshi_id = doc['oshi']['card_id']
         cheer_colors = []
         for row in doc['cheer_deck']:
@@ -105,12 +107,35 @@ def serialize_deck_summaries(names):
 def words(value):
     return str(value or '').replace('_', ' ').strip().capitalize()
 
-def side_view(side, engine_side=None, names=None):
+def _format_cost_code(cost_str):
+    if not cost_str:
+        return 'Free'
+    names = {'W': 'White', 'G': 'Green', 'R': 'Red', 'B': 'Blue', 'P': 'Purple', 'Y': 'Yellow', 'N': 'Any'}
+    counts = {}
+    order = []
+    for ch in cost_str:
+        lbl = names.get(ch, ch)
+        if lbl not in counts:
+            counts[lbl] = 0
+            order.append(lbl)
+        counts[lbl] += 1
+    return ' + '.join(f'{counts[k]} {k}' for k in order)
+
+
+def side_view(side, engine_side=None, names=None, game=None, preview_fn=None):
+    fx = getattr(game, 'effects', None) if game is not None else None
+    opp_side = None
+    if game is not None and engine_side is not None:
+        opp_side = next((p for p in game.players.values() if p is not engine_side), None)
     slots = []
     for zone, c in side['zones'].items():
         item = dict(zone=zone)
         if c:
             sup_atts = []
+            atk_bonus = 0
+            locked_rest = False
+            chicken_armed = False
+            live_arts = []
             if engine_side is not None:
                 host = engine_side.zones.get(zone)
                 if host is not None:
@@ -122,14 +147,70 @@ def side_view(side, engine_side=None, names=None):
                                 subtype=str(stype),
                                 name=(names or {}).get(att.number, att.number),
                             ))
+                    if fx is not None:
+                        if engine_side is game.active_player:
+                            atk_bonus = int(fx.effective_bonus_for(engine_side, zone))
+                        locked_rest = host.id in fx.skip_unrest_next_reset.get(engine_side.player_id, set())
+                        chicken_armed = fx.chicken_venue_pending.get(engine_side.player_id) == host.id
+                        if not c.get('face_down', False):
+                            opp_tgt = 'Center' if (opp_side and opp_side.zones.get('Center') is not None) else (
+                                'Collab' if (opp_side and opp_side.zones.get('Collab') is not None) else None
+                            )
+                            for art_i in sorted(host.arts.keys()):
+                                eff_cost_code = fx.effective_art_cost(game, engine_side, zone, art_i)
+                                eff_cost_lbl = _format_cost_code(eff_cost_code)
+                                printed_cost_code = host.arts[art_i].get('cost', '')
+                                base_d = int(host.arts[art_i].get('damage', 0) or 0)
+                                prev_d = base_d
+                                weak_d = 0
+                                rand_d = False
+                                bdown = ''
+                                if preview_fn is not None and opp_tgt is not None:
+                                    base_d, prev_d, weak_d, rand_d, bdown = preview_fn(
+                                        engine_side, opp_side, zone, opp_tgt, art_i
+                                    )
+                                live_arts.append(dict(
+                                    artIndex=art_i,
+                                    baseDamage=base_d,
+                                    previewDamage=prev_d,
+                                    weaknessBonus=weak_d,
+                                    hasRandomBonus=rand_d,
+                                    damageBreakdown=bdown,
+                                    effectiveCost=eff_cost_lbl,
+                                    costModified=(eff_cost_code != printed_cost_code),
+                                ))
             item.update(number=c.get('card_number',''), hidden=c.get('face_down',False),
                         rested=c.get('rested',False), hp=c.get('hp',0), damage=c.get('damage',0),
+                        attackBonus=atk_bonus, lockedRest=locked_rest, chickenArmed=chicken_armed,
                         attachments=[a.get('card_number','') for a in c.get('attached',[])],
-                        supportAttachments=sup_atts)
+                        supportAttachments=sup_atts, liveArts=live_arts)
         slots.append(item)
+    oshi_used = bool(fx and engine_side is not None and engine_side is game.active_player and fx.normal_used)
+    sp_used = bool(fx and engine_side is not None and engine_side.player_id in fx.sp_used)
+    limited_used = bool(fx and engine_side is not None and engine_side is game.active_player and fx.limited)
     return dict(oshi=side['oshi'], hand=[c['card_number'] for c in side['hand'] or []],
                 count=side['hand_count'], deck=side['deck_count'], cheer=side['cheer_deck_count'],
-                life=side['life_count'], power=side['holopower_count'], archive=side['archive'], slots=slots)
+                life=side['life_count'], power=side['holopower_count'], archive=side['archive'],
+                oshiUsed=oshi_used, spUsed=sp_used, limitedUsed=limited_used, slots=slots)
+
+
+def _format_ability_slot(ability):
+    mapping = {
+        'oshi': 'Oshi Skill',
+        'sp_oshi': 'SP Oshi Skill',
+        'stage_skill': 'Stage Skill',
+        'bloom': 'Bloom Effect',
+        'collab': 'Collab Effect',
+        'debut': 'Debut Effect',
+        'gift': 'Gift',
+        'art.1': 'Art 1',
+        'art.2': 'Art 2',
+        'ability.1': 'Effect',
+        'ability.2': 'Effect 2',
+        'perf_end': 'Make-up',
+    }
+    return mapping.get(ability, ability.replace('_', ' ').replace('.', ' '))
+
 
 def event_line(e, names, deck_names=DECK_NAMES):
     kind=e['type']
@@ -140,7 +221,93 @@ def event_line(e, names, deck_names=DECK_NAMES):
     if zone.startswith('Back'):
         zone='Back'
     if kind=='attack':
-        return f"{who} attacked {zone} with {card} for {e['damage']} damage."
+        src_z = e.get('source', '')
+        src_lbl = f" ({src_z})" if src_z else ''
+        dmg = int(e.get('damage', 0) or 0)
+        base_d = e.get('base_damage')
+        bonus_d = int(e.get('bonus', 0) or 0)
+        weak_d = int(e.get('weakness_bonus', 0) or 0)
+        if base_d is not None and (bonus_d != 0 or weak_d != 0):
+            parts = [f"{base_d} base"]
+            if bonus_d > 0:
+                parts.append(f"+{bonus_d} mod")
+            elif bonus_d < 0:
+                parts.append(f"{bonus_d} mod")
+            if weak_d > 0:
+                parts.append(f"+{weak_d} weak")
+            return f"{who} attacked {zone} with {card}{src_lbl} for {dmg} dmg ({' '.join(parts)})."
+        return f"{who} attacked {zone} with {card}{src_lbl} for {dmg} dmg."
+    if kind=='effect_damage':
+        tgt_who = deck_names.get(e.get('target_player'), '')
+        tgt_card = names.get(e.get('target_card', ''), e.get('target_card', ''))
+        return f"{who} dealt {e.get('damage', 0)} special damage to {tgt_who}'s {tgt_card} ({zone})."
+    if kind=='arts_bonus':
+        amt = int(e.get('amount', 0) or 0)
+        sign = '+' if amt >= 0 else ''
+        tgt_desc = e.get('target_desc') or (f"{card} ({zone})" if zone else card) or 'holomem'
+        src_eid = e.get('source_eid', '')
+        via = ''
+        if src_eid:
+            s_num, _, s_ab = src_eid.partition('.')
+            s_name = names.get(s_num, s_num)
+            via = f" via {s_name} ({_format_ability_slot(s_ab)})" if s_ab else f" via {s_name}"
+        return f"{who} gave {tgt_desc} {sign}{amt} Arts{via}."
+    if kind=='hp_healed':
+        return f"{who} healed {e.get('amount', 0)} HP on {card} ({zone})."
+    if kind=='cheer_attached':
+        return f"{who} attached {card} to {zone}."
+    if kind=='cheer_revealed':
+        return f"{who} revealed {card} from Cheer Deck."
+    if kind=='life_revealed':
+        return f"{who} revealed Life Cheer ({card})."
+    if kind=='life_attached':
+        return f"{who} attached Life Cheer ({card}) to {zone}."
+    if kind=='effect_cheer':
+        return f"{who} moved/attached {card} to {zone}."
+    if kind=='cheer_archived':
+        return f"{who} archived {card} from {zone}."
+    if kind=='cheer_archived_from_deck':
+        return f"{who} archived {card} from Cheer Deck."
+    if kind=='cheer_returned_to_deck':
+        src_z = e.get('source', '')
+        src_lbl = 'Back' if src_z.startswith('Back') else src_z
+        return f"{who} returned {card} from {src_lbl or 'Stage'} to bottom of Cheer Deck."
+    if kind=='support_unattached':
+        return f"{who} archived attached {card} from {zone}."
+    if kind=='support_returned_to_deck_top':
+        return f"{who} returned {card} from {zone} to top of Deck."
+    if kind=='member_rested':
+        return f"{who}'s {card} ({zone}) became Rested."
+    if kind=='member_moved_back_rested':
+        return f"{who}'s {card} moved to {zone} Rested (won't unrest next Reset)."
+    if kind=='chicken_venue_armed':
+        return f"{who} armed Chicken Warming Venue on Center ({card})."
+    if kind=='forced_collab_move':
+        return f"{who} moved {card} to Collab."
+    if kind=='member_deployed':
+        return f"{who} deployed {card} to {zone}."
+    if kind=='member_bloomed':
+        return f"{who} Bloomed {zone} into {card}."
+    if kind=='member_down':
+        ld = int(e.get('life_damage', 1) or 0)
+        life_txt = f' (Life -{ld})' if ld > 0 else ' (no Life loss)'
+        return f"{who}'s {card} ({zone}) was Downed{life_txt}."
+    if kind=='support_attached':
+        return f"{who} attached {card} to {zone}."
+    if kind=='deck_milled':
+        return f"{who} archived {card} from top of Deck."
+    if kind=='hand_archived':
+        return f"{who} archived {card} from hand."
+    if kind=='hand_to_deck_top':
+        cnt = int(e.get('count', 1) or 1)
+        return f"{who} placed {cnt} card{'s' if cnt != 1 else ''} from hand on top of Deck."
+    if kind=='baton_pass':
+        return f"{who} Baton Passed Center with {zone}."
+    if kind=='collab':
+        return f"{who} Collabed with {card or zone}."
+    if kind=='mulligan_penalty':
+        cnt = int(e.get('count', 0) or 0)
+        return f"{who} returned {cnt} card{'s' if cnt != 1 else ''} for Mulligan penalty."
     if kind=='first_player_selected':
         first=deck_names[e['first_player_id']]
         return f'{first} will play first.'
@@ -170,7 +337,7 @@ def event_line(e, names, deck_names=DECK_NAMES):
         return f"{who} rolled {e['rolled']} (result {e['result']})."
     if kind in ('oshi_skill_used','effect_started'):
         num,_,ability=e['effect_id'].partition('.')
-        return f"{who} activated {names.get(num,num)} ({ability.replace('_',' ')})."
+        return f"{who} activated {names.get(num,num)} ({_format_ability_slot(ability)})."
     if kind=='game_over':
         return e['reason']
     details=' · '.join(t for t in (card,zone) if t)
@@ -387,6 +554,26 @@ class Match:
                 if down_z:
                     self.board_events.append(dict(kind='down', source=actor + down_z,
                         target=actor + 'Archive', number=num))
+            elif kind == 'effect_damage':
+                defender = 'own/' if event.get('target_player') == self.human else 'opponent/'
+                tgt_z = event.get('zone', '')
+                if tgt_z:
+                    self.board_events.append(dict(kind='effect_damage', source=actor + 'Center',
+                        target=defender + tgt_z, number=event.get('target_card', ''),
+                        damage=int(event.get('damage', 0) or 0)))
+            elif kind == 'hp_healed':
+                heal_z = event.get('zone', '')
+                amt = int(event.get('amount', 0) or 0)
+                if heal_z and amt > 0:
+                    self.board_events.append(dict(kind='heal', source=actor + heal_z,
+                        target=actor + heal_z, number=event.get('card_number', ''), damage=amt))
+            elif kind == 'die_roll':
+                self.board_events.append(dict(kind='die_roll', source=actor + 'Oshi',
+                    target=actor + 'Center', number='', damage=int(event.get('rolled', 0) or 0),
+                    art=int(event.get('result', 0) or 0)))
+            elif kind == 'deck_milled':
+                self.board_events.append(dict(kind='mill', source=actor + 'Deck',
+                    target=actor + 'Archive', number=event.get('card_number', ''), damage=1))
 
     def apply_bot_choice(self, options):
         action, reason = self.policy.choose(self.game.observation_for(self.bot), options)
@@ -406,10 +593,14 @@ class Match:
     def public_lines(self, events, start=0):
         lines = []
         for i in range(start, len(events)):
-            if events[i]['type'] != 'effect_resolved':
-                lines.append(event_line(events[i], self.names, self.deck_names))
-                if i in self.bot_reasons:
-                    lines.append(self.bot_reasons[i])
+            ev = events[i]
+            if ev['type'] == 'effect_resolved':
+                continue
+            if ev['type'] == 'mulligan_penalty' and int(ev.get('count', 0) or 0) == 0:
+                continue
+            lines.append(event_line(ev, self.names, self.deck_names))
+            if i in self.bot_reasons:
+                lines.append(self.bot_reasons[i])
         return lines
 
     def advance(self):
@@ -497,14 +688,8 @@ class Match:
             keys.append('own/' + zone)
         return keys
 
-    def preview_attack_damage(self, action):
+    def _preview_art_for_sides(self, side, opp, src, tgt, art_idx):
         """Read-only expected Art damage preview (base + buffs + deterministic Art self-buffs + Color Weakness - shields)."""
-        side = self.game.players[self.human]
-        opp_id = 'B' if self.human == 'A' else 'A'
-        opp = self.game.players[opp_id]
-        src = action.get('source')
-        tgt = action.get('target')
-        art_idx = action.get('art_index', 0)
         attacker = side.zones.get(src)
         defender = opp.zones.get(tgt)
         if attacker is None or defender is None or art_idx >= len(attacker.arts):
@@ -566,7 +751,7 @@ class Match:
                 if opp.hand:
                     art_self_bonus += 10 * len(opp.hand)
                     art_self_label = f'{len(opp.hand)} opp hand'
-            elif eid in ('hSD01-013.art.1', 'hSD01-011.art.1', 'hBP09-083.art.1', 'hBP07-028.art.1', 'hBP09-035.art.1'):
+            elif eid in ('hSD01-013.art.1', 'hSD01-011.art.1', 'hBP09-083.art.1', 'hBP07-028.art.1', 'hBP09-035.art.1', 'hBP10-051.art.1'):
                 has_random = True
 
         total = max(0, base + weak_bonus + stage_mod + art_self_bonus)
@@ -581,6 +766,12 @@ class Match:
             parts.append(f'+{weak_bonus} weak')
         breakdown = ' '.join(parts) + f' = {total}' + ('~' if has_random else '')
         return base, total, weak_bonus, has_random, breakdown
+
+    def preview_attack_damage(self, action):
+        side = self.game.players[self.human]
+        opp_id = 'B' if self.human == 'A' else 'A'
+        opp = self.game.players[opp_id]
+        return self._preview_art_for_sides(side, opp, action.get('source'), action.get('target'), action.get('art_index', 0))
 
     def button(self,label,cmd,number='',cards=()):
         akind = cmd[1].get('step', cmd[1]['type']) if cmd[0] == 'action' else cmd[0]
@@ -608,7 +799,7 @@ class Match:
 
     def label(self,a):
         kind=a.get('step',a['type'])
-        number=a.get('card_number') or self.ids.get(a.get('card_id'),'')
+        number=a.get('card_number') or self.ids.get(a.get('card_id'),'') or self.ids.get(a.get('cheer_id'),'')
         name=self.names.get(number,number)
         if kind=='choose_first':
             return ('Play first' if a['first_player_id']==self.human else f'Let {self.deck_names[self.bot]} play first'),''
@@ -744,6 +935,9 @@ class Match:
                         self.drop_actions.append(action)
         mode=self.draft['mode'] if self.draft else pending.get('step','')
         picker=mode if mode in ('take','bottom','search','look_power','replace_power','paint','green_cheer') and self.legal else ''
+        if picker == 'look_power' and not self.draft:
+            # Show the full Holo Power pile so the player can inspect non-eligible cards (dimmed) too.
+            inspected = [c.number for c in self.game.players[self.human].holopower]
         title=self.names.get(pending.get('effect_id','').split('.')[0],'Choose a card')
         ordered=[]
         if picker=='bottom':
@@ -759,8 +953,8 @@ class Match:
                     reason=v['end_reason'] or '',botSteps=self.bot_steps,prompt=prompt,options=self.buttons,
                     effectBannerCard=banner_card,effectBannerText=banner_text,cheerTransfer=cheer_transfer,
                     boardEvents=list(self.board_events),revealedCheer=revealed_cheer,
-                    human=side_view(v['players'][self.human], self.game.players[self.human], self.names),
-                    bot=side_view(v['players'][self.bot], self.game.players[self.bot], self.names),
+                    human=side_view(v['players'][self.human], self.game.players[self.human], self.names, self.game, self._preview_art_for_sides),
+                    bot=side_view(v['players'][self.bot], self.game.players[self.bot], self.names, self.game, self._preview_art_for_sides),
                     log=self.public_lines(v['public_events'])[-50:])
 
     def build_effect_banner(self, pending, revealed_cheer):
@@ -820,6 +1014,7 @@ class Match:
                 ('hBP05-074.ability.1', 'replace_power'): f'{cname} — Choose 1 hand card to return to the bottom of your deck',
                 # Batch 2 (Raden / Vivi / Lamy / Mio) crystal-clear action prompts
                 ('hBP10-046.art.1', 'green_target'): f'{cname} (Art) — Click glowing Raden to archive 1 Holo Power & search 2 #ReGLOSS Debut (or Skip)',
+                ('hBP10-046.art.1', 'search'): f'{cname} (Art) — Search Deck for up to 2 #ReGLOSS Debut Holomem to deploy',
                 ('hBP10-048.collab', 'green_target'): f'{cname} (Collab) — Click Collab Raden to archive 1 Holo Power & attach top Cheer (or Skip)',
                 ('hBP10-049.art.1', 'swap'): f'{cname} (Art) — Click 1 opponent Holomem to deal 30 special damage',
                 ('hBP10-050.bloom', 'replace_power'): f'{cname} (Bloom) — Choose 1 card from hand to place into Holo Power',
@@ -846,7 +1041,8 @@ class Match:
                 ('hBP07-023.collab', 'paint'): f'{cname} (Collab) — Look at top 3 of Deck: choose 1 card to add to hand (then order rest on top)',
                 ('hBP07-028.collab', 'paint'): f'{cname} (Collab) — Look at top 2 of Deck: choose 1 card to add to hand (other stays on top)',
                 ('hBP07-106.collab', 'paint'): f'{cname} (Hatotaurus) — Return 1 Holomem from Archive to hand',
-                ('hBP08-009.collab', 'look_power'): f'{cname} (Collab) — Optional: Reveal 1 Support from Holo Power to hand (top Deck → Holo Power)',
+                ('hBP08-009.collab', 'look_power'): f'{cname} (Collab) — Look at Holo Power: reveal 1 Support to hand (top Deck → Holo Power) or Skip',
+                ('hBP10-047.collab', 'look_power'): f'{cname} (Collab) — Look at Holo Power: reveal 1 #Culture Support to hand & shuffle Holo Power (or Skip)',
                 ('hBP08-010.bloom', 'search'): f'{cname} (Bloom) — Search your Deck for 1 Bloom&Gloom or GuyRyS',
                 ('hBP10-018.collab', 'look_power'): f'{cname} (Collab) — Choose 2 cards from Holo Power to add to hand (hidden)',
                 ('hBP07-091.ability.1', 'paint'): f'{cname} — Return 1 Holomem from Archive to hand',
@@ -872,11 +1068,46 @@ class Match:
                 ('hBP01-104.ability.1', 'search'): f'{cname} — Search 1 Debut Holomem to deploy to your stage',
                 ('hBP05-074.ability.1', 'search'): f'{cname} — Search 1–2 unlimited-copy Debut Holomem to deploy',
             }
+            fx_frame = (self.game.effects.frame if self.game.effects else {}) or {}
             if (eid, step) == ('hBP09-035.art.1', 'green_target'):
                 has_skip = any(a.get('card_id') is None and not a.get('zone') for a in self.legal)
                 if has_skip:
                     return card_id, f'{cname} (Art) — Optional: Click glowing Mio to archive top 2 Deck cards (+30 Arts per Support) or Skip'
                 return card_id, f'{cname} (Art) — Click 1 Holomem to receive +30 Arts per archived Support'
+            if (eid, step) == ('hBP08-092.ability.1', 'search'):
+                step_txt = 'Step 2/2: Choose 1 Mococo Abyssgard to hand' if fx_frame.get('phase') == 'mococo' else 'Step 1/2: Choose 1 Fuwawa Abyssgard to hand'
+                return card_id, f'{cname} — {step_txt}'
+            if (eid, step) == ('hBP08-034.collab', 'search'):
+                step_txt = 'Step 2/2: Deploy 1 Debut Mococo Abyssgard to Back' if fx_frame.get('phase') == 'mococo' else 'Step 1/2: Deploy 1 Debut Fuwawa Abyssgard to Back'
+                return card_id, f'{cname} (Collab) — {step_txt}'
+            if (eid, step) == ('hBP09-095.ability.1', 'swap'):
+                kanpai_cnt = sum(1 for c in self.game.players[self.human].archive if c.has_name('君に乾杯'))
+                dmg = 40 if kanpai_cnt >= 2 else 10
+                return card_id, f'{cname} — Click opponent Center or Collab to deal {dmg} special damage ({kanpai_cnt}/2 Cheers to You in Archive)'
+            if (eid, step) == ('hBP09-081.art.1', 'paint'):
+                if fx_frame.get('phase') == 'c2':
+                    return card_id, f'{cname} (Art) — Step 2/2 (Mandatory): Choose 2nd attached Cheer to archive for 40 special dmg'
+                return card_id, f'{cname} (Art) — Step 1/2 (Optional): Choose 1st of 2 attached Cheers to archive for 40 special dmg (or Skip)'
+            if (eid, step) == ('hBP09-035.bloom', 'replace_power'):
+                idx_num = int(fx_frame.get('put_idx', 0) or 0) + 1
+                tot_num = int(fx_frame.get('put_total', 2) or 2)
+                pos_hint = 'VERY TOP of Deck' if idx_num == 1 else '2nd from top of Deck'
+                return card_id, f'{cname} (Bloom) — Step {idx_num}/{tot_num}: Choose a hand card for {pos_hint}'
+            if (eid, step) == ('hBP09-078.collab', 'replace_power'):
+                if fx_frame.get('phase') == 'disc2':
+                    return card_id, f'{cname} (Collab) — Step 2/2: Not #Lamy\'s Sake — archive 1 more card from hand'
+                return card_id, f'{cname} (Collab) — Step 1/2: Archive 1 card from hand (if not #Lamy\'s Sake, archive 1 more)'
+            if (eid, step) == ('hBP10-051.art.1', 'green_target'):
+                if int(fx_frame.get('hp_archived', 0) or 0) >= 1:
+                    return card_id, f'{cname} (Art) — Optional 2nd archive: click Raden to archive 1 more Holo Power for +100 total Arts (or Skip)'
+                return card_id, f'{cname} (Art) — Click Raden to archive 1 Holo Power for +50 Arts (or Skip)'
+            if (eid, step) == ('hBP10-052.art.1', 'swap'):
+                t_lbl = 'Target 2/2' if fx_frame.get('phase') == 't2' else 'Target 1/2'
+                return card_id, f'{cname} (Art) — {t_lbl}: Click an opponent non-Debut Holomem to deal 100 special damage'
+            if (eid, step) == ('hBP10-004.oshi', 'paint'):
+                has_052 = any(a.get('card_number') == 'hBP10-052' for a in self.legal)
+                extra = ' (2nd Raden hBP10-052 also auto-returns to hand!)' if has_052 else ''
+                return card_id, f'{cname} (Oshi Skill) — Choose 1 of the 3 archived Holo Power cards to add to hand{extra}'
             if (eid, step) in specific:
                 return card_id, specific[(eid, step)]
             step_desc = {
@@ -887,6 +1118,8 @@ class Match:
                 'roll': 'Roll the die or Skip',
                 'move_back': 'Move Collab Holomem to Back or Stay',
                 'recover_cheer': 'Choose a Cheer & target Holomem',
+                'look_and_order': 'Inspect cards and choose their order',
+                'search': 'Search your Deck for an eligible card',
             }.get(step, f'Resolve {words(step)}')
             return card_id, f'{cname} ({trig_lbl}) — {step_desc}'
 
@@ -988,7 +1221,39 @@ class Match:
                 allowedTargets=sorted(row['allowedTargets']),
             ))
 
-        return dict(title=title, triggerCard=trigger_card, canSkip=can_skip, maxTotal=max_total,
+        subtitle = ''
+        fx = self.game.effects
+        fx_frame = (fx.frame if fx else {}) or {}
+        if trig == 'art' and fx_frame.get('attack'):
+            atk = fx_frame['attack']
+            opp_id = 'B' if self.human == 'A' else 'A'
+            opp_side = self.game.players[opp_id]
+            atk_zone = atk.get('source', '')
+            tgt_zone = atk.get('target', '')
+            art_i = int(atk.get('art_index', 0) or 0)
+            attacker = side.zones.get(atk_zone)
+            defender = opp_side.zones.get(tgt_zone)
+            tgt_label = f'Opponent {tgt_zone}'
+            if attacker is not None and defender is not None and art_i in attacker.arts:
+                base_with_adv = art_damage(attacker.arts[art_i], defender)
+                locked_extra = int(fx_frame.get('extra_damage', 0) or 0)
+                stage_mod = fx.compute_attack_modifier(self.game, side, atk_zone, opp_side, tgt_zone, art_i) if fx else 0
+                total_dmg = max(0, base_with_adv + locked_extra + stage_mod)
+                bonus_note = ' (Cheer bonus already locked in)' if eid == 'hBP08-039.art.1' else ''
+                subtitle = f'Attacking {tgt_label} for {total_dmg} dmg{bonus_note} — Resolve Art effect before damage'
+            else:
+                subtitle = f'Attacking {tgt_label} — Resolve Art effect before damage'
+        elif eid == 'hBP09-093.ability.1':
+            if fx_frame.get('phase') == 'move2':
+                subtitle = 'Move 2/2 — Optional: transfer 1 more Cheer (or Skip)'
+            else:
+                subtitle = 'Move 1/2 — Transfer 1 Cheer (you can move a 2nd Cheer to another target next)'
+        else:
+            _, banner_txt = self.build_effect_banner(pending, '')
+            if banner_txt:
+                subtitle = banner_txt
+
+        return dict(title=title, subtitle=subtitle, triggerCard=trigger_card, canSkip=can_skip, maxTotal=max_total,
                     targets=targets, sources=sources)
 
     def batch_reattach(self, version, target, moves):

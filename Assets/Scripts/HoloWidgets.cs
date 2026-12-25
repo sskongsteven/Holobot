@@ -252,6 +252,12 @@ namespace Holobot
         public Image damagePreviewBg;
         public TextMeshProUGUI damagePreviewLabel;
 
+        // Top-Left Temporary +ATK Buff / Status Micro-Badges (+30 ATK, LOCKED, OSHI USED, SP USED)
+        public Image atkBuffBadgeBg;
+        public TextMeshProUGUI atkBuffBadgeText;
+        public Image statusMicroBadgeBg;
+        public TextMeshProUGUI statusMicroBadgeText;
+
         public RectTransform statCapsule;
         public RectTransform cheerChipRow;
         public readonly List<GameObject> cheerChipRoots = new List<GameObject>();
@@ -480,6 +486,35 @@ namespace Holobot
             HoloTheme.Stretch(view.damagePreviewLabel.rectTransform, 4f, 0f, 4f, 0f);
             view.damagePreviewBg.gameObject.SetActive(false);
 
+            // Top-Left +ATK / Oshi Used / SP Used micro-badges (upright, unobtrusive)
+            view.atkBuffBadgeBg = theme.CreateImage("AtkBuffBadge", rt, theme.ButtonCapsule,
+                HoloTheme.Hex("#D97706"), true, false);
+            view.atkBuffBadgeBg.rectTransform.anchorMin = new Vector2(0f, 1f);
+            view.atkBuffBadgeBg.rectTransform.anchorMax = new Vector2(0f, 1f);
+            view.atkBuffBadgeBg.rectTransform.pivot = new Vector2(0f, 1f);
+            view.atkBuffBadgeBg.rectTransform.anchoredPosition = new Vector2(-5f, -14f);
+            view.atkBuffBadgeBg.rectTransform.sizeDelta = new Vector2(56f, 17f);
+            var atkRim = theme.CreateImage("Rim", view.atkBuffBadgeBg.transform, theme.ButtonCapsuleRim, new Color(1f, 1f, 1f, 0.8f), true, false);
+            HoloTheme.Stretch(atkRim.rectTransform);
+            view.atkBuffBadgeText = theme.CreateText("Txt", view.atkBuffBadgeBg.transform, "+30 ATK", 9.5f,
+                Color.white, FontStyles.Bold, TextAlignmentOptions.Center, false);
+            HoloTheme.Stretch(view.atkBuffBadgeText.rectTransform, 3f, 0f, 3f, 0f);
+            view.atkBuffBadgeBg.gameObject.SetActive(false);
+
+            view.statusMicroBadgeBg = theme.CreateImage("StatusMicroBadge", rt, theme.ButtonCapsule,
+                HoloTheme.Hex("#475569"), true, false);
+            view.statusMicroBadgeBg.rectTransform.anchorMin = new Vector2(0f, 1f);
+            view.statusMicroBadgeBg.rectTransform.anchorMax = new Vector2(0f, 1f);
+            view.statusMicroBadgeBg.rectTransform.pivot = new Vector2(0f, 1f);
+            view.statusMicroBadgeBg.rectTransform.anchoredPosition = new Vector2(-5f, -34f);
+            view.statusMicroBadgeBg.rectTransform.sizeDelta = new Vector2(58f, 17f);
+            var stRim = theme.CreateImage("Rim", view.statusMicroBadgeBg.transform, theme.ButtonCapsuleRim, new Color(1f, 1f, 1f, 0.72f), true, false);
+            HoloTheme.Stretch(stRim.rectTransform);
+            view.statusMicroBadgeText = theme.CreateText("Txt", view.statusMicroBadgeBg.transform, "SP USED", 9.2f,
+                Color.white, FontStyles.Bold, TextAlignmentOptions.Center, false);
+            HoloTheme.Stretch(view.statusMicroBadgeText.rectTransform, 3f, 0f, 3f, 0f);
+            view.statusMicroBadgeBg.gameObject.SetActive(false);
+
             return view;
         }
 
@@ -487,7 +522,9 @@ namespace Holobot
             int remainingHp, int maxHp, List<AttachedCheer> cheers, Func<string, Sprite> colourIconResolver,
             Func<string, Sprite> cardSpriteResolver, CardFocusState focusState, bool canClick, bool isDropTarget,
             bool isDimmed = false, SupportAttachmentInfo[] supportAtts = null,
-            string dmgPreviewText = null, bool dmgPreviewLethal = false)
+            string dmgPreviewText = null, bool dmgPreviewLethal = false,
+            int attackBonus = 0, bool lockedRest = false, bool chickenArmed = false,
+            bool oshiUsed = false, bool spUsed = false)
         {
             occupied = isOccupied;
             rested = isOccupied && isRested;
@@ -520,6 +557,8 @@ namespace Holobot
                 statCapsule.gameObject.SetActive(false);
                 for (int i = 0; i < supportBadgeBgs.Count; i++) supportBadgeBgs[i].gameObject.SetActive(false);
                 if (damagePreviewBg != null) damagePreviewBg.gameObject.SetActive(false);
+                if (atkBuffBadgeBg != null) atkBuffBadgeBg.gameObject.SetActive(false);
+                if (statusMicroBadgeBg != null) statusMicroBadgeBg.gameObject.SetActive(false);
                 return;
             }
 
@@ -591,6 +630,43 @@ namespace Holobot
             }
             for (; bIdx < supportBadgeBgs.Count; bIdx++)
                 supportBadgeBgs[bIdx].gameObject.SetActive(false);
+
+            // Top-left +ATK buff / status badges (and Oshi Skill / SP Used indicators on Oshi slot)
+            if (atkBuffBadgeBg != null && statusMicroBadgeBg != null)
+            {
+                if (isOshi)
+                {
+                    atkBuffBadgeBg.gameObject.SetActive(oshiUsed);
+                    if (oshiUsed)
+                    {
+                        atkBuffBadgeBg.color = HoloTheme.Hex("#475569");
+                        atkBuffBadgeText.text = "OSHI ✓";
+                    }
+                    statusMicroBadgeBg.gameObject.SetActive(spUsed);
+                    if (spUsed)
+                    {
+                        statusMicroBadgeBg.color = HoloTheme.Hex("#7C3AED");
+                        statusMicroBadgeText.text = "SP USED";
+                    }
+                }
+                else
+                {
+                    bool hasAtk = attackBonus != 0;
+                    atkBuffBadgeBg.gameObject.SetActive(hasAtk);
+                    if (hasAtk)
+                    {
+                        atkBuffBadgeBg.color = attackBonus > 0 ? HoloTheme.Hex("#D97706") : HoloTheme.Hex("#DC2626");
+                        atkBuffBadgeText.text = (attackBonus > 0 ? "+" : "") + attackBonus + " ATK";
+                    }
+                    bool hasStatus = lockedRest || chickenArmed;
+                    statusMicroBadgeBg.gameObject.SetActive(hasStatus);
+                    if (hasStatus)
+                    {
+                        statusMicroBadgeBg.color = lockedRest ? HoloTheme.Hex("#B91C1C") : HoloTheme.Hex("#0369A1");
+                        statusMicroBadgeText.text = lockedRest ? "NO UNREST" : "ARMED";
+                    }
+                }
+            }
 
             // Live Pre-Attack Damage Preview Pill
             bool showDmgPrev = !string.IsNullOrEmpty(dmgPreviewText);
