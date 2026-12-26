@@ -314,6 +314,7 @@ def _giriwaru_resolve(effects: Effects, game) -> None:
     opp = game.passive_player
     both = len(side.life) <= 3
     side.shuffle_hand_into_deck()
+    game._event('deck_reset_shuffle', player_id=side.player_id, include_archive=False, both=both)
     effects.draw(game, 4)
     if both:
         opp.shuffle_hand_into_deck()

@@ -1219,6 +1219,7 @@ def _vivi_sp_resolve(effects: Effects, game) -> None:
     side = game.active_player
     center = side.zones.get('Center')
     if center is not None and center.level == 2 and center.has_name(VIVI):
+        game._event('deck_reset_shuffle', player_id=side.player_id, include_archive=True, both=True)
         for p in (side, game.passive_player):
             to_deck = list(p.hand)
             p.hand.clear()

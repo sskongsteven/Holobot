@@ -135,6 +135,11 @@ class Effects:
         card = side.zones.get(zone)
         if card is None or art_index not in card.arts:
             return ''
+        # hBP03-037 Mococo Debut Art 1: costs 0 Cheer if Center is <Fuwawa Abyssgard>
+        if card.number == 'hBP03-037' and art_index == 0:
+            center = side.zones.get('Center')
+            if center is not None and center.has_name('フワワ・アビスガード'):
+                return ''
         cost = card.arts[art_index].get('cost', '')
         delta_n = 0
         # hBP09-070 Kikirara Vivi 2nd Gift ([Center] only): opp hand >= 7 -> Colorless -2
@@ -360,12 +365,15 @@ class Effects:
                 if spec and spec.on_ko:
                     spec.on_ko(self, game, owner_side, zone, host)
 
-    def archive_holopower(self, game, side, count: int) -> list:
+    def archive_holopower(self, game, side, count: int, *, emit_event: bool = True) -> list:
         """Archive `count` cards from `side.holopower` and queue hBP10-052 Gift if archived on owner's turn."""
         if len(side.holopower) < count:
             raise ValueError('Insufficient holo Power')
         spent = [side.holopower.pop() for _ in range(count)]
         side.archive_cards(spent)
+        if emit_event and spent:
+            game._event('holopower_archived', player_id=side.player_id,
+                        cards=[c.number for c in spent], count=len(spent))
         if side is game.active_player:
             for c in spent:
                 if c.number == 'hBP10-052':
@@ -381,7 +389,8 @@ class Effects:
             side = game.players[pid]
             if card in side.archive:
                 side.take_into_hand(side.archive, card)
-                game._event('revealed_to_hand', player_id=pid, card_number=card.number)
+                game._event('revealed_to_hand', player_id=pid, card_number=card.number,
+                            reason='holopower_gift')
 
     def on_performance_start(self, game) -> None:
         """Execute start-of-Performance triggers (e.g. hBP10-095 Chicken Warming Venue)."""
@@ -680,7 +689,7 @@ class Effects:
     def pay_skill(self, game, eid):
         side = game.active_player
         skill = next((k for k in side.oshi.skills if k['effect_id'] == eid))
-        spent_cards = self.archive_holopower(game, side, skill['cost'])
+        spent_cards = self.archive_holopower(game, side, skill['cost'], emit_event=False)
         self.last_paid_holopower_cards = list(spent_cards)
         spent = [c.number for c in spent_cards]
         if skill.get('stageSkill'):

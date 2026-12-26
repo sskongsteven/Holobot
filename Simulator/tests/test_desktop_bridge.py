@@ -399,3 +399,35 @@ class DesktopTests(unittest.TestCase):
         self.assertIn('Let Sora play first',[o['label'] for o in state['options']])
         for seed in (42,46):
             with self.subTest(seed=seed): self.compare_match(seed,paced=True,human='B')
+
+    def test_pass4_effective_cost_events_and_clean_prompts(self):
+        """Verify Pass 4 fixes: hBP03-037 Free live cost, holopower_archived & deck_reset_shuffle logs, clean prompts."""
+        from desktop_bridge import event_line
+        m = Match(42, self.names, paced=True, human='A', policy='heuristic',
+                  human_deck='fuwamoco', bot_deck='raden')
+        side_a = m.game.players['A']
+        fuwawa = next(c for c in side_a.deck + side_a.hand + list(side_a.zones.values())
+                      if c and c.has_name('フワワ・アビスガード'))
+        mococo037 = next(c for c in side_a.deck + side_a.hand + list(side_a.zones.values())
+                         if c and c.number == 'hBP03-037')
+        side_a.zones['Center'] = fuwawa
+        side_a.zones['Back1'] = mococo037
+        fuwawa.flipUp()
+        mococo037.flipUp()
+        self.assertEqual(m.game.effects.effective_art_cost(m.game, side_a, 'Back1', 0), '')
+        snap = m.snapshot()
+        b1 = next(s for s in snap['human']['slots'] if s['zone'] == 'Back1')
+        self.assertEqual(b1['liveArts'][0]['effectiveCost'], 'Free')
+        self.assertTrue(b1['liveArts'][0]['costModified'])
+        self.assertEqual(b1['liveArts'][0]['damageBreakdown'], '')
+
+        dn = {'A': 'Raden', 'B': 'Vivi'}
+        self.assertIn('archived 2 Holo Power', event_line(
+            {'type': 'holopower_archived', 'player_id': 'A', 'cards': ['hBP10-046', 'hBP10-052'], 'count': 2},
+            self.names, dn))
+        self.assertIn('Gift from Holo Power', event_line(
+            {'type': 'revealed_to_hand', 'player_id': 'A', 'card_number': 'hBP10-052', 'reason': 'holopower_gift'},
+            self.names, dn))
+        self.assertIn('hands and Archives', event_line(
+            {'type': 'deck_reset_shuffle', 'player_id': 'B', 'include_archive': True, 'both': True},
+            self.names, dn))

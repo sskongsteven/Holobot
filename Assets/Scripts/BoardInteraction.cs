@@ -813,8 +813,9 @@ namespace Holobot
             dialog.pivot = new Vector2(0.5f, 0.5f);
             dialog.sizeDelta = new Vector2(720f, 680f);
 
-            var topBar = theme.CreateImage("SkyAccentTop", dialog, theme.Pill, HoloTheme.SkyPrimary, true, false);
-            HoloTheme.PlaceTopLeft(topBar.rectTransform, 20f, 8f, 68f, 4f);
+            var topBar = theme.CreateImage("SkyAccentTop", dialog, null,
+                new Color(HoloTheme.SkyPrimary.r, HoloTheme.SkyPrimary.g, HoloTheme.SkyPrimary.b, 0.72f), false, false);
+            HoloTheme.PlaceTopLeft(topBar.rectTransform, 22f, 10f, 676f, 3f);
 
             searchTitleLabel = theme.CreateText("PickerTitle", dialog, "Choose a card", 21f, HoloTheme.InkPrimary,
                 FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
@@ -853,8 +854,13 @@ namespace Holobot
             sr.scrollSensitivity = 42f;
             sr.movementType = ScrollRect.MovementType.Clamped;
 
+            var searchHint = theme.CreateText("SearchInspectHint", dialog,
+                "Hover to preview  ·  Right-click any card to inspect", 11.2f, HoloTheme.InkSecondary,
+                FontStyles.Italic, TextAlignmentOptions.MidlineLeft, false);
+            HoloTheme.PlaceTopLeft(searchHint.rectTransform, 22f, 610f, 320f, 24f);
+
             searchFooterRoot = HoloTheme.CreateRect("FooterControls", dialog);
-            HoloTheme.PlaceTopLeft(searchFooterRoot, 22f, 576f, 676f, 92f);
+            HoloTheme.PlaceTopLeft(searchFooterRoot, 340f, 576f, 358f, 92f);
             var footerLayout = searchFooterRoot.gameObject.AddComponent<HorizontalLayoutGroup>();
             footerLayout.spacing = 12f;
             footerLayout.childAlignment = TextAnchor.MiddleRight;
@@ -1800,13 +1806,42 @@ namespace Holobot
                 var cardless = Enumerable.Range(0, state.options.Length)
                     .Where(i => string.IsNullOrEmpty(state.options[i].phaseEnd) &&
                                 (state.options[i].cards == null || state.options[i].cards.Length == 0))
-                    .ToArray();
+                    .ToList();
 
-                for (int c = 0; c < cardless.Length; c++)
+                // Optional 1-target self-cost effects (e.g. Mio mill top 1/2, Raden archive 1/3 HP, Hatotaurus bounce):
+                // surface a crisp primary Confirm button right next to Skip on the midline (stage card still glows & works!).
+                string selfConfirmLabel = null;
+                int selfConfirmIdx = -1;
+                if (cardless.Count == 1 && state.options.Length == 2)
+                {
+                    int skipIdx = cardless[0];
+                    int otherIdx = skipIdx == 0 ? 1 : 0;
+                    Choice otherOpt = state.options[otherIdx];
+                    Choice skipOpt = state.options[skipIdx];
+                    if (InferActionKind(otherOpt) == "green_target" &&
+                        skipOpt.label != null && skipOpt.label.IndexOf("Skip", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                        otherOpt.cards != null && otherOpt.cards.Length == 1 &&
+                        otherOpt.cards[0].StartsWith("own/", StringComparison.Ordinal))
+                    {
+                        selfConfirmIdx = otherIdx;
+                        string bTxt = state.effectBannerText ?? "";
+                        if (bTxt.IndexOf("archive 3 Holo Power", StringComparison.OrdinalIgnoreCase) >= 0) selfConfirmLabel = "Archive 3 HP";
+                        else if (bTxt.IndexOf("archive 1 more Holo Power", StringComparison.OrdinalIgnoreCase) >= 0) selfConfirmLabel = "Archive 2nd HP";
+                        else if (bTxt.IndexOf("archive 1 Holo Power", StringComparison.OrdinalIgnoreCase) >= 0) selfConfirmLabel = "Archive 1 HP";
+                        else if (bTxt.IndexOf("archive top 2", StringComparison.OrdinalIgnoreCase) >= 0) selfConfirmLabel = "Mill Top 2";
+                        else if (bTxt.IndexOf("archive top Deck", StringComparison.OrdinalIgnoreCase) >= 0) selfConfirmLabel = "Mill Top 1";
+                        else if (bTxt.IndexOf("Hatotaurus", StringComparison.OrdinalIgnoreCase) >= 0) selfConfirmLabel = "Return Hatotaurus";
+                        else if (bTxt.IndexOf("Back Debut", StringComparison.OrdinalIgnoreCase) >= 0) selfConfirmLabel = null;
+                        else selfConfirmLabel = "Confirm";
+                        if (selfConfirmLabel != null) cardless.Insert(0, selfConfirmIdx);
+                    }
+                }
+
+                for (int c = 0; c < cardless.Count; c++)
                 {
                     int idx = cardless[c];
                     Choice opt = state.options[idx];
-                    string shortLbl = ShortGlobalLabel(opt);
+                    string shortLbl = (idx == selfConfirmIdx && selfConfirmLabel != null) ? selfConfirmLabel : ShortGlobalLabel(opt);
                     HoloButtonKind kind = opt.cancelSelection ? HoloButtonKind.Subtle :
                         (c == 0 && !opt.cancelSelection ? HoloButtonKind.PrimarySky : HoloButtonKind.Neutral);
 
@@ -1933,6 +1968,45 @@ namespace Holobot
                         displayCounts.Add(1);
                     }
                 }
+                // Sort deck search options cleanly by TCG order (Debut -> 1st -> 2nd -> Support, then HP)
+                if (state.picker == "search" && displayCards.Count > 1)
+                {
+                    var orderIdx = Enumerable.Range(0, displayCards.Count).ToList();
+                    orderIdx.Sort((a, b) =>
+                    {
+                        CardInfo ia, ib;
+                        catalog.TryGetValue(displayCards[a], out ia);
+                        catalog.TryGetValue(displayCards[b], out ib);
+                        int ra = SearchSortRank(ia);
+                        int rb = SearchSortRank(ib);
+                        if (ra != rb) return ra.CompareTo(rb);
+                        int hpa = ia != null ? ia.hp : 0;
+                        int hpb = ib != null ? ib.hp : 0;
+                        if (hpa != hpb) return hpa.CompareTo(hpb);
+                        return string.CompareOrdinal(displayCards[a], displayCards[b]);
+                    });
+                    var sortedCards = new List<string>(displayCards.Count);
+                    var sortedOpts = new List<int>(displayCards.Count);
+                    var sortedCnts = new List<int>(displayCards.Count);
+                    foreach (int idxS in orderIdx)
+                    {
+                        sortedCards.Add(displayCards[idxS]);
+                        sortedOpts.Add(displayOptIdx[idxS]);
+                        sortedCnts.Add(displayCounts[idxS]);
+                    }
+                    displayCards = sortedCards;
+                    displayOptIdx = sortedOpts;
+                    displayCounts = sortedCnts;
+                }
+            }
+
+            // Detect shared display names so multi-variant searches show Bloom Level / HP cleanly
+            var nameFreq = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < displayCards.Count; i++)
+            {
+                CardInfo ni;
+                string nm = catalog.TryGetValue(displayCards[i], out ni) ? (ni.display_name_en ?? "Card") : "Card";
+                nameFreq[nm] = (nameFreq.ContainsKey(nm) ? nameFreq[nm] : 0) + 1;
             }
 
             searchTitleLabel.text = string.IsNullOrEmpty(state.pickerTitle) ? "Choose a card" : state.pickerTitle;
@@ -1982,13 +2056,29 @@ namespace Holobot
 
                 CardInfo cInfo;
                 string cardName = catalog.TryGetValue(cid, out cInfo) ? cInfo.display_name_en : "Card";
+                string displayCaption = cardName;
+                if (cInfo != null && nameFreq.ContainsKey(cardName) && nameFreq[cardName] > 1)
+                {
+                    if (!string.IsNullOrEmpty(cInfo.bloom_level))
+                    {
+                        string bl = FormatBloomLevel(cInfo.bloom_level) + (cInfo.is_buzz ? " Buzz" : "");
+                        displayCaption = bl + (cInfo.hp > 0 ? (" · HP " + cInfo.hp) : "") + " (" + cInfo.card_id.Split('-').Last() + ")";
+                    }
+                    else
+                    {
+                        displayCaption = cardName + " (" + cInfo.card_id.Split('-').Last() + ")";
+                    }
+                }
                 string orderTag = (!string.IsNullOrEmpty(state.prompt) && state.prompt.Contains("TOP")) ? "Top · " : "Bottom · ";
-                string caption = order >= 0 ? (orderTag + (order + 1)) : (picked ? "✓ Selected" : cardName);
+                string caption = order >= 0 ? (orderTag + (order + 1)) : (picked ? "✓ Selected" : displayCaption);
                 Color captionCol = (picked || order >= 0) ? HoloTheme.InkPrimary :
                     (optionIdx >= 0 ? Color.white : HoloTheme.InkSecondary);
 
                 var lbl = theme.CreateText("Caption", cell, caption, 12f, captionCol,
                     FontStyles.Bold, TextAlignmentOptions.Center, false);
+                lbl.enableAutoSizing = true;
+                lbl.fontSizeMin = 9.5f;
+                lbl.fontSizeMax = 12f;
                 lbl.rectTransform.anchorMin = new Vector2(0f, 0f);
                 lbl.rectTransform.anchorMax = new Vector2(1f, 0f);
                 lbl.rectTransform.pivot = new Vector2(0.5f, 0f);
@@ -2037,6 +2127,23 @@ namespace Holobot
             }
         }
 
+        static int SearchSortRank(CardInfo info)
+        {
+            if (info == null) return 99;
+            if (string.Equals(info.card_type, "holomem", StringComparison.OrdinalIgnoreCase))
+            {
+                string bl = (info.bloom_level ?? "").ToLowerInvariant();
+                if (bl == "debut") return 1;
+                if (bl == "spot") return 2;
+                if (bl == "first" || bl == "1st") return info.is_buzz ? 4 : 3;
+                if (bl == "second" || bl == "2nd") return 5;
+                return 6;
+            }
+            if (string.Equals(info.card_type, "support", StringComparison.OrdinalIgnoreCase)) return 10;
+            if (string.Equals(info.card_type, "cheer", StringComparison.OrdinalIgnoreCase)) return 20;
+            return 30;
+        }
+
         // =========================================================================
         // Item 4: Single-Window Batch Cheer Transfer Modal (Mococo / Fuwawa / Sora)
         // =========================================================================
@@ -2054,8 +2161,9 @@ namespace Holobot
             dialog.pivot = new Vector2(0.5f, 0.5f);
             dialog.sizeDelta = new Vector2(730f, 628f);
 
-            var topBar = theme.CreateImage("SkyAccentTop", dialog, theme.Pill, HoloTheme.SkyPrimary, true, false);
-            HoloTheme.PlaceTopLeft(topBar.rectTransform, 22f, 12f, 72f, 5f);
+            var topBar = theme.CreateImage("SkyAccentTop", dialog, null,
+                new Color(HoloTheme.SkyPrimary.r, HoloTheme.SkyPrimary.g, HoloTheme.SkyPrimary.b, 0.72f), false, false);
+            HoloTheme.PlaceTopLeft(topBar.rectTransform, 22f, 10f, 696f, 3f);
 
             cheerTransferTriggerThumb = theme.CreateImage("TriggerCard", dialog, null, Color.white, false, false);
             cheerTransferTriggerThumb.preserveAspect = true;

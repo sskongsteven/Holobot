@@ -950,6 +950,10 @@ namespace Holobot
                 HoloButtonKind.Neutral, 11.8f);
             HoloTheme.PlaceTopLeft(logTogglePillBtn.GetComponent<RectTransform>(), 16f, 846f, 234f, 36f);
             logTogglePillBtn.label.alignment = TextAlignmentOptions.MidlineLeft;
+            logTogglePillBtn.label.enableAutoSizing = true;
+            logTogglePillBtn.label.fontSizeMin = 9.8f;
+            logTogglePillBtn.label.fontSizeMax = 11.8f;
+            logTogglePillBtn.label.overflowMode = TextOverflowModes.Truncate;
             logTogglePillBtn.onClick = () =>
             {
                 logDrawerOpen = !logDrawerOpen;
@@ -1226,8 +1230,9 @@ namespace Holobot
             dialog.pivot = new Vector2(0.5f, 0.5f);
             dialog.sizeDelta = new Vector2(740f, 620f);
 
-            var topBar = theme.CreateImage("SkyAccentTop", dialog, theme.Pill, HoloTheme.SkyPrimary, true, false);
-            HoloTheme.PlaceTopLeft(topBar.rectTransform, 22f, 8f, 68f, 4f);
+            var topBar = theme.CreateImage("SkyAccentTop", dialog, null,
+                new Color(HoloTheme.SkyPrimary.r, HoloTheme.SkyPrimary.g, HoloTheme.SkyPrimary.b, 0.72f), false, false);
+            HoloTheme.PlaceTopLeft(topBar.rectTransform, 22f, 10f, 696f, 3f);
 
             archiveModalTitle = theme.CreateText("ArchiveTitle", dialog, "Archive", 20f, HoloTheme.InkPrimary,
                 FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
@@ -2321,7 +2326,7 @@ namespace Holobot
             if (logTogglePillBtn != null)
             {
                 string latest = lines.Length > 0 ? lines[lines.Length - 1] : "Opening match";
-                if (latest.Length > 26) latest = latest.Substring(0, 24) + "…";
+                if (latest.Length > 26) latest = latest.Substring(0, 24).TrimEnd() + "…";
                 logTogglePillBtn.SetText("<color=#22C55E>●</color> " + latest + " ▸");
             }
 

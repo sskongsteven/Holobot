@@ -205,8 +205,13 @@ class HolobotNetV2Tests(unittest.TestCase):
             t1 = train_league(target_matches=8, run_dir=run_dir, workers=1, batch_matches=4, eval_every=0, league_every=4)
             self.assertEqual(t1.matches, 8)
             self.assertTrue((run_dir / 'league' / 'league_0000004.pt').is_file())
-            t2 = train_league(target_matches=12, run_dir=run_dir, workers=1, batch_matches=4, eval_every=0, league_every=4, resume=True)
+            t2 = train_league(
+                target_matches=12, run_dir=run_dir, workers=1, batch_matches=4,
+                eval_every=0, league_every=4, lr=1e-4, lr_horizon=8, lr_floor=0.20, ent_coef=0.005, resume=True,
+            )
             self.assertEqual(t2.matches, 12)
+            self.assertAlmostEqual(t2.ent_coef, 0.005)
+            self.assertAlmostEqual(t2.optimizer.param_groups[0]['lr'], 2e-5, places=7)
 
     def test_stdlib_ppo_v2_policy_matches_pytorch_transformer_across_full_match(self):
         from examples.ppo_v2_policy import DEFAULT_V2_NPZ, PPOV2Policy

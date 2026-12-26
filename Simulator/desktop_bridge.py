@@ -324,12 +324,24 @@ def event_line(e, names, deck_names=DECK_NAMES):
     if kind=='holopower_added':
         cnt = int(e.get('count', 1) or 1)
         return f"{who} placed {cnt} card{'s' if cnt != 1 else ''} from Deck into Holo Power."
+    if kind=='holopower_archived':
+        shown = ', '.join(names.get(n, n) for n in e.get('cards', ()))
+        cnt = int(e.get('count', len(e.get('cards', ()))) or 1)
+        return f"{who} archived {cnt} Holo Power ({shown})." if shown else f"{who} archived {cnt} Holo Power."
+    if kind=='deck_reset_shuffle':
+        if e.get('include_archive'):
+            return f"Both players shuffled their hands and Archives (Holomem/Supports) into Decks."
+        if e.get('both'):
+            return f"Both players shuffled their hands into Decks."
+        return f"{who} shuffled hand into Deck."
     if kind=='deck_to_hand_hidden':
         return f"{who} added {e['count']} card from Deck to hand."
     if kind=='cards_revealed':
         shown = ', '.join(names.get(n, n) for n in e.get('cards', ()))
         return f"{who} revealed {shown}."
     if kind=='revealed_to_hand':
+        if e.get('reason') == 'holopower_gift':
+            return f"{who} returned {card} from Archive to hand (Gift from Holo Power)."
         return f"{who} revealed and added {card} to hand."
     if kind=='hand_returned_to_deck_top':
         return f"{who} revealed {card} and placed it on top of Deck."
@@ -574,6 +586,11 @@ class Match:
             elif kind == 'deck_milled':
                 self.board_events.append(dict(kind='mill', source=actor + 'Deck',
                     target=actor + 'Archive', number=event.get('card_number', ''), damage=1))
+            elif kind == 'holopower_archived':
+                cards_list = event.get('cards') or ()
+                if cards_list:
+                    self.board_events.append(dict(kind='mill', source=actor + 'Power',
+                        target=actor + 'Archive', number=cards_list[-1], damage=len(cards_list)))
 
     def apply_bot_choice(self, options):
         action, reason = self.policy.choose(self.game.observation_for(self.bot), options)
@@ -755,6 +772,8 @@ class Match:
                 has_random = True
 
         total = max(0, base + weak_bonus + stage_mod + art_self_bonus)
+        if art_self_bonus == 0 and stage_mod == 0 and weak_bonus == 0 and not has_random:
+            return base, total, weak_bonus, has_random, ''
         parts = [f'{base} base']
         if art_self_bonus:
             parts.append(f'+{art_self_bonus} ({art_self_label})')
@@ -944,6 +963,8 @@ class Match:
             ids=[card['card_id'] for card in self.draft['action']['looked']]
             ordered=[ids.index(cid) for cid in self.draft['bottom']]
         banner_card, banner_text = self.build_effect_banner(pending, revealed_cheer)
+        if not self.draft and pending.get('effect_id') and banner_text:
+            prompt = banner_text
         cheer_transfer = self.build_cheer_transfer(pending)
         winner = v['winner']
         result_str = 'Draw' if winner == 'Draw' else (f'{self.deck_names[winner]} wins' if winner in self.deck_names else '')
@@ -1027,7 +1048,6 @@ class Match:
                 ('hBP09-093.ability.1', 'green_target'): f'{cname} — Click 1 Holomem to attach Cheer (or Skip)',
                 ('hBP09-109.perf_end', 'bloom'): f'{cname} (Make-up) — Optional extra Bloom on a #FLOW GLOW Holomem (or Skip)',
                 ('hBP04-043.art.1', 'swap'): f'{cname} (Art) — Click 1 opponent Holomem for 10 special damage (no Life loss)',
-                ('hBP09-083.art.1', 'swap'): f'{cname} (Art) — Click 1 opponent Holomem for special damage',
                 ('hBP03-088.ability.1', 'green_target'): f'{cname} — Choose 1 Back Holomem to move to Collab',
                 ('hBP07-106.collab', 'green_target'): f'{cname} (Hatotaurus) — Click Collab Mio to return Hatotaurus to deck top & recover Holomem (or Skip)',
                 ('hBP09-032.collab', 'replace_power'): f'{cname} (Collab) — Optional: reveal 1 Mascot/Fan to place on top of Deck (or Skip)',

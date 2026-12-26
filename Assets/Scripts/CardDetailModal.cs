@@ -56,8 +56,9 @@ namespace Holobot
             dialog.pivot = new Vector2(0.5f, 0.5f);
             dialog.sizeDelta = new Vector2(936f, 650f);
 
-            cardDetailTopAccent = theme.CreateImage("SkyAccentTop", dialog, theme.Pill, HoloTheme.SkyPrimary, true, false);
-            HoloTheme.PlaceTopLeft(cardDetailTopAccent.rectTransform, 24f, 8f, 76f, 4f);
+            cardDetailTopAccent = theme.CreateImage("SkyAccentTop", dialog, null,
+                new Color(HoloTheme.SkyPrimary.r, HoloTheme.SkyPrimary.g, HoloTheme.SkyPrimary.b, 0.72f), false, false);
+            HoloTheme.PlaceTopLeft(cardDetailTopAccent.rectTransform, 24f, 10f, 888f, 3f);
 
             cardDetailOwnerBadgeBg = theme.CreateImage("OwnerZoneBadge", dialog, theme.ButtonCapsule,
                 HoloTheme.SkyBadgeFill, true, false);
@@ -412,9 +413,21 @@ namespace Holobot
                 List<AttachedCheer> slotCheers = null;
                 if (!attached.TryGetValue(slot, out slotCheers))
                     slotCheers = AttachedCheer.Read(slot, catalog);
+                bool fwmcRedAsBlue = false;
+                if (state != null)
+                {
+                    Side ownerSide = isOwn ? state.human : state.bot;
+                    string dn = info.display_name_en ?? "";
+                    fwmcRedAsBlue = ownerSide != null && ownerSide.oshi == "hBP08-003" &&
+                        (dn.IndexOf("Fuwawa", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         dn.IndexOf("Mococo", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         dn.IndexOf("FUWAMOCO", StringComparison.OrdinalIgnoreCase) >= 0);
+                }
                 cardDetailCheerLabel.text = (slotCheers == null || slotCheers.Count == 0)
                     ? "Attached Cheer: None"
-                    : "Cheer: " + string.Join(" · ", slotCheers.Select(g => Title(g.ColorName) + " ×" + g.Count).ToArray());
+                    : "Cheer: " + string.Join(" · ", slotCheers.Select(g =>
+                        Title(g.ColorName) + " ×" + g.Count +
+                        (fwmcRedAsBlue && string.Equals(g.ColorName, "red", StringComparison.OrdinalIgnoreCase) ? " (also Blue)" : "")).ToArray());
 
                 int supCount = slot.supportAttachments != null ? slot.supportAttachments.Length : 0;
                 var statusParts = new List<string>();
@@ -491,9 +504,9 @@ namespace Holobot
             var fxHead = theme.CreateText("Head", fxCard.transform, "SKILLS & EFFECTS", 11f, HoloTheme.SkyDeep,
                 FontStyles.Bold, TextAlignmentOptions.MidlineLeft, false);
             var fxBody = theme.CreateText("Body", fxCard.transform, FormatCardSummaryForPreview(info.summary_en),
-                13.4f, HoloTheme.InkPrimary, FontStyles.Normal, TextAlignmentOptions.TopJustified, true);
-            fxBody.lineSpacing = 6f;
-            fxBody.paragraphSpacing = 9f;
+                13.4f, HoloTheme.InkPrimary, FontStyles.Normal, TextAlignmentOptions.TopLeft, true);
+            fxBody.lineSpacing = 5f;
+            fxBody.paragraphSpacing = 8f;
 
             // 2) ATTACHED TOOLS / MASCOTS / FANS (shown prominently with full justified descriptions & clickable enlarged view!)
             if (slot != null && slot.supportAttachments != null && slot.supportAttachments.Length > 0)
@@ -567,8 +580,8 @@ namespace Holobot
 
                     string rawSummary = attInfo != null ? attInfo.summary_en : "";
                     var attDescTxt = theme.CreateText("AttDesc", textCol, FormatCardSummaryForPreview(rawSummary),
-                        12.6f, HoloTheme.InkPrimary, FontStyles.Normal, TextAlignmentOptions.TopJustified, true);
-                    attDescTxt.lineSpacing = 5f;
+                        12.6f, HoloTheme.InkPrimary, FontStyles.Normal, TextAlignmentOptions.TopLeft, true);
+                    attDescTxt.lineSpacing = 4.5f;
                     attDescTxt.paragraphSpacing = 6f;
 
                     var zoomHint = theme.CreateText("ZoomHint", textCol, "Click to inspect full card ▸",

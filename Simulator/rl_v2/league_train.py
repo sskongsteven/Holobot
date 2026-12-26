@@ -637,6 +637,8 @@ def train_league(
     league_every: int = 8000,
     lr: float = 3e-4,
     lr_horizon: int = 2_000_000,
+    lr_floor: float = 0.33,
+    ent_coef: float | None = None,
     resume: bool = False,
     seed: int = 42,
     add_matches: int | None = None,
@@ -668,12 +670,15 @@ def train_league(
             prev_active_decks = tuple(trainer.active_decks)
         else:
             trainer = PPOTrainerV2(lr=lr, seed=seed, device=resolved_device)
+        if ent_coef is not None:
+            trainer.ent_coef = float(ent_coef)
         dev_desc = (
             f"{resolved_device} ({torch.cuda.get_device_name(resolved_device)})"
             if resolved_device.type == 'cuda' else str(resolved_device)
         )
         print(
-            f"[HolobotNet-v2] Learner device: {dev_desc} | Rollout workers: {workers} (CPU, priority={priority})",
+            f"[HolobotNet-v2] Learner device: {dev_desc} | Rollout workers: {workers} (CPU, priority={priority}) "
+            f"| batch={batch_matches} | ent_coef={trainer.ent_coef:g} | baseline={baseline_name}",
             flush=True,
         )
         if add_matches is not None and add_matches > 0:
@@ -725,9 +730,10 @@ def train_league(
                 cur_batch = min(batch_matches, target_matches - trainer.matches)
                 if cur_batch < 4:
                     cur_batch = 4
-                # Continuous-training LR schedule: decay smoothly over lr_horizon (not per short CLI stop) with 1/3 floor
+                # Continuous-training LR schedule: decay smoothly over lr_horizon down to lr * lr_floor
                 progress = min(1.0, trainer.matches / max(1, lr_horizon))
-                cur_lr = lr * (0.33 + 0.67 * 0.5 * (1.0 + np.cos(np.pi * progress)))
+                floor_frac = max(0.01, min(1.0, float(lr_floor)))
+                cur_lr = lr * (floor_frac + (1.0 - floor_frac) * 0.5 * (1.0 + np.cos(np.pi * progress)))
                 trainer.set_lr(float(cur_lr))
 
                 specs = scheduler.sample_rollout_specs(trainer.matches, cur_batch)
@@ -909,6 +915,10 @@ def main():
     p.add_argument('--league-every', type=int, default=8000)
     p.add_argument('--lr', type=float, default=3e-4)
     p.add_argument('--lr-horizon', type=int, default=2_000_000)
+    p.add_argument('--lr-floor', type=float, default=0.33,
+                   help='Minimum cosine LR fraction at lr_horizon (default 0.33)')
+    p.add_argument('--ent-coef', type=float, default=None,
+                   help='Optional PPO entropy coefficient override (e.g. 0.005 for late-stage polish)')
     p.add_argument('--data-dirs', type=Path, nargs='+', default=[DEFAULT_DATA_DIR],
                    help='One or more dataset directories (e.g. data/start01 data/expansion)')
     p.add_argument('--start01-ratio', type=float, default=None,
@@ -938,6 +948,8 @@ def main():
         league_every=args.league_every,
         lr=args.lr,
         lr_horizon=args.lr_horizon,
+        lr_floor=args.lr_floor,
+        ent_coef=args.ent_coef,
         resume=args.resume,
         seed=args.seed,
         add_matches=args.add_matches,
