@@ -263,6 +263,22 @@ class ExpansionDeckTests(unittest.TestCase):
         self.assertGreater(w_foc['raden'], 0.22)
         self.assertGreater(w_foc['lamy'], 0.11)  # strong decks still well-represented
 
+    def test_constructed_pfsp_pool_includes_stratified_historical_anchors(self):
+        import numpy as np
+        from rl_v2.league_train import PFSPLeagueScheduler
+
+        sched = PFSPLeagueScheduler(('fuwamoco', 'irys', 'lamy', 'mio', 'raden', 'vivi'), np.random.default_rng(7))
+        for i in range(1, 101):
+            sched.register_history(Path(f'league_{i * 8000:07d}.pt'), is_constructed=True)
+        pool = sched._active_pfsp_pool(is_constructed=True)
+        self.assertEqual(len(pool), 24)
+        # Last 18 are the newest snapshots (83..100); first 6 are stratified older anchors from mature history
+        names = [Path(p).name for p in pool]
+        self.assertEqual(names[-1], 'league_0800000.pt')
+        self.assertEqual(names[-18], 'league_0664000.pt')
+        self.assertTrue(all(int(n.split('_')[1].split('.')[0]) < 664000 for n in names[:6]))
+        self.assertTrue(all(int(n.split('_')[1].split('.')[0]) >= 328000 for n in names[:6]))
+
 
 if __name__ == '__main__':
     unittest.main()

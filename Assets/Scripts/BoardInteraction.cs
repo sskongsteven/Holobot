@@ -1880,9 +1880,14 @@ namespace Holobot
 
         void RefreshSearchModal()
         {
+            bool wasOpen = searchModalBackdrop.activeSelf;
             bool open = PickerOpen && !confirmReset && !deckModalOpen;
             searchModalBackdrop.SetActive(open);
-            if (!open) return;
+            if (!open)
+            {
+                if (wasOpen) ClearStaleCardHover();
+                return;
+            }
 
             bool draft = state.picker == "take" || state.picker == "bottom";
             bool bottom = state.picker == "bottom";

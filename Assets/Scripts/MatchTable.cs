@@ -629,6 +629,12 @@ namespace Holobot
             lastCardHoverTime = Time.realtimeSinceStartup;
         }
 
+        void ClearStaleCardHover()
+        {
+            cardHoverActive = false;
+            lastCardHoverTime = -10f;
+        }
+
         void MarkCardHoverExit()
         {
             cardHoverActive = false;
@@ -1221,7 +1227,7 @@ namespace Holobot
 
             var dismissBtn = backdrop.gameObject.AddComponent<Button>();
             dismissBtn.transition = Selectable.Transition.None;
-            dismissBtn.onClick.AddListener(() => { archive = ""; uiDirty = true; });
+            dismissBtn.onClick.AddListener(() => { archive = ""; ClearStaleCardHover(); uiDirty = true; });
 
             var dialog = theme.CreateFrostedPanel("ArchiveDialog", archiveModalBackdrop.transform,
                 HoloTheme.GlassModalTint, true, true);
@@ -1247,7 +1253,7 @@ namespace Holobot
 
             var closeBtn = HoloButton.Create(theme, "CloseArchiveBtn", dialog, "Close", HoloButtonKind.PrimarySky, 13.5f);
             HoloTheme.PlaceTopLeft(closeBtn.GetComponent<RectTransform>(), 616f, 18f, 102f, 34f);
-            closeBtn.onClick = () => { archive = ""; uiDirty = true; };
+            closeBtn.onClick = () => { archive = ""; ClearStaleCardHover(); uiDirty = true; };
 
             var viewport = HoloTheme.CreateRect("ArchiveViewport", dialog);
             HoloTheme.PlaceTopLeft(viewport, 20f, 76f, 700f, 524f);
@@ -1448,7 +1454,7 @@ namespace Holobot
 
             var closeBtn = HoloButton.Create(theme, "CloseDeckBtn", dialog, "Close (Esc)", HoloButtonKind.Neutral, 13f);
             HoloTheme.PlaceTopLeft(closeBtn.GetComponent<RectTransform>(), 1044f, 14f, 114f, 32f);
-            closeBtn.onClick = () => { deckModalOpen = false; uiDirty = true; };
+            closeBtn.onClick = () => { deckModalOpen = false; ClearStaleCardHover(); uiDirty = true; };
 
             // Deck selector tabs row
             deckTabsRoot = HoloTheme.CreateRect("DeckTabsRow", dialog);
@@ -1676,12 +1682,13 @@ namespace Holobot
             playerSeatWatermark.text = state.humanName;
 
             // Midline status capsule vs. Eye-Catching Forced-Effect Action Banner (Item 3)
+            bool modalBlocking = confirmReset || deckModalOpen || CardDetailOpen || !string.IsNullOrEmpty(archive);
             bool showRevealedCheer = !busy && !state.botPending && !state.gameOver && !PickerOpen && !CheerTransferOpen &&
-                                     !string.IsNullOrEmpty(state.revealedCheer);
+                                     !modalBlocking && !string.IsNullOrEmpty(state.revealedCheer);
             bool hasForcedBanner = !busy && !state.botPending && !state.gameOver && !PickerOpen && !CheerTransferOpen &&
-                                   !TargetModeActive && !string.IsNullOrEmpty(state.effectBannerText);
+                                   !modalBlocking && !TargetModeActive && !string.IsNullOrEmpty(state.effectBannerText);
             bool hasInlineGlobalBtns = !busy && !state.botPending && !state.gameOver && !PickerOpen && !CheerTransferOpen &&
-                                       !TargetModeActive && !confirmReset && !deckModalOpen && string.IsNullOrEmpty(archive) &&
+                                       !TargetModeActive && !modalBlocking &&
                                        state.options != null && state.options.Any(o => string.IsNullOrEmpty(o.phaseEnd) && (o.cards == null || o.cards.Length == 0));
             if (effectBannerRoot != null)
             {
@@ -2015,9 +2022,11 @@ namespace Holobot
                         }
                     }
                 }
+                Side archSide = archive == state.humanName ? state.human : state.bot;
+                string archOshi = archSide != null ? (archSide.oshi ?? "") : "";
                 var tagNotes = new List<string>();
-                if (sakeCnt > 0) tagNotes.Add("#Lamy's Sake Sup: " + sakeCnt);
-                if (cultureCnt > 0) tagNotes.Add("#Culture Sup: " + cultureCnt);
+                if (sakeCnt > 0 || archOshi == "hBP09-007") tagNotes.Add("#Lamy's Sake Sup: " + sakeCnt + (archOshi == "hBP09-007" ? "/5" : ""));
+                if (cultureCnt > 0 || archOshi == "hBP10-004") tagNotes.Add("#Culture Sup: " + cultureCnt + (archOshi == "hBP10-004" ? "/5" : ""));
                 if (adventCnt > 0) tagNotes.Add("#Advent: " + adventCnt);
                 if (promiseCnt > 0) tagNotes.Add("#Promise: " + promiseCnt);
                 if (flowGlowCnt > 0) tagNotes.Add("#FLOW GLOW: " + flowGlowCnt);
@@ -2265,10 +2274,11 @@ namespace Holobot
                 HoloTheme.Stretch(cardRim.rectTransform);
 
                 string artTitleRich = "Art " + (i + 1) + " · <color=#0284C7>" + art.printed_damage + "</color>";
-                if (liveArt != null && !string.IsNullOrEmpty(liveArt.damageBreakdown) && liveArt.previewDamage != liveArt.baseDamage)
+                if (liveArt != null && !string.IsNullOrEmpty(liveArt.damageBreakdown) &&
+                    (liveArt.previewDamage != liveArt.baseDamage || liveArt.hasRandomBonus))
                 {
-                    string arr = liveArt.previewDamage > liveArt.baseDamage ? "↑" : "↓";
-                    string cHex = liveArt.previewDamage > liveArt.baseDamage ? "#059669" : "#DC2626";
+                    string arr = liveArt.previewDamage > liveArt.baseDamage ? "↑" : (liveArt.previewDamage < liveArt.baseDamage ? "↓" : "");
+                    string cHex = liveArt.previewDamage > liveArt.baseDamage ? "#059669" : (liveArt.previewDamage < liveArt.baseDamage ? "#DC2626" : "#0284C7");
                     artTitleRich = "Art " + (i + 1) + " · <color=" + cHex + ">" + liveArt.previewDamage + (liveArt.hasRandomBonus ? "~" : "") + arr + "</color>";
                 }
                 var titleTxt = theme.CreateText("ArtTitle", cardBg.transform,
@@ -2278,8 +2288,10 @@ namespace Holobot
 
                 var costs = art.cost ?? new CostInfo[0];
                 int totalIcons = costs.Sum(c => c.amount);
+                string costCol = (liveArt != null && liveArt.costDelta > 0) ? "#DC2626" : "#059669";
+                string costArr = (liveArt != null && liveArt.costDelta > 0) ? " ↑" : ((liveArt != null && liveArt.costDelta < 0) ? " ↓" : "");
                 string costText = (liveArt != null && liveArt.costModified && !string.IsNullOrEmpty(liveArt.effectiveCost))
-                    ? ("<color=#059669>" + liveArt.effectiveCost + "</color>")
+                    ? ("<color=" + costCol + ">" + liveArt.effectiveCost + costArr + "</color>")
                     : (totalIcons == 0
                         ? "Free"
                         : string.Join(" + ", costs.Select(c => c.amount + " " + (c.color == "colorless" ? "Any" : Title(c.color))).ToArray()));
@@ -2385,9 +2397,14 @@ namespace Holobot
 
         void RefreshDeckListModal()
         {
+            bool wasOpen = deckModalBackdrop.activeSelf;
             bool show = deckModalOpen && state != null && state.decks != null && state.decks.Length > 0;
             deckModalBackdrop.SetActive(show);
-            if (!show) return;
+            if (!show)
+            {
+                if (wasOpen) ClearStaleCardHover();
+                return;
+            }
 
             if (string.IsNullOrEmpty(activeViewedDeckSlug) ||
                 Array.Find(state.decks, d => d.slug == activeViewedDeckSlug) == null)

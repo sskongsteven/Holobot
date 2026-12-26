@@ -431,3 +431,8 @@ class DesktopTests(unittest.TestCase):
         self.assertIn('hands and Archives', event_line(
             {'type': 'deck_reset_shuffle', 'player_id': 'B', 'include_archive': True, 'both': True},
             self.names, dn))
+        self.assertEqual(event_line({'type': 'turn_started', 'player_id': 'A', 'turn': 4}, self.names, dn),
+                         'Turn 4 started (Raden).')
+        self.assertEqual(event_line({'type': 'main_completed', 'player_id': 'B', 'performance_skipped': False}, self.names, dn),
+                         'Vivi finished Main Step.')
+        self.assertEqual(b1['liveArts'][0]['costDelta'], -1)

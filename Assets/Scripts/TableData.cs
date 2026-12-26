@@ -23,7 +23,7 @@ namespace Holobot
     [Serializable] public class SupportAttachmentInfo { public string number, subtype, name; }
     [Serializable] public class LiveArtInfo
     {
-        public int artIndex, baseDamage, previewDamage, weaknessBonus;
+        public int artIndex, baseDamage, previewDamage, weaknessBonus, costDelta;
         public bool hasRandomBonus, costModified;
         public string damageBreakdown, effectiveCost;
     }

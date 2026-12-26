@@ -347,7 +347,17 @@ class PFSPLeagueScheduler:
     def _active_pfsp_pool(self, is_constructed: bool) -> list[str]:
         if is_constructed:
             if self.constructed_history_ckpts:
-                return self.constructed_history_ckpts[-24:]
+                ch = self.constructed_history_ckpts
+                if len(ch) <= 24:
+                    return list(ch)
+                # Keep 18 most recent snapshots + 6 evenly-spaced older constructed anchors
+                # from the mature second half of older constructed history to prevent RPS cycling.
+                older = ch[:-18]
+                mid_start = len(older) // 2 if len(older) >= 24 else 0
+                cand_older = older[mid_start:]
+                step = max(1, len(cand_older) // 6)
+                anchors = [cand_older[i] for i in range(0, len(cand_older), step)][:6]
+                return anchors + ch[-18:]
             return [self.history_ckpts[-1]] if self.history_ckpts else []
         if len(self.history_ckpts) <= 24:
             return list(self.history_ckpts)
@@ -878,6 +888,8 @@ def train_league(
                         heur_ok = (rep_exp_h is not None and rep_exp_h['winrate'] >= 0.70)
                         if rep_exp_b is None:
                             base_ok = True
+                        elif cur_base.startswith(('baseline_phase2_39', 'baseline_phase2_4', 'baseline_phase2_5')):
+                            base_ok = rep_exp_b['winrate'] > 0.52 and rep_exp_h['winrate'] >= 0.89
                         elif cur_base.startswith(('baseline_phase2_2', 'baseline_phase2_3')):
                             base_ok = rep_exp_b['winrate'] > 0.52 and rep_exp_h['winrate'] >= 0.85
                         elif cur_base.startswith('baseline_phase2_18'):

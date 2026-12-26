@@ -178,6 +178,7 @@ def side_view(side, engine_side=None, names=None, game=None, preview_fn=None):
                                     damageBreakdown=bdown,
                                     effectiveCost=eff_cost_lbl,
                                     costModified=(eff_cost_code != printed_cost_code),
+                                    costDelta=(len(eff_cost_code) - len(printed_cost_code)),
                                 ))
             item.update(number=c.get('card_number',''), hidden=c.get('face_down',False),
                         rested=c.get('rested',False), hp=c.get('hp',0), damage=c.get('damage',0),
@@ -350,6 +351,25 @@ def event_line(e, names, deck_names=DECK_NAMES):
     if kind in ('oshi_skill_used','effect_started'):
         num,_,ability=e['effect_id'].partition('.')
         return f"{who} activated {names.get(num,num)} ({_format_ability_slot(ability)})."
+    if kind=='turn_started':
+        t = e.get('turn', '')
+        return f"Turn {t} started ({who})." if t else f"{who}'s turn started."
+    if kind=='turn_ended':
+        return f"{who} ended their turn."
+    if kind=='main_completed':
+        return f"{who} finished Main Step (Performance skipped)." if e.get('performance_skipped') else f"{who} finished Main Step."
+    if kind=='performance_completed':
+        return f"{who} finished Performance Step."
+    if kind=='reset_completed':
+        return f"{who} completed Reset Step."
+    if kind=='collab_returned_rested':
+        return f"{who}'s Collab holomem returned to Back (Rested)."
+    if kind=='setup_member_revealed':
+        return f"{who} revealed {zone}: {card}."
+    if kind=='cheer_deck_empty':
+        return f"{who}'s Cheer Deck is empty."
+    if kind=='forced_mulligan_redraw':
+        return f"{who} redrew opening hand (forced mulligan #{e.get('forced_redraws', 1)})."
     if kind=='game_over':
         return e['reason']
     details=' · '.join(t for t in (card,zone) if t)
@@ -1128,6 +1148,34 @@ class Match:
                 has_052 = any(a.get('card_number') == 'hBP10-052' for a in self.legal)
                 extra = ' (2nd Raden hBP10-052 also auto-returns to hand!)' if has_052 else ''
                 return card_id, f'{cname} (Oshi Skill) — Choose 1 of the 3 archived Holo Power cards to add to hand{extra}'
+            # Step-progress counters on multi-pick search / look / attach modals
+            if (eid, step) == ('hBP09-007.oshi', 'search'):
+                left = int(fx_frame.get('picks_left', 2) or 1)
+                return card_id, f"{cname} (Oshi Skill) — Pick {3 - left}/2: Search #Lamy's Sake Support to hand (or Skip)"
+            if (eid, step) == ('hBP09-065.collab', 'search'):
+                left = int(fx_frame.get('picks_left', 2) or 1)
+                return card_id, f'{cname} (Collab) — Pick {3 - left}/2: Search Kikirara Vivi to hand (opponent draws 1)'
+            if (eid, step) == ('hBP07-097.ability.1', 'search'):
+                left = int(fx_frame.get('picks_left', 2) or 1)
+                return card_id, f'{cname} — Pick {3 - left}/2: Search #Promise Holomem to hand'
+            if (eid, step) == ('hBP08-101.ability.1', 'search'):
+                left = int(fx_frame.get('picks_left', 2) or 1)
+                return card_id, f'{cname} — Pick {3 - left}/2: Search #ReGLOSS Holomem to hand'
+            if (eid, step) == ('hBP10-046.art.1', 'search'):
+                left = int(fx_frame.get('picks_left', 2) or 1)
+                return card_id, f'{cname} (Art) — Pick {3 - left}/2: Deploy #ReGLOSS Debut Holomem to Back (or Skip)'
+            if (eid, step) == ('hBP05-074.ability.1', 'search'):
+                dep = int(fx_frame.get('deployed', 0) or 0)
+                return card_id, f'{cname} — Pick {dep + 1}/2: Deploy unlimited-copy Debut Holomem (2nd puts 1 hand to bottom)'
+            if (eid, step) == ('hBP10-018.collab', 'look_power'):
+                left = int(fx_frame.get('picks_left', 2) or 1)
+                return card_id, f'{cname} (Collab) — Pick {3 - left}/2: Choose a card from Holo Power to add to hand (hidden)'
+            if (eid, step) == ('hBP10-018.art.1', 'recover_cheer'):
+                left = int(fx_frame.get('attach_left', 2) or 1)
+                return card_id, f'{cname} (Art) — Attach {3 - left}/2: Click an IRyS to attach Mascot/Fan from Archive (or Skip)'
+            if (eid, step) == ('hBP07-003.sp_oshi', 'paint'):
+                left = int(fx_frame.get('ltt_picks_left', 3) or 1)
+                return card_id, f'{cname} (SP Oshi) — Pick {4 - left}/3 from top 6 of Deck (then order rest on top & heal 50)'
             if (eid, step) in specific:
                 return card_id, specific[(eid, step)]
             step_desc = {

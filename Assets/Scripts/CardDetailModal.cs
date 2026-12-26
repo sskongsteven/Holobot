@@ -644,8 +644,10 @@ namespace Holobot
                     string printedCostText = totalIcons == 0
                         ? "Free"
                         : string.Join(" + ", costs.Select(c => c.amount + " " + (c.color == "colorless" ? "Any" : Title(c.color))).ToArray());
+                    string costColorHex = (liveArt != null && liveArt.costDelta > 0) ? "#DC2626" : "#059669";
+                    string costArrow = (liveArt != null && liveArt.costDelta > 0) ? " ↑" : ((liveArt != null && liveArt.costDelta < 0) ? " ↓" : "");
                     string costText = (liveArt != null && liveArt.costModified && !string.IsNullOrEmpty(liveArt.effectiveCost))
-                        ? ("<color=#059669>Live Cost: " + liveArt.effectiveCost + "</color>  <color=#64748B>(printed: " + printedCostText + ")</color>")
+                        ? ("<color=" + costColorHex + ">Live Cost: " + liveArt.effectiveCost + costArrow + "</color>  <color=#64748B>(printed: " + printedCostText + ")</color>")
                         : printedCostText;
 
                     var aCost = theme.CreateText("Cost", artRow.transform, costText, 11.8f, HoloTheme.InkSecondary,
