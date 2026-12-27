@@ -436,7 +436,8 @@ namespace Holobot
                 case "choose_center": return "Set Center";
                 case "place_back": return "Set Back";
                 case "promote_center": return "To Center";
-                case "play_support": return "Play";
+                case "play_support":
+                    return (opt.cards != null && opt.cards.Length >= 2) ? "Play (Archive Cheer)" : "Play";
                 case "attach_support": return "Attach";
                 case "oshi_skill": return "Oshi Skill";
                 case "sp_oshi_skill": return "SP Skill";
@@ -622,22 +623,18 @@ namespace Holobot
             Slot inspectSlot = null;
             bool inspectOwn = false;
             string inspectZone = "";
-            bool canInspectStage = (key.StartsWith("own/") || key.StartsWith("opponent/")) &&
+            bool isHandKey = !string.IsNullOrEmpty(key) && key.StartsWith("hand/");
+            bool canInspectStage = !isHandKey && (key.StartsWith("own/") || key.StartsWith("opponent/")) &&
                                    TryResolveStageKeyInfo(key, out inspectCid, out inspectSlot, out inspectOwn, out inspectZone);
 
-            if (groups.Count == 0)
+            if (!isHandKey && !canInspectStage)
+                return;
+
+            if (groups.Count == 0 && (!showWhenEmpty || !canAct))
             {
-                if (canInspectStage)
-                {
-                    OpenCardDetailModal(key);
-                    return;
-                }
-                if (!showWhenEmpty || !canAct)
-                {
-                    CloseContextMenu();
-                    uiDirty = true;
-                    return;
-                }
+                CloseContextMenu();
+                uiDirty = true;
+                return;
             }
 
             StopHandDrag();
@@ -675,26 +672,17 @@ namespace Holobot
                 }
             }
 
-            if (canInspectStage)
-            {
-                int attCnt = (inspectSlot != null && inspectSlot.supportAttachments != null) ? inspectSlot.supportAttachments.Length : 0;
-                string inspLbl = attCnt > 0 ? ("Inspect (+" + attCnt + " Attach)") : "Inspect Card";
-                var inspBtn = HoloButton.Create(theme, "CtxInspectCard", contextMenuListRoot, inspLbl,
-                    HoloButtonKind.Subtle, 12.8f);
-                var ile = inspBtn.gameObject.AddComponent<LayoutElement>();
-                ile.minHeight = 32f;
-                ile.preferredHeight = 32f;
-                string capturedKey = key;
-                inspBtn.onClick = () => OpenCardDetailModal(capturedKey);
-            }
-
             PositionAndShowContextMenu(eventData);
             uiDirty = true;
         }
 
         void ExecuteOrExpandActionGroup(string sourceKey, CardActionGroup group, PointerEventData eventData)
         {
-            if (group.optionIndices.Count == 1)
+            bool isSupportCheerCost = group.groupKey == "play_support" && group.optionIndices.Count > 0 &&
+                state.options[group.optionIndices[0]].cards != null &&
+                state.options[group.optionIndices[0]].cards.Length >= 2;
+
+            if (!isSupportCheerCost && group.optionIndices.Count == 1)
             {
                 CloseContextMenu();
                 SubmitChoice(group.optionIndices[0]);
@@ -702,46 +690,77 @@ namespace Holobot
             }
 
             // Check if options map cleanly to distinct board targets (e.g. Baton Pass -> Back1..4, Bloom -> Debuts, Art -> Center/Collab)
-            var targetMap = new Dictionary<string, int>();
-            bool allDistinctTargets = true;
-            foreach (int optIdx in group.optionIndices)
+            if (!isSupportCheerCost)
             {
-                Choice opt = state.options[optIdx];
-                string otherTarget = null;
-                if (opt.cards != null)
+                var targetMap = new Dictionary<string, int>();
+                bool allDistinctTargets = true;
+                foreach (int optIdx in group.optionIndices)
                 {
-                    for (int c = 0; c < opt.cards.Length; c++)
+                    Choice opt = state.options[optIdx];
+                    string otherTarget = null;
+                    if (opt.cards != null)
                     {
-                        if (opt.cards[c] != sourceKey)
+                        for (int c = 0; c < opt.cards.Length; c++)
                         {
-                            otherTarget = opt.cards[c];
-                            break;
+                            if (opt.cards[c] != sourceKey)
+                            {
+                                otherTarget = opt.cards[c];
+                                break;
+                            }
                         }
                     }
+                    if (string.IsNullOrEmpty(otherTarget) || targetMap.ContainsKey(otherTarget))
+                    {
+                        allDistinctTargets = false;
+                        break;
+                    }
+                    targetMap[otherTarget] = optIdx;
                 }
-                if (string.IsNullOrEmpty(otherTarget) || targetMap.ContainsKey(otherTarget))
+
+                if (allDistinctTargets && targetMap.Count > 1)
                 {
-                    allDistinctTargets = false;
-                    break;
+                    EnterTargetMode(sourceKey, group.shortLabel, targetMap);
+                    return;
                 }
-                targetMap[otherTarget] = optIdx;
             }
 
-            if (allDistinctTargets && targetMap.Count > 1)
-            {
-                EnterTargetMode(sourceKey, group.shortLabel, targetMap);
-                return;
-            }
-
-            // Otherwise (e.g. multiple Cheer cards on same host for a Support cost), show concise sub-pills right in the menu!
+            // Otherwise (e.g. Cheer archive cost for Live Staff, or multiple Cheer cards on same host),
+            // expand into explicit sub-options + Cancel right inside the menu!
             for (int i = contextMenuListRoot.childCount - 1; i >= 0; i--)
                 Destroy(contextMenuListRoot.GetChild(i).gameObject);
 
-            contextMenuTitle.text = group.shortLabel;
+            contextMenuTitle.text = isSupportCheerCost ? "Archive 1 Cheer" : group.shortLabel;
+            if (isSupportCheerCost && group.optionIndices.Count > 0 &&
+                string.Equals(state.options[group.optionIndices[0]].number, "hBP07-091", StringComparison.OrdinalIgnoreCase))
+            {
+                int fanInArchive = 0;
+                if (state.human != null && state.human.archive != null)
+                {
+                    foreach (string aid in state.human.archive)
+                    {
+                        CardInfo ac;
+                        if (catalog.TryGetValue(aid, out ac) &&
+                            string.Equals(ac.support_subtype, "Fan", StringComparison.OrdinalIgnoreCase))
+                            fanInArchive++;
+                    }
+                }
+                if (fanInArchive == 0)
+                {
+                    var warnLbl = theme.CreateText("LiveStaffWarn", contextMenuListRoot,
+                        "0 Fan in Archive (no effect)", 11.5f, HoloTheme.Hex("#B45309"),
+                        FontStyles.Italic, TextAlignmentOptions.MidlineLeft, false);
+                    var wle = warnLbl.gameObject.AddComponent<LayoutElement>();
+                    wle.minHeight = 20f;
+                    wle.preferredHeight = 20f;
+                }
+            }
+            var seenLabels = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (int optIdx in group.optionIndices)
             {
                 Choice opt = state.options[optIdx];
                 string subLabel = ShortSubOptionLabel(opt);
+                if (isSupportCheerCost && !seenLabels.Add(subLabel))
+                    continue;
                 var btn = HoloButton.Create(theme, "CtxSub_" + optIdx, contextMenuListRoot, subLabel,
                     HoloButtonKind.Neutral, 13f);
                 var le = btn.gameObject.AddComponent<LayoutElement>();
@@ -754,18 +773,40 @@ namespace Holobot
                     SubmitChoice(captured);
                 };
             }
+
+            var cancelBtn = HoloButton.Create(theme, "CtxSub_Cancel", contextMenuListRoot, "Cancel",
+                HoloButtonKind.Subtle, 12.8f);
+            var cle = cancelBtn.gameObject.AddComponent<LayoutElement>();
+            cle.minHeight = 30f;
+            cle.preferredHeight = 30f;
+            cancelBtn.onClick = CloseContextMenu;
+
             PositionAndShowContextMenu(eventData);
         }
 
         string ShortSubOptionLabel(Choice opt)
         {
+            string raw = opt.label ?? "Choose";
+            if (InferActionKind(opt) == "play_support" && raw.IndexOf(" · ") >= 0)
+            {
+                string[] parts = raw.Split(new[] { " · " }, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length >= 3)
+                {
+                    string zone = parts[1].Trim();
+                    string cheer = parts[2].Trim();
+                    int hash = cheer.IndexOf('#');
+                    if (hash >= 0) cheer = cheer.Substring(0, hash).Trim();
+                    if (cheer.EndsWith(" Cheer", StringComparison.OrdinalIgnoreCase))
+                        cheer = cheer.Substring(0, cheer.Length - 6).Trim();
+                    return "Archive " + cheer + " · " + zone;
+                }
+            }
             if (!string.IsNullOrEmpty(opt.number))
             {
                 CardInfo ci;
                 if (catalog.TryGetValue(opt.number, out ci))
                     return ci.display_name_en;
             }
-            string raw = opt.label ?? "Choose";
             int arrow = raw.LastIndexOf("→");
             if (arrow >= 0 && arrow + 1 < raw.Length)
                 return raw.Substring(arrow + 1).Trim();
@@ -854,19 +895,19 @@ namespace Holobot
             sr.scrollSensitivity = 42f;
             sr.movementType = ScrollRect.MovementType.Clamped;
 
-            var searchHint = theme.CreateText("SearchInspectHint", dialog,
-                "Hover to preview  ·  Right-click any card to inspect", 11.2f, HoloTheme.InkSecondary,
-                FontStyles.Italic, TextAlignmentOptions.MidlineLeft, false);
-            HoloTheme.PlaceTopLeft(searchHint.rectTransform, 22f, 610f, 320f, 24f);
-
             searchFooterRoot = HoloTheme.CreateRect("FooterControls", dialog);
-            HoloTheme.PlaceTopLeft(searchFooterRoot, 340f, 576f, 358f, 92f);
+            HoloTheme.PlaceTopLeft(searchFooterRoot, 22f, 576f, 676f, 54f);
             var footerLayout = searchFooterRoot.gameObject.AddComponent<HorizontalLayoutGroup>();
             footerLayout.spacing = 12f;
             footerLayout.childAlignment = TextAnchor.MiddleRight;
             footerLayout.childControlWidth = true;
             footerLayout.childControlHeight = false;
             footerLayout.childForceExpandWidth = false;
+
+            var searchHint = theme.CreateText("SearchInspectHint", dialog,
+                "Hover to preview  ·  Right-click any card to inspect", 11.2f, HoloTheme.InkSecondary,
+                FontStyles.Italic, TextAlignmentOptions.MidlineLeft, false);
+            HoloTheme.PlaceTopLeft(searchHint.rectTransform, 22f, 640f, 676f, 22f);
 
             searchModalBackdrop.SetActive(false);
         }
@@ -1407,10 +1448,13 @@ namespace Holobot
 
             foreach (int i in visibleOptions)
             {
-                if (options[i].cards != null)
+                if (options[i].cards != null && options[i].cards.Length > 0)
                 {
-                    if (options[i].art > 0 && options[i].cards.Length > 0)
-                        availableCards.Add(options[i].cards[0]); // Only highlight attacker before Art is picked
+                    string ak = InferActionKind(options[i]);
+                    // Only glow the initiating card (e.g. Center for Baton Pass, hand card for Bloom/Support, attacker for Art),
+                    // so Backstage holomems do NOT glow solely as Baton Pass / Support targets before Target Mode!
+                    if (options[i].art > 0 || ak == "baton_pass" || ak == "bloom" || ak == "attach_support" || ak == "play_support")
+                        availableCards.Add(options[i].cards[0]);
                     else
                         availableCards.UnionWith(options[i].cards);
                 }
@@ -1460,37 +1504,47 @@ namespace Holobot
 
         void ClickHandCard(string key, PointerEventData eventData)
         {
-            if (state == null || busy || confirmReset || deckModalOpen || PickerOpen || !string.IsNullOrEmpty(archive)) return;
-            DisarmEndPhase();
+            if (state == null || confirmReset || deckModalOpen || PickerOpen || CardDetailOpen || !string.IsNullOrEmpty(archive)) return;
 
-            // In Target Mode, clicking a legal hand target executes immediately; clicking source cancels.
-            if (TargetModeActive)
+            bool canAct = !busy && !state.botPending && !state.gameOver;
+            if (canAct)
             {
-                int targetOpt;
-                if (targetModeTargets.TryGetValue(key, out targetOpt))
+                DisarmEndPhase();
+
+                // In Target Mode, clicking a legal hand target executes immediately; clicking source cancels.
+                if (TargetModeActive)
                 {
-                    SubmitChoice(targetOpt);
+                    int targetOpt;
+                    if (targetModeTargets.TryGetValue(key, out targetOpt))
+                    {
+                        SubmitChoice(targetOpt);
+                        return;
+                    }
+                    CancelTargetMode();
+                    uiDirty = true;
                     return;
                 }
-                CancelTargetMode();
-                uiDirty = true;
-                return;
-            }
 
-            // Direct 1-click for mulligan penalty card return picks
-            if (state.options != null)
-            {
-                int directPick = Array.FindIndex(state.options,
-                    o => InferActionKind(o) == "pick" && o.cards != null && o.cards.Length == 1 && o.cards[0] == key);
-                if (directPick >= 0)
+                // Direct 1-click for mulligan penalty card return picks
+                if (state.options != null)
                 {
-                    SubmitChoice(directPick);
-                    return;
+                    int directPick = Array.FindIndex(state.options,
+                        o => InferActionKind(o) == "pick" && o.cards != null && o.cards.Length == 1 && o.cards[0] == key);
+                    if (directPick >= 0)
+                    {
+                        SubmitChoice(directPick);
+                        return;
+                    }
                 }
             }
 
-            // Both Left-Click and Right-Click open the compact short-word card menu!
-            OpenCardContextMenuInternal(key, eventData, false);
+            // Left-click always opens the Card Detail page; Right-click opens the Action Menu!
+            int hIdx;
+            if (key.StartsWith("hand/") && int.TryParse(key.Substring(5), out hIdx) &&
+                state.human != null && state.human.hand != null && hIdx >= 0 && hIdx < state.human.hand.Length)
+            {
+                OpenCardDetailModal("", state.human.hand[hIdx]);
+            }
         }
 
         void ClickStageCard(string key, PointerEventData eventData)
@@ -1556,22 +1610,13 @@ namespace Holobot
                 }
             }
 
-            // 3) If the card has gameplay actions, open the compact action menu (which also includes Inspect);
-            //    otherwise (e.g. opponent Holomem / Oshi / non-actionable own card), open the Card Detail Modal immediately!
-            var groups = BuildGroupedCardActions(key);
-            if (groups.Count > 0)
-            {
-                OpenCardContextMenuInternal(key, eventData, false);
-            }
-            else
-            {
-                string cid;
-                Slot sl;
-                bool isOwn;
-                string zn;
-                if (TryResolveStageKeyInfo(key, out cid, out sl, out isOwn, out zn))
-                    OpenCardDetailModal(key);
-            }
+            // 3) Left-click always opens the Card Detail page; Right-click opens the Action Menu!
+            string detailCid;
+            Slot detailSlot;
+            bool detailOwn;
+            string detailZone;
+            if (TryResolveStageKeyInfo(key, out detailCid, out detailSlot, out detailOwn, out detailZone))
+                OpenCardDetailModal(key);
         }
 
         CardInfo AttackerCard(string attackerKey)
@@ -2005,13 +2050,20 @@ namespace Holobot
                 }
             }
 
-            // Detect shared display names so multi-variant searches show Bloom Level / HP cleanly
-            var nameFreq = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            // Detect distinct card IDs sharing a display name so multi-variant searches show Bloom Level / HP cleanly
+            // without adding redundant suffixes to duplicate copies of the exact same card ID (e.g. Normal PC ×2).
+            var nameIds = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
             for (int i = 0; i < displayCards.Count; i++)
             {
                 CardInfo ni;
                 string nm = catalog.TryGetValue(displayCards[i], out ni) ? (ni.display_name_en ?? "Card") : "Card";
-                nameFreq[nm] = (nameFreq.ContainsKey(nm) ? nameFreq[nm] : 0) + 1;
+                HashSet<string> ids;
+                if (!nameIds.TryGetValue(nm, out ids))
+                {
+                    ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    nameIds[nm] = ids;
+                }
+                ids.Add(displayCards[i]);
             }
 
             searchTitleLabel.text = string.IsNullOrEmpty(state.pickerTitle) ? "Choose a card" : state.pickerTitle;
@@ -2062,7 +2114,7 @@ namespace Holobot
                 CardInfo cInfo;
                 string cardName = catalog.TryGetValue(cid, out cInfo) ? cInfo.display_name_en : "Card";
                 string displayCaption = cardName;
-                if (cInfo != null && nameFreq.ContainsKey(cardName) && nameFreq[cardName] > 1)
+                if (cInfo != null && nameIds.ContainsKey(cardName) && nameIds[cardName].Count > 1)
                 {
                     if (!string.IsNullOrEmpty(cInfo.bloom_level))
                     {
@@ -2114,6 +2166,8 @@ namespace Holobot
             {
                 Choice opt = options[ctrlIdx];
                 string btnText = opt.cancelSelection ? "Restart" : opt.label;
+                if (string.Equals(btnText, "Finish choosing cards for hand", StringComparison.OrdinalIgnoreCase))
+                    btnText = "Next: Order rest";
                 bool isSkipOrCancel = opt.cancelSelection ||
                     (!string.IsNullOrEmpty(btnText) && (btnText.IndexOf("Skip", StringComparison.OrdinalIgnoreCase) >= 0 ||
                                                         btnText.IndexOf("None", StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -2121,7 +2175,7 @@ namespace Holobot
                 var btn = HoloButton.Create(theme, "ModalCtrl_" + ctrlIdx, searchFooterRoot, btnText,
                     isSkipOrCancel ? HoloButtonKind.Neutral : HoloButtonKind.PrimarySky, 13.5f);
                 var le = btn.gameObject.AddComponent<LayoutElement>();
-                float bw = Mathf.Clamp(btnText.Length * 9.5f + 44f, 160f, 240f);
+                float bw = Mathf.Clamp(btnText.Length * 8.6f + 38f, 112f, 240f);
                 le.minWidth = bw;
                 le.preferredWidth = bw;
                 le.minHeight = 40f;

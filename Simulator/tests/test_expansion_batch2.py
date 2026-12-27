@@ -604,7 +604,7 @@ class Batch2ExpansionDeckTests(unittest.TestCase):
         snap2 = m.choose(snap['version'], 0)
         self.assertEqual(snap2['picker'], 'bottom')
         self.assertIn('TOP', snap2['prompt'])
-        self.assertTrue(any('Confirm TOP order' in o['label'] or 'Keep remaining order' in o['label'] for o in snap2['options']))
+        self.assertTrue(any('Confirm TOP order' in o['label'] or 'Keep order & confirm' in o['label'] for o in snap2['options']))
 
     def test_guyrys_on_down_from_art_special_damage_preserves_main_attack(self):
         """Rules 12.3.4.5 & 10.1.1: Pre-damage special damage triggering GuyRyS must not drop main Art damage."""

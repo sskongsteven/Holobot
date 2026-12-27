@@ -263,6 +263,72 @@ class ExpansionDeckTests(unittest.TestCase):
         self.assertGreater(w_foc['raden'], 0.22)
         self.assertGreater(w_foc['lamy'], 0.11)  # strong decks still well-represented
 
+        # Lagging decks get boosted mirror sparring and per-deck entropy scaling; leaders stay untouched
+        self.assertGreater(sched_focus.constructed_mirror_prob('raden'), sched_focus.mirror_prob)
+        self.assertGreater(sched_focus.constructed_mirror_prob('mio'), sched_focus.mirror_prob)
+        self.assertAlmostEqual(sched_focus.constructed_mirror_prob('lamy'), sched_focus.mirror_prob)
+        self.assertGreater(sched_focus.deck_ent_scale('mio'), 1.0)
+        self.assertAlmostEqual(sched_focus.deck_ent_scale('lamy'), 1.0)
+        self.assertAlmostEqual(sched_uniform.deck_ent_scale('mio'), 1.0)
+
+    def test_heuristic_bot_saves_hp_for_sp_and_prefers_safe_bloom_cheer(self):
+        from rl_v2.heuristic_bot import GenericHeuristicPolicy
+        from tests.test_expansion_batch2 import _make_expansion_game, _advance_to_main, _move_to_hand
+
+        game, cat = _make_expansion_game('mio', 'vivi', seed=42)
+        _advance_to_main(game, first_player='A')
+        sa = game.player_a
+        bot = GenericHeuristicPolicy(cat)
+
+        # 1) Mio Oshi (1 HP normal skill vs 2 HP SP skill): at 1 HP with SP unused, hold HP instead of burning oshi_skill!
+        sa.holopower = [sa.deck.pop()]
+        view = game.observation_for('A')
+        legal_oshi = [{'type': 'oshi_skill'}, {'type': 'end_main'}]
+        act, _ = bot.choose(view, legal_oshi)
+        self.assertEqual(act['type'], 'end_main')
+
+        # Once SP is already used, Mio freely uses her 1-HP oshi_skill
+        game.effects.sp_used.add('A')
+        view2 = game.observation_for('A')
+        act2, _ = bot.choose(view2, legal_oshi)
+        self.assertEqual(act2['type'], 'oshi_skill')
+
+        # 2) Survival-aware + Bloom-aware Cheer: doomed Center (10 HP left vs Vivi ready 20+ dmg) vs healthy Back Mio with 2nd Mio in hand
+        sb = game.player_b
+        opp_c = sb.zones['Center']
+        opp_c.attached.append(sb.cheer_deck.pop())
+        opp_c.attached.append(sb.cheer_deck.pop())
+        sa.zones['Center'].damage = sa.zones['Center'].hp - 10
+        back_mio = next(c for c in sa.deck if c.cardType == 'Holomem' and c.level == 0 and c.has_name('大神ミオ'))
+        sa.deck.remove(back_mio)
+        back_mio.flipUp()
+        sa.zones['Back1'] = back_mio
+        _move_to_hand(sa, 'hBP09-035')  # 2nd Mio (needs 3 Cheer)
+        v_cheer = game.observation_for('A')
+        v_cheer['pending_cheer'] = {'card_number': sa.cheer_deck[0].number}
+        attach_acts = [{'type': 'attach_cheer', 'zone': 'Center'}, {'type': 'attach_cheer', 'zone': 'Back1'}]
+        chosen, _ = bot.choose(v_cheer, attach_acts)
+        self.assertEqual(chosen['zone'], 'Back1')
+
+    def test_ppo_v2_update_supports_per_step_ent_scale(self):
+        import numpy as np
+        from rl_v2.network import PPOTrainerV2
+        from rl_v2.league_train import DeckRegistry, play_episode_v2
+
+        exp_dir = Path(__file__).resolve().parent.parent / 'data' / 'expansion'
+        reg = DeckRegistry([exp_dir])
+        trainer = PPOTrainerV2(seed=7, device='cpu')
+        spec = dict(
+            seed=42, deck_a='mio', deck_b='vivi', seat='A', first='A',
+            opp_kind='anchor', opp_ckpt='', opp_tag='anchor', ent_scale=1.8, rng_seed=123,
+        )
+        tr, _ = play_episode_v2(reg, trainer.model, spec, reg.anchor_bot_for('vivi'), greedy_learner=False)
+        self.assertTrue(len(tr) > 0 and len(tr[0]) == 6)
+        self.assertAlmostEqual(tr[0][5], 1.8)
+        stats = trainer.update(tr, epochs=1, minibatch_size=64)
+        self.assertIn('entropy', stats)
+        self.assertGreaterEqual(stats['entropy'], 0.0)
+
     def test_constructed_pfsp_pool_includes_stratified_historical_anchors(self):
         import numpy as np
         from rl_v2.league_train import PFSPLeagueScheduler

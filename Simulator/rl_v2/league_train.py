@@ -180,7 +180,12 @@ def play_episode_v2(
     reward = 0.0 if winner == 'Draw' else (1.0 if winner == seat else -1.0)
     if raw_steps:
         raw_steps[-1][4] = reward
-    transitions = compute_gae([tuple(r) for r in raw_steps]) if (raw_steps and not greedy_learner) else []
+    ent_scale = float(spec.get('ent_scale', 1.0))
+    if raw_steps and not greedy_learner:
+        gae = compute_gae([tuple(r) for r in raw_steps])
+        transitions = [(*tr, ent_scale) for tr in gae] if ent_scale != 1.0 else gae
+    else:
+        transitions = []
 
     info = dict(
         seed=seed,
@@ -378,16 +383,39 @@ class PFSPLeagueScheduler:
         chosen_hp = pool[int(self.rng.choice(len(pool), p=pfsp_arr))]
         return chosen_hp, f'history:{Path(chosen_hp).stem}'
 
+    def deck_deficit(self, deck: str) -> float:
+        """Lag score for a constructed deck once mature (>=10k plays); 0.0 for leaders or when weak_deck_focus == 0."""
+        if self.weak_deck_focus <= 0.0 or self.deck_play_counts.get(deck, 0) < 10_000:
+            return 0.0
+        a_wr = self.ema_winrate.get(f'{deck}|anchor', 0.80)
+        s_wr = self.ema_winrate.get(f'{deck}|self', 0.50)
+        return max(0.0, 0.90 - a_wr) + 0.6 * max(0.0, 0.50 - s_wr)
+
+    def deck_ent_scale(self, deck: str) -> float:
+        """Gentle per-deck entropy boost (1.0..2.5x) for lagging constructed decks only, leaving leaders sharp."""
+        if deck.startswith('start01_'):
+            return 1.0
+        deficit = self.deck_deficit(deck)
+        if deficit <= 0.0:
+            return 1.0
+        return round(min(2.5, 1.0 + self.weak_deck_focus * deficit * 3.0), 3)
+
+    def constructed_mirror_prob(self, deck: str) -> float:
+        """Boost mirror sparring for lagging decks (up to 0.55) so PPO gets clean same-deck strategy contrast."""
+        deficit = self.deck_deficit(deck)
+        if deficit <= 0.0:
+            return self.mirror_prob
+        boost = 0.30 * min(1.0, self.weak_deck_focus * deficit * 2.0)
+        return min(0.55, self.mirror_prob + boost)
+
     def constructed_deck_weights(self) -> np.ndarray:
         c_decks = list(self.constructed_decks)
         weights = []
         for d in c_decks:
             plays = self.deck_play_counts.get(d, 0)
             w = 2.0 if plays < 50_000 else 1.0
-            if self.weak_deck_focus > 0.0 and plays >= 10_000:
-                a_wr = self.ema_winrate.get(f'{d}|anchor', 0.80)
-                s_wr = self.ema_winrate.get(f'{d}|self', 0.50)
-                deficit = max(0.0, 0.90 - a_wr) + 0.6 * max(0.0, 0.50 - s_wr)
+            deficit = self.deck_deficit(d)
+            if deficit > 0.0:
                 w *= min(2.2, 1.0 + self.weak_deck_focus * deficit * 2.5)
             weights.append(w)
         arr = np.asarray(weights, dtype=np.float64)
@@ -417,7 +445,7 @@ class PFSPLeagueScheduler:
                 c_weights = self.constructed_deck_weights()
                 idx_a = int(self.rng.choice(len(c_decks), p=c_weights))
                 d_a = c_decks[idx_a]
-                if len(c_decks) == 1 or float(self.rng.random()) < self.mirror_prob:
+                if len(c_decks) == 1 or float(self.rng.random()) < self.constructed_mirror_prob(d_a):
                     d_b = d_a
                 else:
                     rem_idx = [i for i in range(len(c_decks)) if i != idx_a]
@@ -467,6 +495,7 @@ class PFSPLeagueScheduler:
                         opp_kind, opp_ckpt = 'history', chosen_hp
 
             for cond_i, (seat, first) in enumerate((('A', 'A'), ('A', 'B'), ('B', 'A'), ('B', 'B'))):
+                learner_deck = d_a if seat == 'A' else d_b
                 specs.append(dict(
                     seed=deal_seed,
                     deck_a=d_a,
@@ -476,6 +505,7 @@ class PFSPLeagueScheduler:
                     opp_kind=opp_kind,
                     opp_ckpt=opp_ckpt,
                     opp_tag=opp_tag,
+                    ent_scale=self.deck_ent_scale(learner_deck),
                     rng_seed=int(self.rng.integers(1, 2**31 - 1)),
                 ))
         return specs

@@ -174,7 +174,7 @@ class HolobotNetV2(nn.Module):
 
 
 def collate_transitions(
-    batch: list[tuple[EncodedStep, int, float, float, float]],
+    batch: list[tuple],
     device: torch.device | str = 'cpu',
 ) -> dict[str, torch.Tensor]:
     """Pad variable-entity and variable-candidate steps into dense tensors for minibatch PPO."""
@@ -196,8 +196,10 @@ def collate_transitions(
     old_logps = np.zeros((bsz,), dtype=np.float32)
     returns = np.zeros((bsz,), dtype=np.float32)
     advs = np.zeros((bsz,), dtype=np.float32)
+    ent_scales = np.ones((bsz,), dtype=np.float32)
 
-    for i, (st, act, old_lp, ret, adv) in enumerate(batch):
+    for i, item in enumerate(batch):
+        st, act, old_lp, ret, adv = item[0], item[1], item[2], item[3], item[4]
         n = st.entity_feats.shape[0]
         m = st.cand_kinds.shape[0]
         ef[i, :n] = st.entity_feats
@@ -214,6 +216,8 @@ def collate_transitions(
         old_logps[i] = old_lp
         returns[i] = ret
         advs[i] = adv
+        if len(item) >= 6:
+            ent_scales[i] = float(item[5])
 
     return dict(
         entity_feats=torch.from_numpy(ef).to(device),
@@ -228,6 +232,7 @@ def collate_transitions(
         old_logps=torch.from_numpy(old_logps).to(device),
         returns=torch.from_numpy(returns).to(device),
         advs=torch.from_numpy(advs).to(device),
+        ent_scales=torch.from_numpy(ent_scales).to(device),
     )
 
 
@@ -317,10 +322,13 @@ class PPOTrainerV2:
     ) -> dict[str, float]:
         if not transitions:
             return {'loss': 0.0, 'policy_loss': 0.0, 'value_loss': 0.0, 'entropy': 0.0, 'kl': 0.0}
-        # Normalize advantages across the rollout batch
+        # Normalize advantages across the rollout batch (preserving optional per-step ent_scale)
         raw_advs = np.asarray([t[4] for t in transitions], dtype=np.float32)
         mean_a, std_a = float(raw_advs.mean()), float(raw_advs.std()) + 1e-8
-        normed = [(t[0], t[1], t[2], t[3], (t[4] - mean_a) / std_a) for t in transitions]
+        normed = [
+            (t[0], t[1], t[2], t[3], (t[4] - mean_a) / std_a, float(t[5]) if len(t) >= 6 else 1.0)
+            for t in transitions
+        ]
 
         n = len(normed)
         p_losses, v_losses, ents, kls, tot_losses = [], [], [], [], []
@@ -339,10 +347,12 @@ class PPOTrainerV2:
                 )
                 log_probs = F.log_softmax(logits, dim=-1)
                 probs = log_probs.exp()
-                # Zero out masked candidate entropy terms cleanly
+                # Zero out masked candidate entropy terms cleanly; apply optional per-deck ent_scales for lagging decks
                 safe_lp = torch.where(mb['cand_valid_mask'], log_probs, torch.zeros_like(log_probs))
                 safe_p = torch.where(mb['cand_valid_mask'], probs, torch.zeros_like(probs))
-                entropy = -(safe_p * safe_lp).sum(dim=-1).mean()
+                step_ent = -(safe_p * safe_lp).sum(dim=-1)
+                entropy = step_ent.mean()
+                weighted_entropy = (step_ent * mb['ent_scales']).mean()
 
                 chosen_lp = log_probs.gather(1, mb['actions'].unsqueeze(1)).squeeze(1)
                 log_ratio = chosen_lp - mb['old_logps']
@@ -354,7 +364,7 @@ class PPOTrainerV2:
                 surr2 = torch.clamp(ratio, 1.0 - self.clip_eps, 1.0 + self.clip_eps) * adv
                 policy_loss = -torch.min(surr1, surr2).mean()
                 value_loss = 0.5 * F.mse_loss(values, mb['returns'])
-                loss = policy_loss + self.vf_coef * value_loss - self.ent_coef * entropy
+                loss = policy_loss + self.vf_coef * value_loss - self.ent_coef * weighted_entropy
 
                 self.optimizer.zero_grad(set_to_none=True)
                 loss.backward()

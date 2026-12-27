@@ -86,7 +86,8 @@ class DesktopTests(unittest.TestCase):
                 press(('action',m.legal[0]))
                 self.assertEqual(len(state['inspected']),len(m.legal[0]['looked']))
                 for cid in action['take']: press(('pick',cid))
-                press(('order',None))
+                if m.draft and m.draft['mode'] == 'take':
+                    press(('order',None))
                 for cid in action['bottom']: press(('pick',cid))
                 press(('finish',[]))
             else:
@@ -436,3 +437,25 @@ class DesktopTests(unittest.TestCase):
         self.assertEqual(event_line({'type': 'main_completed', 'player_id': 'B', 'performance_skipped': False}, self.names, dn),
                          'Vivi finished Main Step.')
         self.assertEqual(b1['liveArts'][0]['costDelta'], -1)
+
+    def test_look_and_order_zero_eligible_skips_take_step(self):
+        """When look_and_order finds 0 eligible cards (e.g. Lamy 1st Bloom miss), skip 'Choose up to 0' and enter bottom order directly."""
+        from tests.test_expansion_batch2 import _advance_to_main, _move_to_hand
+        m = Match(42, self.names, paced=True, human='A', policy='heuristic',
+                  human_deck='lamy', bot_deck='irys')
+        _advance_to_main(m.game, first_player='A')
+        sa = m.game.player_a
+        sa.first_turn = False
+        sa.zones['Center'].entered_this_turn = False
+        # Put 5 non-Sake cards on top of deck so Lamy 1st Bloom (hBP09-079) finds 0 eligible cards
+        non_sake = [c for c in sa.deck if '#ラミィのお酒' not in (c.tags or [])][:5]
+        for c in reversed(non_sake):
+            sa.deck.remove(c)
+            sa.deck.insert(0, c)
+        lamy1 = _move_to_hand(sa, 'hBP09-079')
+        m.apply_table_action('A', {'type': 'bloom', 'card_id': lamy1.id, 'zone': 'Center'})
+        snap = m.snapshot()
+        snap2 = m.choose(snap['version'], 0)
+        self.assertEqual(snap2['picker'], 'bottom')
+        self.assertIn('No eligible cards found', snap2['prompt'])
+        self.assertTrue(any(o['label'] == 'Keep order & confirm' for o in snap2['options']))

@@ -69,6 +69,50 @@ class GenericHeuristicPolicy:
                 counts[_cheer_color_of(self.db, att['card_number'])] += 1
         return counts
 
+    def _opp_max_ready_damage(self, opp: dict[str, Any]) -> int:
+        best = 0
+        for z in ('Center', 'Collab'):
+            m = opp['zones'].get(z)
+            if not m or m.get('face_down') or m.get('rested'):
+                continue
+            cc = self._attached_cheers(m)
+            for gap, dmg, _ in _art_gap_and_damage(m, cc):
+                if gap == 0 and dmg > best:
+                    best = dmg
+        return best
+
+    def _raw_art_gap_and_damage(self, raw: dict[str, Any], cheer_counts: Counter) -> list[tuple[int, int]]:
+        arts = raw.get('arts') or []
+        if isinstance(arts, dict):
+            arts = list(arts.values())
+        total = sum(cheer_counts.values())
+        out = []
+        for art in arts:
+            cost = str(art.get('cost', '') or '')
+            req = Counter(COLORS[c] for c in cost if c in COLORS)
+            missing_color = sum((req - cheer_counts).values())
+            gap = max(len(cost) - total, missing_color)
+            out.append((gap, int(art.get('damage', 0) or 0)))
+        return out
+
+    def _should_hold_for_sp(self, view: dict[str, Any], own: dict[str, Any], pid: str) -> bool:
+        """Hold Holo Power instead of burning a cheaper normal Oshi skill when SP Skill is still unused and affordable soon."""
+        if int(own.get('life_count', 6) or 0) <= 1:
+            return False
+        sp_used = pid in ((view.get('effect_state') or {}).get('sp_used_by') or ())
+        if sp_used:
+            return False
+        raw_o = self.db.raw_of(own.get('oshi', ''))
+        skills = raw_o.get('skills') or ()
+        norm_sk = next((s for s in skills if not s.get('sp') and not s.get('stageSkill')), None)
+        sp_sk = next((s for s in skills if s.get('sp') and not s.get('stageSkill')), None)
+        if not norm_sk or not sp_sk:
+            return False
+        norm_cost = int(norm_sk.get('cost', 0) or 0)
+        sp_cost = int(sp_sk.get('cost', 0) or 0)
+        hpwr = int(own.get('holopower_count', 0) or 0)
+        return norm_cost > 0 and sp_cost > norm_cost and (hpwr - norm_cost) < sp_cost
+
     def choose(self, view: dict[str, Any], actions: list[dict[str, Any]]) -> tuple[dict[str, Any], str]:
         pid = view['current_player_id']
         opp_id = 'B' if pid == 'A' else 'A'
@@ -126,16 +170,68 @@ class GenericHeuristicPolicy:
             card_num = ((view.get('pending_cheer') or {}).get('card_number')
                         or (view.get('pending_choice') or {}).get('card_number') or '')
             color = _cheer_color_of(self.db, card_num) if card_num else 'COLORLESS'
+            opp_ready_dmg = self._opp_max_ready_damage(opp)
+            opp_front_min_hp = min(
+                (max(1, int(opp['zones'][z].get('hp', 999)) - int(opp['zones'][z].get('damage', 0)))
+                 for z in ('Center', 'Collab') if opp['zones'].get(z) and not opp['zones'][z].get('face_down')),
+                default=999,
+            )
+            hand_holos = [
+                self.db.raw_of(c['card_number'])
+                for c in (own.get('hand') or ())
+                if c.get('card_number') and self.db.raw_of(c['card_number']).get('cardType') == 'Holomem'
+            ]
+            own_active = (view.get('active_player_id') == pid)
 
             def score_recipient(act):
                 z = act['zone']
                 m = own['zones'].get(z) or {}
-                before = _art_gap_and_damage(m, self._attached_cheers(m))
-                after = _art_gap_and_damage(m, self._attached_cheers(m) + Counter([color]))
+                cc_before = self._attached_cheers(m)
+                cc_after = cc_before + Counter([color])
+                before = _art_gap_and_damage(m, cc_before)
+                after = _art_gap_and_damage(m, cc_after)
                 unlocked = max((dmg for (g0, _, _), (g1, dmg, _) in zip(before, after) if g0 > 0 and g1 == 0), default=0)
                 progressed = max((dmg / (1 + g1) for (g0, _, _), (g1, dmg, _) in zip(before, after) if g1 < g0), default=0.0)
+
+                # Look ahead to matching higher-level Blooms in hand (e.g. 2nd-stage carries needing 2-3 Cheer)
+                m_lvl = int(m.get('level', 0) or 0)
+                m_names = set(m.get('name') or self.db.raw_of(m.get('card_number', '')).get('name') or ())
+                bloom_score = 0.0
+                if m_names:
+                    for hraw in hand_holos:
+                        h_lvl = int(hraw.get('level', 0) or 0)
+                        if h_lvl <= m_lvl or h_lvl > m_lvl + 2:
+                            continue
+                        if not (m_names & set(hraw.get('name') or ())):
+                            continue
+                        b_before = self._raw_art_gap_and_damage(hraw, cc_before)
+                        b_after = self._raw_art_gap_and_damage(hraw, cc_after)
+                        step_mult = 1.0 if h_lvl == m_lvl + 1 else 0.55
+                        carry_mult = 1.35 if h_lvl >= 2 else 1.0
+                        for (g0, _), (g1, dmg) in zip(b_before, b_after):
+                            if g1 < g0:
+                                sc = (dmg * (1.25 if g1 == 0 else 1.0 / (1.0 + g1))) * step_mult * carry_mult
+                                if sc > bloom_score:
+                                    bloom_score = sc
+
+                rem_hp = max(0, int(m.get('hp', 0) or 0) - int(m.get('damage', 0) or 0))
+                # Avoid dumping Cheer onto a frontliner threatened with lethal unless it unlocks an immediate KO!
+                threatened = (z in ('Center', 'Collab') and opp_ready_dmg > 0 and opp_ready_dmg >= rem_hp)
+                can_ko_now = (own_active and z in ('Center', 'Collab') and not m.get('rested') and unlocked >= opp_front_min_hp)
+                survival_penalty = -120.0 if (threatened and not can_ko_now) else 0.0
+
+                # Reward building a single carry (higher level / already has Cheer toward an unready Art)
+                carry_invest = 18.0 * m_lvl + (12.0 * min(sum(cc_before.values()), 2) if (progressed > 0 or bloom_score > 0) else 0.0)
                 front_weight = 20.0 if z == 'Center' else (15.0 if z == 'Collab' else 10.0)
-                return (unlocked, progressed, front_weight, (m.get('hp', 0) - m.get('damage', 0)))
+                total_score = (
+                    (unlocked * 1.4 if (own_active and z in ('Center', 'Collab')) else unlocked * 0.9)
+                    + progressed
+                    + bloom_score * 0.85
+                    + carry_invest
+                    + front_weight
+                    + survival_penalty
+                )
+                return (1 if can_ko_now else 0, round(total_score, 3), rem_hp)
 
             return max(actions, key=score_recipient), ''
 
@@ -175,6 +271,8 @@ class GenericHeuristicPolicy:
                 best = max(subset, key=collab_score)
                 if collab_score(best)[:2] != (False, False) or not (own['first_turn'] and pid == view['first_player_id']):
                     return best, ''
+                continue
+            if preferred == 'oshi_skill' and self._should_hold_for_sp(view, own, pid):
                 continue
             return subset[0], ''
 

@@ -893,11 +893,15 @@ class Match:
                 for cid in left:
                     offer_id(cid, 'Place next')
                 if is_top:
-                    self.button('Confirm TOP order' if not left else 'Keep remaining order and confirm', ('finish', left))
+                    self.button('Confirm TOP order' if not left else 'Keep order & confirm', ('finish', left))
                     prompt = 'Choose TOP-of-deck order (1st = very top card drawn next).'
                 else:
-                    self.button('Confirm bottom order' if not left else 'Keep remaining order and confirm', ('finish', left))
-                    prompt = 'Choose bottom cards in order, nearest the top first.'
+                    self.button('Confirm bottom order' if not left else 'Keep order & confirm', ('finish', left))
+                    no_elig = not a.get('max_take')
+                    prompt = (
+                        'No eligible cards found — choose bottom-of-deck order (nearest top first).'
+                        if no_elig else 'Choose bottom cards in order, nearest the top first.'
+                    )
         else:
             cost=a['count'] if mode=='choose_penalty' else a['cost']
             ids=a['candidate_card_ids'] if mode=='choose_penalty' else a['candidate_cheer_ids']
@@ -1378,9 +1382,7 @@ class Match:
         if command=='action':
             mode=value.get('step',value['type'])
             if mode in ('look_and_order','choose_penalty','baton_pass'):
-                cur_eid = (self.game.pending_choice or {}).get('effect_id', '')
-                top_order_eids = ('hBP07-003.sp_oshi', 'hBP07-023.collab', 'hBP07-098.ability.1')
-                init_mode = 'bottom' if (mode == 'look_and_order' and cur_eid in top_order_eids and not value.get('max_take')) else ('take' if mode == 'look_and_order' else mode)
+                init_mode = 'bottom' if (mode == 'look_and_order' and not value.get('max_take')) else ('take' if mode == 'look_and_order' else mode)
                 self.draft=dict(action=value,mode=init_mode,take=[],bottom=[])
             else:
                 action=value
