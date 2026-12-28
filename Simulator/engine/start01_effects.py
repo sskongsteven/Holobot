@@ -551,6 +551,33 @@ class Effects:
                 total += zb['amount']
         return total
 
+    def outgoing_attack_bonus(self, game, attacker_side, source_zone: str, include_stage_auras: bool = True) -> int:
+        """Sum outgoing positive/negative attack modifiers (turn buffs, attached Supports, and optional Gift/Stage auras)."""
+        attacker = attacker_side.zones.get(source_zone)
+        if attacker is None or getattr(attacker, 'faceDown', False):
+            return 0
+        opp_id = 'B' if attacker_side.player_id == 'A' else 'A'
+        defender_side = game.players.get(opp_id)
+        target_zone = 'Center' if (defender_side and defender_side.zones.get('Center') is not None) else 'Collab'
+        mod = self.effective_bonus_for(attacker_side, source_zone) if attacker_side is game.active_player else 0
+        for att in attacker.attached:
+            if att.cardType == 'Support':
+                for eid in getattr(att, 'effect_ids', ()):
+                    spec = EFFECT_REGISTRY.get(eid)
+                    if spec and spec.art_damage_mod and zone_matches(spec.active_zones, source_zone):
+                        mod += spec.art_damage_mod(game, attacker_side, source_zone, defender_side, target_zone, 0, att)
+        if include_stage_auras:
+            for z, host in members(attacker_side).items():
+                for eid in host.effect_ids:
+                    spec = EFFECT_REGISTRY.get(eid)
+                    if spec and spec.trigger == 'gift' and spec.art_damage_mod and zone_matches(spec.active_zones, z):
+                        mod += spec.art_damage_mod(game, attacker_side, source_zone, defender_side, target_zone, 0, host)
+            for eid in getattr(attacker_side.oshi, 'effect_ids', ()):
+                spec = EFFECT_REGISTRY.get(eid)
+                if spec and spec.trigger == 'stage_skill' and spec.art_damage_mod:
+                    mod += spec.art_damage_mod(game, attacker_side, source_zone, defender_side, target_zone, 0, attacker_side.oshi)
+        return mod
+
     def compute_attack_modifier(self, game, attacker_side, source_zone, defender_side, target_zone, art_index) -> int:
         """Sum temporary bonuses, attached Support modifiers, [Gift] auras, Oshi Stage Skills, and target shields."""
         attacker = attacker_side.zones[source_zone]

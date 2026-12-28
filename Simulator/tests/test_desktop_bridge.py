@@ -459,3 +459,28 @@ class DesktopTests(unittest.TestCase):
         self.assertEqual(snap2['picker'], 'bottom')
         self.assertIn('No eligible cards found', snap2['prompt'])
         self.assertTrue(any(o['label'] == 'Keep order & confirm' for o in snap2['options']))
+
+    def test_pass7_stage_atk_badge_and_effect_bloom_drops(self):
+        """Stage attackBonus includes Make-up/Stage Skill static mods on front slots; effect-driven Blooms populate drops."""
+        from tests.test_expansion_batch2 import _advance_to_main, _move_to_hand
+        m = Match(42, self.names, paced=True, human='A', policy='heuristic',
+                  human_deck='vivi', bot_deck='lamy')
+        _advance_to_main(m.game, first_player='A')
+        sa = m.game.player_a
+        sa.first_turn = False
+        # Equip Make-up (+20 Arts) + add +30 temp turn buff to Vivi Center -> attackBonus must be +50!
+        makeup = _move_to_hand(sa, 'hBP09-109')
+        sa.hand.remove(makeup)
+        makeup.flipUp()
+        sa.zones['Center'].attach(makeup)
+        m.game.effects.bonuses[sa.zones['Center'].id] = 30
+        snap = m.snapshot()
+        c_slot = next(s for s in snap['human']['slots'] if s['zone'] == 'Center')
+        self.assertEqual(c_slot['attackBonus'], 50)
+        # Verify effect-driven Bloom (hBP09-109.perf_end) populates drag-and-drop `drops`
+        vivi1 = _move_to_hand(sa, 'hBP09-067')
+        sa.zones['Center'].bloomed_this_turn = True
+        m.game.effects.frame = {'eid': 'hBP09-109.perf_end', 'player_id': 'A'}
+        m.game.effects.ask(m.game, 'bloom', [{'card_id': vivi1.id, 'card_number': vivi1.number, 'zone': 'Center'}, {'card_id': None}])
+        snap2 = m.snapshot()
+        self.assertTrue(any(d['zone'] == 'own/Center' for d in snap2['drops']))

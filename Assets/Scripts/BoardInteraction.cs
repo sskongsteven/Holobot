@@ -1926,7 +1926,7 @@ namespace Holobot
         void RefreshSearchModal()
         {
             bool wasOpen = searchModalBackdrop.activeSelf;
-            bool open = PickerOpen && !confirmReset && !deckModalOpen;
+            bool open = PickerOpen && !busy && !confirmReset && !deckModalOpen;
             searchModalBackdrop.SetActive(open);
             if (!open)
             {
@@ -2395,7 +2395,7 @@ namespace Holobot
         void RefreshCheerTransferModal()
         {
             if (cheerTransferBackdrop == null) return;
-            bool open = CheerTransferOpen && !confirmReset && !deckModalOpen;
+            bool open = CheerTransferOpen && !busy && !confirmReset && !deckModalOpen;
             cheerTransferBackdrop.SetActive(open);
             if (!open)
             {

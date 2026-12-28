@@ -148,8 +148,10 @@ def side_view(side, engine_side=None, names=None, game=None, preview_fn=None):
                                 name=(names or {}).get(att.number, att.number),
                             ))
                     if fx is not None:
-                        if engine_side is game.active_player:
-                            atk_bonus = int(fx.effective_bonus_for(engine_side, zone))
+                        if engine_side is game.active_player and not c.get('face_down', False):
+                            atk_bonus = int(fx.outgoing_attack_bonus(
+                                game, engine_side, zone, include_stage_auras=(zone in ('Center', 'Collab'))
+                            ))
                         locked_rest = host.id in fx.skip_unrest_next_reset.get(engine_side.player_id, set())
                         chicken_armed = fx.chicken_venue_pending.get(engine_side.player_id) == host.id
                         if not c.get('face_down', False):
@@ -966,7 +968,7 @@ class Match:
         drops=[]
         if not self.draft:
             for action in self.legal:
-                if action['type'] in ('choose_center','place_back','deploy','bloom','attach_support'):
+                if action['type'] in ('choose_center','place_back','deploy','bloom','attach_support') or action.get('step') == 'bloom':
                     hand=self.hand_keys.get(action.get('card_id'))
                     if hand:
                         drops.append(dict(hand=hand,zone='own/'+action.get('zone','Center')))
@@ -1027,8 +1029,6 @@ class Match:
                         'sp': 'SP Skill', 'ability': 'Effect', 'gift': 'Gift'}.get(trig, words(trig))
             specific = {
                 ('hBP08-037.bloom', 'swap'): f'{cname} (Bloom) — Click 1 glowing opponent Holomem to deal 20 damage',
-                ('hBP08-092.ability.1', 'swap'): f'{cname} — Click 1 glowing opponent Holomem to deal 20 damage',
-                ('hBP08-039.bloom', 'green_target'): f'{cname} (Bloom) — Click 1 rested Fuwawa to unrest',
                 ('hBP08-039.art.1', 'reattach'): f'{cname} (Art) — Transfer Blue Cheers to 1 Fuwawa',
                 ('hBP08-057.collab', 'reattach'): f'{cname} (Collab) — Transfer stage Cheers to 1 Mococo',
                 ('hBP08-059.art.1', 'reattach'): f'{cname} (Art) — Transfer Red Cheers to 1 Mococo',
@@ -1150,7 +1150,7 @@ class Match:
                 return card_id, f'{cname} (Art) — {t_lbl}: Click an opponent non-Debut Holomem to deal 100 special damage'
             if (eid, step) == ('hBP10-004.oshi', 'paint'):
                 has_052 = any(a.get('card_number') == 'hBP10-052' for a in self.legal)
-                extra = ' (2nd Raden hBP10-052 also auto-returns to hand!)' if has_052 else ''
+                extra = ' (2nd Raden also auto-returns to hand!)' if has_052 else ''
                 return card_id, f'{cname} (Oshi Skill) — Choose 1 of the 3 archived Holo Power cards to add to hand{extra}'
             # Step-progress counters on multi-pick search / look / attach modals
             if (eid, step) == ('hBP09-007.oshi', 'search'):

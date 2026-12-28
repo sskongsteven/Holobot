@@ -1096,7 +1096,7 @@ namespace Holobot
             // Enlarged Symmetrical Stage Slots (112x156, Front rows spaced 6px wider around midline so HUD pills never overlap Oshi/Center!)
             const float cardW = 112f, cardH = 156f;
             CreateSideStageSlots(false, 288f, 116f, cardW, cardH);
-            CreateSideStageSlots(true, 504f, 670f, cardW, cardH);
+            CreateSideStageSlots(true, 500f, 674f, cardW, cardH);
 
             // Symmetrical Side Resource Piles + Official hOCG Staggered Life Zones (supports 1..10+ Life)
             RegisterPile("opponent/Deck", "Deck", false, 76f, 90f, false);
