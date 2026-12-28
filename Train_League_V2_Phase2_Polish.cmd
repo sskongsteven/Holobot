@@ -39,10 +39,10 @@ for /f %%w in ('"%runner%" rl_v2\relay_sync.py print-workers --default 6') do se
 set "resume="
 if exist "runs\league_v2\latest.pt" set "resume=--resume"
 if defined target (
-    echo Launching HolobotNet-v2 Phase-2 Endgame Mastery Polish ^(6 decks, batch=64, mirror=0.30, ent=0.005, 3952k 90.8%% baseline, weak-deck-focus=1.0, lr=1.2e-4/5.0M floor=0.16, target=%target%, workers=%workers%, device=%dev%, priority=%prio%, %resume%^)...
-    "%runner%" -u -m rl_v2.league_train --matches "%target%" --run runs\league_v2 --data-dirs data\expansion --mirror-prob 0.30 --batch-matches 64 --lr 0.00012 --lr-horizon 5000000 --lr-floor 0.16 --ent-coef 0.005 --weak-deck-focus 1.0 --eval-every 8000 --eval-games 240 --baseline-name baseline_phase2_3952k.pt --workers %workers% --device "%dev%" --priority "%prio%" %resume%
+    echo Launching HolobotNet-v2 Phase-3 Grandmaster Convergence ^(6 decks, batch=96, mirror=0.30+, self_greedy sparring, ent=0.0025, 5523k baseline, weak-deck-focus=1.0, lr=8e-5/7.0M floor=0.12, target=%target%, workers=%workers%, device=%dev%, priority=%prio%, %resume%^)...
+    "%runner%" -u -m rl_v2.league_train --matches "%target%" --run runs\league_v2 --data-dirs data\expansion --mirror-prob 0.30 --batch-matches 96 --lr 0.00008 --lr-horizon 7000000 --lr-floor 0.12 --ent-coef 0.0025 --weak-deck-focus 1.0 --eval-every 8000 --eval-games 240 --baseline-name baseline_phase3_5523k.pt --workers %workers% --device "%dev%" --priority "%prio%" %resume%
 ) else (
-    echo Launching HolobotNet-v2 Phase-2 Endgame Mastery Polish ^(6 decks, batch=64, mirror=0.30, ent=0.005, 3952k 90.8%% baseline, weak-deck-focus=1.0, lr=1.2e-4/5.0M floor=0.16, +400,000 matches, workers=%workers%, device=%dev%, priority=%prio%, %resume%^)...
-    "%runner%" -u -m rl_v2.league_train --add-matches 400000 --run runs\league_v2 --data-dirs data\expansion --mirror-prob 0.30 --batch-matches 64 --lr 0.00012 --lr-horizon 5000000 --lr-floor 0.16 --ent-coef 0.005 --weak-deck-focus 1.0 --eval-every 8000 --eval-games 240 --baseline-name baseline_phase2_3952k.pt --workers %workers% --device "%dev%" --priority "%prio%" %resume%
+    echo Launching HolobotNet-v2 Phase-3 Grandmaster Convergence ^(6 decks, batch=96, mirror=0.30+, self_greedy sparring, ent=0.0025, 5523k baseline, weak-deck-focus=1.0, lr=8e-5/7.0M floor=0.12, +500,000 matches, workers=%workers%, device=%dev%, priority=%prio%, %resume%^)...
+    "%runner%" -u -m rl_v2.league_train --add-matches 500000 --run runs\league_v2 --data-dirs data\expansion --mirror-prob 0.30 --batch-matches 96 --lr 0.00008 --lr-horizon 7000000 --lr-floor 0.12 --ent-coef 0.0025 --weak-deck-focus 1.0 --eval-every 8000 --eval-games 240 --baseline-name baseline_phase3_5523k.pt --workers %workers% --device "%dev%" --priority "%prio%" %resume%
 )
 exit /b %errorlevel%

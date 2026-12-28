@@ -271,6 +271,16 @@ class ExpansionDeckTests(unittest.TestCase):
         self.assertAlmostEqual(sched_focus.deck_ent_scale('lamy'), 1.0)
         self.assertAlmostEqual(sched_uniform.deck_ent_scale('mio'), 1.0)
 
+        # Phase-3 mature anchor tail (0.95+ WR -> 0.08) and self_greedy sparring/deficit awareness
+        sched_focus.ema_winrate['lamy|anchor'] = 0.96
+        sched_focus.ema_winrate['vivi|anchor'] = 0.96
+        self.assertAlmostEqual(sched_focus.constructed_anchor_prob('lamy', 'vivi'), 0.08)
+        sched_focus.ema_winrate['vivi|self_greedy'] = 0.30
+        self.assertGreater(sched_focus.deck_deficit('vivi'), 0.0)
+        sched_focus.register_history(Path('league_5520000.pt'), is_constructed=True)
+        specs = sched_focus.sample_rollout_specs(5_520_000, 160)
+        self.assertTrue(any(sp['opp_kind'] == 'self_greedy' for sp in specs))
+
     def test_heuristic_bot_saves_hp_for_sp_and_prefers_safe_bloom_cheer(self):
         from rl_v2.heuristic_bot import GenericHeuristicPolicy
         from tests.test_expansion_batch2 import _make_expansion_game, _advance_to_main, _move_to_hand

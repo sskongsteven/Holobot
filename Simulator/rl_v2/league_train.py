@@ -334,7 +334,7 @@ class PFSPLeagueScheduler:
             self.ema_winrate[key] = 0.95 * old + 0.05 * win
 
     def constructed_anchor_prob(self, d_a: str, d_b: str) -> float:
-        """Anneal anchor-bot sparring on constructed decks from 50% -> 15% as winrate climbs."""
+        """Anneal anchor-bot sparring on constructed decks: 50% -> 15% (65-80% WR), then 15% -> 8% (85-95% WR)."""
         min_plays = min(self.deck_play_counts.get(d_a, 0), self.deck_play_counts.get(d_b, 0))
         if min_plays < 10_000:
             return 0.50
@@ -344,10 +344,15 @@ class PFSPLeagueScheduler:
         ]))
         if wr <= 0.65:
             return 0.50
-        if wr >= 0.80:
+        if wr <= 0.80:
+            frac = (wr - 0.65) / 0.15
+            return 0.50 - 0.35 * frac
+        if wr <= 0.85:
             return 0.15
-        frac = (wr - 0.65) / 0.15
-        return 0.50 - 0.35 * frac
+        if wr >= 0.95:
+            return 0.08
+        frac = (wr - 0.85) / 0.10
+        return 0.15 - 0.07 * frac
 
     def _active_pfsp_pool(self, is_constructed: bool) -> list[str]:
         if is_constructed:
@@ -389,7 +394,12 @@ class PFSPLeagueScheduler:
             return 0.0
         a_wr = self.ema_winrate.get(f'{deck}|anchor', 0.80)
         s_wr = self.ema_winrate.get(f'{deck}|self', 0.50)
-        return max(0.0, 0.90 - a_wr) + 0.6 * max(0.0, 0.50 - s_wr)
+        sg_wr = self.ema_winrate.get(f'{deck}|self_greedy', 0.50)
+        return (
+            max(0.0, 0.90 - a_wr)
+            + 0.6 * max(0.0, 0.50 - s_wr)
+            + 0.6 * max(0.0, 0.45 - sg_wr)
+        )
 
     def deck_ent_scale(self, deck: str) -> float:
         """Gentle per-deck entropy boost (1.0..2.5x) for lagging constructed decks only, leaving leaders sharp."""
@@ -485,9 +495,12 @@ class PFSPLeagueScheduler:
                     else:
                         opp_kind, opp_ckpt, opp_tag = 'self', '', 'self'
                 else:
+                    greedy_cutoff = anchor_p + rem_p * 0.28
                     self_cutoff = anchor_p + rem_p * 0.58
                     if r < anchor_p:
                         opp_kind, opp_ckpt, opp_tag = 'anchor', '', 'anchor'
+                    elif r < greedy_cutoff:
+                        opp_kind, opp_ckpt, opp_tag = 'self_greedy', '', 'self_greedy'
                     elif r < self_cutoff:
                         opp_kind, opp_ckpt, opp_tag = 'self', '', 'self'
                     else:
@@ -801,6 +814,8 @@ def train_league(
                             opp_bot = local_v1
                         elif sp['opp_kind'] == 'self':
                             opp_bot = FrozenV2Bot(trainer.model, db=registry.db, greedy=False)
+                        elif sp['opp_kind'] == 'self_greedy':
+                            opp_bot = FrozenV2Bot(trainer.model, db=registry.db, greedy=True)
                         else:
                             opp_bot = FrozenV2Bot.from_checkpoint(sp['opp_ckpt'], greedy=True, db=registry.db)
                         tr, inf = play_episode_v2(registry, trainer.model, sp, opp_bot, greedy_learner=False)
@@ -809,6 +824,7 @@ def train_league(
 
                 scheduler.record_outcomes(infos)
                 stats = trainer.update(transitions, epochs=4, minibatch_size=256)
+                prev_matches = trainer.matches
                 trainer.matches += len(infos)
                 trainer.scheduler_state = scheduler.state_dict()
                 trainer.save(latest_path)
@@ -824,12 +840,15 @@ def train_league(
                     **stats,
                 )), flush=True)
 
-                if league_every and trainer.matches % league_every == 0:
+                if league_every and (prev_matches // league_every < trainer.matches // league_every):
                     l_path = league_dir / f'league_{trainer.matches:07d}.pt'
                     trainer.save(l_path)
                     scheduler.register_history(l_path, is_constructed=has_constructed)
 
-                if eval_every and (trainer.matches % eval_every == 0 or trainer.matches >= target_matches):
+                if eval_every and (
+                    (prev_matches // eval_every < trainer.matches // eval_every)
+                    or trainer.matches >= target_matches
+                ):
                     snap_path = run_dir / f'match_{trainer.matches:07d}.pt'
                     trainer.save(snap_path)
                     report: dict[str, Any] = dict(
@@ -918,6 +937,8 @@ def train_league(
                         heur_ok = (rep_exp_h is not None and rep_exp_h['winrate'] >= 0.70)
                         if rep_exp_b is None:
                             base_ok = True
+                        elif cur_base.startswith('baseline_phase3_'):
+                            base_ok = rep_exp_b['winrate'] > 0.52 and rep_exp_h['winrate'] >= 0.90
                         elif cur_base.startswith(('baseline_phase2_39', 'baseline_phase2_4', 'baseline_phase2_5')):
                             base_ok = rep_exp_b['winrate'] > 0.52 and rep_exp_h['winrate'] >= 0.89
                         elif cur_base.startswith(('baseline_phase2_2', 'baseline_phase2_3')):
