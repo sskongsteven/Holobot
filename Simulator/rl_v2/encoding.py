@@ -110,9 +110,19 @@ def _cheer_color(db: CardFeatureDB, card_number: str | None) -> str:
     return cols[0].title() if cols else ''
 
 
-def _art_readiness(member: dict[str, Any], cheer_counts: Counter) -> list[tuple[int, int]]:
+def _member_names(db: CardFeatureDB, member: dict[str, Any] | None) -> set[str]:
+    if not member:
+        return set()
+    names = set(member.get('name') or ())
+    cnum = member.get('card_number')
+    if cnum:
+        names.update(db.raw_of(cnum).get('name') or ())
+    return names
+
+
+def _art_readiness(member: dict[str, Any], cheer_counts: Counter, total_cheers: int | None = None) -> list[tuple[int, int]]:
     """Return [(gap, printed_damage)] for art slots 0 and 1."""
-    total = sum(cheer_counts.values())
+    total = sum(cheer_counts.values()) if total_cheers is None else int(total_cheers)
     arts = member.get('arts') or {}
     out = []
     for idx in (0, 1):
@@ -120,6 +130,21 @@ def _art_readiness(member: dict[str, Any], cheer_counts: Counter) -> list[tuple[
         if not art:
             out.append((-1, 0))
             continue
+        cost = str(art.get('cost', '') or '')
+        req = Counter(COLORS[c] for c in cost if c in COLORS)
+        gap = max(len(cost) - total, sum((req - cheer_counts).values()))
+        out.append((gap, int(art.get('damage', 0) or 0)))
+    return out
+
+
+def _raw_art_readiness(raw: dict[str, Any], cheer_counts: Counter, total_cheers: int | None = None) -> list[tuple[int, int]]:
+    """Return [(gap, printed_damage)] for printed arts of a raw catalog card (e.g. a Bloom card in hand)."""
+    total = sum(cheer_counts.values()) if total_cheers is None else int(total_cheers)
+    arts = raw.get('arts') or []
+    if isinstance(arts, dict):
+        arts = [arts[k] for k in sorted(arts.keys(), key=lambda x: int(x))]
+    out = []
+    for art in arts:
         cost = str(art.get('cost', '') or '')
         req = Counter(COLORS[c] for c in cost if c in COLORS)
         gap = max(len(cost) - total, sum((req - cheer_counts).values()))
@@ -137,6 +162,114 @@ def _stage_cheer_counter(db: CardFeatureDB, member: dict[str, Any] | None) -> Co
             if col:
                 c[col] += 1
     return c
+
+
+def _effective_cheer_counts(
+    db: CardFeatureDB,
+    side_dict: dict[str, Any],
+    member: dict[str, Any] | None,
+    extra_color: str = '',
+) -> tuple[Counter, int]:
+    """Return (effective_color_counts, actual_total_cheer_count), respecting FUWAMOCO Red-as-Blue Stage Skill."""
+    base = _stage_cheer_counter(db, member)
+    if extra_color:
+        base[extra_color] += 1
+    total = sum(base.values())
+    eff_c = Counter(base)
+    if side_dict.get('oshi') == 'hBP08-003' and eff_c.get('Red', 0) > 0:
+        names = _member_names(db, member)
+        if names & {'フワワ・アビスガード', 'モココ・アビスガード', 'Fuwawa Abyssgard', 'Mococo Abyssgard'}:
+            eff_c['Blue'] = eff_c.get('Blue', 0) + eff_c['Red']
+    return eff_c, total
+
+
+def _archive_tag_support_count(db: CardFeatureDB, side_dict: dict[str, Any], tag: str) -> int:
+    cnt = 0
+    for cnum in side_dict.get('archive') or ():
+        raw = db.raw_of(cnum)
+        if raw.get('cardType') == 'Support' and tag in (raw.get('tags') or ()):
+            cnt += 1
+    return cnt
+
+
+def _estimate_art_damage(
+    db: CardFeatureDB,
+    att_side: dict[str, Any],
+    def_side: dict[str, Any],
+    eff: dict[str, Any],
+    source_zone: str,
+    member: dict[str, Any],
+    art_idx: int,
+    target: dict[str, Any] | None = None,
+    is_active_side: bool = True,
+    view: dict[str, Any] | None = None,
+    att_pid: str = '',
+) -> int:
+    """Estimate deterministic Art damage purely from public view (base + weakness + buffs + Tools + Stage Skill + Art self-bonus)."""
+    arts = member.get('arts') or {}
+    art = arts.get(art_idx) if art_idx in arts else arts.get(str(art_idx))
+    if not art:
+        return 0
+    dmg = int(art.get('damage', 0) or 0)
+    if target is not None and art.get('advantage') in (target.get('color') or ()):
+        dmg += int(art.get('advantageAmount', 0) or 0)
+    if is_active_side:
+        dmg += int((eff.get('bonus_by_zone') or {}).get(source_zone, 0) or 0)
+
+    names = _member_names(db, member)
+    eff_cc, _ = _effective_cheer_counts(db, att_side, member)
+
+    # Passive Oshi Stage Skill: Lamy (+20 / +50 if >=5 #ラミィのお酒 Supports in Archive)
+    if att_side.get('oshi') == 'hBP09-007' and (names & {'雪花ラミィ', 'Yukihana Lamy'}):
+        dmg += 50 if _archive_tag_support_count(db, att_side, '#ラミィのお酒') >= 5 else 20
+
+    # Attached Support static damage buffs (Make-up, Bloom&Gloom)
+    for att in member.get('attached') or ():
+        if att.get('card_type') != 'Support':
+            continue
+        anum = att.get('card_number')
+        if anum == 'hBP09-109' and (names & {'綺々羅々ヴィヴィ', 'Kikirara Vivi'}):
+            dmg += 20
+        elif anum == 'hBP08-105' and ('IRyS' in names) and eff_cc.get('White', 0) > 0 and eff_cc.get('Purple', 0) > 0:
+            dmg += 20
+
+    # Deterministic Art self-bonuses
+    cnum = member.get('card_number') or ''
+    opp_hand = int(def_side.get('hand_count', 0) or 0)
+    if cnum == 'hSD01-011' and art_idx == 1:
+        if any(m and ('AZKi' in _member_names(db, m)) for m in att_side['zones'].values()):
+            dmg += 50
+    elif cnum == 'hBP08-039' and art_idx == 0:
+        dmg += 20 * eff_cc.get('Blue', 0)
+    elif cnum == 'hBP08-057' and art_idx == 0:
+        if eff_cc.get('Red', 0) > 0:
+            dmg += 20
+    elif cnum == 'hBP08-059' and art_idx == 0 and is_active_side and view is not None:
+        # Fuwawa 2nd: +50 if Mococo used an Art earlier this turn
+        for ev in reversed(view.get('public_events') or ()):
+            if ev.get('type') == 'turn_started':
+                break
+            if ev.get('type') == 'attack' and (not att_pid or ev.get('player_id') == att_pid):
+                att_num = ev.get('attacker') or ev.get('card_number') or ''
+                if set(db.raw_of(att_num).get('name') or ()) & {'モココ・アビスガード', 'Mococo Abyssgard'}:
+                    dmg += 50
+                    break
+    elif cnum == 'hBP08-014' and art_idx == 0:
+        dmg += 20 * eff_cc.get('Purple', 0)
+    elif cnum == 'hBP09-064' and art_idx == 0:
+        if opp_hand >= 4:
+            dmg += 20
+    elif cnum == 'hBP10-068' and art_idx == 0:
+        if opp_hand >= 7:
+            dmg += 50
+    elif cnum == 'hBP09-070' and art_idx == 0:
+        if opp_hand >= 10:
+            dmg += 100
+        elif opp_hand >= 7:
+            dmg += 70
+    elif cnum == 'hSD10-009' and art_idx == 0:
+        dmg += 10 * opp_hand
+    return max(0, dmg)
 
 
 def encode_board_entities(
@@ -168,22 +301,26 @@ def encode_board_entities(
         row = feats[tok_i]
         row[:off] = list(static_seq)
 
-    def max_front_dmg(side_dict, is_active_side: bool) -> int:
+    def max_front_dmg(side_dict, def_dict, side_pid: str, is_active_side: bool) -> int:
         best = 0
-        bonuses = eff.get('bonus_by_zone', {}) if is_active_side else {}
         for fz in ('Center', 'Collab'):
             m = side_dict['zones'].get(fz)
             if not m or m.get('face_down') or m.get('rested'):
                 continue
-            cc = _stage_cheer_counter(db, m)
-            for gap, dmg in _art_readiness(m, cc):
+            eff_cc, tot_c = _effective_cheer_counts(db, side_dict, m)
+            for a_idx, (gap, _) in enumerate(_art_readiness(m, eff_cc, tot_c)):
                 if gap == 0:
-                    best = max(best, dmg + int(bonuses.get(fz, 0)))
+                    est = _estimate_art_damage(
+                        db, side_dict, def_dict, eff, fz, m, a_idx,
+                        target=None, is_active_side=is_active_side, view=view, att_pid=side_pid,
+                    )
+                    if est > best:
+                        best = est
         return best
 
     own_active = (view.get('active_player_id') == pid)
-    own_ready_dmg = max_front_dmg(own, own_active)
-    opp_ready_dmg = max_front_dmg(opp, not own_active)
+    own_ready_dmg = max_front_dmg(own, opp, pid, own_active)
+    opp_ready_dmg = max_front_dmg(opp, own, opp_id, not own_active)
 
     opp_front_min_hp = min(
         (max(1, int(opp['zones'][z].get('hp', 999)) - int(opp['zones'][z].get('damage', 0)))
@@ -317,13 +454,25 @@ def encode_board_entities(
             row[off + 34] = min(supp_counts['Fan'] / 3.0, 1.0)
 
             if cnum and not m.get('face_down'):
-                arts_r = _art_readiness(m, cc)
+                eff_cc, tot_c = _effective_cheer_counts(db, side_d, m)
+                arts_r = _art_readiness(m, eff_cc, tot_c)
                 (g0, _), (g1, _) = arts_r[0], arts_r[1]
                 row[off + 35] = 1.0 if g0 == 0 else 0.0
                 row[off + 36] = min(max(0, g0) / 4.0, 1.0) if g0 >= 0 else 1.0
                 row[off + 37] = 1.0 if g1 == 0 else 0.0
                 row[off + 38] = min(max(0, g1) / 4.0, 1.0) if g1 >= 0 else 1.0
-                best_d = max((d + int(t_bonus) for g, d in arts_r if g == 0), default=0)
+                def_side_d = opp if is_own_side else own
+                side_pid_s = pid if is_own_side else opp_id
+                best_d = max(
+                    (
+                        _estimate_art_damage(
+                            db, side_d, def_side_d, eff, z_name, m, a_idx,
+                            target=None, is_active_side=is_side_active, view=view, att_pid=side_pid_s,
+                        )
+                        for a_idx, (g, _) in enumerate(arts_r) if g == 0
+                    ),
+                    default=0,
+                )
                 row[off + 39] = min(best_d / 300.0, 1.0)
                 if is_own_side:
                     row[off + 40] = 1.0 if (best_d >= opp_front_min_hp and z_name in ('Center', 'Collab')) else 0.0
@@ -771,10 +920,10 @@ class DecisionSession:
                 ctx[0 if art_i == 0 else 1] = 1.0
                 attacker = own['zones'][act['source']]
                 target = opp['zones'][act['target']]
-                art = attacker['arts'][art_i] if art_i in attacker['arts'] else attacker['arts'][str(art_i)]
-                adv = art.get('advantageAmount', 0) if art.get('advantage') in (target.get('color') or ()) else 0
-                bonus = (eff.get('bonus_by_zone') or {}).get(act['source'], 0)
-                dmg = int(art.get('damage', 0)) + int(adv) + int(bonus)
+                dmg = _estimate_art_damage(
+                    self.db, own, opp, eff, act['source'], attacker, art_i,
+                    target=target, is_active_side=True, view=self.view, att_pid=self.pid,
+                )
                 rem_hp = max(1, int(target.get('hp', 100)) - int(target.get('damage', 0)))
                 is_ko = dmg >= rem_hp
                 is_buzz = bool(self.db.raw_of(target.get('card_number', '')).get('buzz'))
@@ -792,14 +941,38 @@ class DecisionSession:
                 t_member = own['zones'].get(act['zone'])
                 add_col = _cheer_color(self.db, cheer_num) if akind == 'reattach' else rev_color
                 if t_member and add_col:
-                    cc_before = _stage_cheer_counter(self.db, t_member)
-                    cc_after = cc_before + Counter([add_col])
-                    r_before = _art_readiness(t_member, cc_before)
-                    r_after = _art_readiness(t_member, cc_after)
+                    cc_before, tot_before = _effective_cheer_counts(self.db, own, t_member)
+                    cc_after, tot_after = _effective_cheer_counts(self.db, own, t_member, extra_color=add_col)
+                    r_before = _art_readiness(t_member, cc_before, tot_before)
+                    r_after = _art_readiness(t_member, cc_after, tot_after)
                     unlocked = any(g0 > 0 and g1 == 0 for (g0, _), (g1, _) in zip(r_before, r_after))
                     progressed = any(0 <= g1 < g0 for (g0, _), (g1, _) in zip(r_before, r_after))
                     ctx[13] = 1.0 if unlocked else 0.0
                     ctx[14] = 1.0 if progressed else 0.0
+                    # Look ahead to matching higher-level Blooms in hand (e.g. 2nd Mio needing 3 Cheer)
+                    if not progressed:
+                        m_lvl = int(t_member.get('level', 0) or 0)
+                        m_names = _member_names(self.db, t_member)
+                        if m_names:
+                            for hc in own.get('hand') or ():
+                                hnum = hc.get('card_number')
+                                if not hnum:
+                                    continue
+                                hraw = self.db.raw_of(hnum)
+                                if hraw.get('cardType') != 'Holomem':
+                                    continue
+                                h_lvl = int(hraw.get('level', 0) or 0)
+                                if h_lvl <= m_lvl or h_lvl > m_lvl + 2:
+                                    continue
+                                if not (m_names & set(hraw.get('name') or ())):
+                                    continue
+                                br_b = _raw_art_readiness(hraw, cc_before, tot_before)
+                                br_a = _raw_art_readiness(hraw, cc_after, tot_after)
+                                if any(0 <= g1 < g0 for (g0, _), (g1, _) in zip(br_b, br_a)):
+                                    ctx[14] = 0.75
+                                    if any(g0 > 0 and g1 == 0 for (g0, _), (g1, _) in zip(br_b, br_a)) and ctx[13] == 0.0:
+                                        ctx[13] = 0.5
+                                    break
 
             if ('card_id' in act and cid is None) or akind in ('end_main', 'end_performance', 'finish_back') or (akind == 'move_back' and not act.get('zone')):
                 ctx[2] = 1.0

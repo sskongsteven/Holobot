@@ -994,8 +994,10 @@ class Match:
         cheer_transfer = self.build_cheer_transfer(pending)
         winner = v['winner']
         result_str = 'Draw' if winner == 'Draw' else (f'{self.deck_names[winner]} wins' if winner in self.deck_names else '')
+        first_pid = v.get('first_player_id')
+        turn_order = 'first' if first_pid == self.human else ('second' if first_pid == self.bot else '')
         return dict(drops=drops,picker=picker,pickerTitle=title,pickOrder=ordered,humanName=self.deck_names[self.human],botName=self.deck_names[self.bot],humanDeck=self.human_deck,botDeck=self.bot_deck,decks=serialize_deck_summaries(self.names),botPending=not v['game_over'] and v['current_player_id']==self.bot,botMessage=self.bot_message,inspected=inspected,draftSelected=draft_selected,version=self.version,seed=self.seed,turn=v['current_turn'],phase=words(v['turn_phase'] or v['phase']),
-                    active=self.deck_names.get(v['active_player_id'],'Setup'),gameOver=v['game_over'],
+                    active=self.deck_names.get(v['active_player_id'],'Setup'),firstPlayer=self.deck_names.get(first_pid,''),turnOrder=turn_order,gameOver=v['game_over'],
                     result=result_str,
                     reason=v['end_reason'] or '',botSteps=self.bot_steps,prompt=prompt,options=self.buttons,
                     effectBannerCard=banner_card,effectBannerText=banner_text,cheerTransfer=cheer_transfer,
@@ -1204,14 +1206,17 @@ class Match:
         if first_type == 'attach_life':
             cname = self.names.get(revealed_cheer, 'Life Cheer')
             return revealed_cheer, f'Life Damage — Click 1 glowing Holomem to attach {cname}'
+        first_pid = self.view.get('first_player_id')
+        order_prefix = 'Going 1st' if first_pid == self.human else ('Going 2nd' if first_pid == self.bot else 'Opening')
         if first_type == 'choose_first':
             return '', 'Turn Order — Choose who plays first'
         if first_type == 'voluntary_mulligan':
-            return '', 'Opening Hand — Keep your opening hand or Mulligan'
+            rule_hint = 'No T1 Attack / Limited' if first_pid == self.human else 'T1 Attack & Limited OK'
+            return '', f'{order_prefix} ({rule_hint}) — Keep opening hand or Mulligan?'
         if first_type == 'choose_center':
-            return '', 'Opening Setup — Play 1 Debut Holomem to Center (click or drag)'
+            return '', f'{order_prefix} — Play 1 Debut Holomem to Center (click or drag)'
         if first_type in ('place_back', 'finish_back'):
-            return '', 'Opening Setup — Place Debuts onto Back slots, then click Finish Setup'
+            return '', f'{order_prefix} — Place Debuts onto Back slots, then click Finish Setup'
         return '', ''
 
     def _cheer_card_on_zone(self, zone, cheer_id):

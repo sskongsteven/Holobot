@@ -339,6 +339,83 @@ class ExpansionDeckTests(unittest.TestCase):
         self.assertIn('entropy', stats)
         self.assertGreaterEqual(stats['entropy'], 0.0)
 
+    def test_encoding_v2_exact_ko_damage_and_bloom_cheer_lookahead(self):
+        from rl_v2.encoding import DecisionSession
+        from tests.test_expansion_batch2 import _make_expansion_game, _advance_to_main, _move_to_hand
+
+        # 1) Vivi Center with Make-up (+20) vs Lamy Collab (140 HP) with 7 cards in opp hand -> hBP10-068 Buzz 70 + 50 + 20 = 140 (exact KO!)
+        game, cat = _make_expansion_game('vivi', 'lamy', seed=42)
+        _advance_to_main(game, first_player='A')
+        sa, sb = game.player_a, game.player_b
+        sa.first_turn = False
+        vivi_buzz = next(c for c in sa.deck + sa.hand if c.number == 'hBP10-068')
+        if vivi_buzz in sa.deck:
+            sa.deck.remove(vivi_buzz)
+        elif vivi_buzz in sa.hand:
+            sa.hand.remove(vivi_buzz)
+        vivi_buzz.flipUp()
+        sa.zones['Center'] = vivi_buzz
+        makeup = _move_to_hand(sa, 'hBP09-109')
+        sa.hand.remove(makeup)
+        makeup.flipUp()
+        vivi_buzz.attach(makeup)
+        for _ in range(2):
+            vivi_buzz.attach(sa.cheer_deck.pop())
+        while len(sb.hand) < 7:
+            sb.hand.append(sb.deck.pop())
+        sb.zones['Center'].hp = 200
+        sb.zones['Center'].damage = 0
+        opp_collab = next(c for c in sb.deck if c.cardType == 'Holomem' and c.hp == 130)
+        sb.deck.remove(opp_collab)
+        opp_collab.flipUp()
+        opp_collab.hp = 140
+        sb.zones['Collab'] = opp_collab
+        view = game.observation_for('A')
+        legal_atks = [
+            {'type': 'attack', 'source': 'Center', 'target': 'Center', 'art_index': 0},
+            {'type': 'attack', 'source': 'Center', 'target': 'Collab', 'art_index': 0},
+        ]
+        sess = DecisionSession(view, legal_atks, db=None)
+        enc = sess.current_encoded
+        # Center (200 HP) is NOT KO (ctx[11]==0.0); Collab (140 HP) IS exact KO (ctx[11]==1.0, dmg=140 -> ctx[10]=140/300)
+        self.assertAlmostEqual(float(enc.cand_ctxs[0][11]), 0.0)
+        self.assertAlmostEqual(float(enc.cand_ctxs[1][11]), 1.0)
+        self.assertAlmostEqual(float(enc.cand_ctxs[1][10]), 140.0 / 300.0, places=4)
+
+        # 2) Bloom-in-hand Cheer lookahead: 1st Mio (GN, already has 3 Cheer incl. Green) + 2nd Mio (GNNN, 4-Cheer Art) in hand
+        g2, _ = _make_expansion_game('mio', 'vivi', seed=42)
+        _advance_to_main(g2, first_player='A')
+        m_a = g2.player_a
+        mio1 = next(c for c in m_a.deck + m_a.hand if c.number == 'hBP09-033')
+        if mio1 in m_a.deck:
+            m_a.deck.remove(mio1)
+        elif mio1 in m_a.hand:
+            m_a.hand.remove(mio1)
+        mio1.flipUp()
+        m_a.zones['Center'] = mio1
+        green_ch = next(c for c in m_a.cheer_deck if 'Green' in (c.color or ()))
+        m_a.cheer_deck.remove(green_ch)
+        mio1.attach(green_ch)
+        for _ in range(2):
+            mio1.attach(m_a.cheer_deck.pop())
+        _move_to_hand(m_a, 'hBP09-035')  # 2nd Mio needs GNNN (4 Cheer)
+        shiori = next(c for c in m_a.deck + m_a.hand if c.cardType == 'Holomem' and not c.has_name('大神ミオ'))
+        if shiori in m_a.deck:
+            m_a.deck.remove(shiori)
+        elif shiori in m_a.hand:
+            m_a.hand.remove(shiori)
+        shiori.flipUp()
+        shiori.attach(m_a.cheer_deck.pop())
+        m_a.zones['Back1'] = shiori
+        v2 = g2.observation_for('A')
+        v2['pending_cheer'] = {'card_number': m_a.cheer_deck[0].number}
+        s2 = DecisionSession(v2, [{'type': 'attach_cheer', 'zone': 'Center'}, {'type': 'attach_cheer', 'zone': 'Back1'}])
+        e2 = s2.current_encoded
+        # Center unlocks 2nd Mio's 4-Cheer Art in hand (ctx[14]==0.75, ctx[13]==0.5); Back1 Shiori already satisfies its 1-Cheer art
+        self.assertAlmostEqual(float(e2.cand_ctxs[0][14]), 0.75)
+        self.assertAlmostEqual(float(e2.cand_ctxs[0][13]), 0.5)
+        self.assertAlmostEqual(float(e2.cand_ctxs[1][14]), 0.0)
+
     def test_constructed_pfsp_pool_includes_stratified_historical_anchors(self):
         import numpy as np
         from rl_v2.league_train import PFSPLeagueScheduler

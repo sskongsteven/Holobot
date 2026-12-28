@@ -956,6 +956,7 @@ namespace Holobot
                 HoloButtonKind.Neutral, 11.8f);
             HoloTheme.PlaceTopLeft(logTogglePillBtn.GetComponent<RectTransform>(), 16f, 846f, 234f, 36f);
             logTogglePillBtn.label.alignment = TextAlignmentOptions.MidlineLeft;
+            logTogglePillBtn.label.textWrappingMode = TextWrappingModes.NoWrap;
             logTogglePillBtn.label.enableAutoSizing = true;
             logTogglePillBtn.label.fontSizeMin = 9.8f;
             logTogglePillBtn.label.fontSizeMax = 11.8f;
@@ -1147,7 +1148,7 @@ namespace Holobot
             view.onHoverSlot = OnHoverStageSlot;
             view.onHoverExitSlot = _ => MarkCardHoverExit();
             view.onClickSlot = ClickStageCard;
-            view.onRightClickSlot = OpenCardContextMenu;
+            view.onRightClickSlot = RightClickCardInspect;
             stageViews[key] = view;
             anchorTransforms[key] = view.root;
         }
@@ -1633,8 +1634,10 @@ namespace Holobot
                 return;
             }
 
+            string setupTurnText = state.turnOrder == "first" ? "Setup · You Go 1st" :
+                (state.turnOrder == "second" ? "Setup · You Go 2nd" : "Opening setup");
             headerTurnLabel.text = state.gameOver ? state.result :
-                (state.turn == 0 ? "Opening setup" : "Turn " + state.turn + " · " + state.active);
+                (state.turn == 0 ? setupTurnText : "Turn " + state.turn + " · " + state.active);
 
             int activeIdx = -1;
             if (!state.gameOver && state.turn > 0 && !string.IsNullOrEmpty(state.phase))
@@ -1707,6 +1710,26 @@ namespace Holobot
                     HoloTheme.PlaceTopLeft(effectBannerRoot, bannerX, 375f, bannerW, 42f);
 
                     effectBannerLabel.text = state.effectBannerText;
+                    if (effectBannerTag != null)
+                    {
+                        var tagImg = effectBannerTag.transform.parent != null
+                            ? effectBannerTag.transform.parent.GetComponent<Image>() : null;
+                        if (state.turn == 0 && state.turnOrder == "first")
+                        {
+                            effectBannerTag.text = "YOU GO 1ST";
+                            if (tagImg != null) tagImg.color = HoloTheme.SkyPrimary;
+                        }
+                        else if (state.turn == 0 && state.turnOrder == "second")
+                        {
+                            effectBannerTag.text = "YOU GO 2ND";
+                            if (tagImg != null) tagImg.color = HoloTheme.ButtonWarmFill;
+                        }
+                        else
+                        {
+                            effectBannerTag.text = "ACTION REQUIRED";
+                            if (tagImg != null) tagImg.color = HoloTheme.ButtonWarmFill;
+                        }
+                    }
                     Sprite thumb = (!showRevealedCheer && !string.IsNullOrEmpty(state.effectBannerCard)) ? CardSprite(state.effectBannerCard) : null;
                     bool hasThumb = thumb != null;
                     effectBannerCardArt.gameObject.SetActive(hasThumb);
@@ -1757,8 +1780,10 @@ namespace Holobot
             {
                 midlineCheerIcon.gameObject.SetActive(false);
                 midlineStatusLabel.rectTransform.offsetMin = new Vector2(12f, 0f);
+                string setupPhaseTxt = state.turnOrder == "first" ? "Setup · You Go 1st" :
+                    (state.turnOrder == "second" ? "Setup · You Go 2nd" : "Opening setup");
                 string phase = state.gameOver ? state.result :
-                    (state.turn == 0 ? "Opening setup" : state.active + "  /  " + state.phase);
+                    (state.turn == 0 ? setupPhaseTxt : state.active + "  /  " + state.phase);
                 string targetStatus = TargetModeActive ? GetTargetModeMidlineText() : null;
                 midlineStatusLabel.text = !string.IsNullOrEmpty(targetStatus) ? targetStatus :
                     (pendingBoard != null ? EventDescription() :
@@ -1931,7 +1956,7 @@ namespace Holobot
                 cardView.onHoverCard = id => MarkCardHoverEnter(id);
                 cardView.onHoverIndexChanged = OnHandHoverChanged;
                 cardView.onClickHandCard = ClickHandCard;
-                cardView.onRightClickHandCard = OpenCardContextMenu;
+                cardView.onRightClickHandCard = RightClickCardInspect;
                 cardView.onBeginDragCard = BeginHandDrag;
                 cardView.onDragCard = UpdateHandDrag;
                 cardView.onEndDragCard = EndHandDrag;

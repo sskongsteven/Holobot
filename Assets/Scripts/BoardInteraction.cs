@@ -1502,6 +1502,25 @@ namespace Holobot
             Send("{\"cmd\":\"choose\",\"version\":" + state.version + ",\"index\":" + index + "}");
         }
 
+        void RightClickCardInspect(string key, PointerEventData eventData)
+        {
+            if (state == null || confirmReset || deckModalOpen || PickerOpen || CardDetailOpen || !string.IsNullOrEmpty(archive)) return;
+            CloseContextMenu();
+            if (key.StartsWith("own/") || key.StartsWith("opponent/"))
+            {
+                string cid;
+                Slot sl;
+                bool isOwn;
+                string zn;
+                if (TryResolveStageKeyInfo(key, out cid, out sl, out isOwn, out zn))
+                    OpenCardDetailModal(key);
+                return;
+            }
+            string cardId = CardIdForKey(key);
+            if (!string.IsNullOrEmpty(cardId))
+                OpenCardDetailModal("", cardId);
+        }
+
         void ClickHandCard(string key, PointerEventData eventData)
         {
             if (state == null || confirmReset || deckModalOpen || PickerOpen || CardDetailOpen || !string.IsNullOrEmpty(archive)) return;
@@ -1536,15 +1555,19 @@ namespace Holobot
                         return;
                     }
                 }
+
+                // Smart TCG Standard: Left-click opens the Action Menu if playable; otherwise opens Card Detail Modal!
+                var groups = BuildGroupedCardActions(key);
+                if (groups.Count > 0)
+                {
+                    OpenCardContextMenuInternal(key, eventData, false);
+                    return;
+                }
             }
 
-            // Left-click always opens the Card Detail page; Right-click opens the Action Menu!
-            int hIdx;
-            if (key.StartsWith("hand/") && int.TryParse(key.Substring(5), out hIdx) &&
-                state.human != null && state.human.hand != null && hIdx >= 0 && hIdx < state.human.hand.Length)
-            {
-                OpenCardDetailModal("", state.human.hand[hIdx]);
-            }
+            string detailCard = CardIdForKey(key);
+            if (!string.IsNullOrEmpty(detailCard))
+                OpenCardDetailModal("", detailCard);
         }
 
         void ClickStageCard(string key, PointerEventData eventData)
@@ -1610,7 +1633,16 @@ namespace Holobot
                 }
             }
 
-            // 3) Left-click always opens the Card Detail page; Right-click opens the Action Menu!
+            // 3) Smart TCG Standard: Left-click opens the Action Menu on playable cards;
+            //    on opponent/inactive cards, Left-click opens the Card Detail Modal directly!
+            //    (Right-click on ANY card always opens the Card Detail Modal immediately.)
+            var groups = BuildGroupedCardActions(key);
+            if (groups.Count > 0)
+            {
+                OpenCardContextMenuInternal(key, eventData, false);
+                return;
+            }
+
             string detailCid;
             Slot detailSlot;
             bool detailOwn;
@@ -1926,13 +1958,17 @@ namespace Holobot
         void RefreshSearchModal()
         {
             bool wasOpen = searchModalBackdrop.activeSelf;
-            bool open = PickerOpen && !busy && !confirmReset && !deckModalOpen;
+            // Keep an already-open picker visible during the brief stdio round-trip (busy && pendingBoard == null)
+            // so multi-click modals like Lamy's look-and-order NEVER hide/re-show and flash on every click!
+            bool open = PickerOpen && pendingBoard == null && !confirmReset && !deckModalOpen && (!busy || wasOpen);
             searchModalBackdrop.SetActive(open);
             if (!open)
             {
                 if (wasOpen) ClearStaleCardHover();
                 return;
             }
+            if (busy && wasOpen)
+                return;
 
             bool draft = state.picker == "take" || state.picker == "bottom";
             bool bottom = state.picker == "bottom";
@@ -2073,7 +2109,11 @@ namespace Holobot
                    : (state.picker == "replace_power" ? "Choose a card to put into Holo Power." : state.prompt));
 
             for (int i = searchGridContent.childCount - 1; i >= 0; i--)
-                Destroy(searchGridContent.GetChild(i).gameObject);
+            {
+                var ch = searchGridContent.GetChild(i);
+                ch.SetParent(null, false);
+                Destroy(ch.gameObject);
+            }
 
             for (int i = 0; i < displayCards.Count; i++)
             {
@@ -2160,7 +2200,11 @@ namespace Holobot
             }
 
             for (int i = searchFooterRoot.childCount - 1; i >= 0; i--)
-                Destroy(searchFooterRoot.GetChild(i).gameObject);
+            {
+                var ch = searchFooterRoot.GetChild(i);
+                ch.SetParent(null, false);
+                Destroy(ch.gameObject);
+            }
 
             foreach (int ctrlIdx in controlIndices)
             {

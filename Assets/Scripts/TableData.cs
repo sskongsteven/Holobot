@@ -76,7 +76,7 @@ namespace Holobot
     {
         public int version, seed, turn, botSteps;
         public HandDrop[] drops; public string picker, pickerTitle; public int[] pickOrder;
-        public string phase, active, result, reason, prompt, error;
+        public string phase, active, firstPlayer, turnOrder, result, reason, prompt, error;
         public string effectBannerCard, effectBannerText;
         public CheerTransferState cheerTransfer;
         public bool gameOver, botPending;
