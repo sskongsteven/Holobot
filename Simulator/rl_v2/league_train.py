@@ -299,6 +299,7 @@ class PFSPLeagueScheduler:
         self.deck_play_counts: dict[str, int] = {d: 0 for d in deck_names}
         self.history_ckpts: list[str] = []
         self.constructed_history_ckpts: list[str] = []
+        self.champion_ckpts: list[str] = []
         self.ema_winrate: dict[str, float] = {}
         self.eval_anchor_wr: dict[str, float] = {}
         self.phase1_start_matches: int | None = None
@@ -339,6 +340,15 @@ class PFSPLeagueScheduler:
             self.history_ckpts.append(p)
         if is_constructed and p not in self.constructed_history_ckpts:
             self.constructed_history_ckpts.append(p)
+
+    def register_champion(self, ckpt_path: Path, max_champions: int = 3) -> None:
+        """Pin an all-time top-performing checkpoint into the active PFSP pool so no deck can regress below it."""
+        p = str(ckpt_path.resolve())
+        if p in self.champion_ckpts:
+            self.champion_ckpts.remove(p)
+        self.champion_ckpts.append(p)
+        if len(self.champion_ckpts) > max_champions:
+            self.champion_ckpts = self.champion_ckpts[-max_champions:]
 
     def record_outcomes(self, infos: list[dict[str, Any]]) -> None:
         for inf in infos:
@@ -388,14 +398,20 @@ class PFSPLeagueScheduler:
                 ch = self.constructed_history_ckpts
                 if len(ch) <= 24:
                     return list(ch)
-                # Keep 18 most recent snapshots + 6 evenly-spaced older constructed anchors
-                # from the mature second half of older constructed history to prevent RPS cycling.
-                older = ch[:-18]
+                # Keep 18 most recent snapshots (or 18 - pinned older champions + pinned champions)
+                # plus 6 evenly-spaced older constructed anchors from mature history to prevent RPS cycling & drift.
+                recent_n = 18
+                extra_champs = [c for c in self.champion_ckpts if c not in ch[-recent_n:]]
+                if extra_champs:
+                    recent_n = max(12, 18 - len(extra_champs))
+                    extra_champs = [c for c in self.champion_ckpts if c not in ch[-recent_n:]]
+                recent = ch[-recent_n:]
+                older = [c for c in ch[:-recent_n] if c not in extra_champs]
                 mid_start = len(older) // 2 if len(older) >= 24 else 0
                 cand_older = older[mid_start:]
                 step = max(1, len(cand_older) // 6)
                 anchors = [cand_older[i] for i in range(0, len(cand_older), step)][:6]
-                return anchors + ch[-18:]
+                return anchors + extra_champs + recent
             return [self.history_ckpts[-1]] if self.history_ckpts else []
         if len(self.history_ckpts) <= 24:
             return list(self.history_ckpts)
@@ -807,6 +823,35 @@ def train_league(
             is_c = (p1_cut is not None and _league_match_num(existing_h) > p1_cut)
             scheduler.register_history(existing_h, is_constructed=is_c)
 
+        # Pin top-3 historical champion league snapshots (by combined_score for current deck pool + baseline)
+        # into PFSP so peak policies (e.g. 6,048k / 5,936k) never age out of sparring and prevent deck drift.
+        if has_constructed:
+            cur_decks_s = sorted(registry.deck_names)
+            cur_base_s = baseline_exp_path.name
+            scored_champs: list[tuple[float, Path]] = []
+            for vf in run_dir.glob('validation_*.json'):
+                try:
+                    vdoc = json.loads(vf.read_text(encoding='utf-8'))
+                except Exception:
+                    continue
+                if (
+                    sorted(vdoc.get('active_decks') or ()) == cur_decks_s
+                    and vdoc.get('baseline_name', 'baseline_expansion_zero_shot.pt') == cur_base_s
+                    and 'combined_score' in vdoc
+                    and 'matches' in vdoc
+                ):
+                    lp = league_dir / f"league_{int(vdoc['matches']):07d}.pt"
+                    if lp.is_file():
+                        scored_champs.append((float(vdoc['combined_score']), lp))
+            scored_champs.sort(key=lambda t: t[0])
+            for _, lp in scored_champs[-3:]:
+                scheduler.register_champion(lp)
+            if scheduler.champion_ckpts:
+                print(
+                    f"[HolobotNet-v2] Pinned PFSP champions: {[Path(p).name for p in scheduler.champion_ckpts]}",
+                    flush=True,
+                )
+
         data_dirs_str = [str(Path(d).resolve()) for d in data_dirs]
         executor = (
             ProcessPoolExecutor(
@@ -1009,6 +1054,9 @@ def train_league(
                     if should_export:
                         from rl_v2.export_npz import export_v2_to_npz
                         export_v2_to_npz(snap_path)
+                        l_cur = league_dir / f'league_{trainer.matches:07d}.pt'
+                        if l_cur.is_file():
+                            scheduler.register_champion(l_cur)
         finally:
             if executor is not None:
                 executor.shutdown(wait=True)

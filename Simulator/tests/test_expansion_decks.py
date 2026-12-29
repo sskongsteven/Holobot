@@ -432,6 +432,16 @@ class ExpansionDeckTests(unittest.TestCase):
         self.assertTrue(all(int(n.split('_')[1].split('.')[0]) < 664000 for n in names[:6]))
         self.assertTrue(all(int(n.split('_')[1].split('.')[0]) >= 328000 for n in names[:6]))
 
+        # Champion-pinned PFSP keeps top older champions permanently inside the 24-slot active pool
+        sched.register_champion(Path('league_0480000.pt'))
+        sched.register_champion(Path('league_0560000.pt'))
+        pool_pinned = sched._active_pfsp_pool(is_constructed=True)
+        names_p = [Path(p).name for p in pool_pinned]
+        self.assertEqual(len(pool_pinned), 24)
+        self.assertIn('league_0480000.pt', names_p)
+        self.assertIn('league_0560000.pt', names_p)
+        self.assertEqual(names_p[-1], 'league_0800000.pt')
+
     def test_phase4_ema_weights_and_unbiased_weak_deck_focus(self):
         import tempfile
         import numpy as np
