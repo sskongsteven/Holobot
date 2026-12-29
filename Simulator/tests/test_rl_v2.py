@@ -402,6 +402,57 @@ class HolobotNetV2Tests(unittest.TestCase):
         # Center (60) + Collab (50) = 110 < 220 HP on opp Collab -> ctx[13]=0.0
         self.assertAlmostEqual(float(step_a.cand_ctxs[1, 13]), 0.0)
 
+        # 3b) Round B #2: KO Target Investment Priority (ctx[14] higher for loaded Lv2 than 0-Cheer Debut)
+        view['players']['A']['zones']['Center'] = {
+            'card_number': 'hSD01-006', 'level': 2, 'hp': 240, 'damage': 0,
+            'rested': False, 'face_down': False,
+            'attached': [{'card_id': 825, 'card_number': 'hY01-001', 'card_type': 'Cheer'}] * 3,
+            'arts': {'0': {'cost': 'WWW', 'damage': 220}},
+        }
+        view['players']['B']['zones']['Collab']['attached'] = [
+            {'card_id': 828, 'card_number': 'hY02-001', 'card_type': 'Cheer'},
+            {'card_id': 829, 'card_number': 'hY02-001', 'card_type': 'Cheer'},
+            {'card_id': 830, 'card_number': 'hY02-001', 'card_type': 'Cheer'},
+        ]
+        legal_prio = [
+            {'type': 'attack', 'source': 'Center', 'target': 'Center', 'art_index': 0},  # 0-Cheer Lv0
+            {'type': 'attack', 'source': 'Center', 'target': 'Collab', 'art_index': 0},  # 3-Cheer Lv2
+        ]
+        step_p = DecisionSession(view, legal_prio, db=self.db).current_encoded
+        self.assertAlmostEqual(float(step_p.cand_ctxs[0, 14]), 0.0)
+        self.assertGreater(float(step_p.cand_ctxs[1, 14]), 0.8)  # (2 + 3) / 6 = 0.833
+
+        # 5) Round B #1: Defensive / Tempo Baton Pass (ctx[10] save value, ctx[11] incoming KO readiness)
+        view['players']['A']['zones']['Center'] = {
+            'card_number': 'hSD01-006', 'level': 2, 'hp': 240, 'damage': 200,  # 40 HP left vs 80 threat!
+            'rested': False, 'face_down': False,
+            'attached': [{'card_id': 851, 'card_number': 'hY01-001', 'card_type': 'Cheer'}] * 3,
+            'arts': {'0': {'cost': 'WWW', 'damage': 40}},  # can't KO 100 HP opp Center
+        }
+        view['players']['A']['zones']['Back1'] = {
+            'card_number': 'hSD01-006', 'level': 2, 'hp': 240, 'damage': 0,  # Healthy 240 HP!
+            'rested': False, 'face_down': False,
+            'attached': [{'card_id': 861, 'card_number': 'hY01-001', 'card_type': 'Cheer'}] * 3,
+            'arts': {'0': {'cost': 'WWW', 'damage': 140}},  # KOs 100 HP opp Center!
+        }
+        view['players']['A']['zones']['Back2'] = {
+            'card_number': 'hSD01-003', 'level': 0, 'hp': 120, 'damage': 0,  # Healthy 120 HP, 0 Cheer
+            'rested': False, 'face_down': False, 'attached': [],
+            'arts': {'0': {'cost': 'W', 'damage': 30}},
+        }
+        legal_bp = [
+            {'type': 'baton_pass', 'zone': 'Back1', 'cost': 1, 'candidate_cheer_ids': [851]},
+            {'type': 'baton_pass', 'zone': 'Back2', 'cost': 1, 'candidate_cheer_ids': [851]},
+            {'type': 'end_main'},
+        ]
+        step_bp = DecisionSession(view, legal_bp, db=self.db).current_encoded
+        # Back1 saves threatened Lv2 carry (ctx[10]=1.0) AND immediately unlocks KO (ctx[11]=1.0)
+        self.assertAlmostEqual(float(step_bp.cand_ctxs[0, 10]), 1.0)
+        self.assertAlmostEqual(float(step_bp.cand_ctxs[0, 11]), 1.0)
+        # Back2 saves threatened Lv2 carry (ctx[10]=1.0), no attack upgrade (ctx[11]=0.0)
+        self.assertAlmostEqual(float(step_bp.cand_ctxs[1, 10]), 1.0)
+        self.assertAlmostEqual(float(step_bp.cand_ctxs[1, 11]), 0.0)
+
         # 4) Option A #2: Cheer Immediate-KO Unlock (+1.0) & Doomed Frontliner Warning (-1.0)
         view['pending_cheer'] = {'card_id': 999, 'card_number': 'hY01-001'}
         # Own Center: 100 dmg Art needs 2W (currently 1W -> adding 1W unlocks immediate KO on 100 HP opp Center!)

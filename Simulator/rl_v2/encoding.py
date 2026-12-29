@@ -930,13 +930,14 @@ class DecisionSession:
                     if d_est > atk_max_dmg.get(key, 0):
                         atk_max_dmg[key] = d_est
 
-        # Pre-compute opponent front targets & opponent ready damage vs own front (for Cheer KO-unlock / doomed-front cues)
+        # Pre-compute opponent front targets & opponent ready damage vs own front (for Cheer & Baton Pass cues)
         has_cheer_attach = any(
             a.get('step', a['type']) in ('attach_cheer', 'attach_life', 'send_top', 'reattach')
             for a in self.legal
         )
+        has_baton_pass = any(a.get('type') == 'baton_pass' for a in self.legal)
         opp_front_targets: list[tuple[str, dict[str, Any], int]] = []
-        if has_cheer_attach:
+        if has_cheer_attach or has_baton_pass:
             for oz in ('Center', 'Collab'):
                 om = opp['zones'].get(oz)
                 if om and not om.get('face_down'):
@@ -959,6 +960,42 @@ class DecisionSession:
                         if d_t > best_t:
                             best_t = d_t
             return best_t
+
+        def _own_ready_dmg_and_ko(zone_name: str, member: dict[str, Any] | None) -> tuple[int, bool]:
+            if not member or member.get('face_down') or member.get('rested') or own.get('first_turn') or not opp_front_targets:
+                return 0, False
+            mcc, mtot = _effective_cheer_counts(self.db, own, member)
+            best_d = 0
+            can_ko = False
+            for a_i, (g, _) in enumerate(_art_readiness(member, mcc, mtot)):
+                if g != 0:
+                    continue
+                for _, om, orem in opp_front_targets:
+                    d_est = _estimate_art_damage(
+                        self.db, own, opp, eff, zone_name, member, a_i,
+                        target=om, is_active_side=True, view=self.view, att_pid=self.pid,
+                    )
+                    if d_est > best_d:
+                        best_d = d_est
+                    if d_est >= orem:
+                        can_ko = True
+            return best_d, can_ko
+
+        bp_center_threatened = False
+        bp_center_high_value = False
+        bp_center_is_buzz = False
+        bp_center_dmg = 0
+        bp_center_ko = False
+        if has_baton_pass:
+            bp_c = own['zones'].get('Center')
+            if bp_c and not bp_c.get('face_down'):
+                bp_c_rem = max(1, int(bp_c.get('hp', 100) or 100) - int(bp_c.get('damage', 0) or 0))
+                bp_center_threatened = _opp_threat_vs(bp_c) >= bp_c_rem
+                bp_center_is_buzz = bool(self.db.raw_of(bp_c.get('card_number', '')).get('buzz'))
+                bp_c_lvl = int(bp_c.get('level', 0) or 0)
+                bp_c_ch = sum(_stage_cheer_counter(self.db, bp_c).values())
+                bp_center_high_value = bp_center_is_buzz or bp_c_lvl >= 2 or bp_c_ch >= 3
+                bp_center_dmg, bp_center_ko = _own_ready_dmg_and_ko('Center', bp_c)
 
         # Cue A (Pure Observation): Draw/Search-before-Bloom information cue when deck > 8.
         # Excludes hand-reset/shuffle Supports (e.g. Manechan) where dumping hand before Support is often right,
@@ -1100,6 +1137,11 @@ class DecisionSession:
                     )
                     if partner_dmg > 0 and (dmg + partner_dmg) >= rem_hp:
                         ctx[13] = 1.0
+                # Round B #2 (Pure Observation): Target investment value on 1-hit / 2-hit KO (prioritize Lv2/funded carries over 0-Cheer Debuts)
+                if is_ko or ctx[13] > 0.5:
+                    tgt_lvl = int(target.get('level', 0) or 0)
+                    tgt_ch = sum(_stage_cheer_counter(self.db, target).values())
+                    ctx[14] = min((tgt_lvl + tgt_ch) / 6.0, 1.0)
                 if fwmc_combo_pending:
                     att_names = _member_names(self.db, attacker)
                     if att_names & {'モココ・アビスガード', 'Mococo Abyssgard'}:
@@ -1230,6 +1272,19 @@ class DecisionSession:
 
             if akind == 'baton_pass':
                 ctx[15] = min(float(act['cost']) / 4.0, 1.0)
+                # Round B #1 (Pure Observation): Defensive save value (ctx[10]) & incoming Back attack/KO readiness (ctx[11])
+                bm = own['zones'].get(act.get('zone', ''))
+                if bm and not bm.get('face_down'):
+                    bm_is_buzz = bool(self.db.raw_of(bm.get('card_number', '')).get('buzz'))
+                    bm_rem = max(1, int(bm.get('hp', 100) or 100) - int(bm.get('damage', 0) or 0))
+                    bm_safer = (bp_center_is_buzz and not bm_is_buzz) or (bm_rem > _opp_threat_vs(bm))
+                    if bp_center_threatened and bm_safer:
+                        ctx[10] = 1.0 if bp_center_high_value else 0.5
+                    bm_dmg, bm_ko = _own_ready_dmg_and_ko(act['zone'], bm)
+                    if bm_ko and not bp_center_ko:
+                        ctx[11] = 1.0
+                    elif bm_dmg > bp_center_dmg:
+                        ctx[11] = 0.5
 
                 def _start_baton(desc=act):
                     self._draft = {
