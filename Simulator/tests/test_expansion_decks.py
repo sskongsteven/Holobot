@@ -497,6 +497,98 @@ class ExpansionDeckTests(unittest.TestCase):
         idx_l = list(sched.constructed_decks).index('lamy')
         self.assertGreater(w[idx_r], w[idx_l])
 
+    def test_encoding_low_deck_risk_fwmc_sequencing_and_opponent_passive_atk_badge(self):
+        from rl_v2.encoding import DecisionSession, OWN_OSHI_TOKEN, D_CARD_STATIC
+        from tests.test_expansion_batch2 import _make_expansion_game, _advance_to_main, _move_to_hand
+        from desktop_bridge import side_view
+
+        # 1) Raden low-deck danger cue: deck <= 4 flags OWN_OSHI off+25 and collab/draw play_support ctx[15]
+        g, _ = _make_expansion_game('raden', 'lamy', seed=42)
+        _advance_to_main(g, first_player='A')
+        sa = g.player_a
+        while len(sa.deck) > 4:
+            sa.archive.append(sa.deck.pop())
+        nodoka = _move_to_hand(sa, 'hSD01-016') if any(c.number == 'hSD01-016' for c in sa.deck + sa.hand + sa.archive) else next(
+            (c for c in sa.hand if c.cardType == 'Support' and getattr(c, 'supportType', '') in ('Staff', 'Event', 'Item')), None
+        )
+        # Ensure we have a Back1 member to test collab action
+        b1 = next(c for c in sa.hand + sa.archive if c.cardType == 'Holomem' and c.level == 0)
+        if b1 in sa.hand:
+            sa.hand.remove(b1)
+        elif b1 in sa.archive:
+            sa.archive.remove(b1)
+        b1.flipUp()
+        sa.zones['Back1'] = b1
+        view = g.observation_for('A')
+        acts = [{'type': 'collab', 'zone': 'Back1'}, {'type': 'end_main'}]
+        if nodoka is not None and nodoka in sa.hand:
+            acts.append({'type': 'play_support', 'card_id': nodoka.id})
+        enc = DecisionSession(view, acts).current_encoded
+        self.assertAlmostEqual(float(enc.entity_feats[OWN_OSHI_TOKEN, D_CARD_STATIC + 25]), (10.0 - 4.0) / 8.0, places=4)
+        self.assertAlmostEqual(float(enc.cand_ctxs[0][15]), (8.0 - 4.0) / 6.0, places=4)
+        self.assertAlmostEqual(float(enc.cand_ctxs[1][15]), 0.0, places=4)
+
+        # 2) Opponent Lamy passive Stage Skill (+20 ATK) is visible in bridge side_view even during Player A's turn!
+        sb_view = side_view(view['players']['B'], g.player_b, {}, g)
+        center_slot = next(s for s in sb_view['slots'] if s['zone'] == 'Center')
+        self.assertGreaterEqual(center_slot['attackBonus'], 20)
+
+        # 3) FUWAMOCO attack sequencing cue: Mococo (+1.0) vs Fuwawa 2nd (-0.5) when both ready before Mococo attacks
+        g2, _ = _make_expansion_game('fuwamoco', 'vivi', seed=42)
+        _advance_to_main(g2, first_player='A')
+        fa = g2.player_a
+        fa.first_turn = False
+        fw2 = next(c for c in fa.deck + fa.hand if c.number == 'hBP08-059')
+        if fw2 in fa.deck:
+            fa.deck.remove(fw2)
+        elif fw2 in fa.hand:
+            fa.hand.remove(fw2)
+        fw2.flipUp()
+        fa.zones['Center'] = fw2
+        mc = next(c for c in fa.deck + fa.hand if c.has_name('モココ・アビスガード'))
+        if mc in fa.deck:
+            fa.deck.remove(mc)
+        elif mc in fa.hand:
+            fa.hand.remove(mc)
+        mc.flipUp()
+        fa.zones['Collab'] = mc
+        v2 = g2.observation_for('A')
+        atks = [
+            {'type': 'attack', 'source': 'Center', 'target': 'Center', 'art_index': 0},
+            {'type': 'attack', 'source': 'Collab', 'target': 'Center', 'art_index': 0},
+        ]
+        e2 = DecisionSession(v2, atks).current_encoded
+        self.assertAlmostEqual(float(e2.cand_ctxs[0][15]), -0.5, places=4)
+        self.assertAlmostEqual(float(e2.cand_ctxs[1][15]), 1.0, places=4)
+
+        # 4) Universal Collab-before-Bloom cue: 1st Lamy (hBP09-080, Collab Effect) on Back1 + 2nd Lamy (hBP09-083, no Collab) in hand
+        g3, _ = _make_expansion_game('lamy', 'vivi', seed=42)
+        _advance_to_main(g3, first_player='A')
+        la = g3.player_a
+        lamy1 = next(c for c in la.deck + la.hand if c.number == 'hBP09-080')
+        if lamy1 in la.deck:
+            la.deck.remove(lamy1)
+        elif lamy1 in la.hand:
+            la.hand.remove(lamy1)
+        lamy1.flipUp()
+        la.zones['Back1'] = lamy1
+        lamy2 = _move_to_hand(la, 'hBP09-083')
+        v3 = g3.observation_for('A')
+        c_acts = [
+            {'type': 'collab', 'zone': 'Back1'},
+            {'type': 'bloom', 'card_id': lamy2.id, 'zone': 'Back1'},
+            {'type': 'end_main'},
+        ]
+        e3 = DecisionSession(v3, c_acts).current_encoded
+        # Collab Back1 gets ctx[13]=1.0 (preserves Collab Effect); Bloom Back1 gets ctx[14]=1.0 (discards Collab Effect)
+        self.assertAlmostEqual(float(e3.cand_ctxs[0][13]), 1.0, places=4)
+        self.assertAlmostEqual(float(e3.cand_ctxs[0][14]), 0.0, places=4)
+        self.assertAlmostEqual(float(e3.cand_ctxs[1][13]), 0.0, places=4)
+        self.assertAlmostEqual(float(e3.cand_ctxs[1][14]), 1.0, places=4)
+        self.assertAlmostEqual(float(e3.cand_ctxs[2][13]), 0.0, places=4)
+        self.assertAlmostEqual(float(e3.cand_ctxs[2][14]), 0.0, places=4)
+
+
 
 
 if __name__ == '__main__':

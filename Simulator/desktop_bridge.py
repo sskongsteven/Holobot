@@ -148,7 +148,7 @@ def side_view(side, engine_side=None, names=None, game=None, preview_fn=None):
                                 name=(names or {}).get(att.number, att.number),
                             ))
                     if fx is not None:
-                        if engine_side is game.active_player and not c.get('face_down', False):
+                        if not c.get('face_down', False):
                             atk_bonus = int(fx.outgoing_attack_bonus(
                                 game, engine_side, zone, include_stage_auras=(zone in ('Center', 'Collab'))
                             ))

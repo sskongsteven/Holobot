@@ -2603,7 +2603,8 @@ namespace Holobot
                         }
                     };
 
-                    var cntLbl = theme.CreateText("Qty", row, curCount + " / " + src.available, 14f,
+                    int rowCap = ct.maxTotal > 0 ? Mathf.Min(src.available, ct.maxTotal) : src.available;
+                    var cntLbl = theme.CreateText("Qty", row, curCount + " / " + rowCap, 14f,
                         curCount > 0 ? HoloTheme.SkyDeep : HoloTheme.InkPrimary,
                         FontStyles.Bold, TextAlignmentOptions.Center, false);
                     HoloTheme.PlaceTopLeft(cntLbl.rectTransform, 474f, 11f, 66f, 36f);

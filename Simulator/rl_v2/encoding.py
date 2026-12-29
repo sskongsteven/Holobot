@@ -20,7 +20,15 @@ except ImportError:  # pragma: no cover - Unity bundled stdlib Python fallback
     np = None
 
 from engine.basic_rules import COLORS
+from engine.effect_registry import MECHANIC_TAGS, TRIGGER_KINDS
 from rl_v2.card_encoder import COLOR_NAMES, CardFeatureDB, D_CARD_STATIC, get_card_feature_db
+
+_MECH_BASE = D_CARD_STATIC - len(MECHANIC_TAGS)
+_TRIG_BASE = _MECH_BASE - len(TRIGGER_KINDS)
+_COLLAB_TRIG_IDX = _TRIG_BASE + TRIGGER_KINDS.index('collab')
+_DRAW_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('draw')
+_SEARCH_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('search')
+_HPWR_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('holopower')
 
 ZONES: tuple[str, ...] = ('Center', 'Collab', 'Back1', 'Back2', 'Back3', 'Back4', 'Back5', 'Back6')
 ZONE_INDEX = {z: i for i, z in enumerate(ZONES)}
@@ -404,6 +412,8 @@ def encode_board_entities(
         row[off + 22] = min(side_d['deck_count'] / 50.0, 1.0)
         row[off + 23] = min(side_d['cheer_deck_count'] / 20.0, 1.0)
         row[off + 24] = min(side_d['hand_count'] / 15.0, 1.0)
+        # Explicit low-deck danger indicator (0.0 when deck >= 10, ramps to 1.0 at deck <= 2)
+        row[off + 25] = _clamp01((10.0 - float(side_d['deck_count'])) / 8.0)
 
     # --- Tokens 3..18: Own & Opp 8 Stage Zones ---
     for base_tok, side_d, is_own_side in (
@@ -803,6 +813,29 @@ class DecisionSession:
         own = self.view['players'][self.pid]
         opp = self.view['players'][self.opp_id]
         eff = self.view.get('effect_state') or {'bonus_by_zone': {}}
+        own_deck = int(own.get('deck_count', 50) or 0)
+        deck_risk = _clamp01((8.0 - float(own_deck)) / 6.0) if own_deck <= 8 else 0.0
+
+        # Detect ready turn-order attack synergy (e.g. Mococo attacking before Fuwawa 2nd hBP08-059 unlocks +50)
+        mococo_attacked_this_turn = False
+        for ev in reversed(self.view.get('public_events') or ()):
+            if ev.get('type') == 'turn_started':
+                break
+            if ev.get('type') == 'attack' and ev.get('player_id') == self.pid:
+                att_num = ev.get('attacker') or ev.get('card_number') or ''
+                if set(self.db.raw_of(att_num).get('name') or ()) & {'モココ・アビスガード', 'Mococo Abyssgard'}:
+                    mococo_attacked_this_turn = True
+                    break
+        ready_atk_sources = {a['source'] for a in self.legal if a.get('type') == 'attack'}
+        has_ready_mococo = any(
+            (_member_names(self.db, own['zones'].get(z)) & {'モココ・アビスガード', 'Mococo Abyssgard'})
+            for z in ready_atk_sources
+        )
+        has_ready_fuwawa2 = any(
+            (own['zones'].get(z) or {}).get('card_number') == 'hBP08-059'
+            for z in ready_atk_sources
+        )
+        fwmc_combo_pending = (not mococo_attacked_this_turn) and has_ready_mococo and has_ready_fuwawa2
         first = self.legal[0]
         first_kind = first.get('step', first['type'])
 
@@ -854,6 +887,29 @@ class DecisionSession:
                 for att in m.get('attached') or ():
                     if 'card_id' in att and att.get('card_number'):
                         stage_att_id_to_num[att['card_id']] = att['card_number']
+
+        # Universal Collab-before-Bloom observation: Back Holomem with a [Collab Effect] + legal non-Collab Bloom while Collab is open
+        collab_before_bloom_zones: set[str] = set()
+        if (not self.view.get('collab_used')) and (own['zones'].get('Collab') is None):
+            legal_collab_zones = {
+                a['zone'] for a in self.legal
+                if a.get('type') == 'collab' and a.get('zone')
+            }
+            for a in self.legal:
+                if a.get('type') != 'bloom':
+                    continue
+                bz = a.get('zone')
+                if not bz or bz not in legal_collab_zones:
+                    continue
+                base_num = (own['zones'].get(bz) or {}).get('card_number')
+                b_cid = a.get('card_id')
+                bloom_num = a.get('card_number') or (hand_id_to_num.get(b_cid) if b_cid is not None else None)
+                if (
+                    base_num
+                    and self.db.static_features(base_num)[_COLLAB_TRIG_IDX] > 0.5
+                    and (not bloom_num or self.db.static_features(bloom_num)[_COLLAB_TRIG_IDX] < 0.5)
+                ):
+                    collab_before_bloom_zones.add(bz)
 
         empty_back = next((z for z, c in own['zones'].items() if z.startswith('Back') and not c), None)
 
@@ -930,12 +986,36 @@ class DecisionSession:
                 ctx[10] = min(dmg / 300.0, 1.0)
                 ctx[11] = 1.0 if is_ko else 0.0
                 ctx[12] = (1.0 if is_buzz else 0.5) if is_ko else 0.0
+                if fwmc_combo_pending:
+                    att_names = _member_names(self.db, attacker)
+                    if att_names & {'モココ・アビスガード', 'Mococo Abyssgard'}:
+                        ctx[15] = 1.0
+                    elif attacker.get('card_number') == 'hBP08-059':
+                        ctx[15] = -0.5
             elif akind == 'swap':
                 dst_idx = self._opp_zone_tok(act.get('zone'))
             elif act.get('zone'):
                 dst_idx = self._own_zone_tok(act['zone'])
             elif akind == 'choose_center' and cid is not None:
                 dst_idx = self._own_zone_tok('Center')
+
+            if deck_risk > 0.0:
+                if akind == 'collab':
+                    ctx[15] = deck_risk
+                elif akind == 'play_support' and cnum:
+                    sf = self.db.static_features(cnum)
+                    if sf[_DRAW_MECH_IDX] > 0.5 or sf[_SEARCH_MECH_IDX] > 0.5 or sf[_HPWR_MECH_IDX] > 0.5:
+                        ctx[15] = deck_risk
+
+            if collab_before_bloom_zones:
+                if akind == 'collab' and act.get('zone') in collab_before_bloom_zones:
+                    ctx[13] = 1.0
+                elif (
+                    akind == 'bloom'
+                    and act.get('zone') in collab_before_bloom_zones
+                    and (not cnum or self.db.static_features(cnum)[_COLLAB_TRIG_IDX] < 0.5)
+                ):
+                    ctx[14] = 1.0
 
             if akind in ('attach_cheer', 'attach_life', 'send_top', 'reattach') and act.get('zone'):
                 t_member = own['zones'].get(act['zone'])

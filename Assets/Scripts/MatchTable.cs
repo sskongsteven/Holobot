@@ -920,8 +920,9 @@ namespace Holobot
             HoloTheme.Stretch(logCountBadge.rectTransform, 4f, 0f, 4f, 0f);
 
             var logViewport = HoloTheme.CreateRect("LogViewport", logDrawerPanel);
-            HoloTheme.PlaceTopLeft(logViewport, 12f, 38f, 210f, 240f);
-            logViewport.gameObject.AddComponent<RectMask2D>();
+            HoloTheme.PlaceTopLeft(logViewport, 12f, 38f, 210f, 232f);
+            var logMask = logViewport.gameObject.AddComponent<RectMask2D>();
+            logMask.softness = new Vector2Int(0, 14);
             var vpImg = logViewport.gameObject.AddComponent<Image>();
             vpImg.color = Color.clear;
 
@@ -1042,16 +1043,28 @@ namespace Holobot
 
             midlineStatusLabel = theme.CreateText("MidStatusText", midPill.transform, "Opening setup", 13.5f,
                 HoloTheme.InkPrimary, FontStyles.Bold, TextAlignmentOptions.Center, false);
+            midlineStatusLabel.enableAutoSizing = true;
+            midlineStatusLabel.fontSizeMin = 10.5f;
+            midlineStatusLabel.fontSizeMax = 13.5f;
+            midlineStatusLabel.textWrappingMode = TextWrappingModes.NoWrap;
+            midlineStatusLabel.overflowMode = TextOverflowModes.Ellipsis;
             HoloTheme.Stretch(midlineStatusLabel.rectTransform, 14f, 0f, 14f, 0f);
 
-            // Point 4: Sleek Midline Forced-Effect Action Banner (46px tall -> stays cleanly in midline corridor, zero card overlap!)
-            effectBannerRoot = theme.CreateFrostedPanel("EffectActionBanner", playmatWell,
-                new Color(1f, 0.985f, 0.93f, 0.97f), true, false);
+            // Point 4: Sleek Midline Forced-Effect Action Banner (46px frosted capsule — clean matching silhouette, zero boxy outer frame!)
+            effectBannerRoot = HoloTheme.CreateRect("EffectActionBanner", playmatWell);
             HoloTheme.PlaceTopLeft(effectBannerRoot, 341f, 375f, 640f, 46f);
 
-            effectBannerRim = theme.CreateImage("BannerGlowRim", effectBannerRoot, theme.RoundedOutline,
-                HoloTheme.AuraSelected, true, false);
-            HoloTheme.Stretch(effectBannerRim.rectTransform, -2f, -2f, -2f, -2f);
+            var bannerShadow = theme.CreateImage("BannerShadow", effectBannerRoot, theme.PanelShadow,
+                new Color(0.02f, 0.14f, 0.28f, 0.28f), true, false);
+            HoloTheme.Stretch(bannerShadow.rectTransform, -6f, -8f, -6f, -2f);
+
+            var bannerSurface = theme.CreateImage("BannerSurface", effectBannerRoot, theme.ButtonCapsule,
+                new Color(0.985f, 0.992f, 1f, 0.97f), true, false);
+            HoloTheme.Stretch(bannerSurface.rectTransform);
+
+            effectBannerRim = theme.CreateImage("BannerGlowRim", effectBannerRoot, theme.ButtonCapsuleRim,
+                new Color(0.28f, 0.72f, 0.98f, 0.82f), true, false);
+            HoloTheme.Stretch(effectBannerRim.rectTransform);
 
             effectBannerCardArt = theme.CreateImage("BannerCardThumb", effectBannerRoot, null, Color.white, false, false);
             effectBannerCardArt.preserveAspect = true;
@@ -1782,7 +1795,13 @@ namespace Holobot
                 midlineStatusLabel.rectTransform.offsetMin = new Vector2(12f, 0f);
                 string setupPhaseTxt = state.turnOrder == "first" ? "Setup · You Go 1st" :
                     (state.turnOrder == "second" ? "Setup · You Go 2nd" : "Opening setup");
-                string phase = state.gameOver ? state.result :
+                string shortReason = state.reason ?? "";
+                int parenIdx = shortReason.IndexOf('(');
+                if (parenIdx > 0) shortReason = shortReason.Substring(0, parenIdx).Trim();
+                string gameOverTxt = string.IsNullOrEmpty(shortReason)
+                    ? state.result
+                    : (state.result + " · " + shortReason);
+                string phase = state.gameOver ? gameOverTxt :
                     (state.turn == 0 ? setupPhaseTxt : state.active + "  /  " + state.phase);
                 string targetStatus = TargetModeActive ? GetTargetModeMidlineText() : null;
                 midlineStatusLabel.text = !string.IsNullOrEmpty(targetStatus) ? targetStatus :
@@ -1805,8 +1824,8 @@ namespace Holobot
                 effectBannerRoot.localScale = new Vector3(pop, pop, 1f);
                 if (effectBannerRim != null)
                 {
-                    Color c = HoloTheme.AuraSelected;
-                    c.a = 0.62f + 0.38f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 4.5f));
+                    Color c = new Color(0.26f, 0.72f, 0.98f, 1f);
+                    c.a = 0.52f + 0.36f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3.8f));
                     effectBannerRim.color = c;
                 }
             }
