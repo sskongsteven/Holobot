@@ -359,12 +359,83 @@ class HolobotNetV2Tests(unittest.TestCase):
         ]
         step_c = DecisionSession(view, legal_c, db=self.db).current_encoded
         self.assertEqual(int(step_c.cand_kinds[0]), KIND_INDEX['collab'])
-        # Back1 (loaded Lv2, 0 other funded Back) -> overkill=1.0 AND last_funded_carry=1.0
-        self.assertAlmostEqual(float(step_c.cand_ctxs[0, 10]), 1.0)
-        self.assertAlmostEqual(float(step_c.cand_ctxs[0, 11]), 1.0)
-        # Back2 (cheap 0-Cheer Debut) -> overkill=1.0, last_funded_carry=0.0
-        self.assertAlmostEqual(float(step_c.cand_ctxs[1, 10]), 1.0)
+        # Back1 (loaded Lv2, 0 other funded Back) -> overkill=-0.5 AND last_funded_carry=-1.0 (polarity-consistent warning!)
+        self.assertAlmostEqual(float(step_c.cand_ctxs[0, 10]), -0.5)
+        self.assertAlmostEqual(float(step_c.cand_ctxs[0, 11]), -1.0)
+        # Back2 (cheap 0-Cheer Debut) -> overkill=-0.5, last_funded_carry=0.0
+        self.assertAlmostEqual(float(step_c.cand_ctxs[1, 10]), -0.5)
         self.assertAlmostEqual(float(step_c.cand_ctxs[1, 11]), 0.0)
+
+        # 3) Option A #1: 2-Hit Combined KO Setup (ctx[13]=+1.0 on attack when partner finishes KO)
+        view['players']['A']['zones']['Center'] = {
+            'card_number': 'hSD01-005', 'level': 1, 'hp': 170, 'damage': 0,
+            'rested': False, 'face_down': False,
+            'attached': [{'card_id': 821, 'card_number': 'hY01-001', 'card_type': 'Cheer'}] * 2,
+            'arts': {'0': {'cost': 'WW', 'damage': 60}},
+        }
+        view['players']['A']['zones']['Collab'] = {
+            'card_number': 'hSD01-005', 'level': 1, 'hp': 170, 'damage': 0,
+            'rested': False, 'face_down': False,
+            'attached': [{'card_id': 823, 'card_number': 'hY01-001', 'card_type': 'Cheer'}] * 2,
+            'arts': {'0': {'cost': 'WW', 'damage': 50}},
+        }
+        view['players']['B']['zones']['Center'] = {
+            'card_number': 'hSD01-008', 'level': 0, 'hp': 100, 'damage': 0,
+            'rested': False, 'face_down': False, 'attached': [],
+            'arts': {'0': {'cost': 'G', 'damage': 20}},
+        }
+        view['players']['B']['zones']['Collab'] = {
+            'card_number': 'hSD01-009', 'level': 2, 'hp': 220, 'damage': 0,
+            'rested': False, 'face_down': False, 'attached': [],
+            'arts': {'0': {'cost': 'GG', 'damage': 80}},
+        }
+        legal_a = [
+            {'type': 'attack', 'source': 'Center', 'target': 'Center', 'art_index': 0},
+            {'type': 'attack', 'source': 'Center', 'target': 'Collab', 'art_index': 0},
+            {'type': 'attack', 'source': 'Collab', 'target': 'Center', 'art_index': 0},
+            {'type': 'attack', 'source': 'Collab', 'target': 'Collab', 'art_index': 0},
+        ]
+        step_a = DecisionSession(view, legal_a, db=self.db).current_encoded
+        # Center (60) + Collab (50) = 110 >= 100 HP on opp Center -> ctx[13]=1.0, ctx[11]=0.0
+        self.assertAlmostEqual(float(step_a.cand_ctxs[0, 11]), 0.0)
+        self.assertAlmostEqual(float(step_a.cand_ctxs[0, 13]), 1.0)
+        # Center (60) + Collab (50) = 110 < 220 HP on opp Collab -> ctx[13]=0.0
+        self.assertAlmostEqual(float(step_a.cand_ctxs[1, 13]), 0.0)
+
+        # 4) Option A #2: Cheer Immediate-KO Unlock (+1.0) & Doomed Frontliner Warning (-1.0)
+        view['pending_cheer'] = {'card_id': 999, 'card_number': 'hY01-001'}
+        # Own Center: 100 dmg Art needs 2W (currently 1W -> adding 1W unlocks immediate KO on 100 HP opp Center!)
+        view['players']['A']['zones']['Center'] = {
+            'card_number': 'hSD01-006', 'level': 2, 'hp': 240, 'damage': 0,
+            'rested': False, 'face_down': False,
+            'attached': [{'card_id': 831, 'card_number': 'hY01-001', 'card_type': 'Cheer'}],
+            'arts': {'0': {'cost': 'WW', 'damage': 100}},
+        }
+        # Own Collab: 30 HP left facing 80 dmg opp Collab, weak 30 dmg Art -> Doomed frontliner!
+        view['players']['A']['zones']['Collab'] = {
+            'card_number': 'hSD01-003', 'level': 0, 'hp': 120, 'damage': 90,
+            'rested': False, 'face_down': False, 'attached': [],
+            'arts': {'0': {'cost': 'W', 'damage': 30}},
+        }
+        view['players']['B']['zones']['Collab']['attached'] = [
+            {'card_id': 841, 'card_number': 'hY02-001', 'card_type': 'Cheer'},
+            {'card_id': 842, 'card_number': 'hY02-001', 'card_type': 'Cheer'},
+        ]
+        legal_ch = [
+            {'type': 'attach_cheer', 'zone': 'Center'},
+            {'type': 'attach_cheer', 'zone': 'Collab'},
+            {'type': 'attach_cheer', 'zone': 'Back2'},
+        ]
+        step_ch = DecisionSession(view, legal_ch, db=self.db).current_encoded
+        # Center unlocks immediate KO -> ctx[10]=+1.0, ctx[11]=0.0
+        self.assertAlmostEqual(float(step_ch.cand_ctxs[0, 10]), 1.0)
+        self.assertAlmostEqual(float(step_ch.cand_ctxs[0, 11]), 0.0)
+        # Collab is doomed (30 HP vs 80 threat, no KO) -> ctx[10]=0.0, ctx[11]=-1.0
+        self.assertAlmostEqual(float(step_ch.cand_ctxs[1, 10]), 0.0)
+        self.assertAlmostEqual(float(step_ch.cand_ctxs[1, 11]), -1.0)
+        # Back2 is safe -> ctx[10]=0.0, ctx[11]=0.0
+        self.assertAlmostEqual(float(step_ch.cand_ctxs[2, 10]), 0.0)
+        self.assertAlmostEqual(float(step_ch.cand_ctxs[2, 11]), 0.0)
 
 
 if __name__ == '__main__':

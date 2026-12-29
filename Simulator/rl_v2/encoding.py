@@ -913,6 +913,53 @@ class DecisionSession:
                 ):
                     collab_before_bloom_zones.add(bz)
 
+        # Pre-compute per-(source, target) max Art damage when 2+ front attackers are ready (for 2-hit combined KO cue)
+        atk_max_dmg: dict[tuple[str, str], int] = {}
+        if len(ready_atk_sources) >= 2:
+            for a in self.legal:
+                if a.get('type') != 'attack':
+                    continue
+                sz, tz, ai = a['source'], a['target'], int(a['art_index'])
+                am, tm = own['zones'].get(sz), opp['zones'].get(tz)
+                if am and tm:
+                    d_est = _estimate_art_damage(
+                        self.db, own, opp, eff, sz, am, ai,
+                        target=tm, is_active_side=True, view=self.view, att_pid=self.pid,
+                    )
+                    key = (sz, tz)
+                    if d_est > atk_max_dmg.get(key, 0):
+                        atk_max_dmg[key] = d_est
+
+        # Pre-compute opponent front targets & opponent ready damage vs own front (for Cheer KO-unlock / doomed-front cues)
+        has_cheer_attach = any(
+            a.get('step', a['type']) in ('attach_cheer', 'attach_life', 'send_top', 'reattach')
+            for a in self.legal
+        )
+        opp_front_targets: list[tuple[str, dict[str, Any], int]] = []
+        if has_cheer_attach:
+            for oz in ('Center', 'Collab'):
+                om = opp['zones'].get(oz)
+                if om and not om.get('face_down'):
+                    orem = max(1, int(om.get('hp', 100) or 100) - int(om.get('damage', 0) or 0))
+                    opp_front_targets.append((oz, om, orem))
+
+        def _opp_threat_vs(def_member: dict[str, Any]) -> int:
+            best_t = 0
+            for ofz in ('Center', 'Collab'):
+                om = opp['zones'].get(ofz)
+                if not om or om.get('face_down') or om.get('rested'):
+                    continue
+                occ, otot = _effective_cheer_counts(self.db, opp, om)
+                for a_i, (g, _) in enumerate(_art_readiness(om, occ, otot)):
+                    if g == 0:
+                        d_t = _estimate_art_damage(
+                            self.db, opp, own, eff, ofz, om, a_i,
+                            target=def_member, is_active_side=False, view=self.view, att_pid=self.opp_id,
+                        )
+                        if d_t > best_t:
+                            best_t = d_t
+            return best_t
+
         # Cue A (Pure Observation): Draw/Search-before-Bloom information cue when deck > 8.
         # Excludes hand-reset/shuffle Supports (e.g. Manechan) where dumping hand before Support is often right,
         # and excludes Bloom cards that themselves have a Bloom-triggered draw/search/look_top effect.
@@ -1046,6 +1093,13 @@ class DecisionSession:
                 ctx[10] = min(dmg / 300.0, 1.0)
                 ctx[11] = 1.0 if is_ko else 0.0
                 ctx[12] = (1.0 if is_buzz else 0.5) if is_ko else 0.0
+                if (not is_ko) and len(ready_atk_sources) >= 2:
+                    partner_dmg = max(
+                        (d for (sz, tz), d in atk_max_dmg.items() if sz != act['source'] and tz == act['target']),
+                        default=0,
+                    )
+                    if partner_dmg > 0 and (dmg + partner_dmg) >= rem_hp:
+                        ctx[13] = 1.0
                 if fwmc_combo_pending:
                     att_names = _member_names(self.db, attacker)
                     if att_names & {'モココ・アビスガード', 'Mococo Abyssgard'}:
@@ -1092,7 +1146,7 @@ class DecisionSession:
             if akind == 'collab' and act.get('zone'):
                 cz = act['zone']
                 if collab_overkill:
-                    ctx[10] = 1.0
+                    ctx[10] = -0.5
                 cm = own['zones'].get(cz)
                 if cm:
                     cm_lvl = int(cm.get('level', 0) or 0)
@@ -1100,10 +1154,11 @@ class DecisionSession:
                     if cm_lvl >= 2 or cm_ch >= 2:
                         other_funded = sum(1 for oz, och in back_cheer_counts.items() if oz != cz and och >= 2)
                         if other_funded == 0:
-                            ctx[11] = 1.0
+                            ctx[11] = -1.0
 
             if akind in ('attach_cheer', 'attach_life', 'send_top', 'reattach') and act.get('zone'):
-                t_member = own['zones'].get(act['zone'])
+                tz_name = act['zone']
+                t_member = own['zones'].get(tz_name)
                 add_col = _cheer_color(self.db, cheer_num) if akind == 'reattach' else rev_color
                 if t_member and add_col:
                     cc_before, tot_before = _effective_cheer_counts(self.db, own, t_member)
@@ -1114,6 +1169,29 @@ class DecisionSession:
                     progressed = any(0 <= g1 < g0 for (g0, _), (g1, _) in zip(r_before, r_after))
                     ctx[13] = 1.0 if unlocked else 0.0
                     ctx[14] = 1.0 if progressed else 0.0
+                    # Option A #2 (Pure Observation): Immediate Front KO unlock (+1.0) & Doomed Frontliner risk (-1.0)
+                    if tz_name in ('Center', 'Collab') and not t_member.get('face_down'):
+                        pre_can_ko = False
+                        post_can_ko = False
+                        if (not t_member.get('rested')) and (not own.get('first_turn')) and opp_front_targets:
+                            for a_i, ((g0, _), (g1, _)) in enumerate(zip(r_before, r_after)):
+                                if g0 != 0 and g1 != 0:
+                                    continue
+                                for _, om, orem in opp_front_targets:
+                                    d_est = _estimate_art_damage(
+                                        self.db, own, opp, eff, tz_name, t_member, a_i,
+                                        target=om, is_active_side=True, view=self.view, att_pid=self.pid,
+                                    )
+                                    if d_est >= orem:
+                                        if g0 == 0:
+                                            pre_can_ko = True
+                                        if g1 == 0:
+                                            post_can_ko = True
+                            if post_can_ko and not pre_can_ko:
+                                ctx[10] = 1.0
+                        t_rem_hp = max(1, int(t_member.get('hp', 100) or 100) - int(t_member.get('damage', 0) or 0))
+                        if (not post_can_ko) and _opp_threat_vs(t_member) >= t_rem_hp:
+                            ctx[11] = -1.0
                     # Look ahead to matching higher-level Blooms in hand (e.g. 2nd Mio needing 3 Cheer)
                     if not progressed:
                         m_lvl = int(t_member.get('level', 0) or 0)
