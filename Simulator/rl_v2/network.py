@@ -289,6 +289,7 @@ class PPOTrainerV2:
         ent_coef: float = 0.01,
         max_grad_norm: float = 0.5,
         target_kl: float = 0.03,
+        ema_decay: float = 0.0,
         seed: int = 42,
         device: torch.device | str = 'cpu',
     ):
@@ -303,12 +304,44 @@ class PPOTrainerV2:
         self.ent_coef = ent_coef
         self.max_grad_norm = max_grad_norm
         self.target_kl = target_kl
+        self.ema_decay = 0.0
+        self.ema_model: HolobotNetV2 | None = None
+        if ema_decay and float(ema_decay) > 0.0:
+            self.enable_ema(float(ema_decay))
         self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=lr, weight_decay=1e-4)
         self.rng = np.random.default_rng(seed)
         self.matches = 0
         self.updates = 0
         self.active_decks: list[str] = []
         self.scheduler_state: dict[str, Any] = {}
+
+    def enable_ema(self, decay: float) -> None:
+        """Enable or update Polyak EMA shadow weights (initialized from model if not yet present)."""
+        d = max(0.0, min(0.9999, float(decay)))
+        self.ema_decay = d
+        if d > 0.0 and self.ema_model is None:
+            ema = HolobotNetV2(**self.model.config).to(self.device)
+            ema.load_state_dict(self.model.state_dict())
+            ema.eval()
+            for p in ema.parameters():
+                p.requires_grad_(False)
+            self.ema_model = ema
+
+    @property
+    def eval_model(self) -> HolobotNetV2:
+        if self.ema_model is not None and self.ema_decay > 0.0:
+            return self.ema_model
+        return self.model
+
+    def update_ema(self) -> None:
+        if self.ema_model is None or self.ema_decay <= 0.0:
+            return
+        d = self.ema_decay
+        with torch.no_grad():
+            for p_ema, p in zip(self.ema_model.parameters(), self.model.parameters()):
+                p_ema.mul_(d).add_(p.detach(), alpha=1.0 - d)
+            for b_ema, b in zip(self.ema_model.buffers(), self.model.buffers()):
+                b_ema.copy_(b.detach())
 
     def set_lr(self, lr: float) -> None:
         for pg in self.optimizer.param_groups:
@@ -382,6 +415,8 @@ class PPOTrainerV2:
             if self.target_kl and np.mean(epoch_kls) > 1.5 * self.target_kl:
                 break
 
+        self.update_ema()
+
         return dict(
             loss=round(float(np.mean(tot_losses)), 5),
             policy_loss=round(float(np.mean(p_losses)), 5),
@@ -390,13 +425,19 @@ class PPOTrainerV2:
             kl=round(float(np.mean(kls)), 5),
         )
 
-    def save(self, path: Path | str, extra_meta: dict[str, Any] | None = None) -> None:
+    def save(
+        self,
+        path: Path | str,
+        extra_meta: dict[str, Any] | None = None,
+        use_ema_weights: bool = False,
+    ) -> None:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
+        src_model = self.eval_model if use_ema_weights else self.model
         payload = dict(
             schema=SCHEMA_V2,
             config=self.model.config,
-            model_state={k: v.detach().cpu() for k, v in self.model.state_dict().items()},
+            model_state={k: v.detach().cpu() for k, v in src_model.state_dict().items()},
             optimizer_state=_state_to_cpu(self.optimizer.state_dict()),
             seed=self.seed,
             base_lr=self.base_lr,
@@ -407,6 +448,9 @@ class PPOTrainerV2:
             scheduler_state=dict(self.scheduler_state),
             extra_meta=extra_meta or {},
         )
+        if not use_ema_weights and self.ema_model is not None and self.ema_decay > 0.0:
+            payload['ema_decay'] = self.ema_decay
+            payload['ema_model_state'] = {k: v.detach().cpu() for k, v in self.ema_model.state_dict().items()}
         with NamedTemporaryFile(dir=path.parent, delete=False, suffix='.tmp') as tmp:
             tmp_path = Path(tmp.name)
         try:
@@ -432,6 +476,14 @@ class PPOTrainerV2:
             trainer.rng.bit_generator.state = ckpt['rng_state']
         trainer.active_decks = list(ckpt.get('active_decks', []))
         trainer.scheduler_state = dict(ckpt.get('scheduler_state') or {})
+        if 'ema_model_state' in ckpt:
+            ema = HolobotNetV2(**ckpt['config']).to(resolved)
+            ema.load_state_dict(ckpt['ema_model_state'])
+            ema.eval()
+            for p in ema.parameters():
+                p.requires_grad_(False)
+            trainer.ema_model = ema
+            trainer.ema_decay = float(ckpt.get('ema_decay', 0.0))
         return trainer
 
 

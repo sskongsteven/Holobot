@@ -275,7 +275,7 @@ class ExpansionDeckTests(unittest.TestCase):
         sched_focus.ema_winrate['lamy|anchor'] = 0.96
         sched_focus.ema_winrate['vivi|anchor'] = 0.96
         self.assertAlmostEqual(sched_focus.constructed_anchor_prob('lamy', 'vivi'), 0.08)
-        sched_focus.ema_winrate['vivi|self_greedy'] = 0.30
+        sched_focus.ema_winrate['vivi|mirror_self_greedy'] = 0.30
         self.assertGreater(sched_focus.deck_deficit('vivi'), 0.0)
         sched_focus.register_history(Path('league_5520000.pt'), is_constructed=True)
         specs = sched_focus.sample_rollout_specs(5_520_000, 160)
@@ -431,6 +431,72 @@ class ExpansionDeckTests(unittest.TestCase):
         self.assertEqual(names[-18], 'league_0664000.pt')
         self.assertTrue(all(int(n.split('_')[1].split('.')[0]) < 664000 for n in names[:6]))
         self.assertTrue(all(int(n.split('_')[1].split('.')[0]) >= 328000 for n in names[:6]))
+
+    def test_phase4_ema_weights_and_unbiased_weak_deck_focus(self):
+        import tempfile
+        import numpy as np
+        import torch
+        from rl_v2.network import PPOTrainerV2, FrozenV2Bot
+        from rl_v2.league_train import PFSPLeagueScheduler
+
+        # 1) Polyak EMA updates smoothly, persists in latest.pt, and exports cleanly with use_ema_weights=True
+        trainer = PPOTrainerV2(lr=1e-4, ema_decay=0.9, seed=7, device='cpu')
+        self.assertIsNotNone(trainer.ema_model)
+        with torch.no_grad():
+            for p in trainer.model.parameters():
+                p.add_(1.0)
+        trainer.update_ema()
+        p_raw = next(trainer.model.parameters()).detach().clone()
+        p_ema = next(trainer.ema_model.parameters()).detach().clone()
+        # EMA should have moved exactly 10% toward raw (0.9 * old + 0.1 * (old + 1.0) = old + 0.1)
+        self.assertAlmostEqual(float((p_raw - p_ema).abs().mean()), 0.9, places=4)
+
+        with tempfile.TemporaryDirectory() as td:
+            latest_p = Path(td) / 'latest.pt'
+            snap_p = Path(td) / 'snap_ema.pt'
+            trainer.save(latest_p)
+            trainer.save(snap_p, use_ema_weights=True)
+
+            loaded = PPOTrainerV2.load(latest_p, device='cpu')
+            self.assertAlmostEqual(loaded.ema_decay, 0.9)
+            self.assertIsNotNone(loaded.ema_model)
+            self.assertAlmostEqual(
+                float((next(loaded.ema_model.parameters()) - p_ema).abs().max()), 0.0, places=6
+            )
+            bot = FrozenV2Bot.from_checkpoint(snap_p)
+            self.assertAlmostEqual(
+                float((next(bot.model.parameters()).detach() - p_ema).abs().max()), 0.0, places=6
+            )
+
+        # 2) Unbiased weak_deck_focus ignores cross-deck matchup asymmetry and uses eval vs-Heuristic + mirrors
+        sched = PFSPLeagueScheduler(
+            ('fuwamoco', 'irys', 'lamy', 'mio', 'raden', 'vivi'),
+            np.random.default_rng(11),
+            mirror_prob=0.32,
+            weak_deck_focus=1.0,
+        )
+        for d in sched.constructed_decks:
+            sched.deck_play_counts[d] = 500_000
+        # Simulate cross-deck losses for fuwamoco vs lamy (should NOT contaminate deficit)
+        for _ in range(40):
+            sched.record_outcomes([dict(deck_a='fuwamoco', deck_b='lamy', seat='A', opponent='self', reward=-1.0)])
+        sched.update_eval_anchor_wr({
+            'fuwamoco': {'wins': 37, 'games': 40},  # 92.5% -> 0 deficit
+            'raden': {'wins': 32, 'games': 40},     # 80.0% -> 0.12 deficit
+            'lamy': {'wins': 38, 'games': 40},      # 95.0% -> 0 deficit
+            'irys': {'wins': 37, 'games': 40},
+            'mio': {'wins': 37, 'games': 40},
+            'vivi': {'wins': 39, 'games': 40},
+        })
+        self.assertAlmostEqual(sched.deck_deficit('fuwamoco'), 0.0, places=4)
+        self.assertGreater(sched.deck_deficit('raden'), 0.10)
+        self.assertLessEqual(sched.deck_ent_scale('raden'), 1.5)
+        self.assertGreater(sched.constructed_mirror_prob('raden'), 0.32)
+        w = sched.constructed_deck_weights()
+        idx_r = list(sched.constructed_decks).index('raden')
+        idx_l = list(sched.constructed_decks).index('lamy')
+        self.assertGreater(w[idx_r], w[idx_l])
+
 
 
 if __name__ == '__main__':

@@ -207,25 +207,37 @@ def play_episode_v2(
 # --- Persistent Multiprocessing Worker Globals ---
 _W_REG: DeckRegistry | None = None
 _W_NET: HolobotNetV2 | None = None
+_W_EMA_NET: HolobotNetV2 | None = None
 _W_HIST_CACHE: dict[str, FrozenV2Bot] = {}
 _W_PPO_V1: PPOPolicy | None = None
 
 
 def _worker_init(data_dirs_str: list[str], net_config: dict[str, Any], priority: str = 'below_normal') -> None:
-    global _W_REG, _W_NET, _W_HIST_CACHE
+    global _W_REG, _W_NET, _W_EMA_NET, _W_HIST_CACHE
     _apply_process_priority(priority)
     torch.set_num_threads(1)
     _W_REG = DeckRegistry([Path(p) for p in data_dirs_str])
     _W_NET = HolobotNetV2(**net_config)
     _W_NET.eval()
+    _W_EMA_NET = HolobotNetV2(**net_config)
+    _W_EMA_NET.eval()
     _W_HIST_CACHE = {}
 
 
-def _worker_run_chunk(payload: tuple[dict[str, Any], list[dict[str, Any]], bool, bool]):
+def _worker_run_chunk(payload: tuple):
     global _W_PPO_V1
-    state_dict, specs, greedy, audit = payload
+    if len(payload) == 5:
+        state_dict, specs, greedy, audit, ema_state_dict = payload
+    else:
+        state_dict, specs, greedy, audit = payload
+        ema_state_dict = None
     _W_NET.load_state_dict(state_dict)
     _W_NET.eval()
+    greedy_opp_net = _W_NET
+    if ema_state_dict is not None and _W_EMA_NET is not None:
+        _W_EMA_NET.load_state_dict(ema_state_dict)
+        _W_EMA_NET.eval()
+        greedy_opp_net = _W_EMA_NET
 
     all_trans = []
     infos = []
@@ -237,7 +249,7 @@ def _worker_run_chunk(payload: tuple[dict[str, Any], list[dict[str, Any]], bool,
         elif opp_kind == 'self':
             opp_bot = FrozenV2Bot(_W_NET, db=_W_REG.db, greedy=False)
         elif opp_kind == 'self_greedy':
-            opp_bot = FrozenV2Bot(_W_NET, db=_W_REG.db, greedy=True)
+            opp_bot = FrozenV2Bot(greedy_opp_net, db=_W_REG.db, greedy=True)
         elif opp_kind == 'ppo_v1':
             if _W_PPO_V1 is None:
                 cat, _ = _W_REG.decks['start01_sora']
@@ -288,12 +300,14 @@ class PFSPLeagueScheduler:
         self.history_ckpts: list[str] = []
         self.constructed_history_ckpts: list[str] = []
         self.ema_winrate: dict[str, float] = {}
+        self.eval_anchor_wr: dict[str, float] = {}
         self.phase1_start_matches: int | None = None
 
     def state_dict(self) -> dict[str, Any]:
         return dict(
             deck_play_counts=dict(self.deck_play_counts),
             ema_winrate=dict(self.ema_winrate),
+            eval_anchor_wr=dict(self.eval_anchor_wr),
             phase1_start_matches=self.phase1_start_matches,
         )
 
@@ -308,6 +322,8 @@ class PFSPLeagueScheduler:
                 self.deck_play_counts[d] = int(cnt)
             for k, wr in (state.get('ema_winrate') or {}).items():
                 self.ema_winrate[k] = float(wr)
+            for d, wr in (state.get('eval_anchor_wr') or {}).items():
+                self.eval_anchor_wr[d] = float(wr)
             if state.get('phase1_start_matches') is not None:
                 self.phase1_start_matches = int(state['phase1_start_matches'])
         elif legacy_matches > 0 and legacy_decks:
@@ -332,6 +348,18 @@ class PFSPLeagueScheduler:
             win = 1.0 if inf['reward'] > 0 else (0.5 if inf['reward'] == 0 else 0.0)
             old = self.ema_winrate.get(key, 0.5)
             self.ema_winrate[key] = 0.95 * old + 0.05 * win
+            if inf['deck_a'] == inf['deck_b']:
+                mkey = f"{learner_deck}|mirror_{inf['opponent']}"
+                mold = self.ema_winrate.get(mkey, 0.5)
+                self.ema_winrate[mkey] = 0.95 * mold + 0.05 * win
+
+    def update_eval_anchor_wr(self, per_deck: dict[str, Any]) -> None:
+        """Sync unbiased greedy validation vs-Heuristic per-deck winrates into weak-deck targeting."""
+        for dk, stats in (per_deck or {}).items():
+            if isinstance(stats, dict) and stats.get('games', 0) > 0:
+                wr = float(stats['wins']) / float(stats['games'])
+                prev = self.eval_anchor_wr.get(dk)
+                self.eval_anchor_wr[dk] = wr if prev is None else (0.5 * prev + 0.5 * wr)
 
     def constructed_anchor_prob(self, d_a: str, d_b: str) -> float:
         """Anneal anchor-bot sparring on constructed decks: 50% -> 15% (65-80% WR), then 15% -> 8% (85-95% WR)."""
@@ -389,26 +417,27 @@ class PFSPLeagueScheduler:
         return chosen_hp, f'history:{Path(chosen_hp).stem}'
 
     def deck_deficit(self, deck: str) -> float:
-        """Lag score for a constructed deck once mature (>=10k plays); 0.0 for leaders or when weak_deck_focus == 0."""
+        """Unbiased lag score for a mature constructed deck using eval vs-Heuristic + mirror-only self-play."""
         if self.weak_deck_focus <= 0.0 or self.deck_play_counts.get(deck, 0) < 10_000:
             return 0.0
-        a_wr = self.ema_winrate.get(f'{deck}|anchor', 0.80)
-        s_wr = self.ema_winrate.get(f'{deck}|self', 0.50)
-        sg_wr = self.ema_winrate.get(f'{deck}|self_greedy', 0.50)
+        a_wr = self.eval_anchor_wr.get(deck, self.ema_winrate.get(f'{deck}|anchor', 0.85))
+        # Use mirror-only self/self_greedy EMA when available so cross-deck matchup asymmetry never contaminates deficit
+        ms_wr = self.ema_winrate.get(f'{deck}|mirror_self', 0.50)
+        msg_wr = self.ema_winrate.get(f'{deck}|mirror_self_greedy', 0.45)
         return (
-            max(0.0, 0.90 - a_wr)
-            + 0.6 * max(0.0, 0.50 - s_wr)
-            + 0.6 * max(0.0, 0.45 - sg_wr)
+            max(0.0, 0.92 - a_wr)
+            + 0.5 * max(0.0, 0.50 - ms_wr)
+            + 0.5 * max(0.0, 0.45 - msg_wr)
         )
 
     def deck_ent_scale(self, deck: str) -> float:
-        """Gentle per-deck entropy boost (1.0..2.5x) for lagging constructed decks only, leaving leaders sharp."""
+        """Gentle per-deck entropy boost (1.0..1.5x) for genuinely lagging constructed decks, leaving leaders crisp."""
         if deck.startswith('start01_'):
             return 1.0
         deficit = self.deck_deficit(deck)
         if deficit <= 0.0:
             return 1.0
-        return round(min(2.5, 1.0 + self.weak_deck_focus * deficit * 3.0), 3)
+        return round(min(1.5, 1.0 + self.weak_deck_focus * deficit * 2.0), 3)
 
     def constructed_mirror_prob(self, deck: str) -> float:
         """Boost mirror sparring for lagging decks (up to 0.55) so PPO gets clean same-deck strategy contrast."""
@@ -692,6 +721,10 @@ def train_league(
     lr_horizon: int = 2_000_000,
     lr_floor: float = 0.33,
     ent_coef: float | None = None,
+    ppo_epochs: int = 4,
+    clip_eps: float | None = None,
+    target_kl: float | None = None,
+    ema_decay: float = 0.0,
     resume: bool = False,
     seed: int = 42,
     add_matches: int | None = None,
@@ -725,13 +758,21 @@ def train_league(
             trainer = PPOTrainerV2(lr=lr, seed=seed, device=resolved_device)
         if ent_coef is not None:
             trainer.ent_coef = float(ent_coef)
+        if clip_eps is not None:
+            trainer.clip_eps = float(clip_eps)
+        if target_kl is not None:
+            trainer.target_kl = float(target_kl)
+        if ema_decay and float(ema_decay) > 0.0:
+            trainer.enable_ema(float(ema_decay))
+        use_ema = trainer.ema_model is not None and trainer.ema_decay > 0.0
         dev_desc = (
             f"{resolved_device} ({torch.cuda.get_device_name(resolved_device)})"
             if resolved_device.type == 'cuda' else str(resolved_device)
         )
         print(
             f"[HolobotNet-v2] Learner device: {dev_desc} | Rollout workers: {workers} (CPU, priority={priority}) "
-            f"| batch={batch_matches} | ent_coef={trainer.ent_coef:g} | baseline={baseline_name}",
+            f"| batch={batch_matches} | epochs={ppo_epochs} | clip={trainer.clip_eps:g} | kl={trainer.target_kl:g} "
+            f"| ent_coef={trainer.ent_coef:g} | ema={trainer.ema_decay:g} | baseline={baseline_name}",
             flush=True,
         )
         if add_matches is not None and add_matches > 0:
@@ -791,10 +832,14 @@ def train_league(
 
                 specs = scheduler.sample_rollout_specs(trainer.matches, cur_batch)
                 state_cpu = {k: v.cpu() for k, v in trainer.model.state_dict().items()}
+                ema_state_cpu = (
+                    {k: v.cpu() for k, v in trainer.ema_model.state_dict().items()}
+                    if use_ema else None
+                )
 
                 if executor is not None:
                     chunks = [list(c) for c in np.array_split(specs, min(workers, len(specs))) if len(c)]
-                    futures = [executor.submit(_worker_run_chunk, (state_cpu, ch, False, False)) for ch in chunks]
+                    futures = [executor.submit(_worker_run_chunk, (state_cpu, ch, False, False, ema_state_cpu)) for ch in chunks]
                     transitions, infos = [], []
                     for fut in futures:
                         tr, inf = fut.result()
@@ -815,7 +860,7 @@ def train_league(
                         elif sp['opp_kind'] == 'self':
                             opp_bot = FrozenV2Bot(trainer.model, db=registry.db, greedy=False)
                         elif sp['opp_kind'] == 'self_greedy':
-                            opp_bot = FrozenV2Bot(trainer.model, db=registry.db, greedy=True)
+                            opp_bot = FrozenV2Bot(trainer.eval_model, db=registry.db, greedy=True)
                         else:
                             opp_bot = FrozenV2Bot.from_checkpoint(sp['opp_ckpt'], greedy=True, db=registry.db)
                         tr, inf = play_episode_v2(registry, trainer.model, sp, opp_bot, greedy_learner=False)
@@ -823,7 +868,7 @@ def train_league(
                         infos.append(inf)
 
                 scheduler.record_outcomes(infos)
-                stats = trainer.update(transitions, epochs=4, minibatch_size=256)
+                stats = trainer.update(transitions, epochs=max(1, int(ppo_epochs)), minibatch_size=256)
                 prev_matches = trainer.matches
                 trainer.matches += len(infos)
                 trainer.scheduler_state = scheduler.state_dict()
@@ -842,7 +887,7 @@ def train_league(
 
                 if league_every and (prev_matches // league_every < trainer.matches // league_every):
                     l_path = league_dir / f'league_{trainer.matches:07d}.pt'
-                    trainer.save(l_path)
+                    trainer.save(l_path, use_ema_weights=use_ema)
                     scheduler.register_history(l_path, is_constructed=has_constructed)
 
                 if eval_every and (
@@ -850,11 +895,13 @@ def train_league(
                     or trainer.matches >= target_matches
                 ):
                     snap_path = run_dir / f'match_{trainer.matches:07d}.pt'
-                    trainer.save(snap_path)
+                    trainer.save(snap_path, use_ema_weights=use_ema)
+                    eval_net = trainer.eval_model
                     report: dict[str, Any] = dict(
                         matches=trainer.matches,
                         elapsed_sec=round(time.time() - t_start, 1),
-                        parameters=trainer.model.count_parameters(),
+                        parameters=eval_net.count_parameters(),
+                        eval_weights='ema' if use_ema else 'raw',
                         active_decks=list(registry.deck_names),
                         deck_play_counts=dict(scheduler.deck_play_counts),
                     )
@@ -863,11 +910,11 @@ def train_league(
                     rep_rules = None
                     if has_start01:
                         rep_rules = evaluate_start01_v2(
-                            trainer.model, registry, games=100, opponent='anchor',
+                            eval_net, registry, games=100, opponent='anchor',
                             executor=executor, workers=workers,
                         )
                         rep_v1 = evaluate_start01_v2(
-                            trainer.model, registry, games=100, opponent='ppo_v1',
+                            eval_net, registry, games=100, opponent='ppo_v1',
                             executor=executor, workers=workers,
                         )
                         report['vs_rules'] = rep_rules['summary']
@@ -882,9 +929,12 @@ def train_league(
                     if has_constructed:
                         exp_games = int(eval_games) if eval_games else (120 if len(scheduler.constructed_decks) >= 5 else 80)
                         rep_exp_h = evaluate_expansion_v2(
-                            trainer.model, registry, total_games=exp_games, opponent='anchor',
+                            eval_net, registry, total_games=exp_games, opponent='anchor',
                             executor=executor, workers=workers,
                         )
+                        scheduler.update_eval_anchor_wr(rep_exp_h['per_deck'])
+                        trainer.scheduler_state = scheduler.state_dict()
+                        trainer.save(latest_path)
                         report['expansion_vs_heuristic'] = rep_exp_h['per_deck']
                         report['expansion_vs_heuristic_wins'] = rep_exp_h['total_wins']
                         report['expansion_vs_heuristic_games'] = rep_exp_h['games']
@@ -892,7 +942,7 @@ def train_league(
 
                         if baseline_exp_path.is_file():
                             rep_exp_b = evaluate_expansion_v2(
-                                trainer.model, registry, total_games=exp_games, opponent='history',
+                                eval_net, registry, total_games=exp_games, opponent='history',
                                 baseline_ckpt=baseline_exp_path,
                                 executor=executor, workers=workers,
                             )
@@ -982,6 +1032,14 @@ def main():
                    help='Minimum cosine LR fraction at lr_horizon (default 0.33)')
     p.add_argument('--ent-coef', type=float, default=None,
                    help='Optional PPO entropy coefficient override (e.g. 0.005 for late-stage polish)')
+    p.add_argument('--ppo-epochs', type=int, default=4,
+                   help='PPO optimization epochs per rollout batch (default 4; 3 for tight late polish)')
+    p.add_argument('--clip-eps', type=float, default=None,
+                   help='Optional PPO clip epsilon override (default 0.2; 0.12 for tight late polish)')
+    p.add_argument('--target-kl', type=float, default=None,
+                   help='Optional PPO target KL early-stop threshold override (default 0.03; 0.015 for polish)')
+    p.add_argument('--ema-decay', type=float, default=0.0,
+                   help='Polyak EMA decay for shadow eval/sparring weights (0.0=off; e.g. 0.995 for polish)')
     p.add_argument('--data-dirs', type=Path, nargs='+', default=[DEFAULT_DATA_DIR],
                    help='One or more dataset directories (e.g. data/start01 data/expansion)')
     p.add_argument('--start01-ratio', type=float, default=None,
@@ -1013,6 +1071,10 @@ def main():
         lr_horizon=args.lr_horizon,
         lr_floor=args.lr_floor,
         ent_coef=args.ent_coef,
+        ppo_epochs=args.ppo_epochs,
+        clip_eps=args.clip_eps,
+        target_kl=args.target_kl,
+        ema_decay=args.ema_decay,
         resume=args.resume,
         seed=args.seed,
         add_matches=args.add_matches,
