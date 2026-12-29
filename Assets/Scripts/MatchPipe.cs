@@ -30,7 +30,7 @@ namespace Holobot
             child = new Process { StartInfo = info, EnableRaisingEvents = true };
             child.OutputDataReceived += (s, e) => { if (e.Data != null) replies.Enqueue(e.Data); };
             child.ErrorDataReceived += (s, e) => { if (e.Data != null) errors.Enqueue(e.Data); };
-            child.Exited += (s, e) => errors.Enqueue("The match process closed. Restart the match to reconnect.");
+            child.Exited += (s, e) => errors.Enqueue(HoloLoc.T("status.process_closed"));
             child.Start();
             child.BeginOutputReadLine();
             child.BeginErrorReadLine();

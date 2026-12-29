@@ -23,6 +23,30 @@ from engine.basic_rules import art_damage
 from engine.deck_validator import validate_and_prepare_deck
 import engine.expansion_effects  # noqa: F401
 from engine.game import Game
+from engine.i18n import (
+    LABELS_BY_LANG,
+    format_ability_slot,
+    format_art_self_label,
+    format_bot_resolving,
+    format_cheer_transfer_attack_subtitle,
+    format_cheer_transfer_hololis_subtitle,
+    format_cheer_transfer_title,
+    format_cost_code,
+    format_damage_breakdown,
+    format_default_prompt,
+    format_draft_strings,
+    format_effect_banner_localized,
+    format_end_reason,
+    format_event_line,
+    format_result,
+    format_special_action_label,
+    format_zone_owner_label,
+    full_deck_name,
+    load_card_names_by_lang,
+    mirror_suffix,
+    normalize_lang,
+    short_deck_name,
+)
 from engine.player_side import PlayerSide
 from rl_v2.heuristic_bot import GenericHeuristicPolicy
 
@@ -80,7 +104,7 @@ def load_all_decks():
     return _DECK_CACHE
 
 
-def serialize_deck_summaries(names):
+def serialize_deck_summaries(names, lang='en'):
     """Build Unity-friendly deck list summaries for the Deck List Viewer."""
     _, _, decks = load_all_decks()
     out = []
@@ -96,8 +120,8 @@ def serialize_deck_summaries(names):
                     cheer_colors.append(col)
         out.append(dict(
             slug=slug,
-            name=SHORT_DECK_NAMES.get(slug, doc.get('name', slug)),
-            fullName=doc.get('name', slug),
+            name=short_deck_name(slug, doc.get('name', slug), lang),
+            fullName=full_deck_name(slug, doc.get('name', slug), lang),
             oshi=oshi_id,
             cheerColors=cheer_colors,
             main=[dict(card_id=r['card_id'], quantity=int(r['quantity'])) for r in doc['main_deck']],
@@ -107,22 +131,11 @@ def serialize_deck_summaries(names):
 def words(value):
     return str(value or '').replace('_', ' ').strip().capitalize()
 
-def _format_cost_code(cost_str):
-    if not cost_str:
-        return 'Free'
-    names = {'W': 'White', 'G': 'Green', 'R': 'Red', 'B': 'Blue', 'P': 'Purple', 'Y': 'Yellow', 'N': 'Any'}
-    counts = {}
-    order = []
-    for ch in cost_str:
-        lbl = names.get(ch, ch)
-        if lbl not in counts:
-            counts[lbl] = 0
-            order.append(lbl)
-        counts[lbl] += 1
-    return ' + '.join(f'{counts[k]} {k}' for k in order)
+def _format_cost_code(cost_str, lang='en'):
+    return format_cost_code(cost_str, lang)
 
 
-def side_view(side, engine_side=None, names=None, game=None, preview_fn=None):
+def side_view(side, engine_side=None, names=None, game=None, preview_fn=None, lang='en'):
     fx = getattr(game, 'effects', None) if game is not None else None
     opp_side = None
     if game is not None and engine_side is not None:
@@ -160,7 +173,7 @@ def side_view(side, engine_side=None, names=None, game=None, preview_fn=None):
                             )
                             for art_i in sorted(host.arts.keys()):
                                 eff_cost_code = fx.effective_art_cost(game, engine_side, zone, art_i)
-                                eff_cost_lbl = _format_cost_code(eff_cost_code)
+                                eff_cost_lbl = _format_cost_code(eff_cost_code, lang)
                                 printed_cost_code = host.arts[art_i].get('cost', '')
                                 base_d = int(host.arts[art_i].get('damage', 0) or 0)
                                 prev_d = base_d
@@ -197,196 +210,25 @@ def side_view(side, engine_side=None, names=None, game=None, preview_fn=None):
                 oshiUsed=oshi_used, spUsed=sp_used, limitedUsed=limited_used, slots=slots)
 
 
-def _format_ability_slot(ability):
-    mapping = {
-        'oshi': 'Oshi Skill',
-        'sp_oshi': 'SP Oshi Skill',
-        'stage_skill': 'Stage Skill',
-        'bloom': 'Bloom Effect',
-        'collab': 'Collab Effect',
-        'debut': 'Debut Effect',
-        'gift': 'Gift',
-        'art.1': 'Art 1',
-        'art.2': 'Art 2',
-        'ability.1': 'Effect',
-        'ability.2': 'Effect 2',
-        'perf_end': 'Make-up',
-    }
-    return mapping.get(ability, ability.replace('_', ' ').replace('.', ' '))
+def _format_ability_slot(ability, lang='en'):
+    return format_ability_slot(ability, lang)
 
 
-def event_line(e, names, deck_names=DECK_NAMES):
-    kind=e['type']
-    who=deck_names.get(e.get('player_id'),'')
-    number=e.get('card_number') or e.get('attacker') or ''
-    card=names.get(number,number)
-    zone=e.get('zone') or e.get('target') or ''
-    if zone.startswith('Back'):
-        zone='Back'
-    if kind=='attack':
-        src_z = e.get('source', '')
-        src_lbl = f" ({src_z})" if src_z else ''
-        dmg = int(e.get('damage', 0) or 0)
-        base_d = e.get('base_damage')
-        bonus_d = int(e.get('bonus', 0) or 0)
-        weak_d = int(e.get('weakness_bonus', 0) or 0)
-        if base_d is not None and (bonus_d != 0 or weak_d != 0):
-            parts = [f"{base_d} base"]
-            if bonus_d > 0:
-                parts.append(f"+{bonus_d} mod")
-            elif bonus_d < 0:
-                parts.append(f"{bonus_d} mod")
-            if weak_d > 0:
-                parts.append(f"+{weak_d} weak")
-            return f"{who} attacked {zone} with {card}{src_lbl} for {dmg} dmg ({' '.join(parts)})."
-        return f"{who} attacked {zone} with {card}{src_lbl} for {dmg} dmg."
-    if kind=='effect_damage':
-        tgt_who = deck_names.get(e.get('target_player'), '')
-        tgt_card = names.get(e.get('target_card', ''), e.get('target_card', ''))
-        return f"{who} dealt {e.get('damage', 0)} special damage to {tgt_who}'s {tgt_card} ({zone})."
-    if kind=='arts_bonus':
-        amt = int(e.get('amount', 0) or 0)
-        sign = '+' if amt >= 0 else ''
-        tgt_desc = e.get('target_desc') or (f"{card} ({zone})" if zone else card) or 'holomem'
-        src_eid = e.get('source_eid', '')
-        via = ''
-        if src_eid:
-            s_num, _, s_ab = src_eid.partition('.')
-            s_name = names.get(s_num, s_num)
-            via = f" via {s_name} ({_format_ability_slot(s_ab)})" if s_ab else f" via {s_name}"
-        return f"{who} gave {tgt_desc} {sign}{amt} Arts{via}."
-    if kind=='hp_healed':
-        return f"{who} healed {e.get('amount', 0)} HP on {card} ({zone})."
-    if kind=='cheer_attached':
-        return f"{who} attached {card} to {zone}."
-    if kind=='cheer_revealed':
-        return f"{who} revealed {card} from Cheer Deck."
-    if kind=='life_revealed':
-        return f"{who} revealed Life Cheer ({card})."
-    if kind=='life_attached':
-        return f"{who} attached Life Cheer ({card}) to {zone}."
-    if kind=='effect_cheer':
-        return f"{who} moved/attached {card} to {zone}."
-    if kind=='cheer_archived':
-        return f"{who} archived {card} from {zone}."
-    if kind=='cheer_archived_from_deck':
-        return f"{who} archived {card} from Cheer Deck."
-    if kind=='cheer_returned_to_deck':
-        src_z = e.get('source', '')
-        src_lbl = 'Back' if src_z.startswith('Back') else src_z
-        return f"{who} returned {card} from {src_lbl or 'Stage'} to bottom of Cheer Deck."
-    if kind=='support_unattached':
-        return f"{who} archived attached {card} from {zone}."
-    if kind=='support_returned_to_deck_top':
-        return f"{who} returned {card} from {zone} to top of Deck."
-    if kind=='member_rested':
-        return f"{who}'s {card} ({zone}) became Rested."
-    if kind=='member_moved_back_rested':
-        return f"{who}'s {card} moved to {zone} Rested (won't unrest next Reset)."
-    if kind=='chicken_venue_armed':
-        return f"{who} armed Chicken Warming Venue on Center ({card})."
-    if kind=='forced_collab_move':
-        return f"{who} moved {card} to Collab."
-    if kind=='member_deployed':
-        return f"{who} deployed {card} to {zone}."
-    if kind=='member_bloomed':
-        return f"{who} Bloomed {zone} into {card}."
-    if kind=='member_down':
-        ld = int(e.get('life_damage', 1) or 0)
-        life_txt = f' (Life -{ld})' if ld > 0 else ' (no Life loss)'
-        return f"{who}'s {card} ({zone}) was Downed{life_txt}."
-    if kind=='support_attached':
-        return f"{who} attached {card} to {zone}."
-    if kind=='deck_milled':
-        return f"{who} archived {card} from top of Deck."
-    if kind=='hand_archived':
-        return f"{who} archived {card} from hand."
-    if kind=='hand_to_deck_top':
-        cnt = int(e.get('count', 1) or 1)
-        return f"{who} placed {cnt} card{'s' if cnt != 1 else ''} from hand on top of Deck."
-    if kind=='baton_pass':
-        return f"{who} Baton Passed Center with {zone}."
-    if kind=='collab':
-        return f"{who} Collabed with {card or zone}."
-    if kind=='mulligan_penalty':
-        cnt = int(e.get('count', 0) or 0)
-        return f"{who} returned {cnt} card{'s' if cnt != 1 else ''} for Mulligan penalty."
-    if kind=='first_player_selected':
-        first=deck_names[e['first_player_id']]
-        return f'{first} will play first.'
-    if kind=='voluntary_mulligan_decision':
-        return who+(' redrew the opening hand.' if e['redraw'] else ' kept the opening hand.')
-    if kind=='center_decision':
-        return f'{who} set a face-down Center.' if e['placed'] else f'{who} left Center empty.'
-    if kind=='back_placement':
-        return f'{who} placed a face-down Back holomem.'
-    if kind in ('effect_draw','hand_step_draw'):
-        return f"{who} drew {e['count']}."
-    if kind=='holopower_to_hand':
-        return f"{who} added {e['count']} card from Holo Power to hand."
-    if kind=='holopower_added':
-        cnt = int(e.get('count', 1) or 1)
-        return f"{who} placed {cnt} card{'s' if cnt != 1 else ''} from Deck into Holo Power."
-    if kind=='holopower_archived':
-        shown = ', '.join(names.get(n, n) for n in e.get('cards', ()))
-        cnt = int(e.get('count', len(e.get('cards', ()))) or 1)
-        return f"{who} archived {cnt} Holo Power ({shown})." if shown else f"{who} archived {cnt} Holo Power."
-    if kind=='deck_reset_shuffle':
-        if e.get('include_archive'):
-            return f"Both players shuffled their hands and Archives (Holomem/Supports) into Decks."
-        if e.get('both'):
-            return f"Both players shuffled their hands into Decks."
-        return f"{who} shuffled hand into Deck."
-    if kind=='deck_to_hand_hidden':
-        return f"{who} added {e['count']} card from Deck to hand."
-    if kind=='cards_revealed':
-        shown = ', '.join(names.get(n, n) for n in e.get('cards', ()))
-        return f"{who} revealed {shown}."
-    if kind=='revealed_to_hand':
-        if e.get('reason') == 'holopower_gift':
-            return f"{who} returned {card} from Archive to hand (Gift from Holo Power)."
-        return f"{who} revealed and added {card} to hand."
-    if kind=='hand_returned_to_deck_top':
-        return f"{who} revealed {card} and placed it on top of Deck."
-    if kind=='die_roll':
-        return f"{who} rolled {e['rolled']} (result {e['result']})."
-    if kind in ('oshi_skill_used','effect_started'):
-        num,_,ability=e['effect_id'].partition('.')
-        return f"{who} activated {names.get(num,num)} ({_format_ability_slot(ability)})."
-    if kind=='turn_started':
-        t = e.get('turn', '')
-        return f"Turn {t} started ({who})." if t else f"{who}'s turn started."
-    if kind=='turn_ended':
-        return f"{who} ended their turn."
-    if kind=='main_completed':
-        return f"{who} finished Main Step (Performance skipped)." if e.get('performance_skipped') else f"{who} finished Main Step."
-    if kind=='performance_completed':
-        return f"{who} finished Performance Step."
-    if kind=='reset_completed':
-        return f"{who} completed Reset Step."
-    if kind=='collab_returned_rested':
-        return f"{who}'s Collab holomem returned to Back (Rested)."
-    if kind=='setup_member_revealed':
-        return f"{who} revealed {zone}: {card}."
-    if kind=='cheer_deck_empty':
-        return f"{who}'s Cheer Deck is empty."
-    if kind=='forced_mulligan_redraw':
-        return f"{who} redrew opening hand (forced mulligan #{e.get('forced_redraws', 1)})."
-    if kind=='game_over':
-        return e['reason']
-    details=' · '.join(t for t in (card,zone) if t)
-    return ' '.join(filter(None,(who,words(kind),details)))
+def event_line(e, names, deck_names=DECK_NAMES, lang='en'):
+    return format_event_line(e, names, deck_names, lang)
 
 class Match:
-    def __init__(self, seed, names, paced=False, human='A', policy='cheer', human_deck=None, bot_deck=None):
+    def __init__(self, seed, names, paced=False, human='A', policy='cheer', human_deck=None, bot_deck=None, lang='en', names_by_lang=None):
         if human not in DECK_NAMES:
             raise ValueError('Choose seat A or seat B.')
+        self.lang = normalize_lang(lang)
+        self.names_by_lang = names_by_lang or {'en': names}
         self.human=human
         self.bot='B' if human=='A' else 'A'
         self.paced=paced
         self.bot_message=""
         self.board_events = []
-        self.names=names
+        self.names = self.names_by_lang.get(self.lang) or names
         self.seed=seed
 
         s01_cat, all_cats, all_decks = load_all_decks()
@@ -431,6 +273,9 @@ class Match:
                 self.game = Game(side_a, side_b, seed=seed, rules_mode=rules_mode)
                 catalog = s01_cat
 
+        self.deck_slugs = {'A': deck_a, 'B': deck_b}
+        self._refresh_localized_names()
+
         policies = {
             'cheer': CheerPolicy, 'collab': CollabPolicy, 'coordinated': CoordinatedPolicy,
             'life': LifePolicy, 'defense': DefensivePolicy, 'bloom': BloomPolicy,
@@ -456,6 +301,23 @@ class Match:
         self.bot_steps = 0
         self.game.start()
         self.advance()
+
+    def _refresh_localized_names(self):
+        self.names = self.names_by_lang.get(self.lang) or self.names_by_lang.get('en') or self.names
+        slug_a = self.deck_slugs['A']
+        slug_b = self.deck_slugs['B']
+        name_a = short_deck_name(slug_a, slug_a, self.lang)
+        name_b = short_deck_name(slug_b, slug_b, self.lang)
+        if name_a == name_b:
+            name_a = name_a + mirror_suffix(self.human == 'A', self.lang)
+            name_b = name_b + mirror_suffix(self.human == 'B', self.lang)
+        self.deck_names = {'A': name_a, 'B': name_b}
+
+    def set_lang(self, lang):
+        self.lang = normalize_lang(lang)
+        self._refresh_localized_names()
+        self.board_events = []
+        return self.snapshot()
 
     def apply_table_action(self, pid, action):
         start = len(self.game.public_events)
@@ -637,7 +499,7 @@ class Match:
                 continue
             if ev['type'] == 'mulligan_penalty' and int(ev.get('count', 0) or 0) == 0:
                 continue
-            lines.append(event_line(ev, self.names, self.deck_names))
+            lines.append(event_line(ev, self.names, self.deck_names, self.lang))
             if i in self.bot_reasons:
                 lines.append(self.bot_reasons[i])
         return lines
@@ -668,21 +530,13 @@ class Match:
         self.apply_bot_choice(options)
         # Only describe public events. Private card numbers and private selections stay in Python.
         lines=self.public_lines(self.game.public_events, start)
-        self.bot_message='  •  '.join(lines) or f'{self.deck_names[self.bot]} is resolving a choice.'
+        self.bot_message='  •  '.join(lines) or format_bot_resolving(self.deck_names[self.bot], self.lang)
         self.advance()
         self.version+=1
         return self.snapshot()
 
     def zone_label(self, zone, owner):
-        if not zone.startswith('Back'):
-            return zone
-        zones=self.view['players'][owner]['zones']
-        occupied=[k for k,c in zones.items() if k.startswith('Back') and c]
-        if zone not in occupied:
-            return 'Back'
-        number=zones[zone].get('card_number')
-        name=self.names.get(number,'Face-down holomem')
-        return f'{name} (Back, {zone[4:]} from left)'
+        return format_zone_owner_label(zone, self.view['players'][owner]['zones'], self.names, self.lang)
 
     def prepare(self):
         self.view=self.game.observation_for(self.human)
@@ -752,60 +606,53 @@ class Match:
             if eid == 'hSD01-011.art.2':  # Sympathy: +50 if AZKi on stage
                 if any(m and m.has_name('AZKi') for m in side.zones.values()):
                     art_self_bonus += 50
-                    art_self_label = 'Sympathy'
+                    art_self_label = format_art_self_label('sympathy', 0, self.lang)
             elif eid == 'hBP08-039.art.1':  # Mococo 2nd: +20 per Blue Cheer on self
                 blue_cnt = sum(1 for c in attacker.attached if c.cardType == 'Cheer' and 'Blue' in fx.effective_cheer_colors(side, attacker, c))
                 if blue_cnt > 0:
                     art_self_bonus += 20 * blue_cnt
-                    art_self_label = f'{blue_cnt} Blue'
+                    art_self_label = format_art_self_label('blue_cheer', blue_cnt, self.lang)
             elif eid == 'hBP08-057.art.1':  # Fuwawa 1st: +20 if Red Cheer on self
                 if any(c.cardType == 'Cheer' and 'Red' in fx.effective_cheer_colors(side, attacker, c) for c in attacker.attached):
                     art_self_bonus += 20
-                    art_self_label = 'Red Cheer'
+                    art_self_label = format_art_self_label('red_cheer', 0, self.lang)
             elif eid == 'hBP08-059.art.1':  # Fuwawa 2nd: +50 if Mococo used Art this turn
                 if 'モココ・アビスガード' in fx.art_used_names or 'Mococo Abyssgard' in fx.art_used_names:
                     art_self_bonus += 50
-                    art_self_label = 'Mococo Art'
+                    art_self_label = format_art_self_label('mococo_art', 0, self.lang)
             elif eid == 'hBP08-014.art.1':  # IRyS 2nd: +20 per Purple Cheer on self
                 p_cnt = sum(1 for c in attacker.attached if c.cardType == 'Cheer' and 'Purple' in fx.effective_cheer_colors(side, attacker, c))
                 if p_cnt > 0:
                     art_self_bonus += 20 * p_cnt
-                    art_self_label = f'{p_cnt} Purple'
+                    art_self_label = format_art_self_label('purple_cheer', p_cnt, self.lang)
             elif eid == 'hBP09-064.art.1':  # Vivi Debut: +20 if opp hand >= 4
                 if len(opp.hand) >= 4:
                     art_self_bonus += 20
-                    art_self_label = 'Opp 4+ hand'
+                    art_self_label = format_art_self_label('opp_hand_ge', 4, self.lang)
             elif eid == 'hBP10-068.art.1':  # Vivi Buzz: +50 if opp hand >= 7
                 if len(opp.hand) >= 7:
                     art_self_bonus += 50
-                    art_self_label = 'Opp 7+ hand'
+                    art_self_label = format_art_self_label('opp_hand_ge', 7, self.lang)
             elif eid == 'hBP09-070.art.1':  # Vivi 2nd: +70 / +100 if opp hand >= 7 / 10
                 if len(opp.hand) >= 10:
                     art_self_bonus += 100
-                    art_self_label = 'Opp 10+ hand'
+                    art_self_label = format_art_self_label('opp_hand_ge', 10, self.lang)
                 elif len(opp.hand) >= 7:
                     art_self_bonus += 70
-                    art_self_label = 'Opp 7+ hand'
+                    art_self_label = format_art_self_label('opp_hand_ge', 7, self.lang)
             elif eid == 'hSD10-009.art.1':  # Vivi 2nd SD10: +10 per opp hand
                 if opp.hand:
                     art_self_bonus += 10 * len(opp.hand)
-                    art_self_label = f'{len(opp.hand)} opp hand'
+                    art_self_label = format_art_self_label('opp_hand_cnt', len(opp.hand), self.lang)
             elif eid in ('hSD01-013.art.1', 'hSD01-011.art.1', 'hBP09-083.art.1', 'hBP07-028.art.1', 'hBP09-035.art.1', 'hBP10-051.art.1'):
                 has_random = True
 
         total = max(0, base + weak_bonus + stage_mod + art_self_bonus)
         if art_self_bonus == 0 and stage_mod == 0 and weak_bonus == 0 and not has_random:
             return base, total, weak_bonus, has_random, ''
-        parts = [f'{base} base']
-        if art_self_bonus:
-            parts.append(f'+{art_self_bonus} ({art_self_label})')
-        if stage_mod > 0:
-            parts.append(f'+{stage_mod} buff')
-        elif stage_mod < 0:
-            parts.append(f'{stage_mod} shield')
-        if weak_bonus > 0:
-            parts.append(f'+{weak_bonus} weak')
-        breakdown = ' '.join(parts) + f' = {total}' + ('~' if has_random else '')
+        breakdown = format_damage_breakdown(
+            base, art_self_bonus, art_self_label, stage_mod, weak_bonus, total, has_random, self.lang
+        )
         return base, total, weak_bonus, has_random, breakdown
 
     def preview_attack_damage(self, action):
@@ -842,27 +689,21 @@ class Match:
         kind=a.get('step',a['type'])
         number=a.get('card_number') or self.ids.get(a.get('card_id'),'') or self.ids.get(a.get('cheer_id'),'')
         name=self.names.get(number,number)
-        if kind=='choose_first':
-            return ('Play first' if a['first_player_id']==self.human else f'Let {self.deck_names[self.bot]} play first'),''
-        if kind=='voluntary_mulligan':
-            return ('Redraw opening hand' if a['redraw'] else 'Keep opening hand'),''
-        if kind=='choose_center' and not number:
-            return 'Leave Center empty',''
-        if 'card_id' in a and a['card_id'] is None:
-            return 'Skip selection',''
-        if kind=='roll':
-            return ('Declare '+str(a['declare']) if 'declare' in a else 'Roll the die' if a['roll'] else 'Skip roll'),''
-        if kind=='move_back' and not a.get('zone'):
-            return 'Stay in Collab',''
-        label=LABELS.get(kind,words(kind))
+        special = format_special_action_label(kind, a, self.human, self.deck_names[self.bot], self.lang)
+        if special is not None:
+            return special, ''
+        lang_labels = LABELS_BY_LANG.get(self.lang, LABELS)
+        label=lang_labels.get(kind,words(kind))
         if number:
             label+=f' {name} ({number})'
         if 'source' in a:
             label+=' · '+self.zone_label(a['source'],self.human)
         if 'cheer_id' in a:
-            label+=' · '+self.names.get(self.ids.get(a['cheer_id']),'Cheer')+' #'+str(a['cheer_id'])
+            cheer_word = {'en': 'Cheer', 'ja': 'エール', 'zh_tw': '應援'}.get(self.lang, 'Cheer')
+            label+=' · '+self.names.get(self.ids.get(a['cheer_id']),cheer_word)+' #'+str(a['cheer_id'])
         if 'art_index' in a:
-            label+=f" Art {a['art_index']+1} → {a['target']}"
+            art_word = {'en': 'Art', 'ja': 'アーツ', 'zh_tw': '藝能'}.get(self.lang, 'Art')
+            label+=f" {art_word} {a['art_index']+1} → {self.zone_label(a['target'], self.bot)}"
         if a.get('zone'):
             label+=' → '+self.zone_label(a['zone'],self.bot if kind=='swap' else self.human)
         return label,number
@@ -877,51 +718,45 @@ class Match:
             self.button(f'{verb} {self.names.get(num,num)} ({num}) · #{cid}', ('pick',cid), num,
                         [key] if key else [])
         pick_keys = self.hand_keys if mode == 'choose_penalty' else {}
+        top_order_eids = ('hBP07-003.sp_oshi', 'hBP07-023.collab', 'hBP07-098.ability.1')
+        cur_eid = (self.view.get('pending_choice') or {}).get('effect_id', '')
+        is_top = cur_eid in top_order_eids
         if mode in ('take','bottom'):
             looked=[c['card_id'] for c in a['looked']]
             pick_keys = {cid: f'inspected/{i}' for i, cid in enumerate(looked)}
             self.ids.update({c['card_id']:c['card_number'] for c in a['looked']})
             left=[cid for cid in looked if cid not in d['take']+d['bottom']]
+            ds = format_draft_strings(mode, a, d, is_top, len(left), self.lang)
             if mode=='take':
                 for cid in left:
                     if cid in a['eligible'] and len(d['take'])<a['max_take']:
-                        offer_id(cid,'Take')
-                self.button('Finish choosing cards for hand',('order',None))
-                prompt=f"Choose up to {a['max_take']} for your hand. Selected {len(d['take'])}."
+                        offer_id(cid, ds['verb'])
+                self.button(ds['done_btn'],('order',None))
+                prompt=ds['prompt']
             else:
-                top_order_eids = ('hBP07-003.sp_oshi', 'hBP07-023.collab', 'hBP07-098.ability.1')
-                cur_eid = (self.view.get('pending_choice') or {}).get('effect_id', '')
-                is_top = cur_eid in top_order_eids
                 for cid in left:
-                    offer_id(cid, 'Place next')
-                if is_top:
-                    self.button('Confirm TOP order' if not left else 'Keep order & confirm', ('finish', left))
-                    prompt = 'Choose TOP-of-deck order (1st = very top card drawn next).'
-                else:
-                    self.button('Confirm bottom order' if not left else 'Keep order & confirm', ('finish', left))
-                    no_elig = not a.get('max_take')
-                    prompt = (
-                        'No eligible cards found — choose bottom-of-deck order (nearest top first).'
-                        if no_elig else 'Choose bottom cards in order, nearest the top first.'
-                    )
+                    offer_id(cid, ds['verb'])
+                self.button(ds['done_btn'], ('finish', left))
+                prompt = ds['prompt']
         else:
             cost=a['count'] if mode=='choose_penalty' else a['cost']
             ids=a['candidate_card_ids'] if mode=='choose_penalty' else a['candidate_cheer_ids']
+            ds = format_draft_strings(mode, a, d, False, 0, self.lang)
             if len(d['take'])==cost:
-                self.button('Confirm selection',('finish',[]))
+                self.button(ds['confirm_btn'],('finish',[]))
             else:
                 for cid in ids:
                     if cid not in d['take']:
-                        offer_id(cid,'Select')
-            prompt=f"Select {cost} {'hand cards in bottom order' if mode=='choose_penalty' else 'Cheer to archive'}. Selected {len(d['take'])}."
-        self.button('Cancel selection',('cancel',None))
+                        offer_id(cid, ds['verb'])
+            prompt=ds['prompt']
+        self.button(ds['cancel_btn'],('cancel',None))
         return prompt
 
     def snapshot(self):
         self.prepare()
         v=self.view
         pending=v.get('pending_choice') or {}
-        prompt='Choose your next action.'
+        prompt=format_default_prompt('default', self.lang)
         if self.draft:
             prompt=self.draft_options()
         else:
@@ -934,12 +769,7 @@ class Match:
             if pending.get('effect_id'):
                 prompt=f"{pending['effect_id']} · {words(pending.get('step'))}"
             elif self.legal:
-                prompt={'voluntary_mulligan':'Keep this opening hand or redraw it.',
-                        'choose_center':'Choose a Debut holomem for Center.',
-                        'choose_first':'Choose who takes the first turn.',
-                        'finish_back':'Place your starting Back holomem, then finish.',
-                        'attach_cheer':'Choose a holomem for the revealed Cheer.',
-                        'attach_life':'Choose a holomem for the revealed Life Cheer.'}.get(self.legal[0]['type'],prompt)
+                prompt=format_default_prompt(self.legal[0]['type'], self.lang)
         pending_card=(v.get('pending_cheer') or {}).get('card_number') or pending.get('card_number')
         revealed_cheer = ''
         if self.legal and not self.draft:
@@ -983,30 +813,36 @@ class Match:
         if picker == 'look_power' and not self.draft:
             # Show the full Holo Power pile so the player can inspect non-eligible cards (dimmed) too.
             inspected = [c.number for c in self.game.players[self.human].holopower]
-        title=self.names.get(pending.get('effect_id','').split('.')[0],'Choose a card')
+        default_pick_title = {'en': 'Choose a card', 'ja': 'カードを選択', 'zh_tw': '選擇卡牌'}.get(self.lang, 'Choose a card')
+        title=self.names.get(pending.get('effect_id','').split('.')[0], default_pick_title)
         ordered=[]
+        pick_top_order = False
         if picker=='bottom':
             ids=[card['card_id'] for card in self.draft['action']['looked']]
             ordered=[ids.index(cid) for cid in self.draft['bottom']]
+            pick_top_order = pending.get('effect_id', '') in ('hBP07-003.sp_oshi', 'hBP07-023.collab', 'hBP07-098.ability.1')
         banner_card, banner_text = self.build_effect_banner(pending, revealed_cheer)
         if not self.draft and pending.get('effect_id') and banner_text:
             prompt = banner_text
         cheer_transfer = self.build_cheer_transfer(pending)
         winner = v['winner']
-        result_str = 'Draw' if winner == 'Draw' else (f'{self.deck_names[winner]} wins' if winner in self.deck_names else '')
+        result_str = format_result(winner, self.deck_names, self.lang)
         first_pid = v.get('first_player_id')
         turn_order = 'first' if first_pid == self.human else ('second' if first_pid == self.bot else '')
-        return dict(drops=drops,picker=picker,pickerTitle=title,pickOrder=ordered,humanName=self.deck_names[self.human],botName=self.deck_names[self.bot],humanDeck=self.human_deck,botDeck=self.bot_deck,decks=serialize_deck_summaries(self.names),botPending=not v['game_over'] and v['current_player_id']==self.bot,botMessage=self.bot_message,inspected=inspected,draftSelected=draft_selected,version=self.version,seed=self.seed,turn=v['current_turn'],phase=words(v['turn_phase'] or v['phase']),
-                    active=self.deck_names.get(v['active_player_id'],'Setup'),firstPlayer=self.deck_names.get(first_pid,''),turnOrder=turn_order,gameOver=v['game_over'],
+        setup_lbl = {'en': 'Setup', 'ja': '準備', 'zh_tw': '準備'}.get(self.lang, 'Setup')
+        return dict(drops=drops,picker=picker,pickerTitle=title,pickOrder=ordered,pickTopOrder=pick_top_order,humanName=self.deck_names[self.human],botName=self.deck_names[self.bot],humanDeck=self.human_deck,botDeck=self.bot_deck,decks=serialize_deck_summaries(self.names, self.lang),botPending=not v['game_over'] and v['current_player_id']==self.bot,botMessage=self.bot_message,inspected=inspected,draftSelected=draft_selected,version=self.version,seed=self.seed,turn=v['current_turn'],phase=words(v['turn_phase'] or v['phase']),
+                    active=self.deck_names.get(v['active_player_id'], setup_lbl),firstPlayer=self.deck_names.get(first_pid,''),turnOrder=turn_order,gameOver=v['game_over'],
                     result=result_str,
-                    reason=v['end_reason'] or '',botSteps=self.bot_steps,prompt=prompt,options=self.buttons,
+                    reason=format_end_reason(v['end_reason'], self.lang),botSteps=self.bot_steps,prompt=prompt,options=self.buttons,
                     effectBannerCard=banner_card,effectBannerText=banner_text,cheerTransfer=cheer_transfer,
                     boardEvents=list(self.board_events),revealedCheer=revealed_cheer,
-                    human=side_view(v['players'][self.human], self.game.players[self.human], self.names, self.game, self._preview_art_for_sides),
-                    bot=side_view(v['players'][self.bot], self.game.players[self.bot], self.names, self.game, self._preview_art_for_sides),
+                    human=side_view(v['players'][self.human], self.game.players[self.human], self.names, self.game, self._preview_art_for_sides, self.lang),
+                    bot=side_view(v['players'][self.bot], self.game.players[self.bot], self.names, self.game, self._preview_art_for_sides, self.lang),
                     log=self.public_lines(v['public_events'])[-50:])
 
     def build_effect_banner(self, pending, revealed_cheer):
+        if self.lang != 'en':
+            return format_effect_banner_localized(self, pending, revealed_cheer, self.lang)
         if self.game.game_over or self.game.current_player_id != self.human or not self.legal:
             return '', ''
         if self.draft:
@@ -1234,10 +1070,10 @@ class Match:
 
         eid = pending.get('effect_id', '')
         trigger_card = eid.split('.')[0] if eid else ''
-        trigger_name = self.names.get(trigger_card, 'Transfer Cheer')
+        default_t = {'en': 'Transfer Cheer', 'ja': 'エール付け替え', 'zh_tw': '轉移應援'}.get(self.lang, 'Transfer Cheer')
+        trigger_name = self.names.get(trigger_card, default_t)
         trig = eid.split('.')[1] if '.' in eid else ''
-        trig_lbl = {'art': 'Art', 'collab': 'Collab', 'oshi': 'Oshi Skill', 'ability': 'Effect'}.get(trig, '')
-        title = f'{trigger_name} ({trig_lbl}) · Transfer Cheer' if trig_lbl else f'{trigger_name} · Transfer Cheer'
+        title = format_cheer_transfer_title(trigger_name, trig, self.lang)
         can_skip = any(a.get('step') == 'reattach' and a.get('card_id') is None and not a.get('zone') for a in self.legal)
         multi_eids = ('hBP08-039.art.1', 'hBP08-057.collab', 'hBP08-059.art.1')
         max_total = 0 if eid in multi_eids else 1
@@ -1299,9 +1135,11 @@ class Match:
             ))
 
         subtitle = ''
+        is_attack_ctx = False
         fx = self.game.effects
         fx_frame = (fx.frame if fx else {}) or {}
         if trig == 'art' and fx_frame.get('attack'):
+            is_attack_ctx = True
             atk = fx_frame['attack']
             opp_id = 'B' if self.human == 'A' else 'A'
             opp_side = self.game.players[opp_id]
@@ -1310,28 +1148,25 @@ class Match:
             art_i = int(atk.get('art_index', 0) or 0)
             attacker = side.zones.get(atk_zone)
             defender = opp_side.zones.get(tgt_zone)
-            tgt_label = f'Opponent {tgt_zone}'
             if attacker is not None and defender is not None and art_i in attacker.arts:
                 base_with_adv = art_damage(attacker.arts[art_i], defender)
                 locked_extra = int(fx_frame.get('extra_damage', 0) or 0)
                 stage_mod = fx.compute_attack_modifier(self.game, side, atk_zone, opp_side, tgt_zone, art_i) if fx else 0
                 total_dmg = max(0, base_with_adv + locked_extra + stage_mod)
-                bonus_note = ' (Cheer bonus already locked in)' if eid == 'hBP08-039.art.1' else ''
-                subtitle = f'Attacking {tgt_label} for {total_dmg} dmg{bonus_note} — Resolve Art effect before damage'
+                subtitle = format_cheer_transfer_attack_subtitle(
+                    tgt_zone, total_dmg, eid == 'hBP08-039.art.1', self.lang
+                )
             else:
-                subtitle = f'Attacking {tgt_label} — Resolve Art effect before damage'
+                subtitle = format_cheer_transfer_attack_subtitle(tgt_zone, None, False, self.lang)
         elif eid == 'hBP09-093.ability.1':
-            if fx_frame.get('phase') == 'move2':
-                subtitle = 'Move 2/2 — Optional: transfer 1 more Cheer (or Skip)'
-            else:
-                subtitle = 'Move 1/2 — Transfer 1 Cheer (you can move a 2nd Cheer to another target next)'
+            subtitle = format_cheer_transfer_hololis_subtitle(fx_frame.get('phase') == 'move2', self.lang)
         else:
             _, banner_txt = self.build_effect_banner(pending, '')
             if banner_txt:
                 subtitle = banner_txt
 
         return dict(title=title, subtitle=subtitle, triggerCard=trigger_card, canSkip=can_skip, maxTotal=max_total,
-                    targets=targets, sources=sources)
+                    isAttackContext=is_attack_ctx, targets=targets, sources=sources)
 
     def batch_reattach(self, version, target, moves):
         if version != self.version or self.draft is not None:
@@ -1415,7 +1250,8 @@ class Match:
 
 def serve():
     assets=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT.parent/'Assets/StreamingAssets/Cards/cards.json'
-    names={c['card_id']:c['display_name_en'] for c in json.loads(assets.read_text(encoding='utf8'))['cards']}
+    names_by_lang = load_card_names_by_lang(assets)
+    names = names_by_lang['en']
     match=None
     while True:
         line = sys.stdin.readline()
@@ -1431,10 +1267,15 @@ def serve():
                     policy=req.get("policy", "ppo_v2"),
                     human_deck=req.get("humanDeck"),
                     bot_deck=req.get("botDeck"),
+                    lang=req.get("lang", "en"),
+                    names_by_lang=names_by_lang,
                 )
                 reply=match.snapshot()
+            elif req['cmd']=='set_lang' and match:
+                reply=match.set_lang(req.get("lang", "en"))
             elif req['cmd']=='decks':
-                reply=dict(decks=serialize_deck_summaries(names))
+                lang = normalize_lang(req.get("lang", "en"))
+                reply=dict(decks=serialize_deck_summaries(names_by_lang.get(lang, names), lang))
             elif req['cmd']=='tick' and match and match.paced:
                 reply=match.tick(req['version'])
             elif req['cmd']=='drop' and match:

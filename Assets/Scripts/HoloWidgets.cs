@@ -309,7 +309,7 @@ namespace Holobot
             view.slotGuide = theme.CreateImage("SlotGuide", rt, theme.RoundedOutline, HoloTheme.SlotIdleColor, true, false);
             HoloTheme.Stretch(view.slotGuide.rectTransform);
 
-            view.emptyLabel = theme.CreateText("EmptyLabel", rt, displayZone, 12.5f,
+            view.emptyLabel = theme.CreateText("EmptyLabel", rt, HoloLoc.ZoneSlotEmptyLabel(displayZone), 12.5f,
                 new Color(0.84f, 0.95f, 1f, 0.55f), FontStyles.Bold, TextAlignmentOptions.Center, true);
             HoloTheme.Stretch(view.emptyLabel.rectTransform, 4f, 4f, 4f, 4f);
 
@@ -358,9 +358,12 @@ namespace Holobot
             view.topZoneTagBg.rectTransform.anchorMax = new Vector2(0.5f, 1f);
             view.topZoneTagBg.rectTransform.pivot = new Vector2(0.5f, 1f);
             view.topZoneTagBg.rectTransform.anchoredPosition = new Vector2(0f, 5f);
-            view.topZoneTagBg.rectTransform.sizeDelta = new Vector2(62f, 17f);
-            view.topZoneTagText = theme.CreateText("Text", view.topZoneTagBg.transform, displayZone, 10.5f,
+            view.topZoneTagBg.rectTransform.sizeDelta = new Vector2(68f, 17f);
+            view.topZoneTagText = theme.CreateText("Text", view.topZoneTagBg.transform, HoloLoc.ZoneLabel(displayZone), 10.5f,
                 HoloTheme.InkOnDark, FontStyles.Bold, TextAlignmentOptions.Center, false);
+            view.topZoneTagText.enableAutoSizing = true;
+            view.topZoneTagText.fontSizeMin = 8.5f;
+            view.topZoneTagText.fontSizeMax = 10.5f;
             HoloTheme.Stretch(view.topZoneTagText.rectTransform, 4f, 0f, 4f, 0f);
 
             // Upright Rested amber badge
@@ -369,9 +372,12 @@ namespace Holobot
             view.restedBadgeBg.rectTransform.anchorMax = new Vector2(0.5f, 1f);
             view.restedBadgeBg.rectTransform.pivot = new Vector2(0.5f, 1f);
             view.restedBadgeBg.rectTransform.anchoredPosition = new Vector2(0f, -12f);
-            view.restedBadgeBg.rectTransform.sizeDelta = new Vector2(66f, 18f);
-            view.restedBadgeText = theme.CreateText("Text", view.restedBadgeBg.transform, "↻ RESTED", 10f,
+            view.restedBadgeBg.rectTransform.sizeDelta = new Vector2(70f, 18f);
+            view.restedBadgeText = theme.CreateText("Text", view.restedBadgeBg.transform, HoloLoc.T("badge.rested"), 10f,
                 Color.white, FontStyles.Bold, TextAlignmentOptions.Center, false);
+            view.restedBadgeText.enableAutoSizing = true;
+            view.restedBadgeText.fontSizeMin = 8.2f;
+            view.restedBadgeText.fontSizeMax = 10f;
             HoloTheme.Stretch(view.restedBadgeText.rectTransform, 3f, 0f, 3f, 0f);
             view.restedBadgeBg.gameObject.SetActive(false);
 
@@ -493,11 +499,14 @@ namespace Holobot
             view.atkBuffBadgeBg.rectTransform.anchorMax = new Vector2(0f, 1f);
             view.atkBuffBadgeBg.rectTransform.pivot = new Vector2(0f, 1f);
             view.atkBuffBadgeBg.rectTransform.anchoredPosition = new Vector2(-5f, -14f);
-            view.atkBuffBadgeBg.rectTransform.sizeDelta = new Vector2(56f, 17f);
+            view.atkBuffBadgeBg.rectTransform.sizeDelta = new Vector2(62f, 17f);
             var atkRim = theme.CreateImage("Rim", view.atkBuffBadgeBg.transform, theme.ButtonCapsuleRim, new Color(1f, 1f, 1f, 0.8f), true, false);
             HoloTheme.Stretch(atkRim.rectTransform);
             view.atkBuffBadgeText = theme.CreateText("Txt", view.atkBuffBadgeBg.transform, "+30 ATK", 9.5f,
                 Color.white, FontStyles.Bold, TextAlignmentOptions.Center, false);
+            view.atkBuffBadgeText.enableAutoSizing = true;
+            view.atkBuffBadgeText.fontSizeMin = 7.8f;
+            view.atkBuffBadgeText.fontSizeMax = 9.5f;
             HoloTheme.Stretch(view.atkBuffBadgeText.rectTransform, 3f, 0f, 3f, 0f);
             view.atkBuffBadgeBg.gameObject.SetActive(false);
 
@@ -507,11 +516,14 @@ namespace Holobot
             view.statusMicroBadgeBg.rectTransform.anchorMax = new Vector2(0f, 1f);
             view.statusMicroBadgeBg.rectTransform.pivot = new Vector2(0f, 1f);
             view.statusMicroBadgeBg.rectTransform.anchoredPosition = new Vector2(-5f, -34f);
-            view.statusMicroBadgeBg.rectTransform.sizeDelta = new Vector2(58f, 17f);
+            view.statusMicroBadgeBg.rectTransform.sizeDelta = new Vector2(64f, 17f);
             var stRim = theme.CreateImage("Rim", view.statusMicroBadgeBg.transform, theme.ButtonCapsuleRim, new Color(1f, 1f, 1f, 0.72f), true, false);
             HoloTheme.Stretch(stRim.rectTransform);
             view.statusMicroBadgeText = theme.CreateText("Txt", view.statusMicroBadgeBg.transform, "SP USED", 9.2f,
                 Color.white, FontStyles.Bold, TextAlignmentOptions.Center, false);
+            view.statusMicroBadgeText.enableAutoSizing = true;
+            view.statusMicroBadgeText.fontSizeMin = 7.8f;
+            view.statusMicroBadgeText.fontSizeMax = 9.2f;
             HoloTheme.Stretch(view.statusMicroBadgeText.rectTransform, 3f, 0f, 3f, 0f);
             view.statusMicroBadgeBg.gameObject.SetActive(false);
 
@@ -536,19 +548,21 @@ namespace Holobot
             emptyLabel.gameObject.SetActive(!occupied || dropTarget);
             if (dropTarget && !occupied)
             {
-                emptyLabel.text = "Drop here";
+                emptyLabel.text = HoloLoc.T("slot.drop_here");
                 emptyLabel.color = HoloTheme.InkOnDark;
                 slotGuide.color = HoloTheme.SlotDropColor;
             }
             else
             {
-                emptyLabel.text = zoneLabel.StartsWith("Back") ? "Back" : zoneLabel;
+                emptyLabel.text = HoloLoc.ZoneSlotEmptyLabel(zoneLabel);
                 emptyLabel.color = new Color(0.84f, 0.95f, 1f, 0.45f);
                 slotGuide.color = dropTarget ? HoloTheme.SlotDropColor : HoloTheme.SlotIdleColor;
             }
 
             bool namedFront = !zoneLabel.StartsWith("Back");
+            topZoneTagText.text = HoloLoc.ZoneLabel(zoneLabel);
             topZoneTagBg.gameObject.SetActive(occupied && namedFront);
+            restedBadgeText.text = HoloLoc.T("badge.rested");
             restedBadgeBg.gameObject.SetActive(rested);
             restedBadgeBg.rectTransform.anchoredPosition = new Vector2(0f, (occupied && namedFront) ? -14f : 4f);
 
@@ -640,13 +654,13 @@ namespace Holobot
                     if (oshiUsed)
                     {
                         atkBuffBadgeBg.color = HoloTheme.Hex("#475569");
-                        atkBuffBadgeText.text = "OSHI ✓";
+                        atkBuffBadgeText.text = HoloLoc.T("badge.oshi_used");
                     }
                     statusMicroBadgeBg.gameObject.SetActive(spUsed);
                     if (spUsed)
                     {
                         statusMicroBadgeBg.color = HoloTheme.Hex("#7C3AED");
-                        statusMicroBadgeText.text = "SP USED";
+                        statusMicroBadgeText.text = HoloLoc.T("badge.sp_used");
                     }
                 }
                 else
@@ -656,14 +670,14 @@ namespace Holobot
                     if (hasAtk)
                     {
                         atkBuffBadgeBg.color = attackBonus > 0 ? HoloTheme.Hex("#D97706") : HoloTheme.Hex("#DC2626");
-                        atkBuffBadgeText.text = (attackBonus > 0 ? "+" : "") + attackBonus + " ATK";
+                        atkBuffBadgeText.text = HoloLoc.F("badge.atk_fmt", (attackBonus > 0 ? "+" : "") + attackBonus);
                     }
                     bool hasStatus = lockedRest || chickenArmed;
                     statusMicroBadgeBg.gameObject.SetActive(hasStatus);
                     if (hasStatus)
                     {
                         statusMicroBadgeBg.color = lockedRest ? HoloTheme.Hex("#B91C1C") : HoloTheme.Hex("#0369A1");
-                        statusMicroBadgeText.text = lockedRest ? "NO UNREST" : "ARMED";
+                        statusMicroBadgeText.text = lockedRest ? HoloLoc.T("badge.no_unrest") : HoloLoc.T("badge.armed");
                     }
                 }
             }
@@ -897,10 +911,13 @@ namespace Holobot
             view.captionBg.rectTransform.anchorMax = new Vector2(0.5f, 0f);
             view.captionBg.rectTransform.pivot = new Vector2(0.5f, 0f);
             view.captionBg.rectTransform.anchoredPosition = new Vector2(0f, isLifeZone ? 0f : -2f);
-            view.captionBg.rectTransform.sizeDelta = new Vector2(76f, 19f);
+            view.captionBg.rectTransform.sizeDelta = new Vector2(82f, 19f);
 
-            view.countLabel = theme.CreateText("Caption", view.captionBg.transform, pileTitle + " 0", 11.5f,
+            view.countLabel = theme.CreateText("Caption", view.captionBg.transform, HoloLoc.PileTitle(pileTitle) + " 0", 11.5f,
                 HoloTheme.InkOnDark, FontStyles.Bold, TextAlignmentOptions.Center, false);
+            view.countLabel.enableAutoSizing = true;
+            view.countLabel.fontSizeMin = 8.8f;
+            view.countLabel.fontSizeMax = 11.5f;
             HoloTheme.Stretch(view.countLabel.rectTransform, 4f, 0f, 4f, 0f);
 
             return view;
@@ -913,7 +930,7 @@ namespace Holobot
             clickable = canClick;
             hoverCardId = publicTopCardId;
 
-            countLabel.text = title + " " + count;
+            countLabel.text = HoloLoc.PileTitle(title) + " " + count;
 
             if (isLifeStack)
             {

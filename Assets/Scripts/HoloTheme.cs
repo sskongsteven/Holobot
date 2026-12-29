@@ -94,6 +94,16 @@ namespace Holobot
         readonly List<UnityEngine.Object> ownedObjects = new List<UnityEngine.Object>();
         readonly Dictionary<Texture2D, Sprite> spriteCache = new Dictionary<Texture2D, Sprite>();
 
+        TMP_FontAsset baseTmpFont;
+        TMP_FontAsset osUiFallbackFont;
+        TMP_FontAsset osSymbolFallbackFont;
+        TMP_FontAsset osJpFallbackFont;
+        TMP_FontAsset osJpBoldFallbackFont;
+        TMP_FontAsset osTcFallbackFont;
+        TMP_FontAsset osTcBoldFallbackFont;
+        readonly List<TMP_FontAsset> regularFontVariants = new List<TMP_FontAsset>();
+        readonly List<TMP_FontAsset> boldFontVariants = new List<TMP_FontAsset>();
+
         public HoloTheme()
         {
             BuildFonts();
@@ -103,17 +113,23 @@ namespace Holobot
 
         void BuildFonts()
         {
-            TMP_FontAsset baseTmp = TMP_Settings.defaultFontAsset;
-            if (baseTmp == null)
-                baseTmp = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+            baseTmpFont = TMP_Settings.defaultFontAsset;
+            if (baseTmpFont == null)
+                baseTmpFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
 
-            // OS DynamicOS fallbacks so Unicode symbols (▸, ✓, ·, ×, →, ↑, −, •, ›, ↻) and Japanese glyphs render crisply with zero warnings.
-            TMP_FontAsset osUiFallback = CreateSystemTmpFont(
+            // OS DynamicOS fallbacks so Unicode symbols (▸, ✓, ·, ×, →, ↑, −, •, ›, ↻), Japanese, and Traditional Chinese glyphs render crisply with zero warnings.
+            osUiFallbackFont = CreateSystemTmpFont(
                 ("Segoe UI", "Regular"), ("Arial", "Regular"));
-            TMP_FontAsset osSymbolFallback = CreateSystemTmpFont(
+            osSymbolFallbackFont = CreateSystemTmpFont(
                 ("Segoe UI Symbol", "Regular"), ("Segoe UI Historic", "Regular"));
-            TMP_FontAsset osJpFallback = CreateSystemTmpFont(
+            osJpFallbackFont = CreateSystemTmpFont(
                 ("Yu Gothic UI", "Regular"), ("Meiryo", "Regular"), ("Noto Sans JP", "Regular"), ("MS Gothic", "Regular"));
+            osJpBoldFallbackFont = CreateSystemTmpFont(
+                ("Yu Gothic UI", "Bold"), ("Yu Gothic", "Bold"), ("Meiryo", "Bold"), ("Noto Sans JP", "Bold"));
+            osTcFallbackFont = CreateSystemTmpFont(
+                ("Microsoft JhengHei UI", "Regular"), ("Microsoft JhengHei", "Regular"), ("Noto Sans TC", "Regular"), ("PMingLiU", "Regular"));
+            osTcBoldFallbackFont = CreateSystemTmpFont(
+                ("Microsoft JhengHei UI", "Bold"), ("Microsoft JhengHei", "Bold"), ("Noto Sans TC", "Bold"));
 
             // Primary UI typeface: Plus Jakarta Sans (bundled SIL OFL TTFs in Assets/Resources/Fonts/)
             TMP_FontAsset pjsMedium = CreateResourceTmpFont("Fonts/PlusJakartaSans-Medium");
@@ -121,14 +137,17 @@ namespace Holobot
             TMP_FontAsset pjsMediumItalic = CreateResourceTmpFont("Fonts/PlusJakartaSans-MediumItalic");
             TMP_FontAsset pjsBoldItalic = CreateResourceTmpFont("Fonts/PlusJakartaSans-BoldItalic");
 
+            regularFontVariants.Clear();
+            boldFontVariants.Clear();
             if (pjsMedium != null)
             {
                 PrimaryFont = pjsMedium;
+                regularFontVariants.Add(pjsMedium);
+                if (pjsMediumItalic != null) regularFontVariants.Add(pjsMediumItalic);
+                if (pjsBold != null) boldFontVariants.Add(pjsBold);
+                if (pjsBoldItalic != null) boldFontVariants.Add(pjsBoldItalic);
 
-                AttachFallbacks(pjsMedium, osUiFallback, osSymbolFallback, osJpFallback, baseTmp);
-                AttachFallbacks(pjsBold, osUiFallback, osSymbolFallback, osJpFallback, baseTmp);
-                AttachFallbacks(pjsMediumItalic, osUiFallback, osSymbolFallback, osJpFallback, baseTmp);
-                AttachFallbacks(pjsBoldItalic, osUiFallback, osSymbolFallback, osJpFallback, baseTmp);
+                ApplyLanguageFontOrder(HoloLoc.Current);
 
                 if (PrimaryFont.fontWeightTable != null && PrimaryFont.fontWeightTable.Length > 7)
                 {
@@ -150,7 +169,7 @@ namespace Holobot
             }
 
             // Graceful fallback if bundled TTF resources are unavailable
-            TMP_FontAsset fallbackPrimary = osUiFallback;
+            TMP_FontAsset fallbackPrimary = osUiFallbackFont;
             if (fallbackPrimary == null)
             {
                 Font builtin = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -168,11 +187,48 @@ namespace Holobot
             if (fallbackPrimary != null)
             {
                 PrimaryFont = fallbackPrimary;
-                AttachFallbacks(PrimaryFont, osSymbolFallback, osJpFallback, baseTmp);
+                regularFontVariants.Add(PrimaryFont);
+                ApplyLanguageFontOrder(HoloLoc.Current);
             }
             else
             {
-                PrimaryFont = baseTmp;
+                PrimaryFont = baseTmpFont;
+            }
+        }
+
+        /// <summary>
+        /// Prioritizes the matching CJK OS fallback (Japanese vs Traditional Chinese, Regular vs native Bold)
+        /// so shared Han characters render with crisp, authentic regional glyph shapes when switching languages live.
+        /// </summary>
+        public void ApplyLanguageFontOrder(HoloLanguage lang)
+        {
+            TMP_FontAsset firstReg = lang == HoloLanguage.ZhTw ? osTcFallbackFont : osJpFallbackFont;
+            TMP_FontAsset secondReg = lang == HoloLanguage.ZhTw ? osJpFallbackFont : osTcFallbackFont;
+            TMP_FontAsset firstBold = lang == HoloLanguage.ZhTw ? (osTcBoldFallbackFont ?? osTcFallbackFont) : (osJpBoldFallbackFont ?? osJpFallbackFont);
+            TMP_FontAsset secondBold = lang == HoloLanguage.ZhTw ? (osJpBoldFallbackFont ?? osJpFallbackFont) : (osTcBoldFallbackFont ?? osTcFallbackFont);
+
+            for (int i = 0; i < regularFontVariants.Count; i++)
+            {
+                var target = regularFontVariants[i];
+                if (target == null) continue;
+                if (target.fallbackFontAssetTable == null)
+                    target.fallbackFontAssetTable = new List<TMP_FontAsset>();
+                else
+                    target.fallbackFontAssetTable.Clear();
+
+                AttachFallbacks(target, osUiFallbackFont, osSymbolFallbackFont, firstReg, secondReg, baseTmpFont);
+            }
+
+            for (int i = 0; i < boldFontVariants.Count; i++)
+            {
+                var target = boldFontVariants[i];
+                if (target == null) continue;
+                if (target.fallbackFontAssetTable == null)
+                    target.fallbackFontAssetTable = new List<TMP_FontAsset>();
+                else
+                    target.fallbackFontAssetTable.Clear();
+
+                AttachFallbacks(target, osUiFallbackFont, osSymbolFallbackFont, firstBold, firstReg, secondBold, secondReg, baseTmpFont);
             }
         }
 

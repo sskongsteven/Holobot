@@ -40,7 +40,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "IRyS",
+      "summary_ja": "エクストラ: このホロメンはデッキに何枚でも入れられる。アーツ「ハイRyS！」(30)を持つDebutホロメン。",
+      "summary_zh_tw": "額外：此成員在牌組中可放入任意張數。擁有單一 30 傷害藝能的 Debut 成員。",
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ]
     },
     {
       "card_id": "hBP01-030",
@@ -79,7 +92,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "IRyS",
+      "summary_ja": "ブルームエフェクト (ステージを希望で包もう！): このターンの間、自分の#Promiseを持つ[センターホロメンとコラボホロメン]のアーツ+30。",
+      "summary_zh_tw": "綻放效果：此回合內，我方帶有 #Promise 的中央成員與聯動成員藝能 +30。",
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ]
     },
     {
       "card_id": "hBP01-092",
@@ -117,7 +143,18 @@
         "#Promise"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "奧羅·克羅尼",
+      "summary_ja": "エクストラ: このホロメンはデッキに何枚でも入れられる。\nアーツ (クロにちは～): このホロメンのエール1枚を、自分の他の#Promiseを持つホロメンに付け替えられる。",
+      "summary_zh_tw": "額外：此成員在牌組中可放入任意張數。藝能 (10)：可將此成員身上的 1 張應援改附加至我方其他帶有 #Promise 的成員。",
+      "tags_ja": [
+        "#EN",
+        "#Promise"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise"
+      ]
     },
     {
       "card_id": "hBP01-094",
@@ -155,7 +192,18 @@
         "#Promise"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "奧羅·克羅尼",
+      "summary_ja": "ブルームエフェクト (クロにちは！): 自分のステージの#Promiseを持つホロメン1人を選ぶ。自分のエールデッキから、選んだホロメンと同色のエール1枚を自分の#Promiseを持つホロメンに送る。そしてエールデッキをシャッフルする。",
+      "summary_zh_tw": "綻放效果：選擇我方舞台上 1 位帶有 #Promise 的成員，從應援牌組搜尋 1 張與其同色的應援附加至我方任一帶有 #Promise 的成員，並洗牌。",
+      "tags_ja": [
+        "#EN",
+        "#Promise"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise"
+      ]
     },
     {
       "card_id": "hBP01-104",
@@ -178,7 +226,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "item"
+      "support_subtype": "item",
+      "display_name_zh_tw": "普通電腦",
+      "summary_ja": "自分のデッキから、Debutホロメン１枚を公開し、ステージに出す。そしてデッキをシャッフルする。",
+      "summary_zh_tw": "從我方牌組搜尋 1 張 Debut 成員公開並登場至舞台，並洗牌。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP01-108",
@@ -201,7 +254,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "那就是敵人囉",
+      "summary_ja": "LIMITED: 相手のセンターホロメンとバックホロメン1人を交代させる。",
+      "summary_zh_tw": "LIMITED：將對手的中央成員與 1 位後台成員互換位置。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP02-024",
@@ -241,7 +299,22 @@
         "#Cooking"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "大神澪",
+      "summary_ja": "エクストラ: このホロメンはデッキに何枚でも入れられる。\nアーツ (うちうち、うちだよ～大神ミオだよ～): 自分のステージのエール1枚を自分の#JPを持つホロメンに付け替えられる。",
+      "summary_zh_tw": "額外：此成員在牌組中可放入任意張數。藝能 (10)：可將我方舞台上的 1 張應援改附加至我方帶有 #JP 的成員。",
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#Gamers",
+        "#獸耳",
+        "#料理"
+      ]
     },
     {
       "card_id": "hBP02-026",
@@ -281,7 +354,22 @@
         "#Cooking"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "大神澪",
+      "summary_ja": "ブルームエフェクト (アイドルとして成長した姿): 自分のステージの#ゲーマーズを持つホロメン1人を選ぶ。自分のエールデッキから、選んだホロメンと同色のエール1枚を自分のホロメンに送る。そしてエールデッキをシャッフルする。",
+      "summary_zh_tw": "綻放效果：選擇我方舞台上 1 位帶有 #Gamers 的成員，從應援牌組搜尋 1 張與其同色的應援附加至我方任一成員，並洗牌。",
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#Gamers",
+        "#獸耳",
+        "#料理"
+      ]
     },
     {
       "card_id": "hBP03-037",
@@ -320,7 +408,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "莫可可·阿比斯加德",
+      "summary_ja": "エクストラ: このホロメンはデッキに何枚でも入れられる。\nアーツ (フワワじゃないよ、モココだよ): このアーツは、自分のセンターホロメンが〈フワワ・アビスガード〉の時、エール1枚を必要とせずに使える。",
+      "summary_zh_tw": "額外：此成員在牌組中可放入任意張數。藝能 (20)：若我方中央成員為〈芙瓦瓦·阿比斯加德〉，此藝能不需 1 張應援即可使用。",
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hBP03-038",
@@ -359,7 +460,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "莫可可·阿比斯加德",
+      "summary_ja": "ブルームエフェクト (遊びの時間だー！): DebutからBloomした時、自分のデッキから、1stホロメンの〈フワワ・アビスガード〉1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
+      "summary_zh_tw": "綻放效果：從 Debut 綻放時，從我方牌組搜尋 1 張 1st〈芙瓦瓦·阿比斯加德〉公開並加入手牌，並洗牌。",
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hBP03-040",
@@ -398,7 +512,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "芙瓦瓦·阿比斯加德",
+      "summary_ja": "エクストラ: このホロメンはデッキに何枚でも入れられる。アーツ「チワワじゃないよ、フワワだよ」(30)を持つDebutホロメン。",
+      "summary_zh_tw": "額外：此成員在牌組中可放入任意張數。擁有單一 30 傷害藝能的 Debut 成員。",
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hBP03-050",
@@ -453,7 +580,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "FUWAMOCO",
+      "summary_ja": "エクストラ: このホロメンは〈フワワ・アビスガード〉〈モココ・アビスガード〉としても扱う。\nアーツ1 (魔界乃番犬シスターズ): 自分のエールデッキから、[赤エールか青エール]1枚を自分の#Adventを持つホロメンに送る。そしてエールデッキをシャッフルする。",
+      "summary_zh_tw": "額外：此成員亦同時視為〈芙瓦瓦·阿比斯加德〉與〈莫可可·阿比斯加德〉。藝能1 (40)：從應援牌組搜尋 1 張紅應援或藍應援附加至我方帶有 #Advent 的成員，並洗牌。",
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hBP03-088",
@@ -476,7 +616,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "突擊待機",
+      "summary_ja": "LIMITED: 自分のライフが相手より少ない時にしか使えない。相手のコラボホロメンがいない時、相手は自身のバックホロメン1人をコラボポジションに移動させる。",
+      "summary_zh_tw": "LIMITED：僅在我方生命少於對手時可使用。若對手場上沒有聯動成員，對手將自身 1 位後台成員移至聯動區（不視為聯動）。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP04-020",
@@ -530,7 +675,20 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "儒烏風亭螺鈿",
+      "summary_ja": "エクストラ: このホロメンはデッキに何枚でも入れられる。",
+      "summary_zh_tw": "額外：此成員在牌組中可放入任意張數。擁有 20 與 40 傷害藝能的綠色 Debut 成員。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP04-043",
@@ -570,7 +728,22 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "雪花菈米",
+      "summary_ja": "エクストラ: このホロメンはデッキに何枚でも入れられる。\nアーツ (こんらみ～): 相手のホロメン1人に特殊ダメージ10を与える。ただし、ダウンしても相手のライフは減らない。",
+      "summary_zh_tw": "額外：此成員在牌組中可放入任意張數。藝能 (20)：對對手 1 位成員造成 10 特殊傷害（以此效果擊倒時不會減少對手生命）。",
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#5期生",
+        "#半精靈",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP04-050",
@@ -608,7 +781,18 @@
         "#Advent"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "詩織·諾薇拉",
+      "summary_ja": "エクストラ: このホロメンはデッキに何枚でも入れられる。",
+      "summary_zh_tw": "額外：此成員在牌組中可放入任意張數。擁有 30 傷害藝能的藍色 Debut 成員。",
+      "tags_ja": [
+        "#EN",
+        "#Advent"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent"
+      ]
     },
     {
       "card_id": "hBP05-074",
@@ -631,7 +815,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "item"
+      "support_subtype": "item",
+      "display_name_zh_tw": "友善電腦",
+      "summary_ja": "自分のデッキから、エクストラ「このホロメンはデッキに何枚でも入れられる」を持つDebutホロメン1～2枚をステージに出す。そしてデッキをシャッフルする。Debutホロメンを2枚出したなら、さらに、自分の手札1枚をデッキの下に戻す。",
+      "summary_zh_tw": "從我方牌組搜尋 1～2 張帶有「此成員在牌組中可放入任意張數」的 Debut 成員登場至舞台並洗牌。若登場了 2 張，將 1 張手牌放回牌組最底部。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP05-080",
@@ -654,7 +843,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "SorAZ 慶典",
+      "summary_ja": "LIMITED: 自分のデッキを2枚引く。その後、デッキの上から5枚を見て1stホロメン1枚を手札に加え、残りを好きな順でデッキの下に戻す。",
+      "summary_zh_tw": "LIMITED：抽 2 張牌。接著檢視牌組頂端 5 張牌，將其中最多 1 張 1st 成員加入手牌，其餘以任意順序放回牌組底部。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP06-087",
@@ -679,7 +873,16 @@
         "#Mushroom"
       ],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "鴻喜菇之舞",
+      "summary_ja": "自分の推しホロメンが〈儒烏風亭らでん〉でなければ使えない。自分のエールデッキの上から1枚をアーカイブし、アーカイブの〈儒烏風亭らでん〉1枚を手札に戻す。",
+      "summary_zh_tw": "僅在我方推為〈儒烏風亭螺鈿〉時可使用。將應援牌組頂端 1 張牌送至棄牌區，並將棄牌區 1 張〈儒烏風亭螺鈿〉返回手牌。",
+      "tags_ja": [
+        "#きのこ"
+      ],
+      "tags_zh_tw": [
+        "#香菇"
+      ]
     },
     {
       "card_id": "hBP06-090",
@@ -702,7 +905,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "綻放舞台",
+      "summary_ja": "LIMITED: 自分のデッキを2枚引く。その後、自分のライフが4以下なら、自分のこのターンにDebutホロメンからBloomした1stホロメン1人を、自分の手札のホロメンを使ってもう1回Bloomできる。",
+      "summary_zh_tw": "LIMITED：抽 2 張牌。接著若我方生命為 4 以下（且非第 1 回合），可將本回合從 Debut 綻放的 1 位我方 1st 成員，使用手牌中的成員再綻放 1 次。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP07-003",
@@ -725,7 +933,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "大神澪",
+      "summary_ja": "推しスキル (神札の導き・ホロパワー1): [ターンに1回]自分のデッキの上から2枚を見る。その中から、カード1枚を手札に加える。そして残ったカードをデッキの上に戻す。\nSP推しスキル (みんなのママ・ホロパワー2): [ゲームに1回]自分のデッキの上から6枚を見る。その中から、カード3枚を手札に加える。そして残ったカードを好きな順でデッキの上に戻す。その後、自分のホロメン全員のHP50回復。",
+      "summary_zh_tw": "推技能 (力量1・每回合1次)：檢視牌組頂端 2 張牌，選擇 1 張加入手牌，其餘放回牌組頂端。SP推技能 (力量2・每局1次)：檢視牌組頂端 6 張牌，選擇 3 張加入手牌，其餘以任意順序放回牌組頂端；接著我方全體成員回復 50 HP。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP07-023",
@@ -765,7 +978,22 @@
         "#Cooking"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "大神澪",
+      "summary_ja": "コラボエフェクト (占いパワー注入！): 自分が後攻で最初のターンなら、自分のデッキの上から3枚を見る。その中から、カード1枚を手札に加える。そして残ったカードを好きな順でデッキの上に戻す。",
+      "summary_zh_tw": "聯動效果：若我方為後攻且為第 1 回合，檢視牌組頂端 3 張牌，選擇 1 張加入手牌，其餘以任意順序放回牌組頂端。",
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#Gamers",
+        "#獸耳",
+        "#料理"
+      ]
     },
     {
       "card_id": "hBP07-027",
@@ -805,7 +1033,22 @@
         "#Cooking"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "大神澪",
+      "summary_ja": "ブルームエフェクト (ハートの女王の采配): このホロメン以外の自分のバックホロメン1人を選ぶ。このターンの間、選んだホロメンのアーツ+30。\nアーツ (女王陛下と呼びなさい): [センターポジション限定]このアーツで相手のホロメンをダウンさせた時、自分のデッキを1枚引く。",
+      "summary_zh_tw": "綻放效果：選擇此成員以外我方 1 位後台成員，此回合內其藝能 +30。藝能 (70)：[僅限中央區] 以此藝能擊倒對手成員時，抽 1 張牌。",
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#Gamers",
+        "#獸耳",
+        "#料理"
+      ]
     },
     {
       "card_id": "hBP07-028",
@@ -852,7 +1095,22 @@
         "#Cooking"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "大神澪",
+      "summary_ja": "コラボエフェクト (金瞳の綺羅星): 自分のデッキの上から2枚を見る。その中から、カード1枚を手札に加える。そして残ったカードをデッキの上に戻す。\nアーツ (天まで届け、みんなの願い): 自分のデッキの上から1枚をアーカイブできる。アーカイブしたカードがサポートカードなら、このアーツ+50。",
+      "summary_zh_tw": "聯動效果：檢視牌組頂端 2 張牌，選擇 1 張加入手牌，其餘放回牌組頂端。藝能 (90+・對藍+50)：可將牌組頂端 1 張牌送至棄牌區；若為支援卡，此藝能 +50。",
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#Gamers",
+        "#獸耳",
+        "#料理"
+      ]
     },
     {
       "card_id": "hBP07-055",
@@ -897,7 +1155,18 @@
         "#Promise"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "奧羅·克羅尼",
+      "summary_ja": "ブルームエフェクト (約束の未来へ): 自分のステージの#Promiseを持つホロメン1人を選ぶ。このターンの間、選んだホロメンのアーツ+50。",
+      "summary_zh_tw": "綻放效果：選擇我方舞台上 1 位帶有 #Promise 的成員，此回合內其藝能 +50。藝能 (90・對白+50)。",
+      "tags_ja": [
+        "#EN",
+        "#Promise"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise"
+      ]
     },
     {
       "card_id": "hBP07-091",
@@ -920,7 +1189,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "staff"
+      "support_subtype": "staff",
+      "display_name_zh_tw": "演唱會工作人員",
+      "summary_ja": "このカードは、自分のステージのエール1枚をアーカイブしなければ使えない。自分のアーカイブのファン1枚を自分のホロメンに付ける。付けたなら、自分のアーカイブのホロメン1枚を手札に戻す。",
+      "summary_zh_tw": "代價：必須將我方舞台上的 1 張應援送至棄牌區方可使用。將棄牌區 1 張粉絲附加至我方成員；若成功附加，將棄牌區 1 張成員返回手牌。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP07-094",
@@ -943,7 +1217,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "擦邊壞機器人",
+      "summary_ja": "LIMITED: 自分の手札すべてをデッキに戻してシャッフルする。そして自分のデッキを4枚引く。自分のライフが3以下なら、かわりに、お互いの手札すべてをデッキに戻してシャッフルする。そしてそれぞれのデッキを4枚引く。",
+      "summary_zh_tw": "LIMITED：將我方全部手牌洗回牌組並抽 4 張牌。若我方生命為 3 以下，改為雙方將全部手牌洗回牌組並各抽 4 張牌。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP07-097",
@@ -966,7 +1245,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "時間支配者 -Promise-",
+      "summary_ja": "LIMITED: このカードは、自分のステージのホロメン全員が#Promiseを持つホロメンでなければ使えない。自分のデッキから、#Promiseを持つホロメン2枚を公開し、手札に加える。そしてデッキをシャッフルする。その後、自分のライフが相手より少ないなら、自分のステージのホロメン1人を選ぶ。このターンの間、選んだホロメンのアーツ+20。",
+      "summary_zh_tw": "LIMITED：僅在我方舞台全體成員皆帶有 #Promise 時可使用。從牌組搜尋 2 張帶有 #Promise 的成員加入手牌並洗牌；接著若我方生命少於對手，選擇我方 1 位成員此回合內藝能 +20。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP07-098",
@@ -989,7 +1273,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "大神澪的占卜",
+      "summary_ja": "LIMITED: 自分の推しホロメンが〈大神ミオ〉でなければ使えない。デッキ上3枚を公開し、公開したサポート1枚につきステージ全員のアーツ+20。その後好きな順でデッキの上に戻す。",
+      "summary_zh_tw": "LIMITED：僅在我方推為〈大神澪〉時可使用。公開牌組頂端 3 張牌，每公開 1 張支援卡，我方舞台全體成員此回合內藝能 +20；接著以任意順序放回牌組頂端。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP07-106",
@@ -1014,7 +1303,16 @@
         "#Shirakami's Character"
       ],
       "is_buzz": false,
-      "support_subtype": "mascot"
+      "support_subtype": "mascot",
+      "display_name_zh_tw": "鳩頭牛",
+      "summary_ja": "このマスコットが付いているホロメンのHP+20。◆〈大神ミオ〉に付いていたら:コラボした時、付いている〈ハトタウロス〉1枚をデッキの上に戻せる:アーカイブのホロメン1枚を手札に戻す。",
+      "summary_zh_tw": "吉祥物：裝備此卡的成員 HP +20。裝備於〈大神澪〉時：此成員聯動時，可將裝備中的〈鳩頭牛〉放回牌組頂端，將棄牌區 1 張成員返回手牌。",
+      "tags_ja": [
+        "#白上'sキャラクター"
+      ],
+      "tags_zh_tw": [
+        "#白上的角色"
+      ]
     },
     {
       "card_id": "hBP08-001",
@@ -1037,7 +1335,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "IRyS",
+      "summary_ja": "推しスキル (ネフィリムの祝福・ホロパワー2): [ターンに1回]自分のステージのホロメン1人を選ぶ。このターンの間、選んだホロメンのアーツ+20。選んだホロメンに紫エールが付いているなら、かわりに、そのホロメンのアーツ+50。\nSP推しスキル (HOPE and DESPAIR・ホロパワー2): [ゲームに1回]自分の〈IRyS〉全員のエール1枚につき、自分のデッキを1枚引く。その後、自分の〈IRyS〉全員の紫エール1枚につき、自分のデッキの上から1枚をホロパワーにする。",
+      "summary_zh_tw": "推技能 (力量2・每回合1次)：選擇我方 1 位成員，此回合內其藝能 +20（若附加有紫應援，改為 +50）。SP推技能 (力量2・每局1次)：我方全體〈IRyS〉身上每有 1 張應援便抽 1 張牌；接著每有 1 張紫應援便將牌組頂端 1 張牌放置於力量區。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP08-003",
@@ -1060,7 +1363,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "FUWAMOCO",
+      "summary_ja": "ステージスキル (準備は出来てるよね!): 自分の[〈フワワ・アビスガード〉と〈モココ・アビスガード〉]に付いている赤エールすべては、青エールとしても扱う。\n推しスキル (みんなの笑顔はモココが守る!・ホロパワー2): [ターンに1回]自分のステージに赤エールがあるなら、自分のアーカイブの#Adventを持つホロメン1枚を手札に戻す。青エールがあるなら、自分のアーカイブのエール1枚を自分の#Adventを持つホロメンに送る。",
+      "summary_zh_tw": "舞台技能 (常駐)：附加於我方〈芙瓦瓦·阿比斯加德〉與〈莫可可·阿比斯加德〉的所有紅應援皆亦視為藍應援。推技能 (力量2・每回合1次)：若我方舞台有紅應援，將棄牌區 1 張帶有 #Advent 的成員返回手牌；若有藍應援，將棄牌區 1 張應援附加至我方帶有 #Advent 的成員。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP08-008",
@@ -1099,7 +1407,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "IRyS",
+      "summary_ja": "コラボエフェクト (Promise of Spring): 自分が後攻で最初のターンなら、自分のステージの#Promiseを持つホロメン1人を選ぶ。このターンの間、選んだホロメンのアーツ+30。さらに、自分のステージに紫エールがあるなら、自分のデッキを1枚引く。",
+      "summary_zh_tw": "聯動效果：若我方為後攻且為第 1 回合，選擇我方 1 位帶有 #Promise 的成員此回合內藝能 +30；若我方舞台有紫應援，額外抽 1 張牌。",
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ]
     },
     {
       "card_id": "hBP08-009",
@@ -1138,7 +1459,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "IRyS",
+      "summary_ja": "コラボエフェクト (分かり合える日が来るかもね): 自分のホロパワーを見る。その中からサポートカード1枚を公開し、手札に加える。そしてホロパワーをシャッフルする。手札に加えたなら、自分のデッキの上から1枚をホロパワーにする。",
+      "summary_zh_tw": "聯動效果：檢視我方力量區，公開 1 張支援卡加入手牌並洗混力量區；若成功加入，將牌組頂端 1 張牌放置於力量區。",
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ]
     },
     {
       "card_id": "hBP08-010",
@@ -1177,7 +1511,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "IRyS",
+      "summary_ja": "ブルームエフェクト (Race with Me!!): 自分のデッキから、[〈Bloom＆Gloom〉か〈GuyRyS〉]1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
+      "summary_zh_tw": "綻放效果：從我方牌組搜尋 1 張〈Bloom＆Gloom〉或〈GuyRyS〉公開並加入手牌，並洗牌。",
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ]
     },
     {
       "card_id": "hBP08-011",
@@ -1216,7 +1563,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "IRyS",
+      "summary_ja": "コラボエフェクト (The Hot Pink One): このホロメンに白エールが付いているなら、自分のデッキを1枚引く。\nアーツ (Hot Ending): このホロメンに紫エールが付いているなら、自分のデッキを1枚引く。",
+      "summary_zh_tw": "聯動效果：若此成員附加有白應援，抽 1 張牌。藝能 (30)：若此成員附加有紫應援，抽 1 張牌。",
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ]
     },
     {
       "card_id": "hBP08-012",
@@ -1259,7 +1619,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "IRyS",
+      "summary_ja": "ブルームエフェクト (希望が照らす轍): 自分のステージのエール1枚をエールデッキの下に戻せる:自分のエールデッキの上から1枚を自分の〈IRyS〉に送る。\nアーツ (片や天使 片や悪魔): このホロメンに紫エールが付いているなら、相手のセンターホロメンに特殊ダメージ20を与える。",
+      "summary_zh_tw": "綻放效果：可將我方舞台上的 1 張應援放回應援牌組底部，將應援牌組頂端 1 張應援附加至我方〈IRyS〉。藝能 (50)：若此成員附加有紫應援，對對手中央成員造成 20 特殊傷害。",
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ]
     },
     {
       "card_id": "hBP08-014",
@@ -1305,7 +1678,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "IRyS",
+      "summary_ja": "ブルームエフェクト (絶望に残った光): 相手のセンターホロメンに特殊ダメージ30を与える。さらに、このホロメンに紫エールが付いているなら、相手のコラボホロメンに特殊ダメージ30を与える。\nアーツ (プリズマティック・アンセム): このターンの間、このホロメンの紫エール1枚につき、自分のステージのホロメン全員のアーツ+20。",
+      "summary_zh_tw": "綻放效果：對對手中央成員造成 30 特殊傷害；若此成員附加有紫應援，再對對手聯動成員造成 30 特殊傷害。藝能 (130+・對紅+50)：此回合內，此成員每附加 1 張紫應援，我方舞台全體成員藝能 +20。",
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ]
     },
     {
       "card_id": "hBP08-034",
@@ -1344,7 +1730,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "莫可可·阿比斯加德",
+      "summary_ja": "コラボエフェクト (FUWAMOCOを信じて！): 自分が後攻で最初のターンなら、自分のデッキから、Debutホロメンの[〈フワワ・アビスガード〉と〈モココ・アビスガード〉]1枚ずつをステージに出す。そしてデッキをシャッフルする。",
+      "summary_zh_tw": "聯動效果：若我方為後攻且為第 1 回合，從牌組搜尋 Debut〈芙瓦瓦·阿比斯加德〉與〈莫可可·阿比斯加德〉各 1 張登場至舞台，並洗牌。",
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hBP08-037",
@@ -1383,7 +1782,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "莫可可·阿比斯加德",
+      "summary_ja": "ブルームエフェクト (トゥインクル・アイドル): 自分のステージに〈フワワ・アビスガード〉がいるなら、相手のセンターホロメンかコラボホロメンに特殊ダメージ20を与える。\nアーツ (がんBAUるねー！): このホロメンに青エールが2枚以上付いているなら、自分のエールデッキの上から1枚を自分の〈フワワ・アビスガード〉に送る。",
+      "summary_zh_tw": "綻放效果：若我方舞台上有〈芙瓦瓦·阿比斯加德〉，對對手中央或聯動成員造成 20 特殊傷害。藝能 (30)：若此成員附加有 2 張以上藍應援，將應援牌組頂端 1 張應援附加至我方〈芙瓦瓦·阿比斯加德〉。",
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hBP08-039",
@@ -1425,7 +1837,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "莫可可·阿比斯加德",
+      "summary_ja": "ブルームエフェクト (深淵からの信頼): 自分のステージに青エールが6枚以上あるなら、自分のお休みしている〈フワワ・アビスガード〉1人をアクティブにする。\nアーツ (もこもこバウンティハンター): このホロメンの青エール1枚につき、このアーツ+20。その後、このホロメンの青エールを好きな枚数選び、自分の〈フワワ・アビスガード〉1人に付け替える。",
+      "summary_zh_tw": "綻放效果：若我方舞台上有 6 張以上藍應援，將我方 1 位休息中的〈芙瓦瓦·阿比斯加德〉轉為活躍。藝能 (90+・對紫+50)：此成員每附加 1 張藍應援，此藝能 +20；接著將此成員任意張數的藍應援改附加至我方 1 位〈芙瓦瓦·阿比斯加德〉。",
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hBP08-055",
@@ -1464,7 +1889,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "芙瓦瓦·阿比斯加德",
+      "summary_ja": "コラボエフェクト (FUWAMOCOとなら大丈夫): 自分のアーカイブのエール1枚を自分の#Adventを持つホロメンに送る。\nアーツ (あなたのふわふわなフワワ): このホロメンに赤エールが付いているなら、自分のデッキを1枚引く。",
+      "summary_zh_tw": "聯動效果：將棄牌區 1 張應援附加至我方帶有 #Advent 的成員。藝能 (20)：若此成員附加有紅應援，抽 1 張牌。",
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hBP08-057",
@@ -1503,7 +1941,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "芙瓦瓦·阿比斯加德",
+      "summary_ja": "コラボエフェクト (木漏れ日のブランコ): 自分のステージのエールを好きな枚数選び、自分の〈モココ・アビスガード〉1人に付け替えられる。その後、自分のステージにエールが8枚以上あるなら、このターンの間、このホロメンのアーツ+40。\nアーツ (寄り添うふたり): このホロメンに赤エールが付いているなら、このアーツ+20。",
+      "summary_zh_tw": "聯動效果：可將我方舞台任意張數的應援改附加至我方 1 位〈莫可可·阿比斯加德〉；接著若我方舞台共有 8 張以上應援，此回合內此成員藝能 +40。藝能 (30+)：若此成員附加有紅應援，此藝能 +20。",
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hBP08-059",
@@ -1545,7 +1996,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "芙瓦瓦·阿比斯加德",
+      "summary_ja": "ギフト (深淵からの愛情): 自分のステージに赤エールが6枚以上あるなら、このホロメンのアーツは、相手のDebut以外のバックホロメンも対象にできる。\nアーツ (ふわふわバウンダリースパナー): このターンに自分の〈モココ・アビスガード〉がアーツを使っていたなら、このアーツ+50。その後、このホロメンの赤エールを好きな枚数選び、自分の〈モココ・アビスガード〉1人に付け替える。",
+      "summary_zh_tw": "天賦：若我方舞台上有 6 張以上紅應援，此成員的藝能亦可指定對手非 Debut 的後台成員。藝能 (80+・對白+50)：若本回合我方〈莫可可·阿比斯加德〉使用過藝能，此藝能 +50；接著將此成員任意張數的紅應援改附加至我方 1 位〈莫可可·阿比斯加德〉。",
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hBP08-092",
@@ -1568,7 +2032,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "回憶的甜甜圈店",
+      "summary_ja": "LIMITED: 自分のデッキから、[〈フワワ・アビスガード〉と〈モココ・アビスガード〉]1枚ずつを公開し、手札に加える。そしてデッキをシャッフルする。その後、自分のライフが相手より少ないなら、相手のホロメン1人に特殊ダメージ20を与える。",
+      "summary_zh_tw": "LIMITED：從牌組搜尋〈芙瓦瓦·阿比斯加德〉與〈莫可可·阿比斯加德〉各 1 張公開並加入手牌，並洗牌。接著若我方生命少於對手，對對手 1 位成員造成 20 特殊傷害。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP08-101",
@@ -1591,7 +2060,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "We are ReGLOSS",
+      "summary_ja": "LIMITED: 自分のステージ全員が#ReGLOSSでなければ使えない。デッキから#ReGLOSSホロメン2枚を手札に加えシャッフル。ステージのホロメンが相手より少ないなら1枚引き手札1枚をアーカイブ。",
+      "summary_zh_tw": "LIMITED：僅在我方舞台全體成員皆帶有 #ReGLOSS 時可使用。從牌組搜尋 2 張帶有 #ReGLOSS 的成員加入手牌並洗牌；若我方舞台成員數少於對手，抽 1 張牌並將 1 張手牌送至棄牌區。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP08-105",
@@ -1614,7 +2088,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "mascot"
+      "support_subtype": "mascot",
+      "display_name_zh_tw": "Bloom＆Gloom",
+      "summary_ja": "このマスコットが付いているホロメンのHP+20。◆〈IRyS〉に付いていたら能力追加 このホロメンに白エールと紫エールが付いているなら、このホロメンのアーツ+20。マスコットは、自分のホロメン1人につき1枚だけ付けられる。",
+      "summary_zh_tw": "吉祥物 (每位成員最多裝備1張)：裝備此卡的成員 HP +20。裝備於〈IRyS〉時：若該成員同時附加有白應援與紫應援，其藝能 +20。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP08-106",
@@ -1637,7 +2116,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "fan"
+      "support_subtype": "fan",
+      "display_name_zh_tw": "GuyRyS",
+      "summary_ja": "相手のターンで、このファンが付いているホロメンがダウンした時、このファンが付いているホロメンのエール1枚を、自分の他のホロメンに付け替える。このファンは、自分の〈IRyS〉だけに付けられ、1人につき何枚でも付けられる。",
+      "summary_zh_tw": "粉絲 (僅限裝備於〈IRyS〉・可重複裝備)：對手回合中，當裝備此卡的成員被擊倒時，將其身上的 1 張應援改附加至我方其他成員。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP09-006",
@@ -1660,7 +2144,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "綺綺羅羅薇薇",
+      "summary_ja": "推しスキル (伝説の美（ヴィ）・ホロパワー2): [ターンに1回]自分のデッキを3枚引き、相手は、自身のデッキを2枚引く。\nSP推しスキル (ナイヴィヴィ！イケヴィヴィ！カッコヴィヴィ！・ホロパワー3): [ゲームに1回]自分のセンターが2nd〈綺々羅々ヴィヴィ〉なら、お互いの[手札すべてとアーカイブのホロメンとサポートすべて]をデッキに戻してシャッフルする。そしてそれぞれのデッキを7枚引く。",
+      "summary_zh_tw": "推技能 (力量2・每回合1次)：我方抽 3 張牌，對手抽 2 張牌。SP推技能 (力量3・每局1次)：若我方中央成員為 2nd〈綺綺羅羅薇薇〉，雙方將全部手牌以及棄牌區所有成員與支援卡洗回牌組，並各抽 7 張牌。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP09-007",
@@ -1683,7 +2172,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "雪花菈米",
+      "summary_ja": "ステージスキル (至福のひととき): 自分のステージの〈雪花ラミィ〉全員のアーツ＋20。自分のアーカイブに#ラミィのお酒を持つサポートが5枚以上あるなら、かわりに、自分のステージの〈雪花ラミィ〉全員のアーツ＋50。\n推しスキル (愛するものに囲まれて・ホロパワー2): [ターンに1回]自分のデッキから、#ラミィのお酒を持つサポート1～2枚を公開し、手札に加える。そしてデッキをシャッフルする。",
+      "summary_zh_tw": "舞台技能 (常駐)：我方全體〈雪花菈米〉藝能 +20（若我方棄牌區有 5 張以上帶有 #菈米的酒 的支援卡，改為 +50）。推技能 (力量2・每回合1次)：從牌組搜尋 1～2 張帶有 #菈米的酒 的支援卡加入手牌並洗牌。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP09-032",
@@ -1723,7 +2217,22 @@
         "#Cooking"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "大神澪",
+      "summary_ja": "コラボエフェクト (黒髪のケモミミ少女): 自分の手札の[マスコットかファン]1枚を公開し、デッキの上に戻せる:自分のエールデッキの上から1枚を自分の#ゲーマーズを持つホロメンに送る。",
+      "summary_zh_tw": "聯動效果：可公開手牌中 1 張吉祥物或粉絲並放回牌組頂端，將應援牌組頂端 1 張應援附加至我方帶有 #Gamers 的成員。",
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#Gamers",
+        "#獸耳",
+        "#料理"
+      ]
     },
     {
       "card_id": "hBP09-033",
@@ -1767,7 +2276,22 @@
         "#Cooking"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "大神澪",
+      "summary_ja": "ブルームエフェクト (濡れ髪ミオしゃ): 自分のデッキの上から1枚をアーカイブできる:アーカイブしたカードがサポートなら、自分のエールデッキの上から1枚を自分のホロメンに送る。",
+      "summary_zh_tw": "綻放效果：可將牌組頂端 1 張牌送至棄牌區；若為支援卡，將應援牌組頂端 1 張應援附加至我方成員。",
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#Gamers",
+        "#獸耳",
+        "#料理"
+      ]
     },
     {
       "card_id": "hBP09-035",
@@ -1814,7 +2338,22 @@
         "#Cooking"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "大神澪",
+      "summary_ja": "ブルームエフェクト (癒しの空間): 自分の推しホロメンが〈大神ミオ〉なら、自分のデッキを3枚引き、手札2枚を好きな順でデッキの上に戻す。\nアーツ (料理は愛情): 自分のデッキの上から2枚をアーカイブできる:自分のステージのホロメン1人を選ぶ。この能力でアーカイブしたサポート1枚につき、このターンの間、選んだホロメンのアーツ+30。",
+      "summary_zh_tw": "綻放效果：若我方推為〈大神澪〉，抽 3 張牌並將 2 張手牌以任意順序放回牌組頂端。藝能 (180+・對藍+50)：可將牌組頂端 2 張牌送至棄牌區，選擇我方 1 位成員，此效果每棄置 1 張支援卡，此回合內其藝能 +30。",
+      "tags_ja": [
+        "#JP",
+        "#ゲーマーズ",
+        "#ケモミミ",
+        "#料理"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#Gamers",
+        "#獸耳",
+        "#料理"
+      ]
     },
     {
       "card_id": "hBP09-064",
@@ -1852,7 +2391,18 @@
         "#FLOW GLOW"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "綺綺羅羅薇薇",
+      "summary_ja": "アーツ (もう離せへんで～): 相手の手札が4枚以上あるなら、このアーツ+20。",
+      "summary_zh_tw": "藝能 (20+)：若對手手牌為 4 張以上，此藝能 +20。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ]
     },
     {
       "card_id": "hBP09-065",
@@ -1890,7 +2440,18 @@
         "#FLOW GLOW"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "綺綺羅羅薇薇",
+      "summary_ja": "コラボエフェクト (キラキラなプレゼント): 自分が後攻で最初のターンなら、自分のデッキから、〈綺々羅々ヴィヴィ〉2枚を公開し、手札に加える。そして自分のデッキをシャッフルする。相手は、自身のデッキを1枚引く。",
+      "summary_zh_tw": "聯動效果：若我方為後攻且為第 1 回合，從牌組搜尋 2 張〈綺綺羅羅薇薇〉加入手牌並洗牌，接著對手抽 1 張牌。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ]
     },
     {
       "card_id": "hBP09-066",
@@ -1928,7 +2489,18 @@
         "#FLOW GLOW"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "綺綺羅羅薇薇",
+      "summary_ja": "コラボエフェクト (ラッキッキーな呼び出し): このターンの間、このホロメンのアーツ+20。相手の手札が7枚以上あるなら、かわりに、このターンの間、自分のステージの〈綺々羅々ヴィヴィ〉全員のアーツ+20。",
+      "summary_zh_tw": "聯動效果：此回合內此成員藝能 +20（若對手手牌為 7 張以上，改為我方舞台全體〈綺綺羅羅薇薇〉藝能 +20）。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ]
     },
     {
       "card_id": "hBP09-067",
@@ -1970,7 +2542,18 @@
         "#FLOW GLOW"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "綺綺羅羅薇薇",
+      "summary_ja": "ブルームエフェクト (あまあまヴィヴィ): 自分の推しホロメンが〈綺々羅々ヴィヴィ〉なら、自分のデッキを2枚引き、相手は、自身のデッキを1枚引く。自分のブルームエフェクト「あまあまヴィヴィ」はターンに1回しか使えない。",
+      "summary_zh_tw": "綻放效果 (同名技能每回合1次)：若我方推為〈綺綺羅羅薇薇〉，我方抽 2 張牌，對手抽 1 張牌。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ]
     },
     {
       "card_id": "hBP09-068",
@@ -2019,7 +2602,18 @@
         "#FLOW GLOW"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "綺綺羅羅薇薇",
+      "summary_ja": "アーツ2 (これ、試してみようかな): このホロメンに〈メイクアップ〉が付いているなら、自分のデッキから#FLOW GLOWを持つホロメン1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
+      "summary_zh_tw": "藝能1 (40)。藝能2 (60)：若此成員裝備有〈彩妝〉，從牌組搜尋 1 張帶有 #FLOW GLOW 的成員加入手牌並洗牌。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ]
     },
     {
       "card_id": "hBP09-070",
@@ -2064,7 +2658,18 @@
         "#FLOW GLOW"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "綺綺羅羅薇薇",
+      "summary_ja": "ギフト (ストロングコミュニケーター): [センターポジション限定]相手の手札が7枚以上あるなら、このホロメンのアーツに必要な無色-2。\nアーツ (ヴィヴェイシャスヴィジョン): 相手の手札が7枚以上あるなら、このアーツ+70。相手の手札が10枚以上あるなら、かわりに、このアーツ+100。",
+      "summary_zh_tw": "天賦 ([僅限中央區])：若對手手牌為 7 張以上，此成員藝能所需無色費用 -2。藝能 (120+・對黃+50)：若對手手牌為 7 張以上，此藝能 +70（10 張以上則改為 +100）。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ]
     },
     {
       "card_id": "hBP09-077",
@@ -2104,7 +2709,22 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "雪花菈米",
+      "summary_ja": "コラボエフェクト (カジュアルラミィ): サイコロを1回振る。6なら、このターンの間、このホロメンのアーツ+20。1なら、このホロメンをお休みさせる。",
+      "summary_zh_tw": "聯動效果：擲 1 次骰子。擲出 6 時，此回合內此成員藝能 +20；擲出 1 時，此成員轉為休息。",
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#5期生",
+        "#半精靈",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP09-078",
@@ -2144,7 +2764,22 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "雪花菈米",
+      "summary_ja": "コラボエフェクト (熱を帯びた瞳): 自分が後攻で最初のターンなら、自分のデッキを3枚引き、手札1枚をアーカイブする。アーカイブしたカードが#ラミィのお酒を持たないなら、さらに自分の手札1枚をアーカイブする。",
+      "summary_zh_tw": "聯動效果：若我方為後攻且為第 1 回合，抽 3 張牌並將 1 張手牌送至棄牌區；若該卡不帶有 #菈米的酒，再將 1 張手牌送至棄牌區。",
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#5期生",
+        "#半精靈",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP09-079",
@@ -2184,7 +2819,22 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "雪花菈米",
+      "summary_ja": "ブルームエフェクト (ねぽらぼのら担当): 自分のデッキの上から5枚を見る。その中から、#ラミィのお酒を持つサポート1枚を公開し、手札に加える。そして残ったカードを好きな順でデッキの下に戻す。\nアーツ (令嬢のウィンク): 自分のサポートが付いているホロメンがいるなら、自分のデッキを1枚引く。",
+      "summary_zh_tw": "綻放效果：檢視牌組頂端 5 張牌，將其中最多 1 張帶有 #菈米的酒 的支援卡加入手牌，其餘以任意順序放回牌組底部。藝能 (30)：若我方有裝備支援卡的成員，抽 1 張牌。",
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#5期生",
+        "#半精靈",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP09-080",
@@ -2224,7 +2874,22 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "雪花菈米",
+      "summary_ja": "コラボエフェクト (やきもちユニーリア): 自分のアーカイブのエール1枚を自分の#お酒を持つホロメンに送る。",
+      "summary_zh_tw": "聯動效果：將棄牌區 1 張應援附加至我方帶有 #酒 的成員。",
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#5期生",
+        "#半精靈",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP09-081",
@@ -2264,7 +2929,22 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "雪花菈米",
+      "summary_ja": "ギフト (BIG3懇親会 side L): 自分のアーカイブの#ラミィのお酒を持つサポートが1枚以下なら、このホロメンのアーツに必要な無色+1。\nアーツ (んー！ うますぎるー！): このホロメンのエール2枚をアーカイブできる:相手のDebut以外のホロメン1人に特殊ダメージ40を与える。",
+      "summary_zh_tw": "天賦：若我方棄牌區帶有 #菈米的酒 的支援卡為 1 張以下，此成員藝能所需無色費用 +1。藝能 (60)：可將此成員身上的 2 張應援送至棄牌區，對對手 1 位非 Debut 成員造成 40 特殊傷害。",
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#5期生",
+        "#半精靈",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP09-082",
@@ -2311,7 +2991,22 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "雪花菈米",
+      "summary_ja": "ブルームエフェクト (トレーニング完了): 自分のアーカイブに#ラミィのお酒を持つサポートがあるなら、自分のエールデッキの上から1枚を自分の〈雪花ラミィ〉に送る。",
+      "summary_zh_tw": "綻放效果：若我方棄牌區有帶有 #菈米的酒 的支援卡，將應援牌組頂端 1 張應援附加至我方〈雪花菈米〉。藝能 (130・對藍+50)。",
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#5期生",
+        "#半精靈",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP09-083",
@@ -2354,7 +3049,22 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "雪花菈米",
+      "summary_ja": "ギフト (顔が肝臓): 自分のアーカイブの#ラミィのお酒を持つサポートが4枚以下なら、このホロメンのアーツに必要な無色+2。\nアーツ (酒、酒、つまみ、酒、酒、酒！): サイコロを1回振る。6なら、このアーツ+100。1なら、このアーツ-100。",
+      "summary_zh_tw": "天賦：若我方棄牌區帶有 #菈米的酒 的支援卡為 4 張以下，此成員藝能所需無色費用 +2。藝能 (160±・對白+50)：擲 1 次骰子；擲出 6 時此藝能 +100，擲出 1 時此藝能 -100。",
+      "tags_ja": [
+        "#JP",
+        "#5期生",
+        "#ハーフエルフ",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#5期生",
+        "#半精靈",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP09-090",
@@ -2377,7 +3087,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "item"
+      "support_subtype": "item",
+      "display_name_zh_tw": "聯動電腦",
+      "summary_ja": "自分のホロパワー1枚をアーカイブしなければ使えない。デッキからコラボエフェクトを持つ推しと同名のホロメン1枚を手札に加えシャッフルする。",
+      "summary_zh_tw": "代價：必須將我方 1 張力量送至棄牌區方可使用。從牌組搜尋 1 張與我方推同名且擁有聯動效果的成員加入手牌並洗牌。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP09-092",
@@ -2400,7 +3115,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "雨天的薇薇",
+      "summary_ja": "LIMITED: 自分の推しホロメンが〈綺々羅々ヴィヴィ〉でなければ使えない。お互い2枚引く。その後相手の手札が7枚以上なら自分の〈綺々羅々ヴィヴィ〉全員のアーツ+30。",
+      "summary_zh_tw": "LIMITED：僅在我方推為〈綺綺羅羅薇薇〉時可使用。雙方各抽 2 張牌；接著若對手手牌為 7 張以上，此回合內我方全體〈綺綺羅羅薇薇〉藝能 +30。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP09-093",
@@ -2423,7 +3143,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "應援的Holo粉絲",
+      "summary_ja": "自分のステージのエール1～2枚を選び、自分のホロメンに割り振って付け替える。その後エールが付いている自分のホロメンが4人以上ならアーカイブのエール1枚を自分のホロメンに送る。",
+      "summary_zh_tw": "選擇我方舞台上 1～2 張應援自由改附加至我方成員；接著若我方有 4 位以上成員附加有應援，將棄牌區 1 張應援附加至我方成員。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP09-095",
@@ -2448,7 +3173,16 @@
         "#Lamy's Sake"
       ],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "向你乾杯",
+      "summary_ja": "自分の推しホロメンが〈雪花ラミィ〉でなければ使えない。相手のセンターかコラボに特殊ダメージ10（アーカイブに〈君に乾杯〉が2枚以上なら40）。ターンに1回。",
+      "summary_zh_tw": "每回合同名限用1次・僅在我方推為〈雪花菈米〉時可使用。對對手中央或聯動成員造成 10 特殊傷害（若我方棄牌區有 2 張以上〈向你乾杯〉，改為造成 40 傷害）。",
+      "tags_ja": [
+        "#ラミィのお酒"
+      ],
+      "tags_zh_tw": [
+        "#菈米的酒"
+      ]
     },
     {
       "card_id": "hBP09-105",
@@ -2471,7 +3205,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "BIG3",
+      "summary_ja": "LIMITED: 自分の推しホロメンが〈大空スバル〉か〈白銀ノエル〉か〈雪花ラミィ〉でなければ使えない。2枚引き、デッキ上3枚から推しと同名のホロメン1枚を手札に加え残りを下に戻す。",
+      "summary_zh_tw": "LIMITED：僅在我方推為〈大空昴〉、〈白銀諾艾爾〉或〈雪花菈米〉時可使用。抽 2 張牌，檢視牌組頂端 3 張牌，將其中最多 1 張與推同名的成員加入手牌，其餘放回牌組底部。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP09-109",
@@ -2494,7 +3233,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "tool"
+      "support_subtype": "tool",
+      "display_name_zh_tw": "彩妝",
+      "summary_ja": "このツールが付いている〈綺々羅々ヴィヴィ〉のアーツ+20。◆1st以上の〈綺々羅々ヴィヴィ〉に付いていたら:[センター限定]パフォーマンスステップ終了時、このターンBloomした#FLOW GLOWホロメン1人を手札からもう1回Bloomできる。",
+      "summary_zh_tw": "裝備：裝備於〈綺綺羅羅薇薇〉時其藝能 +20。裝備於中央區的 1st 以上〈綺綺羅羅薇薇〉時：我方演出步驟結束時，可將本回合綻放過的 1 位 #FLOW GLOW 成員從手牌再綻放 1 次。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP09-110",
@@ -2519,7 +3263,16 @@
         "#Lamy's Sake"
       ],
       "is_buzz": false,
-      "support_subtype": "tool"
+      "support_subtype": "tool",
+      "display_name_zh_tw": "雪夜月",
+      "summary_ja": "◆〈雪花ラミィ〉に付いていたら能力追加: 自分のパフォーマンスステップが終了する時、このターンにこのホロメンがアーツを使っていたなら、このホロメンに付いている〈雪夜月〉1枚をアーカイブし、自分のデッキを1枚引く。",
+      "summary_zh_tw": "裝備：裝備於〈雪花菈米〉時，我方演出步驟結束時若該成員本回合使用過藝能，將裝備中的〈雪夜月〉送至棄牌區並抽 1 張牌。",
+      "tags_ja": [
+        "#ラミィのお酒"
+      ],
+      "tags_zh_tw": [
+        "#菈米的酒"
+      ]
     },
     {
       "card_id": "hBP10-004",
@@ -2542,7 +3295,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "儒烏風亭螺鈿",
+      "summary_ja": "ステージスキル (知識あふれる文化人): ゲーム開始前に、自分のデッキの上から10枚をホロパワーにする（ホロパワーは1枚ずつ置く）。\n推しスキル (今日はこれだけ覚えて帰ってください・ホロパワー3): [ターンに1回]自分の#ReGLOSSを持つコラボホロメンがいるなら、この能力でホロパワーからアーカイブしたカードの中から1枚を手札に加える。",
+      "summary_zh_tw": "舞台技能 (開場前)：將牌組頂端 10 張牌依序放置於力量區。推技能 (力量3・每回合1次)：若我方有帶有 #ReGLOSS 的聯動成員，從此技能自力量區送至棄牌區的卡牌中選擇 1 張加入手牌。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hBP10-018",
@@ -2584,7 +3342,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "IRyS",
+      "summary_ja": "コラボエフェクト (響き渡る凱歌): 自分の推しホロメンが〈IRyS〉なら、自分のデッキの上から2枚をホロパワーにする。その後、自分のホロパワーを見る。その中から2枚を手札に加える。そしてホロパワーをシャッフルする。\nアーツ (天使の加護、悪魔の気まぐれ): 自分のアーカイブの[マスコットとファン]合計2枚を選び、自分の〈IRyS〉に割り振って付けられる。",
+      "summary_zh_tw": "聯動效果：若我方推為〈IRyS〉，將牌組頂端 2 張牌放置於力量區，接著檢視力量區選擇 2 張加入手牌並洗混。藝能 (60・對紫+50)：從棄牌區選擇合計最多 2 張吉祥物／粉絲自由裝備於我方〈IRyS〉。",
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ]
     },
     {
       "card_id": "hBP10-046",
@@ -2623,7 +3394,20 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "儒烏風亭螺鈿",
+      "summary_ja": "アーツ (仲良くやろうじゃありませんか): 自分のホロパワー1枚をアーカイブできる:自分のデッキから、#ReGLOSSを持つDebutホロメン2枚をステージに出す。そしてデッキをシャッフルする。",
+      "summary_zh_tw": "藝能 (20)：可將我方 1 張力量送至棄牌區，從牌組搜尋最多 2 張帶有 #ReGLOSS 的 Debut 成員登場至舞台並洗牌。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP10-047",
@@ -2662,7 +3446,20 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "儒烏風亭螺鈿",
+      "summary_ja": "コラボエフェクト (さて、お立ち会い): 自分のホロパワーを見る。その中から、#文化を持つサポート1枚を公開し、手札に加える。そしてホロパワーをシャッフルする。自分が後攻で最初のターンなら、自分のデッキを1枚引く。",
+      "summary_zh_tw": "聯動效果：檢視我方力量區，公開最多 1 張帶有 #文化 的支援卡加入手牌並洗混；若我方為後攻且為第 1 回合，再抽 1 張牌。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP10-048",
@@ -2701,7 +3498,20 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "儒烏風亭螺鈿",
+      "summary_ja": "コラボエフェクト (小粋なおすそわけ): 自分のホロパワー1枚をアーカイブできる:自分のエールデッキの上から1枚を自分の#ReGLOSSを持つホロメンに送る。\nアーツ (風流な返礼): 自分のアーカイブのエール1枚を自分の#ReGLOSSを持つホロメンに送れる。",
+      "summary_zh_tw": "聯動效果：可將我方 1 張力量送至棄牌區，將應援牌組頂端 1 張應援附加至我方帶有 #ReGLOSS 的成員。藝能 (30)：可將棄牌區 1 張應援附加至我方帶有 #ReGLOSS 的成員。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP10-049",
@@ -2744,7 +3554,20 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "儒烏風亭螺鈿",
+      "summary_ja": "ギフト (伝統の申し子): 自分のアーカイブに#文化を持つサポートが3枚以上あるなら、このホロメンのHP+30。\nアーツ (革新の体現者): 自分のアーカイブに#文化を持つサポートが3枚以上あるなら、相手のホロメン1人に特殊ダメージ30を与える。",
+      "summary_zh_tw": "天賦：若我方棄牌區有 3 張以上帶有 #文化 的支援卡，此成員 HP +30。藝能 (40)：若我方棄牌區有 3 張以上帶有 #文化 的支援卡，對對手 1 位成員造成 30 特殊傷害。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP10-050",
@@ -2783,7 +3606,20 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "儒烏風亭螺鈿",
+      "summary_ja": "ブルームエフェクト (湧き出る知識): 自分のホロパワーが5枚以上あるなら、自分のデッキを2枚引き、手札1枚をホロパワーにする。自分のブルームエフェクト「湧き出る知識」はターンに1回しか使えない。",
+      "summary_zh_tw": "綻放效果 (同名技能每回合1次)：若我方力量區有 5 張以上，抽 2 張牌並將 1 張手牌放置於力量區。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP10-051",
@@ -2829,7 +3665,20 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "儒烏風亭螺鈿",
+      "summary_ja": "コラボエフェクト (いい質問ですねぇ): 自分のデッキから、#文化を持つサポート1枚を公開し、手札に加える。そしてデッキをシャッフルする。\nアーツ (これを言うためにホロライブに入った！): 自分のホロパワー1～2枚をアーカイブできる:アーカイブしたホロパワー1枚につき、このアーツ+50。",
+      "summary_zh_tw": "聯動效果：從牌組搜尋 1 張帶有 #文化 的支援卡公開並加入手牌，並洗牌。藝能 (60+・對白+50)：可將我方 1～2 張力量送至棄牌區，每棄置 1 張，此藝能 +50。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP10-052",
@@ -2875,7 +3724,20 @@
         "#Alcohol"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "儒烏風亭螺鈿",
+      "summary_ja": "ギフト (風情に誘われて): 自分のターンで、このホロメンがホロパワーからアーカイブに置かれた時、このホロメンを自分の手札に加える。\nアーツ (マジ雅じゃんそれ～！): 自分の推しホロメンが〈儒烏風亭らでん〉なら、自分のホロパワー3枚をアーカイブできる:自分のアーカイブに#文化を持つサポートが5枚以上あるなら、相手のDebut以外のホロメン2人に特殊ダメージ100を与える。",
+      "summary_zh_tw": "天賦：我方回合中，當此卡從力量區進入棄牌區時，將此卡加入手牌。藝能 (120・對紅+50)：若我方推為〈儒烏風亭螺鈿〉，可將 3 張力量送至棄牌區；若棄牌區有 5 張以上帶有 #文化 的支援卡，對對手 2 位非 Debut 成員各造成 100 特殊傷害。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#お酒"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#ReGLOSS",
+        "#酒"
+      ]
     },
     {
       "card_id": "hBP10-068",
@@ -2913,7 +3775,18 @@
         "#FLOW GLOW"
       ],
       "is_buzz": true,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "綺綺羅羅薇薇 (Buzz)",
+      "summary_ja": "エクストラ: このホロメンがダウンした時、自分のライフ-2。\nブルームエフェクト (お金取るで？): 自分のアーカイブの#FLOW GLOWを持つホロメン1枚を手札に戻せる。戻したなら、相手は、自身のデッキを1枚引く。自分のブルームエフェクト「お金取るで？」はターンに1回しか使えない。\nアーツ (やーらし！): 相手の手札が7枚以上あるなら、このアーツ+50。",
+      "summary_zh_tw": "額外：此 Buzz 成員被擊倒時，我方生命 -2。綻放效果 (同名技能每回合1次)：可將棄牌區 1 張帶有 #FLOW GLOW 的成員返回手牌；若返回，對手抽 1 張牌。藝能 (70+)：若對手手牌為 7 張以上，此藝能 +50。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ]
     },
     {
       "card_id": "hBP10-093",
@@ -2938,7 +3811,16 @@
         "#Culture"
       ],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "儒烏風亭螺鈿的博物館巡禮",
+      "summary_ja": "LIMITED: 自分の推しホロメンが〈儒烏風亭らでん〉でなければ使えない。2枚引き手札1枚をホロパワーにする。その後アーカイブに#文化を持つサポートが3枚以上ならエールデッキ上1枚を#ReGLOSSに送る。",
+      "summary_zh_tw": "LIMITED：僅在我方推為〈儒烏風亭螺鈿〉時可使用。抽 2 張牌並將 1 張手牌放置於力量區；接著若棄牌區有 3 張以上帶有 #文化 的支援卡，將應援牌組頂端 1 張應援附加至我方帶有 #ReGLOSS 的成員。",
+      "tags_ja": [
+        "#文化"
+      ],
+      "tags_zh_tw": [
+        "#文化"
+      ]
     },
     {
       "card_id": "hBP10-094",
@@ -2963,7 +3845,16 @@
         "#Culture"
       ],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "儒烏風亭螺鈿的美術館巡禮",
+      "summary_ja": "自分の推しホロメンが〈儒烏風亭らでん〉でなければ使えない。自分のデッキの上から1枚をホロパワーにする。ターンに1回。",
+      "summary_zh_tw": "每回合同名限用1次・僅在我方推為〈儒烏風亭螺鈿〉時可使用。將牌組頂端 1 張牌放置於力量區。",
+      "tags_ja": [
+        "#文化"
+      ],
+      "tags_zh_tw": [
+        "#文化"
+      ]
     },
     {
       "card_id": "hBP10-095",
@@ -2986,7 +3877,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "炸雞保溫會場",
+      "summary_ja": "LIMITED: 前の相手のターンに自分のホロメンがダウンしていなければ使えない。センターを選ぶ。次の相手パフォーマンスステップ開始時、自分のコラボがいるなら選んだホロメンをお休みさせてバックに移動させ、次の自分のリセットステップでアクティブにならない。",
+      "summary_zh_tw": "LIMITED：僅在對手上一回合有我方成員被擊倒時可使用。指定我方中央成員：下一次對手演出步驟開始時，若我方場上有聯動成員，將指定的成員轉為休息並移至後台（下回合我方重置步驟不會醒來）。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hSD01-001",
@@ -3009,7 +3905,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "時乃空",
+      "summary_ja": "推しスキル (リプレイスメント・ホロパワー1): [ターンに１回]自分のステージのエール１枚を、自分のホロメンに付け替える。\nSP推しスキル (じゃあ敵だね？・ホロパワー2): [ゲームに１回]相手のセンターホロメンとバックホロメン１人を交代させる。その後、このターンの間、自分の白センターホロメンのアーツ+50。",
+      "summary_zh_tw": "推技能 (力量1・每回合1次)：將我方舞台上的 1 張應援改附加至我方成員。SP推技能 (力量2・每局1次)：將對手的中央成員與 1 位後台成員互換位置，接著此回合內我方白色中央成員藝能 +50。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hSD01-002",
@@ -3032,7 +3933,12 @@
       "height": 558,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "AZKi",
+      "summary_ja": "推しスキル (左手に地図・ホロパワー3): [ターンに１回]自分のホロメンの能力でサイコロを振る時に使える：サイコロの目の数１つを宣言し、次に出る目の数を宣言した目として扱う。\nSP推しスキル (右手にマイク・ホロパワー3): [ゲームに１回]自分のアーカイブのエールを自分の緑ホロメン１人に好きな枚数送る。",
+      "summary_zh_tw": "推技能 (力量3・每回合1次)：我方成員能力需擲骰子時可用，宣告 1 個點數並將下一次擲骰結果視為該點數。SP推技能 (力量3・每局1次)：將我方棄牌區任意張數的應援附加至我方 1 位綠色成員。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hSD01-003",
@@ -3071,7 +3977,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "時乃空",
+      "summary_ja": "アーツ「(๑╹ᆺ╹)ぬんぬん」(30)を持つDebutホロメン。",
+      "summary_zh_tw": "擁有單一 30 傷害藝能的 Debut 成員。",
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ]
     },
     {
       "card_id": "hSD01-004",
@@ -3110,7 +4029,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "時乃空",
+      "summary_ja": "コラボエフェクト (レッツダンス！): このターンの間、自分のセンターホロメンのアーツ+20。",
+      "summary_zh_tw": "聯動效果：此回合內，我方中央成員藝能 +20。",
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ]
     },
     {
       "card_id": "hSD01-005",
@@ -3164,7 +4096,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "時乃空",
+      "summary_ja": "アーツ「ぬんぬんしよう」(30)と「あなたの心は…くもりのち晴れ！」(50)を持つ1stホロメン。",
+      "summary_zh_tw": "擁有 30 與 50 基礎傷害藝能的 1st 綻放成員。",
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ]
     },
     {
       "card_id": "hSD01-006",
@@ -3226,7 +4171,20 @@
         "#Song"
       ],
       "is_buzz": true,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "時乃空",
+      "summary_ja": "エクストラ: このホロメンがダウンした時、自分のライフ-２。\nアーツ2 (SorAZ シンパシー): 自分のステージにホロメンの〈AZKi〉がいる時、このアーツ+50。",
+      "summary_zh_tw": "額外：此 Buzz 成員被擊倒時，我方生命 -2。藝能2 (60+)：若我方舞台上有〈AZKi〉，此藝能 +50。",
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ]
     },
     {
       "card_id": "hSD01-007",
@@ -3265,7 +4223,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "IRyS",
+      "summary_ja": "コラボエフェクト (HOPE): 自分のホロパワーを見る。その中から１枚を公開し、手札に加える。そして自分の手札１枚をホロパワーにする。",
+      "summary_zh_tw": "聯動效果：檢視我方力量區，公開 1 張牌加入手牌，並將 1 張手牌放置於力量區。",
+      "tags_ja": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Promise",
+        "#歌"
+      ]
     },
     {
       "card_id": "hSD01-008",
@@ -3304,7 +4275,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "AZKi",
+      "summary_ja": "アーツ「がんばれてえらい！」(20)を持つDebutホロメン。",
+      "summary_zh_tw": "擁有單一 20 傷害藝能的 Debut 成員。",
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ]
     },
     {
       "card_id": "hSD01-009",
@@ -3343,7 +4327,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "AZKi",
+      "summary_ja": "コラボエフェクト (広がる地図): サイコロを１回振れる：４以下の時、自分のエールデッキの上から１枚を、自分のバックホロメンに送る。１の時、さらに、このホロメンをバックポジションに移動できる。",
+      "summary_zh_tw": "聯動效果：可擲 1 次骰子；擲出 1～4 時，將應援牌組頂端 1 張應援附加至我方後台成員；擲出 1 時，可額外將此成員移回後台。",
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ]
     },
     {
       "card_id": "hSD01-010",
@@ -3386,7 +4383,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "AZKi",
+      "summary_ja": "アーツ「きみとあてのない旅」(50)を持つ1stホロメン。",
+      "summary_zh_tw": "擁有單一 50 傷害藝能的 1st 綻放成員。",
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ]
     },
     {
       "card_id": "hSD01-011",
@@ -3446,7 +4456,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "AZKi",
+      "summary_ja": "アーツ1 (SorAZ グラビティ): 自分のステージにホロメンの〈ときのそら〉がいる時、自分のエールデッキの上から１枚を、自分のホロメンに送る。\nアーツ2 (デスティニーソング): サイコロを１回振れる：奇数の時、このアーツ+50。１の時、さらに、このアーツ+50。",
+      "summary_zh_tw": "藝能1 (60)：若我方舞台上有〈時乃空〉，將應援牌組頂端 1 張應援附加至我方成員。藝能2 (100+)：可擲 1 次骰子；奇數時此藝能 +50，擲出 1 時合計 +100。",
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ]
     },
     {
       "card_id": "hSD01-012",
@@ -3485,7 +4508,20 @@
         "#Art"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "艾拉妮·伊歐菲芙婷",
+      "summary_ja": "コラボエフェクト (一緒にお絵かき！): 自分のアーカイブの[白エールか緑エール]１枚を自分のセンターホロメンに送れる。",
+      "summary_zh_tw": "聯動效果：可將棄牌區 1 張白應援或綠應援附加至我方中央成員。",
+      "tags_ja": [
+        "#ID",
+        "#ID1期生",
+        "#絵"
+      ],
+      "tags_zh_tw": [
+        "#ID",
+        "#ID1期生",
+        "#繪畫"
+      ]
     },
     {
       "card_id": "hSD01-013",
@@ -3525,7 +4561,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "SorAZ",
+      "summary_ja": "エクストラ: このホロメンは〈ときのそら〉〈AZKi〉としても扱う。\nアーツ (越えたい未来): サイコロを１回振れる：奇数の時、自分のエールデッキの上から１枚を、このホロメンに送る。偶数の時、自分のデッキを１枚引く。",
+      "summary_zh_tw": "額外：此成員亦同時視為〈時乃空〉與〈AZKi〉。藝能 (50)：可擲 1 次骰子；奇數時將應援牌組頂端 1 張應援附加至此成員，偶數時抽 1 張牌。",
+      "tags_ja": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#0期生",
+        "#歌"
+      ]
     },
     {
       "card_id": "hSD01-014",
@@ -3568,7 +4617,20 @@
         "#Song"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "天音彼方",
+      "summary_ja": "エクストラ: このホロメンはBloomできない。",
+      "summary_zh_tw": "額外：Spot 成員，無法綻放。",
+      "tags_ja": [
+        "#JP",
+        "#4期生",
+        "#歌"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#4期生",
+        "#歌"
+      ]
     },
     {
       "card_id": "hSD01-015",
@@ -3607,7 +4669,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "博衣小夜璃",
+      "summary_ja": "エクストラ: このホロメンはBloomできない。\nコラボエフェクト (SoAzKo): ■〈ときのそら〉とコラボした時、自分のデッキを１枚引く。■〈AZKi〉とコラボした時、自分のエールデッキの上から１枚を、自分のセンターホロメンに送る。",
+      "summary_zh_tw": "額外：Spot 成員，無法綻放。聯動效果：與〈時乃空〉聯動時抽 1 張牌；與〈AZKi〉聯動時將應援牌組頂端 1 張應援附加至我方中央成員（與〈SorAZ〉聯動時兩者皆觸發）。",
+      "tags_ja": [
+        "#JP",
+        "#秘密結社holoX",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#JP",
+        "#秘密結社holoX",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hSD01-016",
@@ -3628,7 +4703,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "staff"
+      "support_subtype": "staff",
+      "display_name_zh_tw": "春先和香",
+      "summary_ja": "LIMITED: 自分のデッキを３枚引く。",
+      "summary_zh_tw": "LIMITED：抽 3 張牌。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hSD01-017",
@@ -3649,7 +4729,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "staff"
+      "support_subtype": "staff",
+      "display_name_zh_tw": "經紀人",
+      "summary_ja": "LIMITED: このカードは、自分の手札がこのカードを含まずに１枚以上なければ使えない。 自分の手札すべてをデッキに戻してシャッフルする。そして自分のデッキを５枚引く。",
+      "summary_zh_tw": "LIMITED：手牌除本卡外須至少有 1 張牌方可使用。將其餘手牌全部洗回牌組，接著抽 5 張牌。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hSD01-018",
@@ -3670,7 +4755,12 @@
       "height": 558,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "item"
+      "support_subtype": "item",
+      "display_name_zh_tw": "備用電腦",
+      "summary_ja": "自分のデッキの上から５枚を見る。その中から、LIMITEDのサポートカード１枚を公開し、手札に加える。そして残ったカードを好きな順でデッキの下に戻す。",
+      "summary_zh_tw": "檢視牌組頂端 5 張牌，可公開其中 1 張 LIMITED 支援卡加入手牌，其餘以任意順序放回牌組底部。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hSD01-019",
@@ -3691,7 +4781,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "item"
+      "support_subtype": "item",
+      "display_name_zh_tw": "超強電腦",
+      "summary_ja": "LIMITED: このカードは、自分のステージのエール1枚をアーカイブしなければ使えない。 自分のデッキから、Buzz以外の[1stホロメンか2ndホロメン]１枚を公開し、手札に加える。そしてデッキをシャッフルする。",
+      "summary_zh_tw": "LIMITED：必須將我方舞台上的 1 張應援送至棄牌區方可使用。從牌組搜尋 1 張非 Buzz 的 1st 或 2nd 成員公開並加入手牌，並洗牌。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hSD01-020",
@@ -3712,7 +4807,12 @@
       "height": 558,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "Holo粉絲之環",
+      "summary_ja": "サイコロを１回振る：３以上の時、自分のアーカイブのエール１枚を自分のホロメンに送る。",
+      "summary_zh_tw": "擲 1 次骰子：擲出 3 以上時，將棄牌區 1 張應援附加至我方成員。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hSD01-021",
@@ -3733,7 +4833,12 @@
       "height": 558,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "First Gravity",
+      "summary_ja": "LIMITED: このカードは、自分の手札がこのカードを含まずに６枚以下でなければ使えない。 自分のデッキの上から４枚を見る。その中から、〈ときのそら〉と〈AZKi〉を好きな枚数公開し、公開したホロメンを手札に加える。そして残ったカードを好きな順でデッキの下に戻す。",
+      "summary_zh_tw": "LIMITED：手牌除本卡外須為 6 張以下方可使用。檢視牌組頂端 4 張牌，公開其中任意張數的〈時乃空〉或〈AZKi〉加入手牌，其餘以任意順序放回牌組底部。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hSD10-007",
@@ -3771,7 +4876,18 @@
         "#FLOW GLOW"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "綺綺羅羅薇薇",
+      "summary_ja": "エクストラ: このホロメンはデッキに何枚でも入れられる。",
+      "summary_zh_tw": "額外：此成員在牌組中可放入任意張數。擁有 20 傷害藝能的紫色 Debut 成員。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ]
     },
     {
       "card_id": "hSD10-009",
@@ -3816,7 +4932,18 @@
         "#FLOW GLOW"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "綺綺羅羅薇薇",
+      "summary_ja": "コラボエフェクト (美の求道者): 自分のデッキの上から、相手の手札と同じ枚数を見る。その中から、カード1枚を手札に加える。そして残ったカードをデッキに戻してシャッフルする。\nアーツ (ヴィジランスヴィーナス): 相手の手札1枚につき、このアーツ+10。",
+      "summary_zh_tw": "聯動效果：檢視我方牌組頂端與對手手牌數相同的張數，選擇 1 張加入手牌，其餘洗回牌組。藝能 (80+・對藍+50)：對手每有 1 張手牌，此藝能 +10。",
+      "tags_ja": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ],
+      "tags_zh_tw": [
+        "#DEV_IS",
+        "#FLOW GLOW"
+      ]
     },
     {
       "card_id": "hSD12-004",
@@ -3865,7 +4992,18 @@
         "#Advent"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "詩織·諾薇拉",
+      "summary_ja": "アーツ1 (不穏な忠告): このアーツは、相手のバックホロメンも対象にできる。\nアーツ2 (Just a Humble, Kind Witch): 自分のアーカイブにサポートカードが4枚以上あるなら、自分のエールデッキの上から1枚を自分の#Adventを持つホロメンに送る。",
+      "summary_zh_tw": "藝能1 (20)：亦可指定對手的後台成員。藝能2 (30)：若我方棄牌區有 4 張以上支援卡，將應援牌組頂端 1 張應援附加至我方帶有 #Advent 的成員。",
+      "tags_ja": [
+        "#EN",
+        "#Advent"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent"
+      ]
     },
     {
       "card_id": "hSD12-013",
@@ -3904,7 +5042,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "莫可可·阿比斯加德",
+      "summary_ja": "コラボエフェクト (ハッピー☆パピー -MOCOCO-): 自分のステージのホロメン全員が#Adventを持つホロメンなら、自分のバックポジションのDebutホロメン1人をデッキの下に戻せる:自分のデッキを2枚引く。",
+      "summary_zh_tw": "聯動效果：若我方舞台全體成員皆帶有 #Advent，可將我方後台 1 位 Debut 成員放回牌組底部（其附加卡送至棄牌區），並抽 2 張牌。",
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hSD12-014",
@@ -3943,7 +5094,20 @@
         "#Animal Ears"
       ],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "芙瓦瓦·阿比斯加德",
+      "summary_ja": "コラボエフェクト (ハッピー☆パピー -FUWAWA-): 自分のステージのホロメン全員が#Adventを持つホロメンなら、自分のバックポジションのDebutホロメン1人をデッキの下に戻せる:自分のエールデッキの上から1枚を自分のホロメンに送る。",
+      "summary_zh_tw": "聯動效果：若我方舞台全體成員皆帶有 #Advent，可將我方後台 1 位 Debut 成員放回牌組底部（其附加卡送至棄牌區），並將應援牌組頂端 1 張應援附加至我方成員。",
+      "tags_ja": [
+        "#EN",
+        "#Advent",
+        "#ケモミミ"
+      ],
+      "tags_zh_tw": [
+        "#EN",
+        "#Advent",
+        "#獸耳"
+      ]
     },
     {
       "card_id": "hSD12-015",
@@ -3966,7 +5130,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "成功越獄的共犯們",
+      "summary_ja": "このカードは、自分のステージのホロメン全員が#Adventを持つホロメンでなければ使えない。相手のセンターホロメンに特殊ダメージ20を与える。その後、自分のアーカイブのエール1枚を自分のホロメンに送る。自分の〈脱獄を果たした共犯者たち〉はターンに1回しか使えない。",
+      "summary_zh_tw": "每回合同名限用1次・僅在我方舞台全體成員皆帶有 #Advent 時可使用。對對手中央成員造成 20 特殊傷害，接著將棄牌區 1 張應援附加至我方成員。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hSD14-010",
@@ -3989,7 +5158,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "staff"
+      "support_subtype": "staff",
+      "display_name_zh_tw": "holoAN",
+      "summary_ja": "LIMITED: 自分のデッキを３枚引く。",
+      "summary_zh_tw": "LIMITED：抽 3 張牌。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hSD17-010",
@@ -4012,7 +5186,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": "event"
+      "support_subtype": "event",
+      "display_name_zh_tw": "Stella",
+      "summary_ja": "相手のDebut以外のバックホロメン1人に特殊ダメージ20を与える。ターンに1回。",
+      "summary_zh_tw": "每回合同名限用1次。對對手 1 位非 Debut 的後台成員造成 20 特殊傷害。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hY01-001",
@@ -4035,7 +5214,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "白應援",
+      "summary_ja": "■ホロメンがステージから離れる時、そのホロメンのエールすべてをアーカイブする。■ホロメンがバトンタッチする時、そのホロメンのエールを指定された枚数アーカイブする。",
+      "summary_zh_tw": "提供白色應援用於藝能與交棒。成員離開舞台時，附加的應援全數送至棄牌區；交棒時依指定張數棄置應援。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hY02-001",
@@ -4058,7 +5242,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "綠應援",
+      "summary_ja": "■ホロメンがステージから離れる時、そのホロメンのエールすべてをアーカイブする。■ホロメンがバトンタッチする時、そのホロメンのエールを指定された枚数アーカイブする。",
+      "summary_zh_tw": "提供綠色應援用於藝能與交棒。成員離開舞台時，附加的應援全數送至棄牌區；交棒時依指定張數棄置應援。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hY03-001",
@@ -4081,7 +5270,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "紅應援",
+      "summary_ja": "■ホロメンがステージから離れる時、そのホロメンのエールすべてをアーカイブする。■ホロメンがバトンタッチする時、そのホロメンのエールを指定された枚数アーカイブする。",
+      "summary_zh_tw": "提供紅色應援用於藝能與交棒。成員離開舞台時，附加的應援全數送至棄牌區；交棒時依指定張數棄置應援。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hY04-001",
@@ -4104,7 +5298,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "藍應援",
+      "summary_ja": "■ホロメンがステージから離れる時、そのホロメンのエールすべてをアーカイブする。■ホロメンがバトンタッチする時、そのホロメンのエールを指定された枚数アーカイブする。",
+      "summary_zh_tw": "提供藍色應援用於藝能與交棒。成員離開舞台時，附加的應援全數送至棄牌區；交棒時依指定張數棄置應援。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hY05-001",
@@ -4127,7 +5326,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "紫應援",
+      "summary_ja": "■ホロメンがステージから離れる時、そのホロメンのエールすべてをアーカイブする。■ホロメンがバトンタッチする時、そのホロメンのエールを指定された枚数アーカイブする。",
+      "summary_zh_tw": "提供紫色應援用於藝能與交棒。成員離開舞台時，附加的應援全數送至棄牌區；交棒時依指定張數棄置應援。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     },
     {
       "card_id": "hY06-001",
@@ -4150,7 +5354,12 @@
       "height": 559,
       "tags": [],
       "is_buzz": false,
-      "support_subtype": ""
+      "support_subtype": "",
+      "display_name_zh_tw": "黃應援",
+      "summary_ja": "■ホロメンがステージから離れる時、そのホロメンのエールすべてをアーカイブする。■ホロメンがバトンタッチする時、そのホロメンのエールを指定された枚数アーカイブする。",
+      "summary_zh_tw": "提供黃色應援用於藝能與交棒。成員離開舞台時，附加的應援全數送至棄牌區；交棒時依指定張數棄置應援。",
+      "tags_ja": [],
+      "tags_zh_tw": []
     }
   ]
 }

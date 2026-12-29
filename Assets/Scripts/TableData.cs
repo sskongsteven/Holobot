@@ -5,13 +5,15 @@ namespace Holobot
     [Serializable] public class CardSet { public CardInfo[] cards; }
     [Serializable] public class CardInfo
     {
-        public string card_id, display_name_en, summary_en, image, card_type, bloom_level, support_subtype;
-        public string[] colors, tags;
+        public string card_id, name_ja, display_name_en, display_name_zh_tw;
+        public string summary_en, summary_ja, summary_zh_tw;
+        public string image, card_type, bloom_level, support_subtype;
+        public string[] colors, tags, tags_ja, tags_zh_tw;
         public bool limited, is_buzz;
         public int hp, life, baton_pass_cost;
         public ArtInfo[] arts;
     }
-    [Serializable] public class ArtInfo { public string printed_damage; public CostInfo[] cost; }
+    [Serializable] public class ArtInfo { public string name_ja, printed_damage; public CostInfo[] cost; }
     [Serializable] public class CostInfo { public string color; public int amount; }
     [Serializable] public class Choice
     {
@@ -67,7 +69,7 @@ namespace Holobot
     [Serializable] public class CheerTransferState
     {
         public string title, subtitle, triggerCard;
-        public bool canSkip;
+        public bool canSkip, isAttackContext;
         public int maxTotal;
         public CheerTransferTarget[] targets;
         public CheerTransferSource[] sources;
@@ -75,7 +77,7 @@ namespace Holobot
     [Serializable] public class TableState
     {
         public int version, seed, turn, botSteps;
-        public HandDrop[] drops; public string picker, pickerTitle; public int[] pickOrder;
+        public HandDrop[] drops; public string picker, pickerTitle; public int[] pickOrder; public bool pickTopOrder;
         public string phase, active, firstPlayer, turnOrder, result, reason, prompt, error;
         public string effectBannerCard, effectBannerText;
         public CheerTransferState cheerTransfer;
