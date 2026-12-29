@@ -26,8 +26,10 @@ from rl_v2.card_encoder import COLOR_NAMES, CardFeatureDB, D_CARD_STATIC, get_ca
 _MECH_BASE = D_CARD_STATIC - len(MECHANIC_TAGS)
 _TRIG_BASE = _MECH_BASE - len(TRIGGER_KINDS)
 _COLLAB_TRIG_IDX = _TRIG_BASE + TRIGGER_KINDS.index('collab')
+_BLOOM_TRIG_IDX = _TRIG_BASE + TRIGGER_KINDS.index('bloom')
 _DRAW_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('draw')
 _SEARCH_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('search')
+_LOOK_TOP_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('look_top')
 _HPWR_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('holopower')
 
 ZONES: tuple[str, ...] = ('Center', 'Collab', 'Back1', 'Back2', 'Back3', 'Back4', 'Back5', 'Back6')
@@ -911,6 +913,64 @@ class DecisionSession:
                 ):
                     collab_before_bloom_zones.add(bz)
 
+        # Cue A (Pure Observation): Draw/Search-before-Bloom information cue when deck > 8.
+        # Excludes hand-reset/shuffle Supports (e.g. Manechan) where dumping hand before Support is often right,
+        # and excludes Bloom cards that themselves have a Bloom-triggered draw/search/look_top effect.
+        info_draw_support_nums: set[str] = set()
+        has_legal_bloom = any(a.get('type') == 'bloom' for a in self.legal)
+        if has_legal_bloom and own_deck > 8:
+            for a in self.legal:
+                if a.get('type') != 'play_support':
+                    continue
+                scid = a.get('card_id')
+                snum = a.get('card_number') or (hand_id_to_num.get(scid) if scid is not None else None)
+                if not snum:
+                    continue
+                sf = self.db.static_features(snum)
+                if not (sf[_DRAW_MECH_IDX] > 0.5 or sf[_SEARCH_MECH_IDX] > 0.5 or sf[_LOOK_TOP_MECH_IDX] > 0.5):
+                    continue
+                sraw = self.db.raw_of(snum)
+                snames = ' '.join(str(x) for x in (sraw.get('name') or ()))
+                seff = str(sraw.get('effect') or '')
+                if (
+                    'マネちゃん' in snames
+                    or 'Manechan' in snames
+                    or '手札をすべてデッキに戻' in seff
+                    or 'shuffle your hand' in seff.lower()
+                ):
+                    continue
+                info_draw_support_nums.add(snum)
+
+        # Cue B (Pure Observation): Overkill Collab & Last-Funded-Backup Carry risk cues.
+        # 1) collab_overkill: opp Collab is empty AND own Center alone already KOs opp Center.
+        # 2) back_cheer_counts: per-Back-zone Cheer counts to flag Collabing the ONLY funded/Lv2 carry.
+        collab_overkill = False
+        back_cheer_counts: dict[str, int] = {}
+        has_legal_collab = any(a.get('type') == 'collab' for a in self.legal)
+        if has_legal_collab and (not self.view.get('collab_used')) and (own['zones'].get('Collab') is None):
+            for z, bm in own['zones'].items():
+                if z.startswith('Back') and bm and not bm.get('rested'):
+                    back_cheer_counts[z] = sum(_stage_cheer_counter(self.db, bm).values())
+            opp_center = opp['zones'].get('Center')
+            own_center = own['zones'].get('Center')
+            if (
+                opp['zones'].get('Collab') is None
+                and opp_center and not opp_center.get('face_down')
+                and own_center and not own_center.get('face_down') and not own_center.get('rested')
+                and not own.get('first_turn')
+            ):
+                oc_rem_hp = max(1, int(opp_center.get('hp', 100) or 100) - int(opp_center.get('damage', 0) or 0))
+                cc_c, tot_c = _effective_cheer_counts(self.db, own, own_center)
+                for a_idx, (gap, _) in enumerate(_art_readiness(own_center, cc_c, tot_c)):
+                    if gap == 0:
+                        est_d = _estimate_art_damage(
+                            self.db, own, opp, eff, 'Center', own_center, a_idx,
+                            target=opp_center, is_active_side=True, view=self.view, att_pid=self.pid,
+                        )
+                        if est_d >= oc_rem_hp:
+                            collab_overkill = True
+                            break
+
         empty_back = next((z for z, c in own['zones'].items() if z.startswith('Back') and not c), None)
 
         pending_choice = self.view.get('pending_choice') or {}
@@ -1016,6 +1076,31 @@ class DecisionSession:
                     and (not cnum or self.db.static_features(cnum)[_COLLAB_TRIG_IDX] < 0.5)
                 ):
                     ctx[14] = 1.0
+
+            if info_draw_support_nums:
+                if akind == 'play_support' and cnum in info_draw_support_nums:
+                    ctx[12] = 1.0
+                elif akind == 'bloom' and cnum:
+                    bsf = self.db.static_features(cnum)
+                    is_draw_bloom = (
+                        bsf[_BLOOM_TRIG_IDX] > 0.5
+                        and (bsf[_DRAW_MECH_IDX] > 0.5 or bsf[_SEARCH_MECH_IDX] > 0.5 or bsf[_LOOK_TOP_MECH_IDX] > 0.5)
+                    )
+                    if not is_draw_bloom:
+                        ctx[12] = -0.5
+
+            if akind == 'collab' and act.get('zone'):
+                cz = act['zone']
+                if collab_overkill:
+                    ctx[10] = 1.0
+                cm = own['zones'].get(cz)
+                if cm:
+                    cm_lvl = int(cm.get('level', 0) or 0)
+                    cm_ch = back_cheer_counts.get(cz, 0)
+                    if cm_lvl >= 2 or cm_ch >= 2:
+                        other_funded = sum(1 for oz, och in back_cheer_counts.items() if oz != cz and och >= 2)
+                        if other_funded == 0:
+                            ctx[11] = 1.0
 
             if akind in ('attach_cheer', 'attach_life', 'send_top', 'reattach') and act.get('zone'):
                 t_member = own['zones'].get(act['zone'])

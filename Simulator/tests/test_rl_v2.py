@@ -285,6 +285,87 @@ class HolobotNetV2Tests(unittest.TestCase):
             self.assertTrue(audit['ready_for_training'])
             self.assertEqual(audit['fuzz_matches_passed'], 3)
 
+    def test_draw_before_bloom_and_overkill_collab_pure_observation_cues(self):
+        from rl_v2.encoding import KIND_INDEX
+
+        game, _ = make_game(42, rules_mode='start01')
+        game.start()
+        game.apply_action(game.current_player_id, {'type': 'choose_first', 'first_player_id': 'A'})
+        view = game.observation_for('A')
+        view['players']['A']['first_turn'] = False
+        view['players']['A']['deck_count'] = 25
+        view['collab_used'] = False
+
+        # 1) Draw/Search Support (Nodoka hSD01-016) vs pure Bloom (hSD01-005) vs Manechan (hSD01-017)
+        view['players']['A']['zones']['Center'] = {
+            'card_number': 'hSD01-003', 'level': 0, 'hp': 120, 'damage': 0,
+            'rested': False, 'face_down': False, 'attached': [],
+            'arts': {'0': {'cost': 'W', 'damage': 30}},
+        }
+        view['players']['A']['hand'] = [
+            {'card_id': 901, 'card_number': 'hSD01-016'},  # Harusaki Nodoka (draw 3)
+            {'card_id': 902, 'card_number': 'hSD01-017'},  # Manechan (hand shuffle - must NOT trigger cue)
+            {'card_id': 903, 'card_number': 'hSD01-005'},  # 1st Sora (no bloom draw/search)
+        ]
+        legal = [
+            {'type': 'play_support', 'card_id': 901},
+            {'type': 'play_support', 'card_id': 902},
+            {'type': 'bloom', 'card_id': 903, 'zone': 'Center'},
+            {'type': 'end_main'},
+        ]
+        step = DecisionSession(view, legal, db=self.db).current_encoded
+        self.assertEqual(step.cand_ctxs.shape[1], 16)
+        self.assertAlmostEqual(float(step.cand_ctxs[0, 12]), 1.0)   # Nodoka gets +1.0
+        self.assertAlmostEqual(float(step.cand_ctxs[1, 12]), 0.0)   # Manechan excluded
+        self.assertAlmostEqual(float(step.cand_ctxs[2, 12]), -0.5)  # Pure Bloom gets -0.5
+
+        # When deck <= 8, Draw-before-Bloom cue stays off so low-deck risk takes precedence
+        view['players']['A']['deck_count'] = 6
+        step_low = DecisionSession(view, legal, db=self.db).current_encoded
+        self.assertAlmostEqual(float(step_low.cand_ctxs[0, 12]), 0.0)
+        self.assertAlmostEqual(float(step_low.cand_ctxs[2, 12]), 0.0)
+
+        # 2) Overkill Collab + Last-Funded-Backup Carry cue
+        view['players']['A']['deck_count'] = 25
+        view['players']['A']['zones']['Center'] = {
+            'card_number': 'hSD01-006', 'level': 2, 'hp': 240, 'damage': 0,
+            'rested': False, 'face_down': False,
+            'attached': [{'card_id': 801, 'card_number': 'hY01-001', 'card_type': 'Cheer'}] * 3,
+            'arts': {'0': {'cost': 'WWW', 'damage': 140}},
+        }
+        view['players']['A']['zones']['Collab'] = None
+        view['players']['A']['zones']['Back1'] = {
+            'card_number': 'hSD01-006', 'level': 2, 'hp': 240, 'damage': 0,
+            'rested': False, 'face_down': False,
+            'attached': [{'card_id': 811, 'card_number': 'hY01-001', 'card_type': 'Cheer'}] * 3,
+            'arts': {'0': {'cost': 'WWW', 'damage': 140}},
+        }
+        view['players']['A']['zones']['Back2'] = {
+            'card_number': 'hSD01-003', 'level': 0, 'hp': 120, 'damage': 0,
+            'rested': False, 'face_down': False, 'attached': [],
+            'arts': {'0': {'cost': 'W', 'damage': 30}},
+        }
+        view['players']['B']['zones']['Center'] = {
+            'card_number': 'hSD01-008', 'level': 0, 'hp': 120, 'damage': 0,
+            'rested': False, 'face_down': False, 'attached': [],
+            'arts': {'0': {'cost': 'G', 'damage': 20}},
+        }
+        view['players']['B']['zones']['Collab'] = None
+
+        legal_c = [
+            {'type': 'collab', 'zone': 'Back1'},
+            {'type': 'collab', 'zone': 'Back2'},
+            {'type': 'end_main'},
+        ]
+        step_c = DecisionSession(view, legal_c, db=self.db).current_encoded
+        self.assertEqual(int(step_c.cand_kinds[0]), KIND_INDEX['collab'])
+        # Back1 (loaded Lv2, 0 other funded Back) -> overkill=1.0 AND last_funded_carry=1.0
+        self.assertAlmostEqual(float(step_c.cand_ctxs[0, 10]), 1.0)
+        self.assertAlmostEqual(float(step_c.cand_ctxs[0, 11]), 1.0)
+        # Back2 (cheap 0-Cheer Debut) -> overkill=1.0, last_funded_carry=0.0
+        self.assertAlmostEqual(float(step_c.cand_ctxs[1, 10]), 1.0)
+        self.assertAlmostEqual(float(step_c.cand_ctxs[1, 11]), 0.0)
+
 
 if __name__ == '__main__':
     unittest.main()
