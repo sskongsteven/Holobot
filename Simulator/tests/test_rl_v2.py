@@ -488,6 +488,62 @@ class HolobotNetV2Tests(unittest.TestCase):
         self.assertAlmostEqual(float(step_ch.cand_ctxs[2, 10]), 0.0)
         self.assertAlmostEqual(float(step_ch.cand_ctxs[2, 11]), 0.0)
 
+        # 6) Round C #1: Search/Tutor Playability & Evolution-Pair Cue (prevent orphan/duplicate 1st Kronii x2!)
+        view['players']['A']['zones']['Center'] = {
+            'card_number': 'hSD01-003', 'level': 0, 'hp': 120, 'damage': 0,  # Debut Sora on Stage
+            'rested': False, 'face_down': False, 'attached': [],
+            'arts': {'0': {'cost': 'W', 'damage': 30}},
+        }
+        view['players']['A']['zones']['Collab'] = None
+        view['players']['A']['zones']['Back1'] = None
+        view['players']['A']['zones']['Back2'] = None
+        # Hold 1st AZKi (hSD01-010) in hand with 0 Debut AZKi on Stage -> searching Debut AZKi completes pair; searching another 1st AZKi is duplicate orphan!
+        view['players']['A']['hand'] = [
+            {'card_id': 951, 'card_number': 'hSD01-010'},  # 1st AZKi (orphan in hand!)
+        ]
+        legal_s = [
+            {'type': 'effect_choice', 'step': 'search', 'card_id': 961, 'card_number': 'hSD01-005'},  # 1st Sora (can Bloom on Stage!)
+            {'type': 'effect_choice', 'step': 'search', 'card_id': 962, 'card_number': 'hSD01-008'},  # Debut AZKi (completes 1st AZKi in hand!)
+            {'type': 'effect_choice', 'step': 'search', 'card_id': 963, 'card_number': 'hSD01-010'},  # 1st AZKi duplicate orphan!
+            {'type': 'effect_choice', 'step': 'search', 'card_id': None},
+        ]
+        step_s = DecisionSession(view, legal_s, db=self.db).current_encoded
+        # 1st Sora: playable on Stage -> ctx[10]=+1.0, ctx[11]=0.0
+        self.assertAlmostEqual(float(step_s.cand_ctxs[0, 10]), 1.0)
+        self.assertAlmostEqual(float(step_s.cand_ctxs[0, 11]), 0.0)
+        # Debut AZKi: playable (+1.0) AND completes 1st AZKi pair in hand (+0.5)!
+        self.assertAlmostEqual(float(step_s.cand_ctxs[1, 10]), 1.0)
+        self.assertAlmostEqual(float(step_s.cand_ctxs[1, 11]), 0.5)
+        # Duplicate orphan 1st AZKi: orphan (-1.0) AND duplicate in hand (-0.5)!
+        self.assertAlmostEqual(float(step_s.cand_ctxs[2, 10]), -1.0)
+        self.assertAlmostEqual(float(step_s.cand_ctxs[2, 11]), -0.5)
+
+        # 7) Round C #2: Attach Support (Tool/Mascot/Fan) Survival Cue
+        view['players']['A']['zones']['Center'] = {
+            'card_number': 'hSD01-003', 'level': 0, 'hp': 120, 'damage': 90,  # 30 HP left vs 80 threat -> doomed!
+            'rested': False, 'face_down': False, 'attached': [],
+            'arts': {'0': {'cost': 'W', 'damage': 30}},
+        }
+        view['players']['A']['zones']['Back1'] = {
+            'card_number': 'hSD01-005', 'level': 1, 'hp': 170, 'damage': 0,  # Safe Lv1 Back carry!
+            'rested': False, 'face_down': False, 'attached': [],
+            'arts': {'0': {'cost': 'WW', 'damage': 60}},
+        }
+        view['players']['A']['hand'] = [
+            {'card_id': 971, 'card_number': 'hSD01-019'},  # Support Tool/Mascot
+        ]
+        legal_sup = [
+            {'type': 'attach_support', 'card_id': 971, 'zone': 'Center'},
+            {'type': 'attach_support', 'card_id': 971, 'zone': 'Back1'},
+            {'type': 'end_main'},
+        ]
+        step_sup = DecisionSession(view, legal_sup, db=self.db).current_encoded
+        # Doomed Center -> ctx[11] = -1.0
+        self.assertAlmostEqual(float(step_sup.cand_ctxs[0, 11]), -1.0)
+        # Safe Lv1 Back -> ctx[10] = +0.5, ctx[11] = 0.0
+        self.assertAlmostEqual(float(step_sup.cand_ctxs[1, 10]), 0.5)
+        self.assertAlmostEqual(float(step_sup.cand_ctxs[1, 11]), 0.0)
+
 
 if __name__ == '__main__':
     unittest.main()

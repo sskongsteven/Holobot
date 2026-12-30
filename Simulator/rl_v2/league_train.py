@@ -14,6 +14,8 @@ from concurrent.futures import ProcessPoolExecutor
 import json
 import os
 from pathlib import Path
+import re
+import shutil
 import time
 from typing import Any
 
@@ -815,8 +817,24 @@ def train_league(
             if scheduler.phase1_start_matches is None:
                 scheduler.phase1_start_matches = trainer.matches
             if not baseline_exp_path.is_file():
-                trainer.scheduler_state = scheduler.state_dict()
-                trainer.save(baseline_exp_path)
+                seeded = False
+                m_k = re.search(r'_(\d+)k\.pt$', baseline_exp_path.name)
+                if m_k:
+                    target_k = int(m_k.group(1)) * 1000
+                    best_lp = None
+                    best_diff = 1024
+                    for lp in league_dir.glob('league_*.pt'):
+                        diff = abs(_league_match_num(lp) - target_k)
+                        if diff < best_diff:
+                            best_diff = diff
+                            best_lp = lp
+                    if best_lp is not None:
+                        shutil.copy2(best_lp, baseline_exp_path)
+                        print(f"[HolobotNet-v2] Seeded frozen baseline {baseline_exp_path.name} from {best_lp.name}", flush=True)
+                        seeded = True
+                if not seeded:
+                    trainer.scheduler_state = scheduler.state_dict()
+                    trainer.save(baseline_exp_path)
 
         p1_cut = scheduler.phase1_start_matches
         for existing_h in sorted(league_dir.glob('league_*.pt')):
@@ -829,6 +847,7 @@ def train_league(
             cur_decks_s = sorted(registry.deck_names)
             cur_base_s = baseline_exp_path.name
             scored_champs: list[tuple[float, Path]] = []
+            fallback_champs: list[tuple[float, Path]] = []
             for vf in run_dir.glob('validation_*.json'):
                 try:
                     vdoc = json.loads(vf.read_text(encoding='utf-8'))
@@ -836,13 +855,25 @@ def train_league(
                     continue
                 if (
                     sorted(vdoc.get('active_decks') or ()) == cur_decks_s
-                    and vdoc.get('baseline_name', 'baseline_expansion_zero_shot.pt') == cur_base_s
                     and 'combined_score' in vdoc
                     and 'matches' in vdoc
                 ):
                     lp = league_dir / f"league_{int(vdoc['matches']):07d}.pt"
                     if lp.is_file():
-                        scored_champs.append((float(vdoc['combined_score']), lp))
+                        entry = (float(vdoc['combined_score']), lp)
+                        if vdoc.get('baseline_name', 'baseline_expansion_zero_shot.pt') == cur_base_s:
+                            scored_champs.append(entry)
+                        else:
+                            fallback_champs.append(entry)
+            if len(scored_champs) < 3 and fallback_champs:
+                fallback_champs.sort(key=lambda t: t[0])
+                seen_lp = {lp for _, lp in scored_champs}
+                for score, lp in reversed(fallback_champs):
+                    if lp not in seen_lp:
+                        scored_champs.append((score, lp))
+                        seen_lp.add(lp)
+                    if len(scored_champs) >= 3:
+                        break
             scored_champs.sort(key=lambda t: t[0])
             for _, lp in scored_champs[-3:]:
                 scheduler.register_champion(lp)
@@ -1032,6 +1063,8 @@ def train_league(
                         heur_ok = (rep_exp_h is not None and rep_exp_h['winrate'] >= 0.70)
                         if rep_exp_b is None:
                             base_ok = True
+                        elif cur_base.startswith('baseline_phase4_'):
+                            base_ok = rep_exp_b['winrate'] > 0.52 and rep_exp_h['winrate'] >= 0.91
                         elif cur_base.startswith('baseline_phase3_'):
                             base_ok = rep_exp_b['winrate'] > 0.52 and rep_exp_h['winrate'] >= 0.90
                         elif cur_base.startswith(('baseline_phase2_39', 'baseline_phase2_4', 'baseline_phase2_5')):

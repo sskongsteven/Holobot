@@ -30,6 +30,8 @@ _BLOOM_TRIG_IDX = _TRIG_BASE + TRIGGER_KINDS.index('bloom')
 _DRAW_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('draw')
 _SEARCH_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('search')
 _LOOK_TOP_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('look_top')
+_DMG_BUFF_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('dmg_buff')
+_HP_BUFF_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('hp_buff')
 _HPWR_MECH_IDX = _MECH_BASE + MECHANIC_TAGS.index('holopower')
 
 ZONES: tuple[str, ...] = ('Center', 'Collab', 'Back1', 'Back2', 'Back3', 'Back4', 'Back5', 'Back6')
@@ -621,6 +623,65 @@ class DecisionSession:
     def _opp_zone_tok(self, zone: str | None) -> int:
         return OPP_STAGE_BASE + ZONE_INDEX[zone] if zone in ZONE_INDEX else CLS_TOKEN
 
+    def _search_holomem_ctx(self, cnum: str | None, extra_hand_nums: list[str] = ()) -> tuple[float, float]:
+        """Round C #1 (Pure Observation): Playability (ctx[10]) & Pair/Duplicate (ctx[11]) for Holomem tutor picks."""
+        if not cnum:
+            return 0.0, 0.0
+        raw = self.db.raw_of(cnum)
+        if raw.get('cardType') != 'Holomem':
+            return 0.0, 0.0
+        own = self.view['players'][self.pid]
+        stage_lvls: dict[str, set[int]] = {}
+        for m in own['zones'].values():
+            if m and m.get('card_number'):
+                mlvl = int(m.get('level', 0) or 0)
+                for nm in (m.get('name') or self.db.raw_of(m['card_number']).get('name') or ()):
+                    stage_lvls.setdefault(nm, set()).add(mlvl)
+        hand_lvls: dict[str, set[int]] = {}
+        hand_counts: Counter = Counter()
+        for hc in own.get('hand') or ():
+            hnum = hc.get('card_number')
+            if not hnum:
+                continue
+            hand_counts[hnum] += 1
+            hraw = self.db.raw_of(hnum)
+            if hraw.get('cardType') == 'Holomem':
+                hlvl = int(hraw.get('level', 0) or 0)
+                for nm in (hraw.get('name') or ()):
+                    hand_lvls.setdefault(nm, set()).add(hlvl)
+        for hnum in extra_hand_nums:
+            if not hnum:
+                continue
+            hand_counts[hnum] += 1
+            hraw = self.db.raw_of(hnum)
+            if hraw.get('cardType') == 'Holomem':
+                hlvl = int(hraw.get('level', 0) or 0)
+                for nm in (hraw.get('name') or ()):
+                    hand_lvls.setdefault(nm, set()).add(hlvl)
+
+        lvl = int(raw.get('level', 0) or 0)
+        names = set(raw.get('name') or ())
+        if lvl == 0:
+            c10 = 1.0
+        elif any(((lvl - 1) in stage_lvls.get(nm, ()) or lvl in stage_lvls.get(nm, ())) for nm in names):
+            c10 = 1.0
+        elif any((lvl - 1) in hand_lvls.get(nm, ()) for nm in names):
+            c10 = 0.5
+        else:
+            c10 = -1.0
+
+        completes_hand_pair = any(
+            (lvl + 1) in hand_lvls.get(nm, ()) and lvl not in stage_lvls.get(nm, ())
+            for nm in names
+        )
+        if completes_hand_pair:
+            c11 = 0.5
+        elif lvl >= 1 and hand_counts[cnum] >= 1:
+            c11 = -0.5
+        else:
+            c11 = 0.0
+        return c10, c11
+
     def choose_candidate(self, index: int) -> bool:
         resolver = self._candidate_resolvers[index]
         resolver()
@@ -749,6 +810,7 @@ class DecisionSession:
                 )
                 kinds, srcs, dsts, ctxs, resolvers = [], [], [], [], []
                 seen_nums = set()
+                taken_nums = [r['card_number'] for r in looked if r['card_id'] in taken and r.get('card_number')]
                 for r in rem_elig:
                     cid, cnum = r['card_id'], r['card_number']
                     if cnum in seen_nums:
@@ -757,7 +819,9 @@ class DecisionSession:
                     kinds.append(KIND_INDEX['pick_take'])
                     srcs.append(pool_tok[cid])
                     dsts.append(CLS_TOKEN)
-                    ctxs.append([0.0] * D_CAND_CTX)
+                    pctx = [0.0] * D_CAND_CTX
+                    pctx[10], pctx[11] = self._search_holomem_ctx(cnum, extra_hand_nums=taken_nums)
+                    ctxs.append(pctx)
 
                     def _take_one(picked_id=cid):
                         d['taken'].append(picked_id)
@@ -930,14 +994,15 @@ class DecisionSession:
                     if d_est > atk_max_dmg.get(key, 0):
                         atk_max_dmg[key] = d_est
 
-        # Pre-compute opponent front targets & opponent ready damage vs own front (for Cheer & Baton Pass cues)
+        # Pre-compute opponent front targets & opponent ready damage vs own front (for Cheer, Baton Pass & Attach Support cues)
         has_cheer_attach = any(
             a.get('step', a['type']) in ('attach_cheer', 'attach_life', 'send_top', 'reattach')
             for a in self.legal
         )
         has_baton_pass = any(a.get('type') == 'baton_pass' for a in self.legal)
+        has_attach_support = any(a.get('type') == 'attach_support' for a in self.legal)
         opp_front_targets: list[tuple[str, dict[str, Any], int]] = []
-        if has_cheer_attach or has_baton_pass:
+        if has_cheer_attach or has_baton_pass or has_attach_support:
             for oz in ('Center', 'Collab'):
                 om = opp['zones'].get(oz)
                 if om and not om.get('face_down'):
@@ -1258,6 +1323,45 @@ class DecisionSession:
                                     if any(g0 > 0 and g1 == 0 for (g0, _), (g1, _) in zip(br_b, br_a)) and ctx[13] == 0.0:
                                         ctx[13] = 0.5
                                     break
+
+            if akind in ('search', 'paint', 'look_power') and cnum:
+                ctx[10], ctx[11] = self._search_holomem_ctx(cnum)
+
+            if akind == 'attach_support' and act.get('zone'):
+                tz_name = act['zone']
+                t_member = own['zones'].get(tz_name)
+                if t_member and not t_member.get('face_down'):
+                    sf_sup = self.db.static_features(cnum) if cnum else None
+                    has_dmg_buff = bool(sf_sup is not None and sf_sup[_DMG_BUFF_MECH_IDX] > 0.5)
+                    has_hp_buff = bool(sf_sup is not None and sf_sup[_HP_BUFF_MECH_IDX] > 0.5)
+                    t_rem_hp = max(1, int(t_member.get('hp', 100) or 100) - int(t_member.get('damage', 0) or 0))
+                    eff_rem_hp = t_rem_hp + (20 if has_hp_buff else 0)
+                    is_doomed = (tz_name in ('Center', 'Collab')) and (_opp_threat_vs(t_member) >= eff_rem_hp)
+                    unlocks_ko = False
+                    if has_dmg_buff and tz_name in ('Center', 'Collab') and not t_member.get('rested') and not own.get('first_turn') and opp_front_targets:
+                        mcc, mtot = _effective_cheer_counts(self.db, own, t_member)
+                        for a_i, (g, _) in enumerate(_art_readiness(t_member, mcc, mtot)):
+                            if g != 0:
+                                continue
+                            for _, om, orem in opp_front_targets:
+                                d_est = _estimate_art_damage(
+                                    self.db, own, opp, eff, tz_name, t_member, a_i,
+                                    target=om, is_active_side=True, view=self.view, att_pid=self.pid,
+                                )
+                                if d_est < orem <= d_est + 20:
+                                    unlocks_ko = True
+                                    break
+                            if unlocks_ko:
+                                break
+                    if unlocks_ko:
+                        ctx[10] = 1.0
+                    elif not is_doomed and (
+                        int(t_member.get('level', 0) or 0) >= 1
+                        or sum(_stage_cheer_counter(self.db, t_member).values()) >= 1
+                    ):
+                        ctx[10] = 0.5
+                    if is_doomed and not unlocks_ko:
+                        ctx[11] = -1.0
 
             if ('card_id' in act and cid is None) or akind in ('end_main', 'end_performance', 'finish_back') or (akind == 'move_back' and not act.get('zone')):
                 ctx[2] = 1.0
