@@ -304,6 +304,7 @@ class PFSPLeagueScheduler:
         self.champion_ckpts: list[str] = []
         self.ema_winrate: dict[str, float] = {}
         self.eval_anchor_wr: dict[str, float] = {}
+        self.eval_base_wr: dict[str, float] = {}
         self.phase1_start_matches: int | None = None
 
     def state_dict(self) -> dict[str, Any]:
@@ -311,6 +312,7 @@ class PFSPLeagueScheduler:
             deck_play_counts=dict(self.deck_play_counts),
             ema_winrate=dict(self.ema_winrate),
             eval_anchor_wr=dict(self.eval_anchor_wr),
+            eval_base_wr=dict(self.eval_base_wr),
             phase1_start_matches=self.phase1_start_matches,
         )
 
@@ -327,6 +329,8 @@ class PFSPLeagueScheduler:
                 self.ema_winrate[k] = float(wr)
             for d, wr in (state.get('eval_anchor_wr') or {}).items():
                 self.eval_anchor_wr[d] = float(wr)
+            for d, wr in (state.get('eval_base_wr') or {}).items():
+                self.eval_base_wr[d] = float(wr)
             if state.get('phase1_start_matches') is not None:
                 self.phase1_start_matches = int(state['phase1_start_matches'])
         elif legacy_matches > 0 and legacy_decks:
@@ -434,16 +438,27 @@ class PFSPLeagueScheduler:
         chosen_hp = pool[int(self.rng.choice(len(pool), p=pfsp_arr))]
         return chosen_hp, f'history:{Path(chosen_hp).stem}'
 
+    def update_eval_base_wr(self, per_deck_eval: dict[str, Any]) -> None:
+        """Sync per-deck winrate vs the frozen RL baseline into weak_deck_focus."""
+        for d, stats in (per_deck_eval or {}).items():
+            if not isinstance(stats, dict) or not stats.get('games'):
+                continue
+            wr = float(stats['wins']) / float(stats['games'])
+            prev = self.eval_base_wr.get(d)
+            self.eval_base_wr[d] = wr if prev is None else (0.65 * prev + 0.35 * wr)
+
     def deck_deficit(self, deck: str) -> float:
-        """Unbiased lag score for a mature constructed deck using eval vs-Heuristic + mirror-only self-play."""
+        """Unbiased lag score for a mature constructed deck using eval vs-Heuristic + eval vs-Baseline + mirror-only self-play."""
         if self.weak_deck_focus <= 0.0 or self.deck_play_counts.get(deck, 0) < 10_000:
             return 0.0
         a_wr = self.eval_anchor_wr.get(deck, self.ema_winrate.get(f'{deck}|anchor', 0.85))
+        b_wr = self.eval_base_wr.get(deck, 0.52)
         # Use mirror-only self/self_greedy EMA when available so cross-deck matchup asymmetry never contaminates deficit
         ms_wr = self.ema_winrate.get(f'{deck}|mirror_self', 0.50)
         msg_wr = self.ema_winrate.get(f'{deck}|mirror_self_greedy', 0.45)
         return (
             max(0.0, 0.92 - a_wr)
+            + max(0.0, 0.52 - b_wr)
             + 0.5 * max(0.0, 0.50 - ms_wr)
             + 0.5 * max(0.0, 0.45 - msg_wr)
         )
@@ -847,7 +862,7 @@ def train_league(
             cur_decks_s = sorted(registry.deck_names)
             cur_base_s = baseline_exp_path.name
             scored_champs: list[tuple[float, Path]] = []
-            fallback_champs: list[tuple[float, Path]] = []
+            fallback_by_base: dict[str, list[tuple[int, float, Path]]] = {}
             for vf in run_dir.glob('validation_*.json'):
                 try:
                     vdoc = json.loads(vf.read_text(encoding='utf-8'))
@@ -860,15 +875,17 @@ def train_league(
                 ):
                     lp = league_dir / f"league_{int(vdoc['matches']):07d}.pt"
                     if lp.is_file():
-                        entry = (float(vdoc['combined_score']), lp)
-                        if vdoc.get('baseline_name', 'baseline_expansion_zero_shot.pt') == cur_base_s:
-                            scored_champs.append(entry)
+                        bname = vdoc.get('baseline_name', 'baseline_expansion_zero_shot.pt')
+                        if bname == cur_base_s:
+                            scored_champs.append((float(vdoc['combined_score']), lp))
                         else:
-                            fallback_champs.append(entry)
-            if len(scored_champs) < 3 and fallback_champs:
-                fallback_champs.sort(key=lambda t: t[0])
+                            fallback_by_base.setdefault(bname, []).append((int(vdoc['matches']), float(vdoc['combined_score']), lp))
+            if len(scored_champs) < 3 and fallback_by_base:
+                # Only fall back to the most recent previous baseline (avoid mixing old Phase-2 scores!)
+                latest_prev_base = max(fallback_by_base.keys(), key=lambda b: max(m for m, _, _ in fallback_by_base[b]))
+                prev_entries = sorted(fallback_by_base[latest_prev_base], key=lambda t: t[1])
                 seen_lp = {lp for _, lp in scored_champs}
-                for score, lp in reversed(fallback_champs):
+                for _, score, lp in reversed(prev_entries):
                     if lp not in seen_lp:
                         scored_champs.append((score, lp))
                         seen_lp.add(lp)
@@ -1022,6 +1039,9 @@ def train_league(
                                 baseline_ckpt=baseline_exp_path,
                                 executor=executor, workers=workers,
                             )
+                            scheduler.update_eval_base_wr(rep_exp_b['per_deck'])
+                            trainer.scheduler_state = scheduler.state_dict()
+                            trainer.save(latest_path)
                             report['expansion_vs_baseline'] = rep_exp_b['per_deck']
                             report['expansion_vs_baseline_wins'] = rep_exp_b['total_wins']
                             report['expansion_vs_baseline_games'] = rep_exp_b['games']

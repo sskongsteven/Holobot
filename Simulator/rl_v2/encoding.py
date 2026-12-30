@@ -811,6 +811,8 @@ class DecisionSession:
                 kinds, srcs, dsts, ctxs, resolvers = [], [], [], [], []
                 seen_nums = set()
                 taken_nums = [r['card_number'] for r in looked if r['card_id'] in taken and r.get('card_number')]
+                own_deck_d = int(self.view['players'][self.pid].get('deck_count', 50) or 0)
+                deck_risk_d = _clamp01((8.0 - float(own_deck_d)) / 6.0) if own_deck_d <= 8 else 0.0
                 for r in rem_elig:
                     cid, cnum = r['card_id'], r['card_number']
                     if cnum in seen_nums:
@@ -820,7 +822,11 @@ class DecisionSession:
                     srcs.append(pool_tok[cid])
                     dsts.append(CLS_TOKEN)
                     pctx = [0.0] * D_CAND_CTX
-                    pctx[10], pctx[11] = self._search_holomem_ctx(cnum, extra_hand_nums=taken_nums)
+                    c10, c11 = self._search_holomem_ctx(cnum, extra_hand_nums=taken_nums)
+                    pctx[10] = c10 if (own_deck_d > 6 or c10 < 0.0) else 0.0
+                    pctx[11] = c11 if (own_deck_d > 6 or c11 < 0.0) else 0.0
+                    if deck_risk_d > 0.0:
+                        pctx[15] = deck_risk_d
                     ctxs.append(pctx)
 
                     def _take_one(picked_id=cid):
@@ -994,15 +1000,16 @@ class DecisionSession:
                     if d_est > atk_max_dmg.get(key, 0):
                         atk_max_dmg[key] = d_est
 
-        # Pre-compute opponent front targets & opponent ready damage vs own front (for Cheer, Baton Pass & Attach Support cues)
+        # Pre-compute opponent front targets & opponent ready damage vs own front (for Cheer, Baton Pass, Attach Support & Bloom cues)
         has_cheer_attach = any(
             a.get('step', a['type']) in ('attach_cheer', 'attach_life', 'send_top', 'reattach')
             for a in self.legal
         )
         has_baton_pass = any(a.get('type') == 'baton_pass' for a in self.legal)
         has_attach_support = any(a.get('type') == 'attach_support' for a in self.legal)
+        has_legal_bloom = any(a.get('type') == 'bloom' for a in self.legal)
         opp_front_targets: list[tuple[str, dict[str, Any], int]] = []
-        if has_cheer_attach or has_baton_pass or has_attach_support:
+        if has_cheer_attach or has_baton_pass or has_attach_support or has_legal_bloom:
             for oz in ('Center', 'Collab'):
                 om = opp['zones'].get(oz)
                 if om and not om.get('face_down'):
@@ -1066,7 +1073,6 @@ class DecisionSession:
         # Excludes hand-reset/shuffle Supports (e.g. Manechan) where dumping hand before Support is often right,
         # and excludes Bloom cards that themselves have a Bloom-triggered draw/search/look_top effect.
         info_draw_support_nums: set[str] = set()
-        has_legal_bloom = any(a.get('type') == 'bloom' for a in self.legal)
         if has_legal_bloom and own_deck > 8:
             for a in self.legal:
                 if a.get('type') != 'play_support':
@@ -1323,6 +1329,34 @@ class DecisionSession:
                                     if any(g0 > 0 and g1 == 0 for (g0, _), (g1, _) in zip(br_b, br_a)) and ctx[13] == 0.0:
                                         ctx[13] = 0.5
                                     break
+
+            if akind == 'bloom' and act.get('zone') in ('Center', 'Collab') and cnum:
+                tz_name = act['zone']
+                t_member = own['zones'].get(tz_name)
+                if t_member and not t_member.get('face_down'):
+                    braw = self.db.raw_of(cnum)
+                    new_hp = int(braw.get('hp', 0) or 0)
+                    if new_hp > 0:
+                        old_dmg = int(t_member.get('damage', 0) or 0)
+                        old_rem_hp = max(1, int(t_member.get('hp', 100) or 100) - old_dmg)
+                        new_rem_hp = max(1, new_hp - old_dmg)
+                        threat = _opp_threat_vs(t_member)
+                        saves_from_lethal = (threat >= old_rem_hp) and (threat < new_rem_hp)
+                        still_doomed = threat >= new_rem_hp
+                        unlocks_ko = False
+                        if (not t_member.get('rested')) and (not own.get('first_turn')) and opp_front_targets:
+                            _, pre_ko = _own_ready_dmg_and_ko(tz_name, t_member)
+                            if not pre_ko:
+                                mcc, mtot = _effective_cheer_counts(self.db, own, t_member)
+                                opp_min_hp = min(orem for _, _, orem in opp_front_targets)
+                                for g_b, d_b in _raw_art_readiness(braw, mcc, mtot):
+                                    if g_b == 0 and d_b >= opp_min_hp:
+                                        unlocks_ko = True
+                                        break
+                        if saves_from_lethal or unlocks_ko:
+                            ctx[10] = 1.0
+                        elif still_doomed:
+                            ctx[11] = -1.0
 
             if akind in ('search', 'paint', 'look_power') and cnum:
                 ctx[10], ctx[11] = self._search_holomem_ctx(cnum)

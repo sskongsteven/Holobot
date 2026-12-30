@@ -544,6 +544,33 @@ class HolobotNetV2Tests(unittest.TestCase):
         self.assertAlmostEqual(float(step_sup.cand_ctxs[1, 10]), 0.5)
         self.assertAlmostEqual(float(step_sup.cand_ctxs[1, 11]), 0.0)
 
+        # 8) Round D: Bloom Survival & Still-Doomed Warning (ctx[10]=+1.0 saves from lethal, ctx[11]=-1.0 still doomed)
+        view['players']['A']['zones']['Center'] = {
+            'card_number': 'hSD01-003', 'level': 0, 'hp': 120, 'damage': 60,  # 60 HP left vs 80 threat!
+            'rested': False, 'face_down': False, 'attached': [],
+            'arts': {'0': {'cost': 'W', 'damage': 30}},
+        }
+        view['players']['A']['zones']['Collab'] = {
+            'card_number': 'hSD01-003', 'level': 0, 'hp': 120, 'damage': 110,  # 10 HP left -> even 170 HP Lv1 has 60 HP < 80 threat!
+            'rested': False, 'face_down': False, 'attached': [],
+            'arts': {'0': {'cost': 'W', 'damage': 30}},
+        }
+        view['players']['A']['hand'] = [
+            {'card_id': 981, 'card_number': 'hSD01-005'},  # 1st Sora (170 HP -> Center goes 60->110 HP > 80 threat; Collab goes 10->60 HP < 80 threat!)
+        ]
+        legal_bl = [
+            {'type': 'bloom', 'card_id': 981, 'zone': 'Center'},
+            {'type': 'bloom', 'card_id': 981, 'zone': 'Collab'},
+            {'type': 'end_main'},
+        ]
+        step_bl = DecisionSession(view, legal_bl, db=self.db).current_encoded
+        # Center Bloom saves from lethal -> ctx[10]=+1.0, ctx[11]=0.0
+        self.assertAlmostEqual(float(step_bl.cand_ctxs[0, 10]), 1.0)
+        self.assertAlmostEqual(float(step_bl.cand_ctxs[0, 11]), 0.0)
+        # Collab Bloom STILL dies to 80 threat (60 HP left) -> ctx[10]=0.0, ctx[11]=-1.0
+        self.assertAlmostEqual(float(step_bl.cand_ctxs[1, 10]), 0.0)
+        self.assertAlmostEqual(float(step_bl.cand_ctxs[1, 11]), -1.0)
+
 
 if __name__ == '__main__':
     unittest.main()
