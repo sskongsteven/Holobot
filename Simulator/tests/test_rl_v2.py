@@ -319,11 +319,12 @@ class HolobotNetV2Tests(unittest.TestCase):
         self.assertAlmostEqual(float(step.cand_ctxs[1, 12]), 0.0)   # Manechan excluded
         self.assertAlmostEqual(float(step.cand_ctxs[2, 12]), -0.5)  # Pure Bloom gets -0.5
 
-        # When deck <= 8, Draw-before-Bloom cue stays off so low-deck risk takes precedence
-        view['players']['A']['deck_count'] = 6
+        # When deck <= 10, Draw-before-Bloom cue stays off and deck_risk activates on ctx[15]
+        view['players']['A']['deck_count'] = 9
         step_low = DecisionSession(view, legal, db=self.db).current_encoded
         self.assertAlmostEqual(float(step_low.cand_ctxs[0, 12]), 0.0)
         self.assertAlmostEqual(float(step_low.cand_ctxs[2, 12]), 0.0)
+        self.assertGreater(float(step_low.cand_ctxs[0, 15]), 0.0)
 
         # 2) Overkill Collab + Last-Funded-Backup Carry cue
         view['players']['A']['deck_count'] = 25

@@ -812,7 +812,7 @@ class DecisionSession:
                 seen_nums = set()
                 taken_nums = [r['card_number'] for r in looked if r['card_id'] in taken and r.get('card_number')]
                 own_deck_d = int(self.view['players'][self.pid].get('deck_count', 50) or 0)
-                deck_risk_d = _clamp01((8.0 - float(own_deck_d)) / 6.0) if own_deck_d <= 8 else 0.0
+                deck_risk_d = _clamp01((10.0 - float(own_deck_d)) / 8.0) if own_deck_d <= 10 else 0.0
                 for r in rem_elig:
                     cid, cnum = r['card_id'], r['card_number']
                     if cnum in seen_nums:
@@ -886,7 +886,7 @@ class DecisionSession:
         opp = self.view['players'][self.opp_id]
         eff = self.view.get('effect_state') or {'bonus_by_zone': {}}
         own_deck = int(own.get('deck_count', 50) or 0)
-        deck_risk = _clamp01((8.0 - float(own_deck)) / 6.0) if own_deck <= 8 else 0.0
+        deck_risk = _clamp01((10.0 - float(own_deck)) / 8.0) if own_deck <= 10 else 0.0
 
         # Detect ready turn-order attack synergy (e.g. Mococo attacking before Fuwawa 2nd hBP08-059 unlocks +50)
         mococo_attacked_this_turn = False
@@ -1069,11 +1069,11 @@ class DecisionSession:
                 bp_center_high_value = bp_center_is_buzz or bp_c_lvl >= 2 or bp_c_ch >= 3
                 bp_center_dmg, bp_center_ko = _own_ready_dmg_and_ko('Center', bp_c)
 
-        # Cue A (Pure Observation): Draw/Search-before-Bloom information cue when deck > 8.
+        # Cue A (Pure Observation): Draw/Search-before-Bloom information cue when deck > 10.
         # Excludes hand-reset/shuffle Supports (e.g. Manechan) where dumping hand before Support is often right,
         # and excludes Bloom cards that themselves have a Bloom-triggered draw/search/look_top effect.
         info_draw_support_nums: set[str] = set()
-        if has_legal_bloom and own_deck > 8:
+        if has_legal_bloom and own_deck > 10:
             for a in self.legal:
                 if a.get('type') != 'play_support':
                     continue
@@ -1214,11 +1214,12 @@ class DecisionSession:
                     tgt_ch = sum(_stage_cheer_counter(self.db, target).values())
                     ctx[14] = min((tgt_lvl + tgt_ch) / 6.0, 1.0)
                 if fwmc_combo_pending:
+                    # Place on positive-polarity ctx[13] (leaving ctx[15] 100% pure risk/cost across all action kinds!)
                     att_names = _member_names(self.db, attacker)
                     if att_names & {'モココ・アビスガード', 'Mococo Abyssgard'}:
-                        ctx[15] = 1.0
+                        ctx[13] = 1.0
                     elif attacker.get('card_number') == 'hBP08-059':
-                        ctx[15] = -0.5
+                        ctx[13] = -0.5
             elif akind == 'swap':
                 dst_idx = self._opp_zone_tok(act.get('zone'))
             elif act.get('zone'):
