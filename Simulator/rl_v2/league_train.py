@@ -302,6 +302,7 @@ class PFSPLeagueScheduler:
         self.history_ckpts: list[str] = []
         self.constructed_history_ckpts: list[str] = []
         self.champion_ckpts: list[str] = []
+        self.pinned_baseline_ckpt: str | None = None
         self.ema_winrate: dict[str, float] = {}
         self.eval_anchor_wr: dict[str, float] = {}
         self.eval_base_wr: dict[str, float] = {}
@@ -392,32 +393,44 @@ class PFSPLeagueScheduler:
             frac = (wr - 0.65) / 0.15
             return 0.50 - 0.35 * frac
         if wr <= 0.85:
-            return 0.15
+            return 0.10
         if wr >= 0.95:
-            return 0.08
+            return 0.05
         frac = (wr - 0.85) / 0.10
-        return 0.15 - 0.07 * frac
+        return 0.10 - 0.05 * frac
 
     def _active_pfsp_pool(self, is_constructed: bool) -> list[str]:
         if is_constructed:
             if self.constructed_history_ckpts:
                 ch = self.constructed_history_ckpts
+                pinned: list[str] = []
+                if self.pinned_baseline_ckpt:
+                    pinned.append(self.pinned_baseline_ckpt)
+                for c in self.champion_ckpts:
+                    if c not in pinned:
+                        pinned.append(c)
                 if len(ch) <= 24:
-                    return list(ch)
-                # Keep 18 most recent snapshots (or 18 - pinned older champions + pinned champions)
-                # plus 6 evenly-spaced older constructed anchors from mature history to prevent RPS cycling & drift.
+                    pool = list(ch)
+                    for p in pinned:
+                        if p not in pool:
+                            pool.append(p)
+                    return pool
+                # Keep pinned baseline + top-3 champions permanently inside the 24-slot PFSP pool,
+                # alongside recent snapshots and 6 evenly-spaced older anchors to prevent self-play echo & drift.
                 recent_n = 18
-                extra_champs = [c for c in self.champion_ckpts if c not in ch[-recent_n:]]
-                if extra_champs:
-                    recent_n = max(12, 18 - len(extra_champs))
-                    extra_champs = [c for c in self.champion_ckpts if c not in ch[-recent_n:]]
+                extra_pinned = [c for c in pinned if c not in ch[-recent_n:]]
+                if extra_pinned:
+                    recent_n = max(12, 18 - len(extra_pinned))
+                    extra_pinned = [c for c in pinned if c not in ch[-recent_n:]]
                 recent = ch[-recent_n:]
-                older = [c for c in ch[:-recent_n] if c not in extra_champs]
+                older = [c for c in ch[:-recent_n] if c not in extra_pinned]
                 mid_start = len(older) // 2 if len(older) >= 24 else 0
                 cand_older = older[mid_start:]
                 step = max(1, len(cand_older) // 6)
                 anchors = [cand_older[i] for i in range(0, len(cand_older), step)][:6]
-                return anchors + extra_champs + recent
+                return anchors + extra_pinned + recent
+            if self.pinned_baseline_ckpt:
+                return [self.pinned_baseline_ckpt]
             return [self.history_ckpts[-1]] if self.history_ckpts else []
         if len(self.history_ckpts) <= 24:
             return list(self.history_ckpts)
@@ -464,13 +477,13 @@ class PFSPLeagueScheduler:
         )
 
     def deck_ent_scale(self, deck: str) -> float:
-        """Gentle per-deck entropy boost (1.0..1.5x) for genuinely lagging constructed decks, leaving leaders crisp."""
+        """Gentle per-deck entropy nudge (capped at 1.08x) so mature decks get extra reps without noisy drift."""
         if deck.startswith('start01_'):
             return 1.0
         deficit = self.deck_deficit(deck)
         if deficit <= 0.0:
             return 1.0
-        return round(min(1.5, 1.0 + self.weak_deck_focus * deficit * 2.0), 3)
+        return round(min(1.08, 1.0 + self.weak_deck_focus * deficit * 0.4), 3)
 
     def constructed_mirror_prob(self, deck: str) -> float:
         """Boost mirror sparring for lagging decks (up to 0.55) so PPO gets clean same-deck strategy contrast."""
@@ -557,8 +570,8 @@ class PFSPLeagueScheduler:
                     else:
                         opp_kind, opp_ckpt, opp_tag = 'self', '', 'self'
                 else:
-                    greedy_cutoff = anchor_p + rem_p * 0.28
-                    self_cutoff = anchor_p + rem_p * 0.58
+                    greedy_cutoff = anchor_p + rem_p * 0.25
+                    self_cutoff = anchor_p + rem_p * 0.50
                     if r < anchor_p:
                         opp_kind, opp_ckpt, opp_tag = 'anchor', '', 'anchor'
                     elif r < greedy_cutoff:
@@ -894,9 +907,14 @@ def train_league(
             scored_champs.sort(key=lambda t: t[0])
             for _, lp in scored_champs[-3:]:
                 scheduler.register_champion(lp)
-            if scheduler.champion_ckpts:
+            if baseline_exp_path.is_file():
+                scheduler.pinned_baseline_ckpt = str(baseline_exp_path.resolve())
+            if scheduler.champion_ckpts or scheduler.pinned_baseline_ckpt:
+                pinned_names = ([Path(scheduler.pinned_baseline_ckpt).name] if scheduler.pinned_baseline_ckpt else []) + [
+                    Path(p).name for p in scheduler.champion_ckpts
+                ]
                 print(
-                    f"[HolobotNet-v2] Pinned PFSP champions: {[Path(p).name for p in scheduler.champion_ckpts]}",
+                    f"[HolobotNet-v2] Pinned PFSP opponents (baseline + champions): {pinned_names}",
                     flush=True,
                 )
 
