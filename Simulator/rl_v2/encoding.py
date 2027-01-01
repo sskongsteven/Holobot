@@ -1234,6 +1234,10 @@ class DecisionSession:
                     sf = self.db.static_features(cnum)
                     if sf[_DRAW_MECH_IDX] > 0.5 or sf[_SEARCH_MECH_IDX] > 0.5 or sf[_HPWR_MECH_IDX] > 0.5:
                         ctx[15] = deck_risk
+                elif akind == 'bloom' and cnum:
+                    sf = self.db.static_features(cnum)
+                    if sf[_BLOOM_TRIG_IDX] > 0.5 and (sf[_DRAW_MECH_IDX] > 0.5 or sf[_SEARCH_MECH_IDX] > 0.5 or sf[_LOOK_TOP_MECH_IDX] > 0.5):
+                        ctx[15] = deck_risk
 
             if collab_before_bloom_zones:
                 if akind == 'collab' and act.get('zone') in collab_before_bloom_zones:
