@@ -25,7 +25,7 @@ except ImportError:  # pragma: no cover - Unity bundled stdlib Tools/Python
 from examples.cheer_policy import CheerPolicy
 from rl_v2 import SCHEMA_V2
 from rl_v2.card_encoder import get_card_feature_db
-from rl_v2.encoding import DecisionSession
+from rl_v2.encoding import DecisionSession, OPP_STAGE_BASE, OWN_STAGE_BASE
 
 DEFAULT_V2_NPZ = Path(__file__).resolve().parents[1] / 'data' / 'start01' / 'ppo_v2_latest.npz'
 _INV_SQRT2 = 1.0 / math.sqrt(2.0)
@@ -128,6 +128,13 @@ def _load_v2_npz(npz_path_str: str) -> dict:
         actor_ctx_w=mat('actor_ctx.weight'),
         actor_mid_w=mat('actor_mid.weight'), actor_mid_b=vec('actor_mid.bias'),
         actor_score_w=mat('actor_score.weight')[0],
+        has_critic=('critic_head.0.weight' in tensors),
+        critic_ln_w=vec('critic_head.0.weight') if 'critic_head.0.weight' in tensors else None,
+        critic_ln_b=vec('critic_head.0.bias') if 'critic_head.0.bias' in tensors else None,
+        critic_l1_w=mat('critic_head.1.weight') if 'critic_head.1.weight' in tensors else None,
+        critic_l1_b=vec('critic_head.1.bias') if 'critic_head.1.bias' in tensors else None,
+        critic_l2_w=mat('critic_head.3.weight')[0] if 'critic_head.3.weight' in tensors else None,
+        critic_l2_b=vec('critic_head.3.bias')[0] if 'critic_head.3.bias' in tensors else 0.0,
     )
 
 
@@ -142,6 +149,8 @@ class PPOV2Policy:
         self.checkpoint = Path(checkpoint).resolve()
         self.force_stdlib = force_stdlib
         self.w = _load_v2_npz(str(self.checkpoint))
+        self.last_value: float | None = None
+        self.last_win_rate: float | None = None
 
     def _logits_numpy(self, step) -> list[float]:
         w = self.w
@@ -202,9 +211,18 @@ class PPOV2Policy:
         )
         u = gelu_np(gelu_np(fused) @ arr(w['actor_mid_w']).T + arr(w['actor_mid_b']))
         logits = u @ arr(w['actor_score_w'])
-        return logits.tolist()
 
-    def greedy_candidate_logits(self, step) -> list[float]:
+        val = None
+        if w.get('has_critic') and h.shape[0] >= OPP_STAGE_BASE + 8:
+            own_stage = h[OWN_STAGE_BASE:OWN_STAGE_BASE + 8].mean(axis=0)
+            opp_stage = h[OPP_STAGE_BASE:OPP_STAGE_BASE + 8].mean(axis=0)
+            v_in = _np.concatenate([h[0], own_stage, opp_stage], axis=-1)
+            v_ln = ln(v_in[None, :], w['critic_ln_w'], w['critic_ln_b'])[0]
+            v_h = gelu_np(v_ln @ arr(w['critic_l1_w']).T + arr(w['critic_l1_b']))
+            val = float(w['critic_l2_b'] + float(v_h @ arr(w['critic_l2_w'])))
+        return logits.tolist(), val
+
+    def greedy_candidate_logits_and_value(self, step) -> tuple[list[float], float | None]:
         if _np is not None and not self.force_stdlib:
             return self._logits_numpy(step)
         w = self.w
@@ -283,6 +301,19 @@ class PPOV2Policy:
             fused = [_gelu(cls_proj[j] + ps[j] + pd[j] + pk[j] + pc[j]) for j in range(d)]
             u = [_gelu(v) for v in _linear_vec(fused, w['actor_mid_w'], w['actor_mid_b'])]
             logits.append(sum(map(mul, w['actor_score_w'], u)))
+
+        val = None
+        if w.get('has_critic') and n_tok >= OPP_STAGE_BASE + 8:
+            own_stage = [sum(h[OWN_STAGE_BASE + k][j] for k in range(8)) * 0.125 for j in range(d)]
+            opp_stage = [sum(h[OPP_STAGE_BASE + k][j] for k in range(8)) * 0.125 for j in range(d)]
+            v_in = h[0] + own_stage + opp_stage
+            v_ln = _layer_norm(v_in, w['critic_ln_w'], w['critic_ln_b'])
+            v_h = [_gelu(v) for v in _linear_vec(v_ln, w['critic_l1_w'], w['critic_l1_b'])]
+            val = float(w['critic_l2_b'] + sum(map(mul, w['critic_l2_w'], v_h)))
+        return logits, val
+
+    def greedy_candidate_logits(self, step) -> list[float]:
+        logits, _ = self.greedy_candidate_logits_and_value(step)
         return logits
 
     def choose(self, view, actions):
@@ -294,7 +325,10 @@ class PPOV2Policy:
             return first, ''
         session = DecisionSession(view, actions, db=self.db)
         while session.final_action is None:
-            logits = self.greedy_candidate_logits(session.current_encoded)
+            logits, val = self.greedy_candidate_logits_and_value(session.current_encoded)
+            if val is not None:
+                self.last_value = val
+                self.last_win_rate = max(0.0, min(100.0, (val + 1.0) * 50.0))
             best_idx = max(range(len(logits)), key=logits.__getitem__)
             session.choose_candidate(best_idx)
         return session.final_action, ''

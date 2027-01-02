@@ -7,6 +7,7 @@ sanity-check and bootstrap anchor when adding new decks to the simulator.
 from __future__ import annotations
 
 from collections import Counter
+import math
 from typing import Any
 
 from engine.basic_rules import COLORS
@@ -41,6 +42,31 @@ class GenericHeuristicPolicy:
         self.db = get_card_feature_db(catalog)
         for extra in extra_catalogs:
             self.db.register_catalog(extra)
+        self.last_win_rate: float | None = None
+
+    def evaluate_win_rate(self, view: dict[str, Any]) -> float:
+        pid = view['current_player_id']
+        opp_id = 'B' if pid == 'A' else 'A'
+        own = view['players'][pid]
+        opp = view['players'][opp_id]
+
+        def side_power(side: dict[str, Any]) -> float:
+            life = int(side.get('life_count', 0) or 0)
+            hand_cnt = len(side['hand']) if isinstance(side.get('hand'), list) else int(side.get('hand_count', 0) or 0)
+            hpwr = int(side.get('holopower_count', 0) or 0)
+            board = 0.0
+            for m in (side.get('zones') or {}).values():
+                if not m or m.get('face_down'):
+                    continue
+                rem_hp = max(0, int(m.get('hp', 0) or 0) - int(m.get('damage', 0) or 0))
+                lvl = max(0, int(self.db.raw_of(m.get('card_number', '')).get('level', 0) or 0))
+                cheers = sum(1 for a in (m.get('attached') or ()) if a.get('card_type') == 'Cheer')
+                board += 0.30 + 0.22 * lvl + 0.14 * cheers + (rem_hp / 400.0)
+            return life * 0.85 + board + 0.08 * hand_cnt + 0.07 * hpwr
+
+        diff = side_power(own) - side_power(opp)
+        prob = 1.0 / (1.0 + math.exp(-max(-10.0, min(10.0, diff))))
+        return max(2.0, min(98.0, prob * 100.0))
 
     def _card_value(self, card_number: str | None) -> float:
         if not card_number:
@@ -114,6 +140,7 @@ class GenericHeuristicPolicy:
         return norm_cost > 0 and sp_cost > norm_cost and (hpwr - norm_cost) < sp_cost
 
     def choose(self, view: dict[str, Any], actions: list[dict[str, Any]]) -> tuple[dict[str, Any], str]:
+        self.last_win_rate = self.evaluate_win_rate(view)
         pid = view['current_player_id']
         opp_id = 'B' if pid == 'A' else 'A'
         own = view['players'][pid]

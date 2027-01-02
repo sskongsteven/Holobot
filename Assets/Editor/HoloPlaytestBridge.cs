@@ -360,6 +360,12 @@ namespace Holobot.EditorTools
                             EditorApplication.isPlaying = false;
                         break;
                     }
+                    case "refresh":
+                    {
+                        WriteResult(BaseResult(cmd.id, action, true, "Refreshing AssetDatabase..."));
+                        AssetDatabase.Refresh();
+                        break;
+                    }
                     case "inspect":
                     {
                         var res = BuildInspectSnapshot(cmd.id);

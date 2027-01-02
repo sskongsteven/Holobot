@@ -151,6 +151,130 @@ class I18nTests(unittest.TestCase):
         self.assertEqual(lines[0]["version"], lines[1]["version"])
         self.assertEqual(lines[1]["version"], lines[2]["version"])
 
+    def test_main_menu_decks_then_fresh_seed_starts_on_single_pipe(self):
+        bridge = Path(__file__).resolve().parents[1] / "desktop_bridge.py"
+        commands = "\n".join([
+            json.dumps({"cmd": "decks", "lang": "en"}),
+            json.dumps({"cmd": "decks", "lang": "ja"}),
+            json.dumps({"cmd": "decks", "lang": "zh_tw"}),
+            json.dumps({
+                "cmd": "start",
+                "seed": 12345,
+                "paced": False,
+                "human": "A",
+                "humanDeck": "fuwamoco",
+                "botDeck": "irys",
+                "policy": "heuristic",
+                "lang": "zh_tw",
+            }),
+            json.dumps({
+                "cmd": "start",
+                "seed": 67890,
+                "paced": False,
+                "human": "A",
+                "humanDeck": "fuwamoco",
+                "botDeck": "irys",
+                "policy": "heuristic",
+                "lang": "ja",
+            }),
+        ]) + "\n"
+        proc = subprocess.run(
+            [sys.executable, "-B", str(bridge), str(CARDS_JSON)],
+            input=commands,
+            text=True,
+            encoding="utf-8",
+            capture_output=True,
+            timeout=20,
+            check=True,
+        )
+        lines = [json.loads(ln) for ln in proc.stdout.strip().splitlines()]
+        self.assertEqual(len(lines), 5)
+
+        # First 3 replies are Main Menu deck catalog payloads (no active match yet)
+        for i in range(3):
+            self.assertNotIn("human", lines[i])
+            self.assertIn("decks", lines[i])
+            self.assertGreaterEqual(len(lines[i]["decks"]), 6)
+
+        en_raden = next(d for d in lines[0]["decks"] if d["slug"] == "raden")
+        ja_raden = next(d for d in lines[1]["decks"] if d["slug"] == "raden")
+        zh_raden = next(d for d in lines[2]["decks"] if d["slug"] == "raden")
+        self.assertEqual(en_raden["name"], "Raden")
+        self.assertEqual(ja_raden["name"], "儒烏風亭らでん")
+        self.assertEqual(zh_raden["name"], "儒烏風亭螺鈿")
+        ja_fm = next(d for d in lines[1]["decks"] if d["slug"] == "fuwamoco")
+        zh_fm = next(d for d in lines[2]["decks"] if d["slug"] == "fuwamoco")
+        self.assertIn("赤／青", ja_fm["fullName"])
+        self.assertIn("紅／藍", zh_fm["fullName"])
+
+        # Replies 4 & 5 launch two distinct fresh-seed matches on the same persistent pipe
+        self.assertEqual(lines[3]["seed"], 12345)
+        self.assertEqual(lines[3]["humanDeck"], "fuwamoco")
+        self.assertEqual(lines[3]["botDeck"], "irys")
+        self.assertIn("human", lines[3])
+        self.assertTrue(lines[3]["human"]["oshi"])
+        self.assertTrue(lines[3]["bot"]["oshi"])
+        self.assertTrue(len(lines[3]["options"]) > 0)
+
+        self.assertEqual(lines[4]["seed"], 67890)
+        self.assertEqual(lines[4]["humanDeck"], "fuwamoco")
+        self.assertEqual(lines[4]["botDeck"], "irys")
+        self.assertIn("human", lines[4])
+        self.assertTrue(len(lines[4]["options"]) > 0)
+        # Distinct seeds produce distinct game states (opening hand, turn order, or prompt)
+        self.assertTrue(
+            lines[3]["human"]["hand"] != lines[4]["human"]["hand"]
+            or lines[3]["turnOrder"] != lines[4]["turnOrder"]
+            or lines[3]["prompt"] != lines[4]["prompt"]
+        )
+
+    def test_set_lang_before_start_and_ai_win_rate(self):
+        bridge = Path(__file__).resolve().parents[1] / "desktop_bridge.py"
+        commands = "\n".join([
+            json.dumps({"cmd": "set_lang", "lang": "zh_tw"}),
+            json.dumps({
+                "cmd": "start",
+                "seed": 42,
+                "paced": False,
+                "human": "A",
+                "humanDeck": "fuwamoco",
+                "botDeck": "irys",
+                "policy": "ppo_v2",
+                "lang": "zh_tw",
+            }),
+            json.dumps({
+                "cmd": "start",
+                "seed": 42,
+                "paced": False,
+                "human": "A",
+                "humanDeck": "fuwamoco",
+                "botDeck": "irys",
+                "policy": "heuristic",
+                "lang": "en",
+            }),
+        ]) + "\n"
+        proc = subprocess.run(
+            [sys.executable, "-B", str(bridge), str(CARDS_JSON)],
+            input=commands,
+            text=True,
+            encoding="utf-8",
+            capture_output=True,
+            timeout=25,
+            check=True,
+        )
+        lines = [json.loads(ln) for ln in proc.stdout.strip().splitlines()]
+        self.assertEqual(len(lines), 3)
+        # set_lang before start returns decks cleanly (no 'Start a match first.' error)
+        self.assertNotIn("error", lines[0])
+        self.assertIn("decks", lines[0])
+        # Both PPO-v2 critic and Heuristic policies populate aiWinRate in [0, 100]
+        self.assertIn("aiWinRate", lines[1])
+        self.assertGreaterEqual(lines[1]["aiWinRate"], 0.0)
+        self.assertLessEqual(lines[1]["aiWinRate"], 100.0)
+        self.assertIn("aiWinRate", lines[2])
+        self.assertGreaterEqual(lines[2]["aiWinRate"], 0.0)
+        self.assertLessEqual(lines[2]["aiWinRate"], 100.0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1101,8 +1101,8 @@ def format_effect_banner_localized(match, pending: dict, revealed_cheer: str, la
             need = match.draft["action"].get("count", 1)
             have = len(match.draft["take"])
             if ja:
-                return "", f"マリガンペナルティ — 戻す手札を{need}枚クリック ({have}/{need})"
-            return "", f"重抽懲罰 — 請點選 {need} 張要放回的手牌 ({have}/{need})"
+                return "", f"強制マリガン ({need}回・Debutなし) — 戻す手札を{need}枚クリック ({have}/{need})"
+            return "", f"強制重抽 (第{need}次・無Debut) — 請點選 {need} 張手牌放回牌組底 ({have}/{need})"
         return "", ""
 
     eid = pending.get("effect_id", "")

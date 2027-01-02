@@ -82,9 +82,11 @@ namespace Holobot
         {
             var rt = HoloTheme.CreateRect(name, parent);
 
-            var shadowImg = theme.CreateImage("Shadow", rt, theme.PanelShadow,
-                new Color(0.02f, 0.18f, 0.36f, 0.30f), true, false);
-            HoloTheme.Stretch(shadowImg.rectTransform, -8f, -10f, -8f, -5f);
+            // Smooth circular radial shadow (zero square corners behind the round End-Step orb!)
+            var shadowImg = theme.CreateImage("Shadow", rt, theme.RoundShadow,
+                new Color(0.02f, 0.16f, 0.34f, 0.34f), false, false);
+            shadowImg.preserveAspect = true;
+            HoloTheme.Stretch(shadowImg.rectTransform, -10f, -13f, -10f, -7f);
 
             var bg = rt.gameObject.AddComponent<Image>();
             bg.sprite = theme.RoundMedallion;
@@ -332,14 +334,15 @@ namespace Holobot
                 view.cheerPeeks.Add(peek);
             }
 
-            // Left-edge tucked peeks for attached Tools / Mascots / Fans (mirrors real tabletop layout!)
+            // Generous left-edge peeks for attached Tools / Mascots / Fans so players can directly see which tools are equipped!
             for (int i = 0; i < 3; i++)
             {
                 int depth = 2 - i;
-                var speek = theme.CreateImage("SupportPeek_" + i, view.cardPivot, null, new Color(1f, 1f, 1f, 0.94f), false, false);
+                var speek = theme.CreateImage("SupportPeek_" + i, view.cardPivot, null, new Color(1f, 1f, 1f, 0.98f), false, false);
                 speek.preserveAspect = true;
                 speek.rectTransform.sizeDelta = new Vector2(cardW, cardH);
-                speek.rectTransform.anchoredPosition = new Vector2(-5f - depth * 4f, -3f - depth * 2.5f);
+                speek.rectTransform.anchoredPosition = new Vector2(-24f - depth * 13f, -2f - depth * 4f);
+                speek.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 2.2f + depth * 1.8f);
                 speek.gameObject.SetActive(false);
                 view.supportPeeks.Add(speek);
             }
@@ -387,8 +390,8 @@ namespace Holobot
             view.statCapsule.anchorMin = new Vector2(0.5f, 0f);
             view.statCapsule.anchorMax = new Vector2(0.5f, 0f);
             view.statCapsule.pivot = new Vector2(0.5f, 0f);
-            view.statCapsule.anchoredPosition = new Vector2(0f, -4f);
-            view.statCapsule.sizeDelta = new Vector2(cardW + 4f, 36f);
+            view.statCapsule.anchoredPosition = new Vector2(0f, -5f);
+            view.statCapsule.sizeDelta = new Vector2(cardW + 4f, 39f);
 
             // Cheer chip horizontal row (top half of capsule)
             view.cheerChipRow = HoloTheme.CreateRect("CheerRow", view.statCapsule);
@@ -427,28 +430,32 @@ namespace Holobot
                 view.cheerChipCounts.Add(cnt);
             }
 
-            // HP Bar + text (bottom of capsule)
+            // HP Bar + text (bottom of capsule; 17px tall + Overflow mode so bold CJK/Latin digits NEVER clip!)
             var hpRoot = HoloTheme.CreateRect("HpGroup", view.statCapsule);
             hpRoot.anchorMin = new Vector2(0f, 0f);
             hpRoot.anchorMax = new Vector2(1f, 0f);
             hpRoot.pivot = new Vector2(0.5f, 0f);
             hpRoot.anchoredPosition = new Vector2(0f, 3f);
-            hpRoot.sizeDelta = new Vector2(-8f, 14f);
+            hpRoot.sizeDelta = new Vector2(-8f, 17f);
             view.hpBarGroup = hpRoot.gameObject;
 
             var hpTrack = theme.CreateImage("Track", hpRoot, theme.Pill, new Color(1f, 1f, 1f, 0.14f), true, false);
             HoloTheme.Stretch(hpTrack.rectTransform);
 
-            view.hpFill = theme.CreateImage("Fill", hpTrack.transform, theme.Pill, HoloTheme.HpGood, true, false);
-            view.hpFill.rectTransform.anchorMin = new Vector2(0f, 0f);
-            view.hpFill.rectTransform.anchorMax = new Vector2(1f, 1f);
-            view.hpFill.rectTransform.pivot = new Vector2(0f, 0.5f);
-            view.hpFill.rectTransform.offsetMin = Vector2.zero;
-            view.hpFill.rectTransform.offsetMax = Vector2.zero;
+            view.hpFill = theme.CreateImage("Fill", hpTrack.transform, theme.Pill, HoloTheme.HpGood, false, false);
+            view.hpFill.type = Image.Type.Filled;
+            view.hpFill.fillMethod = Image.FillMethod.Horizontal;
+            view.hpFill.fillOrigin = (int)Image.OriginHorizontal.Left;
+            view.hpFill.fillAmount = 1f;
+            HoloTheme.Stretch(view.hpFill.rectTransform);
 
-            view.hpLabel = theme.CreateText("HpText", hpRoot, "150/150", 11f, Color.white,
+            view.hpLabel = theme.CreateText("HpText", hpRoot, "150/150", 11.2f, Color.white,
                 FontStyles.Bold, TextAlignmentOptions.Center, false);
-            HoloTheme.Stretch(view.hpLabel.rectTransform);
+            view.hpLabel.overflowMode = TextOverflowModes.Overflow;
+            view.hpLabel.enableAutoSizing = true;
+            view.hpLabel.fontSizeMin = 8.5f;
+            view.hpLabel.fontSizeMax = 11.2f;
+            HoloTheme.Stretch(view.hpLabel.rectTransform, 2f, 0f, 2f, 0f);
 
             // Top-right compact Tool / Mascot / Fan count micro-badges (upright, only shown when count > 0!)
             var supCol = HoloTheme.CreateRect("SupportBadgeCol", rt);
@@ -579,17 +586,11 @@ namespace Holobot
             cardFace.sprite = mainCardSprite;
             cardFace.color = isDimmed ? new Color(0.56f, 0.63f, 0.74f, 1f) : Color.white;
 
-            int peekCount = cheers != null ? Mathf.Min(cheerPeeks.Count, cheers.Count) : 0;
-            int startSlot = cheerPeeks.Count - peekCount;
+            // Cheer card edges hidden (cheers are shown cleanly as medal counts inside StatCapsule);
+            // Tools / Mascots / Fans show generous left-edge artwork peeks!
             for (int i = 0; i < cheerPeeks.Count; i++)
-            {
-                bool show = i >= startSlot;
-                cheerPeeks[i].gameObject.SetActive(show);
-                if (show)
-                    cheerPeeks[i].sprite = cardSpriteResolver(cheers[cheerPeeks.Count - 1 - i].CardNumber);
-            }
+                cheerPeeks[i].gameObject.SetActive(false);
 
-            // Left-edge Support peeks + Top-Right T/M/F micro-badges
             int supCount = supportAtts != null ? supportAtts.Length : 0;
             int supPeekCnt = Mathf.Min(supportPeeks.Count, supCount);
             int supStart = supportPeeks.Count - supPeekCnt;
@@ -702,7 +703,7 @@ namespace Holobot
 
             if (hasCheers || hasHp)
             {
-                statCapsule.sizeDelta = new Vector2(root.sizeDelta.x + 4f, (hasCheers && hasHp) ? 37f : 20f);
+                statCapsule.sizeDelta = new Vector2(root.sizeDelta.x + 4f, (hasCheers && hasHp) ? 39f : 23f);
                 cheerChipRow.gameObject.SetActive(hasCheers);
                 if (hasCheers)
                 {
@@ -726,7 +727,8 @@ namespace Holobot
                     Color barColor = animHpRatio > 0.58f ? HoloTheme.HpGood :
                                      (animHpRatio > 0.28f ? HoloTheme.HpMid : HoloTheme.HpLow);
                     hpFill.color = barColor;
-                    hpFill.rectTransform.anchorMax = new Vector2(Mathf.Max(0.08f, animHpRatio), 1f);
+                    hpFill.fillAmount = Mathf.Max(0.05f, animHpRatio);
+                    hpLabel.ForceMeshUpdate();
                 }
             }
         }
@@ -808,6 +810,7 @@ namespace Holobot
         public string title;
         public bool ownSide;
         public bool isLifeStack;
+        public bool isHorizontalPile;
         public RectTransform root;
         public Image slotGuide;
         public Image auraImage;
@@ -828,14 +831,20 @@ namespace Holobot
         float animScale = 1f;
 
         public static HoloPileView Create(HoloTheme theme, Transform parent, string key, string pileTitle,
-            bool own, float centerX, float centerY, bool isLifeZone = false)
+            bool own, float centerX, float centerY, bool isLifeZone = false, bool isHorizontal = false)
         {
+            // Match actual board stage card dimensions (112x156 upright; 156x112 rested-horizontal for Holo Power!)
+            const float boardW = 112f;
+            const float boardH = 156f;
+
             var rt = HoloTheme.CreateRect("Pile_" + key.Replace('/', '_'), parent);
             rt.anchorMin = new Vector2(0f, 1f);
             rt.anchorMax = new Vector2(0f, 1f);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = new Vector2(centerX, -centerY);
-            rt.sizeDelta = isLifeZone ? new Vector2(76f, 206f) : new Vector2(64f, 86f);
+            rt.sizeDelta = isLifeZone
+                ? new Vector2(118f, 206f)
+                : (isHorizontal ? new Vector2(160f, 134f) : new Vector2(116f, 176f));
 
             var hit = rt.gameObject.AddComponent<Image>();
             hit.color = Color.clear;
@@ -847,36 +856,39 @@ namespace Holobot
             view.title = pileTitle;
             view.ownSide = own;
             view.isLifeStack = isLifeZone;
+            view.isHorizontalPile = isHorizontal;
 
-            // Card frame area (tall vertical Life column for official hOCG Life zone; single card footprint for other piles)
+            // Card frame area matching full 112x156 board card proportions
             var cardArea = HoloTheme.CreateRect("CardArea", rt);
             cardArea.anchorMin = new Vector2(0.5f, 0.5f);
             cardArea.anchorMax = new Vector2(0.5f, 0.5f);
             cardArea.pivot = new Vector2(0.5f, 0.5f);
-            cardArea.anchoredPosition = isLifeZone ? new Vector2(0f, 11f) : new Vector2(0f, 4f);
-            cardArea.sizeDelta = isLifeZone ? new Vector2(62f, 180f) : new Vector2(56f, 78f);
+            cardArea.anchoredPosition = isLifeZone ? new Vector2(0f, 8f) : new Vector2(0f, 8f);
+            cardArea.sizeDelta = isLifeZone
+                ? new Vector2(boardW + 4f, 186f)
+                : (isHorizontal ? new Vector2(boardH, boardW) : new Vector2(boardW, boardH));
 
             view.slotGuide = theme.CreateImage("Guide", cardArea, theme.RoundedOutline, HoloTheme.SlotIdleColor, true, false);
             HoloTheme.Stretch(view.slotGuide.rectTransform);
 
             view.auraImage = theme.CreateImage("Aura", cardArea, theme.CardAura, Color.clear, true, false);
-            HoloTheme.Stretch(view.auraImage.rectTransform, -11f, -11f, -11f, -11f);
+            HoloTheme.Stretch(view.auraImage.rectTransform, -14f, -14f, -14f, -14f);
             view.auraImage.gameObject.SetActive(false);
 
             if (isLifeZone)
             {
-                // Official hOCG Life Zone: face-down Cheer cards (BackA) cascaded vertically so every Life card is countable (1..10+).
+                // Official hOCG Life Zone: full-size 112x156 face-down Cheer cards (BackA) cascaded vertically (1..10+).
                 for (int i = 0; i < MaxLifeStackCards; i++)
                 {
                     var cardSlot = HoloTheme.CreateRect("LifeCard_" + i, cardArea);
                     cardSlot.anchorMin = new Vector2(0.5f, 0.5f);
                     cardSlot.anchorMax = new Vector2(0.5f, 0.5f);
                     cardSlot.pivot = new Vector2(0.5f, 0.5f);
-                    cardSlot.sizeDelta = new Vector2(56f, 78f);
+                    cardSlot.sizeDelta = new Vector2(boardW, boardH);
 
                     var shadow = theme.CreateImage("Shadow", cardSlot, theme.PanelShadow,
-                        new Color(0.02f, 0.09f, 0.20f, 0.52f), true, false);
-                    HoloTheme.Stretch(shadow.rectTransform, -5f, -6f, -5f, -4f);
+                        new Color(0.02f, 0.09f, 0.20f, 0.48f), true, false);
+                    HoloTheme.Stretch(shadow.rectTransform, -6f, -8f, -6f, -4f);
 
                     var face = theme.CreateImage("Face", cardSlot, null, Color.white, false, false);
                     face.preserveAspect = true;
@@ -892,16 +904,36 @@ namespace Holobot
             {
                 view.stackUnder = theme.CreateImage("StackUnder", cardArea, null, new Color(0.88f, 0.94f, 1f, 0.85f), false, false);
                 view.stackUnder.preserveAspect = true;
-                HoloTheme.Stretch(view.stackUnder.rectTransform);
-                view.stackUnder.rectTransform.anchoredPosition = new Vector2(own ? 3f : -3f, own ? 3f : -3f);
-
                 view.topFace = theme.CreateImage("TopFace", cardArea, null, Color.white, false, false);
                 view.topFace.preserveAspect = true;
-                HoloTheme.Stretch(view.topFace.rectTransform);
-                if (!own)
+
+                if (isHorizontal)
                 {
-                    view.stackUnder.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
-                    view.topFace.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
+                    // Rested full-size 112x156 card lying horizontally (rotated -90 deg on Own side, +90 deg on Opp side!)
+                    view.stackUnder.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+                    view.stackUnder.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                    view.stackUnder.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                    view.stackUnder.rectTransform.sizeDelta = new Vector2(boardW, boardH);
+                    view.stackUnder.rectTransform.anchoredPosition = new Vector2(own ? 4f : -4f, own ? 3f : -3f);
+                    view.stackUnder.rectTransform.localRotation = Quaternion.Euler(0f, 0f, own ? -90f : 90f);
+
+                    view.topFace.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+                    view.topFace.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                    view.topFace.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                    view.topFace.rectTransform.sizeDelta = new Vector2(boardW, boardH);
+                    view.topFace.rectTransform.anchoredPosition = Vector2.zero;
+                    view.topFace.rectTransform.localRotation = Quaternion.Euler(0f, 0f, own ? -90f : 90f);
+                }
+                else
+                {
+                    HoloTheme.Stretch(view.stackUnder.rectTransform);
+                    view.stackUnder.rectTransform.anchoredPosition = new Vector2(own ? 4f : -4f, own ? 4f : -4f);
+                    HoloTheme.Stretch(view.topFace.rectTransform);
+                    if (!own)
+                    {
+                        view.stackUnder.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
+                        view.topFace.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 180f);
+                    }
                 }
             }
 
@@ -910,15 +942,15 @@ namespace Holobot
             view.captionBg.rectTransform.anchorMin = new Vector2(0.5f, 0f);
             view.captionBg.rectTransform.anchorMax = new Vector2(0.5f, 0f);
             view.captionBg.rectTransform.pivot = new Vector2(0.5f, 0f);
-            view.captionBg.rectTransform.anchoredPosition = new Vector2(0f, isLifeZone ? 0f : -2f);
-            view.captionBg.rectTransform.sizeDelta = new Vector2(82f, 19f);
+            view.captionBg.rectTransform.anchoredPosition = new Vector2(0f, 0f);
+            view.captionBg.rectTransform.sizeDelta = new Vector2(isHorizontal ? 116f : 104f, 20f);
 
             view.countLabel = theme.CreateText("Caption", view.captionBg.transform, HoloLoc.PileTitle(pileTitle) + " 0", 11.5f,
                 HoloTheme.InkOnDark, FontStyles.Bold, TextAlignmentOptions.Center, false);
             view.countLabel.enableAutoSizing = true;
             view.countLabel.fontSizeMin = 8.8f;
             view.countLabel.fontSizeMax = 11.5f;
-            HoloTheme.Stretch(view.countLabel.rectTransform, 4f, 0f, 4f, 0f);
+            HoloTheme.Stretch(view.countLabel.rectTransform, 6f, 0f, 6f, 0f);
 
             return view;
         }
@@ -942,9 +974,8 @@ namespace Holobot
                 }
 
                 int visible = (cardSprite != null && count > 0) ? Mathf.Min(count, lifeCardSlots.Count) : 0;
-                // 180px Life column - 4px inset - 78px card height = 98px cascade span.
-                // 1..6 Life uses generous 19px step; 7..10+ Life dynamically compresses to fit crisply inside the zone.
-                float step = visible <= 1 ? 0f : Mathf.Min(19f, 98f / (visible - 1));
+                // 186px Life column - 156px full-size card height = 30px cascade span (clean separation from Cheer caption pill!).
+                float step = visible <= 1 ? 0f : Mathf.Min(7f, 28f / (visible - 1));
                 float halfSpan = step * Mathf.Max(0, visible - 1) * 0.5f;
 
                 for (int i = 0; i < lifeCardSlots.Count; i++)

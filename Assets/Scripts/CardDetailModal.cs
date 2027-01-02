@@ -100,7 +100,7 @@ namespace Holobot
             cardDetailTitle.enableAutoSizing = true;
             cardDetailTitle.fontSizeMin = 13.5f;
             cardDetailTitle.fontSizeMax = 19f;
-            HoloTheme.PlaceTopLeft(cardDetailTitle.rectTransform, 24f, 440f, 224f, 26f);
+            HoloTheme.PlaceTopLeft(cardDetailTitle.rectTransform, 24f, 438f, 224f, 30f);
 
             for (int i = 0; i < 3; i++)
             {
@@ -257,9 +257,10 @@ namespace Holobot
 
         void OpenCardDetailModal(string slotKey, string overrideCardId = null, string parentSlotKey = null, string parentLabel = null)
         {
-            if (state == null || cardDetailModalBackdrop == null) return;
+            if (cardDetailModalBackdrop == null) return;
             if (string.IsNullOrEmpty(overrideCardId))
             {
+                if (state == null) return;
                 string cid;
                 Slot sl;
                 bool isOwn;
@@ -290,7 +291,7 @@ namespace Holobot
         void RefreshCardDetailModal(bool force = false)
         {
             if (cardDetailModalBackdrop == null || !cardDetailModalBackdrop.activeSelf) return;
-            if (state == null || confirmReset)
+            if ((state == null && !mainMenuOpen) || confirmReset)
             {
                 CloseCardDetailModal();
                 return;
@@ -351,14 +352,14 @@ namespace Holobot
                     if (cardDetailTopAccent != null) cardDetailTopAccent.color = HoloTheme.SkyPrimary;
                     cardDetailOwnerBadgeBg.color = HoloTheme.SkyBadgeFill;
                     cardDetailOwnerBadgeText.color = HoloTheme.SkyDeep;
-                    cardDetailOwnerBadgeText.text = (state.humanName ?? HoloLoc.T("playmat.you")).ToUpperInvariant() + " · " + HoloLoc.ZoneLabel(zoneName).ToUpperInvariant();
+                    cardDetailOwnerBadgeText.text = (state.humanName ?? HoloLoc.T("playmat.you")) + " · " + HoloLoc.ZoneLabel(zoneName);
                 }
                 else
                 {
                     if (cardDetailTopAccent != null) cardDetailTopAccent.color = HoloTheme.Hex("#E11D48");
                     cardDetailOwnerBadgeBg.color = new Color(0.99f, 0.88f, 0.90f, 0.92f);
                     cardDetailOwnerBadgeText.color = HoloTheme.Hex("#BE123C");
-                    cardDetailOwnerBadgeText.text = (state.botName ?? HoloLoc.T("playmat.opponent")).ToUpperInvariant() + " · " + HoloLoc.ZoneLabel(zoneName).ToUpperInvariant();
+                    cardDetailOwnerBadgeText.text = (state.botName ?? HoloLoc.T("playmat.opponent")) + " · " + HoloLoc.ZoneLabel(zoneName);
                 }
             }
             else

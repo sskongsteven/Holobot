@@ -51,6 +51,11 @@ namespace Holobot
         public string kind, source, target, number;
         public int damage, art;
     }
+    [Serializable] public class LogEntry
+    {
+        public int turn, damage;
+        public string side, turnOwner, kind, cardNumber, targetCardNumber, badge, title, detail;
+    }
     [Serializable] public class HandDrop { public string hand, zone; }
     [Serializable] public class DeckEntry { public string card_id; public int quantity; }
     [Serializable] public class DeckInfo
@@ -82,11 +87,13 @@ namespace Holobot
         public string effectBannerCard, effectBannerText;
         public CheerTransferState cheerTransfer;
         public bool gameOver, botPending;
+        public float aiWinRate = -1f;
         public string botMessage, humanName, botName, revealedCheer;
         public string humanDeck, botDeck;
         public DeckInfo[] decks;
         public Choice[] options;
         public BoardEvent[] boardEvents;
+        public LogEntry[] logEntries;
         public string[] log, inspected, draftSelected;
         public Side human, bot;
     }

@@ -299,6 +299,7 @@ class Match:
         self.version = 0
         self.draft = None
         self.bot_steps = 0
+        self.ai_win_rate = -1.0
         self.game.start()
         self.advance()
 
@@ -470,6 +471,18 @@ class Match:
             elif kind == 'deck_milled':
                 self.board_events.append(dict(kind='mill', source=actor + 'Deck',
                     target=actor + 'Archive', number=event.get('card_number', ''), damage=1))
+            elif kind == 'forced_mulligan_redraw':
+                cnt = int(event.get('forced_redraws', event.get('mulligan_count', 1)) or 1)
+                self.board_events.append(dict(kind='forced_mulligan', source=actor + 'Hand',
+                    target=actor + 'Deck', number='', damage=cnt, art=1))
+            elif kind == 'voluntary_mulligan_decision' and event.get('redraw'):
+                self.board_events.append(dict(kind='forced_mulligan', source=actor + 'Hand',
+                    target=actor + 'Deck', number='', damage=1, art=0))
+            elif kind in ('mulligan_penalty', 'hand_returned_to_deck_bottom'):
+                rcnt = int(event.get('count', len(event.get('cards', ())) or 1) or 1)
+                if rcnt > 0:
+                    self.board_events.append(dict(kind='return_to_deck', source=actor + 'Hand',
+                        target=actor + 'Deck', number='', damage=rcnt))
             elif kind == 'holopower_archived':
                 cards_list = event.get('cards') or ()
                 if cards_list:
@@ -478,6 +491,9 @@ class Match:
 
     def apply_bot_choice(self, options):
         action, reason = self.policy.choose(self.game.observation_for(self.bot), options)
+        wr = getattr(self.policy, 'last_win_rate', None)
+        if wr is not None:
+            self.ai_win_rate = round(float(wr), 1)
         start = len(self.game.public_events)
         self.apply_table_action(self.bot, action)
         self.bot_steps += 1
@@ -749,8 +765,127 @@ class Match:
                     if cid not in d['take']:
                         offer_id(cid, ds['verb'])
             prompt=ds['prompt']
-        self.button(ds['cancel_btn'],('cancel',None))
+        if mode != 'choose_penalty' or len(d['take']) > 0:
+            self.button(ds['cancel_btn'],('cancel',None))
         return prompt
+
+    def build_log_entries(self, events):
+        """Build Shadowverse: Worlds Beyond style structured timeline entries grouped by turn."""
+        entries = []
+        cur_turn = 0
+        cur_owner = 'system'
+        skip_kinds = {
+            'rules_profile', 'effect_resolved', 'choose_first_player',
+            'setup_member_revealed', 'cheer_revealed', 'life_revealed',
+            'main_completed', 'performance_completed', 'turn_ended',
+        }
+        badge_map = {
+            'en': {
+                'attack': 'ATTACK', 'effect_damage': 'DMG', 'member_down': 'DOWN',
+                'member_deployed': 'DEPLOY', 'member_bloomed': 'BLOOM', 'collab': 'COLLAB',
+                'support_attached': 'ATTACH', 'effect_started': 'EFFECT', 'oshi_skill_used': 'OSHI',
+                'cheer_attached': 'CHEER', 'effect_cheer': 'CHEER', 'life_attached': 'LIFE',
+                'hand_step_draw': 'DRAW', 'effect_draw': 'DRAW', 'deck_to_hand_hidden': 'DRAW',
+                'revealed_to_hand': 'REVEAL', 'cards_revealed': 'REVEAL', 'hp_healed': 'HEAL',
+                'baton_pass': 'BATON', 'oshi_swap': 'SWAP', 'holopower_added': 'POWER',
+                'holopower_archived': 'POWER', 'holopower_to_hand': 'POWER', 'deck_milled': 'MILL',
+                'voluntary_mulligan_decision': 'MULLIGAN', 'forced_mulligan_redraw': 'MULLIGAN',
+                'mulligan_penalty': 'RETURN', 'hand_returned_to_deck_bottom': 'RETURN',
+                'cards_returned_to_deck': 'RETURN', 'archive_to_hand': 'RECOVER',
+                'cheer_reattached': 'CHEER', 'cheer_archived': 'ARCHIVE', 'member_moved': 'MOVE',
+                'support_returned_to_hand': 'RETURN',
+                'first_player_selected': 'ORDER', 'center_promoted': 'CENTER', 'die_roll': 'DICE',
+                'game_over': 'FINISH',
+            },
+            'ja': {
+                'attack': 'アーツ', 'effect_damage': 'ダメージ', 'member_down': 'ダウン',
+                'member_deployed': '登場', 'member_bloomed': 'ブルーム', 'collab': 'コラボ',
+                'support_attached': '装備', 'effect_started': '効果', 'oshi_skill_used': '推しスキル',
+                'cheer_attached': 'エール', 'effect_cheer': 'エール', 'life_attached': 'ライフ',
+                'hand_step_draw': 'ドロー', 'effect_draw': 'ドロー', 'deck_to_hand_hidden': '手札へ',
+                'revealed_to_hand': '公開', 'cards_revealed': '公開', 'hp_healed': '回復',
+                'baton_pass': 'バトン', 'oshi_swap': '交代', 'holopower_added': 'ホロパワー',
+                'holopower_archived': 'ホロパワー', 'holopower_to_hand': 'ホロパワー', 'deck_milled': '破棄',
+                'voluntary_mulligan_decision': 'マリガン', 'forced_mulligan_redraw': 'マリガン',
+                'mulligan_penalty': '山札戻し', 'hand_returned_to_deck_bottom': '山札戻し',
+                'cards_returned_to_deck': '山札戻し', 'archive_to_hand': '回収',
+                'cheer_reattached': 'エール', 'cheer_archived': '破棄', 'member_moved': '移動',
+                'support_returned_to_hand': '手札戻し',
+                'first_player_selected': '先攻決定', 'center_promoted': 'センター', 'die_roll': 'ダイス',
+                'game_over': '決着',
+            },
+            'zh_tw': {
+                'attack': '藝能', 'effect_damage': '傷害', 'member_down': '擊倒',
+                'member_deployed': '登場', 'member_bloomed': '綻放', 'collab': '聯動',
+                'support_attached': '裝備', 'effect_started': '效果', 'oshi_skill_used': '主推技能',
+                'cheer_attached': '應援', 'effect_cheer': '應援', 'life_attached': '生命',
+                'hand_step_draw': '抽牌', 'effect_draw': '抽牌', 'deck_to_hand_hidden': '入手',
+                'revealed_to_hand': '公開', 'cards_revealed': '公開', 'hp_healed': '回復',
+                'baton_pass': '交棒', 'oshi_swap': '替換', 'holopower_added': '力量',
+                'holopower_archived': '力量', 'holopower_to_hand': '力量', 'deck_milled': '棄牌',
+                'voluntary_mulligan_decision': '調度', 'forced_mulligan_redraw': '調度',
+                'mulligan_penalty': '放回牌組', 'hand_returned_to_deck_bottom': '放回牌組',
+                'cards_returned_to_deck': '放回牌組', 'archive_to_hand': '回收',
+                'cheer_reattached': '應援', 'cheer_archived': '棄牌', 'member_moved': '移動',
+                'support_returned_to_hand': '回手',
+                'first_player_selected': '先手決定', 'center_promoted': '中心', 'die_roll': '骰子',
+                'game_over': '勝負',
+            },
+        }
+        bmap = badge_map.get(self.lang, badge_map['en'])
+
+        for e in events:
+            kind = e.get('type', '')
+            pid = e.get('player_id')
+            side_str = 'own' if pid == self.human else ('opponent' if pid == self.bot else 'system')
+            if kind == 'turn_started':
+                cur_turn = int(e.get('turn', cur_turn + 1) or (cur_turn + 1))
+                cur_owner = side_str
+                continue
+            if kind == 'hand_step_draw' and cur_turn == 0:
+                cur_turn = 1
+                cur_owner = side_str
+            if kind in skip_kinds:
+                continue
+            if kind == 'mulligan_penalty' and int(e.get('count', 0) or 0) == 0:
+                continue
+
+            card_num = e.get('card_number') or e.get('attacker') or ''
+            target_num = e.get('target_card') or ''
+            if not card_num and e.get('effect_id'):
+                card_num = str(e['effect_id']).split('.')[0]
+            if not card_num and e.get('cards'):
+                cseq = e.get('cards') or ()
+                if cseq:
+                    card_num = cseq[0]
+            if not card_num and kind in ('oshi_skill_used', 'holopower_added') and pid in self.game.players:
+                card_num = self.game.players[pid].oshi.number
+
+            dmg = int(e.get('damage', 0) or 0)
+            if kind == 'hp_healed':
+                dmg = int(e.get('amount', 0) or 0)
+
+            title = self.names.get(card_num, '') if card_num else self.deck_names.get(pid, '')
+            if kind == 'hand_returned_to_deck_bottom' and self.lang in ('ja', 'zh_tw'):
+                who = self.deck_names.get(pid, '')
+                cnt = int(e.get('count', 1) or 1)
+                detail = f'{who}が手札から {cnt} 枚を山札の下に戻した。' if self.lang == 'ja' else f'{who}將 {cnt} 張手牌放回牌組底端。'
+            else:
+                detail = event_line(e, self.names, self.deck_names, self.lang)
+            badge = bmap.get(kind, words(kind).upper()[:10])
+            entries.append(dict(
+                turn=cur_turn,
+                turnOwner=cur_owner,
+                side=side_str,
+                kind=kind,
+                cardNumber=card_num,
+                targetCardNumber=target_num,
+                badge=badge,
+                title=title or badge,
+                detail=detail,
+                damage=dmg,
+            ))
+        return entries[-120:]
 
     def snapshot(self):
         self.prepare()
@@ -830,7 +965,13 @@ class Match:
         first_pid = v.get('first_player_id')
         turn_order = 'first' if first_pid == self.human else ('second' if first_pid == self.bot else '')
         setup_lbl = {'en': 'Setup', 'ja': '準備', 'zh_tw': '準備'}.get(self.lang, 'Setup')
-        return dict(drops=drops,picker=picker,pickerTitle=title,pickOrder=ordered,pickTopOrder=pick_top_order,humanName=self.deck_names[self.human],botName=self.deck_names[self.bot],humanDeck=self.human_deck,botDeck=self.bot_deck,decks=serialize_deck_summaries(self.names, self.lang),botPending=not v['game_over'] and v['current_player_id']==self.bot,botMessage=self.bot_message,inspected=inspected,draftSelected=draft_selected,version=self.version,seed=self.seed,turn=v['current_turn'],phase=words(v['turn_phase'] or v['phase']),
+        ai_wr = self.ai_win_rate
+        if v['game_over']:
+            if winner == self.bot:
+                ai_wr = 100.0
+            elif winner == self.human:
+                ai_wr = 0.0
+        return dict(drops=drops,picker=picker,pickerTitle=title,pickOrder=ordered,pickTopOrder=pick_top_order,humanName=self.deck_names[self.human],botName=self.deck_names[self.bot],humanDeck=self.human_deck,botDeck=self.bot_deck,decks=serialize_deck_summaries(self.names, self.lang),botPending=not v['game_over'] and v['current_player_id']==self.bot,botMessage=self.bot_message,aiWinRate=ai_wr,inspected=inspected,draftSelected=draft_selected,version=self.version,seed=self.seed,turn=v['current_turn'],phase=words(v['turn_phase'] or v['phase']),
                     active=self.deck_names.get(v['active_player_id'], setup_lbl),firstPlayer=self.deck_names.get(first_pid,''),turnOrder=turn_order,gameOver=v['game_over'],
                     result=result_str,
                     reason=format_end_reason(v['end_reason'], self.lang),botSteps=self.bot_steps,prompt=prompt,options=self.buttons,
@@ -838,7 +979,8 @@ class Match:
                     boardEvents=list(self.board_events),revealedCheer=revealed_cheer,
                     human=side_view(v['players'][self.human], self.game.players[self.human], self.names, self.game, self._preview_art_for_sides, self.lang),
                     bot=side_view(v['players'][self.bot], self.game.players[self.bot], self.names, self.game, self._preview_art_for_sides, self.lang),
-                    log=self.public_lines(v['public_events'])[-50:])
+                    log=self.public_lines(v['public_events'])[-50:],
+                    logEntries=self.build_log_entries(v['public_events']))
 
     def build_effect_banner(self, pending, revealed_cheer):
         if self.lang != 'en':
@@ -854,7 +996,7 @@ class Match:
             if mode == 'choose_penalty':
                 need = self.draft['action'].get('count', 1)
                 have = len(self.draft['take'])
-                return '', f'Mulligan Penalty — Click {need} hand cards to return ({have}/{need})'
+                return '', f'Forced Mulligan (×{need}, no Debut) — Click {need} hand card(s) to return ({have}/{need})'
             return '', ''
 
         eid = pending.get('effect_id', '')
@@ -1271,8 +1413,12 @@ def serve():
                     names_by_lang=names_by_lang,
                 )
                 reply=match.snapshot()
-            elif req['cmd']=='set_lang' and match:
-                reply=match.set_lang(req.get("lang", "en"))
+            elif req['cmd']=='set_lang':
+                lang = normalize_lang(req.get("lang", "en"))
+                if match:
+                    reply=match.set_lang(lang)
+                else:
+                    reply=dict(decks=serialize_deck_summaries(names_by_lang.get(lang, names), lang))
             elif req['cmd']=='decks':
                 lang = normalize_lang(req.get("lang", "en"))
                 reply=dict(decks=serialize_deck_summaries(names_by_lang.get(lang, names), lang))
