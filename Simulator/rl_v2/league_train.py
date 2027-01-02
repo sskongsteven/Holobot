@@ -764,6 +764,7 @@ def train_league(
     eval_every: int = 4000,
     league_every: int = 8000,
     lr: float = 3e-4,
+    lr_start_matches: int = 0,
     lr_horizon: int = 2_000_000,
     lr_floor: float = 0.33,
     ent_coef: float | None = None,
@@ -895,10 +896,15 @@ def train_league(
                             fallback_by_base.setdefault(bname, []).append((int(vdoc['matches']), float(vdoc['combined_score']), lp))
             if len(scored_champs) < 3 and fallback_by_base:
                 # Only fall back to the most recent previous baseline (avoid mixing old Phase-2 scores!)
+                # and skip the league snapshot already pinned as baseline_exp_path so all 4 pinned slots are distinct.
+                m_base_k = re.search(r'_(\d+)k\.pt$', cur_base_s)
+                base_target_m = int(m_base_k.group(1)) * 1000 if m_base_k else -1
                 latest_prev_base = max(fallback_by_base.keys(), key=lambda b: max(m for m, _, _ in fallback_by_base[b]))
                 prev_entries = sorted(fallback_by_base[latest_prev_base], key=lambda t: t[1])
                 seen_lp = {lp for _, lp in scored_champs}
                 for _, score, lp in reversed(prev_entries):
+                    if base_target_m > 0 and abs(_league_match_num(lp) - base_target_m) < 1024:
+                        continue
                     if lp not in seen_lp:
                         scored_champs.append((score, lp))
                         seen_lp.add(lp)
@@ -935,8 +941,9 @@ def train_league(
                 cur_batch = min(batch_matches, target_matches - trainer.matches)
                 if cur_batch < 4:
                     cur_batch = 4
-                # Continuous-training LR schedule: decay smoothly over lr_horizon down to lr * lr_floor
-                progress = min(1.0, trainer.matches / max(1, lr_horizon))
+                # Continuous-training / warm-restart LR schedule: decay smoothly over lr_start_matches..lr_horizon down to lr * lr_floor
+                lr_span = max(1, lr_horizon - lr_start_matches)
+                progress = max(0.0, min(1.0, (trainer.matches - lr_start_matches) / lr_span))
                 floor_frac = max(0.01, min(1.0, float(lr_floor)))
                 cur_lr = lr * (floor_frac + (1.0 - floor_frac) * 0.5 * (1.0 + np.cos(np.pi * progress)))
                 trainer.set_lr(float(cur_lr))
@@ -1101,6 +1108,8 @@ def train_league(
                         heur_ok = (rep_exp_h is not None and rep_exp_h['winrate'] >= 0.70)
                         if rep_exp_b is None:
                             base_ok = True
+                        elif cur_base.startswith('baseline_phase5_'):
+                            base_ok = rep_exp_b['winrate'] > 0.52 and rep_exp_h['winrate'] >= 0.92
                         elif cur_base.startswith('baseline_phase4_'):
                             base_ok = rep_exp_b['winrate'] > 0.52 and rep_exp_h['winrate'] >= 0.91
                         elif cur_base.startswith('baseline_phase3_'):
@@ -1146,6 +1155,8 @@ def main():
     p.add_argument('--eval-every', type=int, default=4000)
     p.add_argument('--league-every', type=int, default=8000)
     p.add_argument('--lr', type=float, default=3e-4)
+    p.add_argument('--lr-start-matches', type=int, default=0,
+                   help='Match count where cosine LR warm-restart begins (default 0)')
     p.add_argument('--lr-horizon', type=int, default=2_000_000)
     p.add_argument('--lr-floor', type=float, default=0.33,
                    help='Minimum cosine LR fraction at lr_horizon (default 0.33)')
@@ -1187,6 +1198,7 @@ def main():
         eval_every=args.eval_every,
         league_every=args.league_every,
         lr=args.lr,
+        lr_start_matches=args.lr_start_matches,
         lr_horizon=args.lr_horizon,
         lr_floor=args.lr_floor,
         ent_coef=args.ent_coef,
